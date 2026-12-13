@@ -1,0 +1,165 @@
+plugins {
+    id 'fabric-loom' version '1.20-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    // 移植自 OpenHachimi：大量 mixin 需要访问 private/protected 成员
+    accessWidenerPath = file('src/main/resources/arc.accesswidener')
+
+    runs {
+        client {
+            // 57 个 mod + 自制资源，默认 2G 在进服/切维度时会被 GC 拖到"未响应"
+            vmArg "-Xms1G"
+            vmArg "-Xmx4G"
+            vmArg "-XX:+UseG1GC"
+        }
+    }
+}
+
+sourceSets {
+    // Baritone 等可选依赖的编译期桩代码，不打包进产物
+    stubs {
+        java.srcDir 'src/stubs/java'
+    }
+}
+
+
+repositories {
+    // Loom 会自动加入 Mojang / Fabric 官方仓库，这里补充国内镜像并优先命中。
+    // 顺序即优先级：镜像在前，官方源在后；某个镜像返回 404 时很快会落到下一个。
+
+    // ---------- 本地 mod jar（lib/ 目录） ----------
+    // 游戏内账号切换器 IAS 以 jar 形式随项目提供，不走远程仓库
+    flatDir {
+        dirs 'lib'
+    }
+
+    // ---------- Maven Central 国内镜像 ----------
+    maven {
+        name = 'AliyunCentral'
+        url = 'https://maven.aliyun.com/repository/central'
+    }
+    maven {
+        name = 'AliyunPublic'
+        url = 'https://maven.aliyun.com/repository/public'
+    }
+    maven {
+        name = 'TencentNexus'
+        url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+    }
+    maven {
+        name = 'HuaweiCloud'
+        url = 'https://repo.huaweicloud.com/repository/maven/'
+    }
+
+    // ---------- BMCLAPI：libraries.minecraft.net 的国内镜像 ----------
+    // Minecraft 原版依赖库（guava / brigadier / datafixerupper 等）从这里加速。
+    maven {
+        name = 'BMCLAPI-Libraries'
+        url = 'https://bmclapi2.bangbang93.com/libraries/'
+    }
+
+    // ---------- 上游官方源（兜底） ----------
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'BMCLAPI-Fabric'
+        url = 'https://bmclapi2.bangbang93.com/maven/'
+    }
+    maven {
+        name = 'MojangLibraries'
+        url = 'https://libraries.minecraft.net/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    // To change the versions see the gradle.properties file
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // 可选模组（Baritone 等）的编译期桩，仅参与编译
+    compileOnly sourceSets.stubs.output
+
+    // MixinExtras：WrapOperation 等增强注入，Fabric Loader 运行期已内置
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+    annotationProcessor 'io.github.llamalad7:mixinextras-common:0.4.1'
+
+    // IAS（In-Game Account Switcher，取自 Alien）：游戏内切换正版/离线账号
+    // 客户端里通过反射找 ru.vidtu.ias.screen.AccountScreen，运行时由 include 打进 jar
+    modImplementation name: 'IAS-Fabric-1.21.1-9.0.4'
+    include name: 'IAS-Fabric-1.21.1-9.0.4'
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "loader_version", project.loader_version
+    filteringCharset "UTF-8"
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+                "minecraft_version": project.minecraft_version,
+                "loader_version": project.loader_version
+    }
+}
+
+def targetJavaVersion = 21
+tasks.withType(JavaCompile).configureEach {
+    // ensure that the encoding is set to UTF-8, no matter what the system default is
+    // this fixes some edge cases with special characters not displaying correctly
+    // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
+    // If Javadoc is generated, this must be specified in that task too.
+    it.options.encoding = "UTF-8"
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        it.options.release.set(targetJavaVersion)
+    }
+}
+
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+    // if it is present.
+    // If you remove this line, sources will not be generated.
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+// configure the maven publication
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+
+    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+    repositories {
+        // Add repositories to publish to here.
+        // Notice: This block does NOT have the same function as the block in the top level.
+        // The repositories here will be used for publishing your artifact, not for
+        // retrieving dependencies.
+    }
+}

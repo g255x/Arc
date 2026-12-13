@@ -1,0 +1,73 @@
+{
+  "gui_click": {
+    "sounds": [
+      {
+        "name": "arc:gui_click",
+        "stream": false
+      }
+    ]
+  },
+
+  "twitter": {
+    "sounds": [
+      {
+        "name": "arc:twitter",
+        "stream": false
+      }
+    ]
+  },
+
+  "ios": {
+    "sounds": [
+      {
+        "name": "arc:ios",
+        "stream": false
+      }
+    ]
+  },
+
+  "discord": {
+    "sounds": [
+      {
+        "name": "arc:discord",
+        "stream": false
+      }
+    ]
+  },
+
+  "steam": {
+    "sounds": [
+      {
+        "name": "arc:steam",
+        "stream": false
+      }
+    ]
+  },
+
+  "add_entity": {
+    "sounds": [
+      {
+        "name": "arc:add_entity",
+        "stream": false
+      }
+    ]
+  },
+
+  "enable": {
+    "sounds": [
+      {
+        "name": "arc:enable",
+        "stream": false
+      }
+    ]
+  },
+
+  "disable": {
+    "sounds": [
+      {
+        "name": "arc:disable",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "arc",
+  "version": "${version}",
+  "name": "Arc",
+  "description": "Arc Client for MC 1.21.1",
+  "authors": [
+    "G255"
+  ],
+  "contact": {},
+  "license": "GPL-3.0-only",
+  "icon": "assets/arc/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "me.g255.arc.Arc"
+    ],
+    "client": [
+      "me.g255.arc.client.Arc"
+    ]
+  },
+  "mixins": [
+    "arc.mixins.json"
+  ],
+  "accessWidener": "arc.accesswidener",
+  "depends": {
+    "java": ">=21",
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },
+  "suggests": {
+    "ias": ">=9.0.4"
+  }
+}

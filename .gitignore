@@ -1,0 +1,30 @@
+# MacOS DS_Store files
+.DS_Store
+
+# Gradle cache folder
+.gradle
+
+# Gradle build folder
+build
+
+# IntelliJ
+out/
+.idea
+*.iml
+.idea_modules/
+
+# virtual machine crash logs
+hs_err_pid*
+
+# Common working directory
+run
+
+# Agent
+AGENTS.md
+
+# 上游参考客户端（体积巨大，且各自有独立许可证，不随本项目分发）
+clients/
+
+# 编辑器/工具临时目录
+.workbuddy/
+*.log
