@@ -1,7 +1,7 @@
-语言：[英文](README.md) / [中文](README.zh-CN.md)
-
-<p align="center">
-  <img src="icon/arc_256x256.png" width="150" alt="Arc logo" />
+<p align="left">
+  <span>语言：<a href="README.md">English</a> / <a href="README.zh-CN.md">中文</a></span>
+  &nbsp;&nbsp;&nbsp;
+  <img src="icon/arc_256x256.png" width="64" align="absmiddle" alt="Arc logo" />
 </p>
 
 <h1 align="center">Arc</h1>
