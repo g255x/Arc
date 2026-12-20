@@ -1,7 +1,8 @@
 <p align="left">
   <span>语言：<a href="README.md">English</a> / <a href="README.zh-CN.md">中文</a></span>
   &nbsp;&nbsp;&nbsp;
-  <img src="icon/arc_256x256.png" width="64" align="absmiddle" alt="Arc logo" />
+  <img src="icon/arc_256x256.png" width="64" align="absmiddle" alt="Arc 图标" />
+  <img src="src/main/resources/assets/arc/textures/logo.png" width="64" align="absmiddle" alt="Arc 图标" />
 </p>
 
 <h1 align="center">Arc</h1>
@@ -20,7 +21,7 @@
 
 > [!WARNING]
 > <details>
-> <summary>关于https://github.com/HexTech-91/arc-EzOpenSource-4XiQ》</summary>
+> <summary>关于 [https://github.com/HexTech-91/arc-EzOpenSource-4XiQ](https://github.com/HexTech-91/arc-EzOpenSource-4XiQ)</summary>
 >
 > 这是我做的开源客户端，**没有后门。**
 >
@@ -53,11 +54,12 @@
 ## 功能特性
 
 - **战斗** — KillAura、AutoCrystal、AutoAnchor、Surround、SelfTrap、AutoTrap、PistonCrystal、MaceSpoof、Criticals、
-  SelfAnchorCleaner（反锚）、Penetrate（塞脚 / 重生锚塞入）……
+  SelfAnchorCleaner（反锚）、Penetrate（自围 / 重生锚塞入）……
 - **移动** — Flight、Speed、ElytraFly、PacketFly、FakeFly、Step、LongJump、Velocity、AntiPhase、VClip……
 - **渲染** — ESP、Tracers、HoleESP、Nametags、Shaders、Skybox，可拖拽元素的 HUD 编辑器
 - **玩家** — AutoArmor、AutoPotion、ChestStealer、InventoryManager、AutoLogin、Replenish……
-- **客户端** — 英文 / 简体中文界面（与游戏语言解耦、可单独切换）、自定义主界面、自定义窗口图标和鸣谢页
+- **客户端** — 英文 / 简体中文界面（与游戏语言解耦、可单独切换）、自定义主界面、
+  自定义窗口图标和鸣谢页
 - **诊断** — 卡死看门狗：渲染线程卡住 3 秒会把全部线程栈写到 `logs/arc-stall-*.txt`
 
 ## 构建
@@ -76,7 +78,7 @@
 Arc 以 **GNU General Public License v3.0** 发布 —— 你可以再分发和 / 或修改本程序，
 但衍生作品同样需要以 GPL-3.0 开源，并保留版权声明与免责条款。完整条款见 [LICENSE](LICENSE)。
 
-第三方组件按其各自的许可证分发；游戏内鸣谢页列出了它们及对应的许可证。
+第三方组件按各自的许可证分发；游戏内鸣谢页列出了它们及对应的许可证。
 
 ## 免责声明
 
