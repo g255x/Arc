@@ -7,8 +7,6 @@
   <img src="src/main/resources/assets/arc/textures/logo.png" width="384" align="absmiddle" alt="Arc 图标" />
 </p>
 
-<h1 align="center">Arc</h1>
-
 <p align="center">
   Minecraft 1.21.1 的 Fabric 辅助模组 —— 战斗、移动、渲染与实用功能模块，
   带有可完全自定义的 HUD 和英 / 简中双语界面。

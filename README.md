@@ -7,8 +7,6 @@
   <img src="src/main/resources/assets/arc/textures/logo.png" width="384" align="absmiddle" alt="Arc icon" />
 </p>
 
-<h1 align="center">Arc</h1>
-
 <p align="center">
   A Fabric utility mod for Minecraft 1.21.1 — combat, movement, rendering and quality-of-life modules,
   with a fully customisable HUD and a bilingual (English / Simplified Chinese) interface.
