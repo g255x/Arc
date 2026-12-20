@@ -82,30 +82,19 @@ public class BlockPosPlayerHelper {
                   this.xs();
                }
 
-               // 这一格如果已经变成重生锚（塞锚塞进去的自己的锚），包挖就不发 STOP、不要把它挖掉；
-               // 原版靠 AutoAnchor.aax()（要等光环算完目标才非空），有一两 tick 空窗会被包挖抢挖掉
-               if (this.d >= 1.0F && !BlockUtils.TP(this.pos)
-                  && !(ConfigContainer.client.world.getBlockState(this.pos).getBlock() instanceof RespawnAnchorBlock)) {
-                  BlockPos pos3 = this.pos;
-                  label61:
-                  if (!ConfigContainer.client.world.isAir(pos3)) {
-                     label69: {
-                        if (AutoAnchor.aaj().aax() != null) {
-                           BlockPos pos4 = this.pos;
-                           BlockPos pos5 = AutoAnchor.aaj().aax();
-                           if (!pos4.equals(pos5)) {
-                              break label69;
-                           }
-                        }
-
-                        if (AutoAnchor.aaj().aax() != null) {
-                           break label61;
-                        }
-                     }
-
-                     this.xt();
-                  }
-               }
+                // 这一格如果已经变成重生锚（塞锚塞进去的自己的锚），包挖就不发 STOP、不要把它挖掉；
+                // 原版靠 AutoAnchor.aax()（要等光环算完目标才非空），有一两 tick 空窗会被包挖抢挖掉。
+                // 这里 AutoAnchor 可能尚未构造完成，aaj() 可能返回 null，必须先判空再取 aax()。
+                if (this.d >= 1.0F && !BlockUtils.TP(this.pos)
+                   && !(ConfigContainer.client.world.getBlockState(this.pos).getBlock() instanceof RespawnAnchorBlock)) {
+                   if (!ConfigContainer.client.world.isAir(this.pos)) {
+                      AutoAnchor autoAnchor = AutoAnchor.aaj();
+                      BlockPos anchorTarget = autoAnchor == null ? null : autoAnchor.aax();
+                      if (anchorTarget == null || !anchorTarget.equals(this.pos)) {
+                         this.xt();
+                      }
+                   }
+                }
 
                this.n++;
                return;

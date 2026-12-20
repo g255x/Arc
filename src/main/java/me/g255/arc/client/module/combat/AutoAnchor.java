@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Predicate;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.RespawnAnchorBlock;
@@ -14,8 +15,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Property;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -53,6 +52,7 @@ public class AutoAnchor extends Multitask {
    public final Stopwatch stopwatch = new StopwatchImpl();
    private final Stopwatch stopwatch2 = new StopwatchImpl();
    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+   private final AtomicBoolean anchorCalcRunning = new AtomicBoolean(false);
    public BlockPos pos;
    public double e;
    public double f;
@@ -138,9 +138,18 @@ public class AutoAnchor extends Multitask {
             this.attackTargetPos = null;
          } else {
             if ((Boolean)this.asynchronous.atx()) {
-               ExecutorService temp = this.executorService;
-               Runnable runnable = this::aaz;
-               temp.submit(runnable);
+               // 目标搜索如果比一个 tick 还慢，单线程 executor 会把过期任务排成长队，
+               // attackTargetPos 就会一直用的是很多 tick 之前算出来的旧目标；这里用 CAS 去重，
+               // 同一时刻最多挂一个计算，目标永远是最新那一次完成的结果。
+               if (this.anchorCalcRunning.compareAndSet(false, true)) {
+                  this.executorService.submit(() -> {
+                     try {
+                        this.aaz();
+                     } finally {
+                        this.anchorCalcRunning.set(false);
+                     }
+                  });
+               }
             }
          }
       }
@@ -175,49 +184,28 @@ public class AutoAnchor extends Multitask {
                if (this.attackTargetPos != null) {
                   BlockPos pos2 = this.attackTargetPos.getPos();
                   BlockState state2 = client.world.getBlockState(pos2);
-                  boolean flag = this.attackTargetPos.antiSurround();
                   BlockPosBlockItemHelper blockPosBlockItemHelper = this.attackTargetPos.anchorPlacement();
                   blockPosBlockItemHelper.p = true;
-                  if (flag && !this.aap(pos2) && (Boolean)this.spamPlace.atx()) {
-                     Direction direction = PlacementUtils.Fi(pos2, (Double)this.placeRange.atx());
-                     if (direction == null) {
-                        return;
-                     }
+                  Direction direction = PlacementUtils.Fi(pos2, (Double)this.placeRange.atx());
+                  if (direction == null) {
+                     return;
+                  }
 
-                     int n = Managers.inventoryTracker.JS();
-                     if (state2.getBlock() instanceof RespawnAnchorBlock) {
-                        BlockState state3 = state2;
-                        IntProperty intProperty = RespawnAnchorBlock.CHARGES;
-                        if ((Integer)state3.get((Property)intProperty) < 1) {
-                           this.aao(pos2, direction, this.stackSlotHelper, n);
-                        }
+                  int n = Managers.inventoryTracker.JS();
+                  boolean isAnchor = state2.getBlock() instanceof RespawnAnchorBlock;
 
-                        this.aao(pos2, direction, this.stackSlotHelper2, n);
-                        this.aan(blockPosBlockItemHelper);
-                     } else if (this.aan(blockPosBlockItemHelper)) {
-                        this.aao(pos2, direction, this.stackSlotHelper, n);
-                        this.aao(pos2, direction, this.stackSlotHelper2, n);
-                        this.aan(blockPosBlockItemHelper);
-                     }
-                  } else {
-                     Direction direction2 = PlacementUtils.Fi(pos2, (Double)this.placeRange.atx());
-                     if (direction2 == null) {
-                        return;
-                     }
+                  // 还没锚 → 先放一个（aan 内部按“假想 air”算支撑面，锚/空气都能放）
+                  if (!isAnchor && !this.aan(blockPosBlockItemHelper)) {
+                     return;
+                  }
 
-                     int n2 = Managers.inventoryTracker.JS();
-                     if (state2.getBlock() instanceof RespawnAnchorBlock) {
-                        BlockState temp = state2;
-                        IntProperty intProperty2 = RespawnAnchorBlock.CHARGES;
-                        if ((Integer)temp.get((Property)intProperty2) < 1) {
-                           this.aao(pos2, direction2, this.stackSlotHelper, n2);
-                        }
-
-                        this.aao(pos2, direction2, this.stackSlotHelper2, n2);
-                     } else if (this.aan(blockPosBlockItemHelper)) {
-                        this.aao(pos2, direction2, this.stackSlotHelper, n2);
-                        this.aao(pos2, direction2, this.stackSlotHelper2, n2);
-                     }
+                  // 连炸：充能 → 引爆 → 立刻补锚。
+                  // 原版只在 antiSurround+SpamPlace 分支补锚，普通光环引爆后不补，下一 tick 才重放，
+                  // 中间留一个“空气间隙”把连炸打断；这里改成每次引爆都补（Alien 的 Spam 手法）。
+                  this.aao(pos2, direction, this.stackSlotHelper, n);
+                  this.aao(pos2, direction, this.stackSlotHelper2, n);
+                  if ((Boolean)this.spamPlace.atx() && !this.aap(pos2)) {
+                     this.aan(blockPosBlockItemHelper);
                   }
                }
             }

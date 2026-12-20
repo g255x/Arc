@@ -55,7 +55,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
  * “没挨到目标碰撞箱 + 是敌人包围位 + 进度到达 InsertPercent”后开始塞锚——
  * 按 SwapAction 切换物品，每隔 InsertInterval 毫秒往那一格尝试放重生锚；
  * 放下后由 AutoAnchor（重生锚光环）接管该格连炸，包挖也不再挖它；
- * 没放下且不是瞬挖位就取消，否则继续瞬挖重试。</p>
+ * 包挖换去下一格后，只要原格还能放、在范围内就继续塞，不再因 main 变化而放弃。</p>
  */
 public class Penetrate extends Multitask {
    Setting glassLeafMode = this.registerSetting(new EnumSetting("Block", "Block to use", PenetrateGlassLeafMode.Glass, PenetrateGlassLeafMode.values()));
@@ -112,8 +112,6 @@ public class Penetrate extends Multitask {
    public boolean insertTargetValid;
    /** 有目标但没有可点击贴面（NoSide） */
    public boolean insertBlocked;
-   /** 上一次因“没放下且不是瞬挖位”而取消的目标格 */
-   private BlockPos cancelledInsertPos;
    /** 本次塞锚是否已经成功（HUD 显示 次数✓，直到下一次塞入） */
    private boolean insertSucceeded;
    private long lastInsertAttempt;
@@ -134,7 +132,6 @@ public class Penetrate extends Multitask {
       this.insertAttempts = 0;
       this.insertTargetValid = false;
       this.insertBlocked = false;
-      this.cancelledInsertPos = null;
       this.insertSucceeded = false;
       this.lastInsertAttempt = 0L;
       this.trackedInsertTarget = null;
@@ -200,11 +197,15 @@ public class Penetrate extends Multitask {
          this.trackedSurround = true;
       }
 
-      // 1) 之前塞入的锚没了 → 清记录
+      // 1) 之前塞入的锚没了 → 清记录；若这一格仍是敌人的包围位（被引爆的连炸位），立刻重塞，别等包挖重新瞄回来
       if (this.insertedPos != null
          && !(client.world.getBlockState(this.insertedPos).getBlock() instanceof RespawnAnchorBlock)) {
-         this.debug("之前塞入的锚没了 " + this.insertedPos.toShortString());
+         BlockPos gone = this.insertedPos;
+         this.debug("之前塞入的锚没了 " + gone.toShortString());
          this.insertedPos = null;
+         if (this.insertPos != null && this.insertPos.equals(gone) && this.isInsertableNow(gone)) {
+            this.insertSucceeded = false;
+         }
       }
 
       // 2) 本次目标格上已经是重生锚 → 记为塞入成功，交给 AutoAnchor 接管
@@ -239,7 +240,7 @@ public class Penetrate extends Multitask {
       //    包挖已经换去下一格（方块挖破后 main 立刻变）或没目标了 → 只要这一格还能放、在范围内就继续塞，
       //    不再因为 main 变了就放弃（之前就是这样导致很难塞进去）
       boolean ongoing = false;
-      if (this.insertPos != null && !this.insertSucceeded && !this.insertPos.equals(this.cancelledInsertPos)) {
+      if (this.insertPos != null && !this.insertSucceeded) {
          if (this.insertPos.equals(main)) {
             ongoing = this.isInsertableNow(main);
          } else {
@@ -253,7 +254,15 @@ public class Penetrate extends Multitask {
          boolean valid = insertable && ((Boolean)this.insertAggressive.atx()
             || progress * 100.0F >= ((Number)this.insertPercent.atx()).floatValue());
          this.insertTargetValid = valid;
-         if (!valid || main == null || main.equals(this.cancelledInsertPos)) {
+         if (!valid || main == null) {
+            // 之前塞成功的锚已经没了、又没有新的有效目标 → 清掉 HUD 残留状态，别一直画在旧坐标上
+            if (this.insertSucceeded && this.insertedPos == null) {
+               this.insertPos = null;
+               this.insertAttempts = 0;
+               this.insertSucceeded = false;
+               this.insertBlocked = false;
+               this.insertTargetValid = false;
+            }
             this.debugNotStarted(main, progress);
             return;
          }
@@ -266,8 +275,6 @@ public class Penetrate extends Multitask {
       } else {
          this.insertTargetValid = true;
       }
-
-      this.cancelledInsertPos = null;
 
       // 4) 到点就往这一格（insertPos，不是 main）发一次放置包；进度 100% 不再暂停（Arc_1 也是在
       //    进度阈值之后就一直抢，不会因为进度满了/方块还在而停手）
@@ -320,12 +327,6 @@ public class Penetrate extends Multitask {
       }
 
       return false;
-   }
-
-   /** 是不是“瞬挖位”：包挖（SpeedMine）当前的目标就是这一格。 */
-   private boolean isInstantMinePos(BlockPos pos) {
-      BlockPosBoxMultitask speedMine = BlockPosBoxMultitask.alv();
-      return speedMine != null && pos.equals(speedMine.alG());
    }
 
    /** 包挖目标是谁的包围位（头顶 / 头高 4 邻 / 脚高 4 邻）。 */
@@ -384,7 +385,10 @@ public class Penetrate extends Multitask {
       } else {
          side = PlacementUtils.Fj(pos, reach);
          if (side == null) {
+            // 没有可点击的支撑面时回退到空中放置：Fi 返回的是目标格自身的面，
+            // 必须走 Fc（点目标格本身），不能再拿 Fd（点相邻方块）去点错位置。
             side = PlacementUtils.Fi(pos, reach);
+            airMode = side != null;
          }
       }
 
@@ -464,7 +468,6 @@ public class Penetrate extends Multitask {
          return;
       }
 
-      this.debug("未开始：该目标已被取消 " + main.toShortString());
    }
 
    private void debug(String message) {
