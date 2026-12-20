@@ -1,0 +1,360 @@
+AccuratePotion	精准药水
+AdaptiveFPS	自适应帧率
+AirPlace	空中放置
+Ambience	环境渲染
+Animations	动画
+AntiAFK	防挂机踢出
+AntiAliasing	抗锯齿
+AntiCheat	反作弊设置
+AntiCrawl	反爬行
+AntiHunger	防饥饿
+AntiKick	防踢
+AntiLevitation	防漂浮
+AntiPhase	反相位检测
+AntiRegear	防补给
+AntiSpam	防刷屏
+AntiWeakness	防虚弱
+AnvilRename	铁砧重命名
+ArmorAlert	装备提醒
+AspectRatio	画面比例
+Aura	杀戮光环
+AutoAnchor	自动重生锚
+AutoArmor	自动穿甲
+AutoCrystal	自动水晶
+AutoEZ	自动EZ
+AutoEat	自动进食
+AutoFish	自动钓鱼
+AutoLog	自动下线
+AutoLogin	自动登录
+AutoMine	自动挖掘
+AutoMount	自动骑乘
+AutoPotion	自动药水
+AutoReconnect	自动重连
+AutoRelease	自动放箭
+AutoRespawn	自动重生
+AutoSpear	自动长矛
+AutoTool	自动工具
+AutoTrap	自动困敌
+AutoWalk	自动行走
+AutoWeb	自动蜘蛛网
+AutoXP	自动经验瓶
+Avoid	危险回避
+BetterChat	聊天增强
+BetterHotbar	快捷栏增强
+Blink	延迟闪现
+BlockHighlight	方块高亮
+Blocker	水晶拦截
+Breadcrumbs	足迹记录
+BreakESP	挖掘透视
+Chams	发光透视
+ChatNotifier	聊天提示
+ChestStealer	自动拿箱
+ChorusControl	紫颂果控制
+Crasher	崩溃攻击
+CrawlTrap	爬行困敌
+Criticals	必暴击
+CrystalModel	水晶模型
+Debug	调试
+Disabler	反检测绕过
+DurableElytra	鞘翅耐久保护
+ESP	实体透视
+ElytraAcclerate	鞘翅加速
+ElytraFly	鞘翅飞行
+ElytraRoam	鞘翅巡航
+EntityControl	生物控制
+EntitySpeed	骑乘加速
+ExtraTab	Tab 扩充
+FakeFly	假飞行
+FakeLatency	假延迟
+FakePlayer	假玩家
+FakeVanilla	伪装原版
+FastFall	快速下落
+FastLatency	延迟显示
+FastPlace	快速放置
+FastProjectile	快速投掷物
+FastSwim	快速游泳
+Flatten	地形夷平
+Flight	飞行
+Follower	跟随
+Font	字体
+FreeLook	自由视角
+Freecam	自由相机
+Fullbright	夜视
+GhostHand	穿墙手
+Glint	附魔光效
+GodMode	无敌模式
+HUD	界面 HUD
+HandlerRevision	容器重同步
+HoleESP	坑洞透视
+InventoryManager	背包整理
+KillEffects	击杀特效
+Kit	套装预设
+LongJump	远跳
+MaceSpoof	重锤伪装
+MainHand	主手补给
+MultiTask	多任务
+NameProtect	名字保护
+Nametags	名牌信息
+NoFall	防摔伤
+NoGlitch	防方块回弹
+NoHitDelay	无攻击延迟
+NoInteract	禁止交互
+NoJumpDelay	无跳跃延迟
+NoMineAnimation	无挖掘动画
+NoPacketKick	防数据包踢出
+NoRender	渲染过滤
+NoRotate	防强制转向
+NoSlotSet	防强制选中
+NoSlow	无减速
+NoSoundLag	音效防卡顿
+Offhand	副手补给
+PMSound	私信提示音
+PacketCanceler	数据包取消
+PacketEat	数据包进食
+PacketFly	数据包飞行
+PacketLogger	数据包记录
+Parkour	自动跑酷
+Particles	粒子效果
+PearlBlocker	珍珠拦截
+Penetrate	穿墙攻击
+PhantomView	穿墙视角
+Phase	穿墙
+PhaseESP	穿墙透视
+Ping	延迟
+PistonCrystal	活塞水晶
+PistonKick	活塞击飞
+PlaceEcho	放置回声
+PopChams	图腾残影
+PotionTracker	药水追踪
+PredictPath	路径预测
+Reach	距离扩展
+Replenish	自动补货
+RocketBoost	烟花加速
+RocketExtend	烟花延时
+SafeWalk	防坠落
+Scaffold	自动搭桥
+ScreenKeeper	界面保持
+Scripts	脚本
+Search	方块搜索
+SelfBow	治疗箭
+SelfTrap	自我困守
+Server	服务器规则
+Settings	客户端设置
+Shaders	着色器透视
+ShieldBreaker	破盾
+SkinBlink	皮肤闪烁
+Skybox	天空盒
+Socials	社交系统
+Spammer	刷屏
+SpearAura	长矛光环
+SpearFix	长矛修复
+Speed	速度
+SpeedMine	快速挖掘
+SpinBot	旋转机器人
+Sprint	自动疾跑
+Step	自动抬腿
+StorageESP	容器透视
+Strafe	切线移动
+Surround	自我包围
+Swing	挥手动画
+TargetESP	目标透视
+Teleport	传送
+TickShift	刻转移
+Timer	变速
+Tooltips	提示框
+Tracers	追踪线
+Trajectories	弹道预测
+TridentTweaks	三叉戟增强
+TrueDurability	真实耐久
+TrueSight	隐身视界
+TweakMarco	宏增强
+UI	点击界面
+Velocity	防击退
+ViewModel	手持模型
+Waypoints	路径点
+XCarry	合成栏携带
+Yaw	视角锁定
+Zoom	缩放
+Armor	装备信息
+Chests	箱子计数
+Coords	坐标
+Crosshair	准星
+Direction	方向
+Durability	耐久
+EffectIndicator	状态效果
+FPS	帧率
+HUDLegacy	旧版 HUD
+Items	物品列表
+Modules	模块列表
+Notification	通知
+ServerBrand	服务器品牌
+Speeds	速度显示
+TPS	TPS
+TextRadar	文字雷达
+Totem	图腾计数
+Watermark	水印
+Baritone	寻路配置
+Freeze and throw RESISTANCE potion.	冻结并投掷抗性药水
+Reduces FPS when game is in the background	游戏置于后台时降低帧率
+Allows you to place blocks in the air	允许在空中放置方块
+Changes rendering of world	改变世界渲染
+Allows you to modify vanilla animations	允许修改原版动画
+Prevents the player from being kicked for AFK	防止因挂机被踢出
+Combat the problems of aliasing in a sampled signal such as a digital image	消除锯齿，改善画面边缘的锯齿感
+Settings for anticheat configs	反作弊相关设置
+Auto mine target blocks	自动挖掘目标方块
+Prevents hunger loss	防止饥饿值下降
+Worked in 3c3u	在 3c3u 服务器上有效
+Prevents the player from being levitated	防止被悬浮
+Lets go to fuck enemy shulkers	直接处理敌方的潜影盒
+Prevents players from spamming the game chat	防止他人刷屏聊天
+Prevent weakness inability to attack	防止因虚弱而无法攻击
+Automatically renames items in anvils.	自动在铁砧上重命名物品
+Change your screen aspect ratio	修改画面宽高比
+Attacks specified entities around you	攻击周围的指定实体
+Automatically places and explodes respawn anchors	自动放置并引爆重生锚
+Automatically replaces armor pieces	自动更换装备
+Attacks entities with end crystals	用末影水晶攻击实体
+Say ez when enemy died	敌人死亡时自动喊 ez
+Automatically eats when losing hunger	饥饿时自动进食
+Automatically casts and reels fishing rods	自动抛竿与收竿
+Automatically disconnects from server during combat	战斗中自动断开连接
+Mounts nearby entities	骑乘附近的生物
+Automatically throws pot silently.	静默自动投掷药水
+Automatically reconnects to a server immediately after disconnecting	断开连接后立刻自动重连
+Automatically releases a charged bow	自动释放已拉满的弓
+Respawns automatically after a death	死亡后自动重生
+Follow your enemy	跟随你的敌人
+Automatically switches to a tool before mining	挖掘前自动切换到合适工具
+Fully traps enemies with blocks	用方块把敌人彻底困住
+Automatically moves forward	自动向前移动
+Automatically traps nearby entities in webs	自动用蜘蛛网困住附近实体
+Automatically throws xp silently.	静默自动投掷经验瓶
+Prevents player from entering harmful areas	防止玩家进入危险区域
+Modifications for the chat	聊天界面增强
+Some renders for hotbar	快捷栏相关渲染
+Withholds packets from the server, creating clientside lag	延迟发送数据包，制造客户端延迟
+Highlights the block the player is facing	高亮玩家正对的方块
+Magic to prevents crystals	用于拦截水晶的魔法
+Renders a line connecting all previous positions	用线连接走过的所有位置
+Highlights blocks that are being broken	高亮正在被破坏的方块
+Renders entity models through walls	隔墙渲染实体模型
+Notifies in chat	在聊天栏提示
+Steals items from chests	自动拿走箱子里的物品
+Allows player to control chorus teleports	允许控制紫颂果传送落点
+Attempts to crash poorly configured clients/servers	尝试使配置不当的客户端/服务器崩溃
+Modifies attacks to always land critical hits	修改攻击使每次都是暴击
+Renders the crystal model	渲染水晶模型
+Disables anticheat checks	绕过反作弊检测
+Keep your elytra from taking durability damage while flying	飞行时保护鞘翅耐久
+See entities and objects through walls	隔墙看到实体与物体
+Grim exploit	针对 Grim 反作弊的漏洞利用
+Allows you to fly freely using an elytra	使用鞘翅自由飞行
+Allows you to steer entities without a saddle	无鞍也能操控生物
+Increases riding entity speeds	提升骑乘生物的移动速度
+Expands the tab list size to allow for more players	扩大 Tab 列表以显示更多玩家
+Spoofs packet delays to make it appear that you have a higher latency	伪装延迟，让服务器以为你延迟更高
+Spawns an indestructible client-side player	生成一个客户端侧的不死假玩家
+Spoofs your client brand	伪装客户端品牌
+Falls down blocks faster	更快从方块上落下
+Calculates server ping	计算服务器延迟
+Place items and blocks faster	更快地放置物品与方块
+Allows projectiles to travel at absurd speeds	让投掷物以夸张速度飞行
+Move faster in liquids	在液体中移动更快
+Flatten your ground	把脚下地形夷平
+Allows the player to fly in survival	在生存模式中飞行
+Changes the client text to custom font rendering	将客户端文字改为自定义字体渲染
+Allows you to freely move the camera in third person	第三人称下自由移动视角
+Allows you to control the camera separately from the player	让相机与角色分离控制
+Brightens the world	提亮整个世界
+Wall hack	穿墙互动
+Custom glint	自定义附魔光效
+Makes the player invincible	让玩家无敌
+Displays the HUD (heads up display) screen.	显示 HUD 界面
+Automatically re-syncs your screen handler	自动重新同步容器界面
+Displays nearby blast resistant holes	显示附近的抗爆坑洞
+Automatically organizes your inventory	自动整理背包
+Adds effects to player deaths	为玩家死亡添加特效
+Save your kit	保存你的套装
+Allows the player to jump farther	让玩家跳得更远
+Spoof mace	重锤伪装
+Automatically replenishes the item in your main hand	自动补充主手物品
+Allows you to mine and use items simultaneously	允许边挖掘边使用物品
+Hides the player name in chat and tablist	在聊天栏与 Tab 列表隐藏玩家名字
+Renders info on player nametags	在玩家名牌上渲染信息
+Prevents all fall damage	免除所有摔落伤害
+Prevents blocks from being glitched in the world	防止世界中的方块回弹
+Removes vanilla attack delay	移除原版攻击冷却
+Prevents player from interacting with certain objects	阻止玩家与特定物体交互
+Removes the vanilla jump delay	移除原版跳跃延迟
+Prevents the serverside mine animation	阻止服务端播放挖掘动画
+Prevents getting kicked by packets	防止因数据包被踢出
+Prevents certain game elements from rendering	阻止特定游戏元素渲染
+Prevents server from forcing rotations	阻止服务器强制修改视角
+Prevents server from forcing slot set	阻止服务器强制切换选中槽位
+Prevents items from slowing down player	防止使用物品时的减速
+Prevents sound effects from lagging the game	防止音效拖慢游戏
+Automatically replenishes the item in your offhand	自动补充副手物品
+Plays a sound for private messages	私信时播放提示音
+Cancels packets when sending to server	发送到服务器时取消数据包
+Send eat packet	发送进食数据包
+Allows player to fly by abusing 1.9+ packet exploit	利用 1.9+ 数据包漏洞飞行
+Logs client packets	记录客户端数据包
+Automatically jumps at the edge of blocks	在方块边缘自动起跳
+Change the rendering of particles	改变粒子渲染
+Block enemy's ender pearl	拦截敌方的末影珍珠
+Clips your third-person camera through blocks	让第三人称相机穿进方块
+Allows player to phase through solid blocks	让玩家穿过实体方块
+Displays safe phase blocks	显示可安全穿墙的方块
+Using a piston to push the crystal to damage player	用活塞推动水晶造成伤害
+Use pistons to push enemies out of their comfort zone	用活塞把敌人推离舒适区
+Render for your placement	放置位置渲染
+Renders a ghost where players pop totem.	在玩家触发图腾的位置渲染残影
+Prediction of thrown potion effects	预测投掷药水的落点效果
+Extends player reach	扩展玩家触及距离
+Automatically replaces items in your hotbar	自动替换快捷栏中的物品
+Allows you to change the acceleration of your firework	调整烟花的加速幅度
+Extends firework boost duration	延长烟花加速时长
+Prevents you from walking off ledges	防止你从边缘走落
+Places blocks at the players feet	在玩家脚下放置方块
+Prevent close your screen	防止界面被关闭
+Manage your scripts	管理你的脚本
+Highlights specified blocks in the world	高亮世界中指定的方块
+Shoots player with beneficial tipped arrows	用增益药水箭射自己
+Surrounds you in blocks to prevent massive crystal damage	用方块围住自己以抵挡水晶伤害
+Prevents servers actions on player	阻止服务器对玩家的操作
+Client settings	客户端设置
+Renders shaders over entities	在实体上叠加着色器渲染
+Toggles the skin model rendering	开关皮肤模型渲染
+Changes the rendering of the world skybox	改变世界天空盒渲染
+The client socials system	客户端社交系统
+Spams messages in the chat	在聊天栏刷屏
+Moves faster	移动更快
+Quickly mine blocks	快速挖掘方块
+Makes it harder to accurately aim at the player	让敌人更难瞄准你
+Automatically sprints	自动疾跑
+Step up blocks	自动抬腿上台阶
+Highlights containers in the world	高亮世界中的容器
+Removes sprint acceleration	移除疾跑时的加速
+Modifies the swinging hand	修改挥手动画
+See targets through walls	隔墙看到目标
+Teleport anyway	无论如何传送
+Exploits NCP to speed up ticks	利用 NCP 加快刻速度
+Changes the client tick speed	修改客户端刻速度
+Renders detailed tooltips showing items	渲染显示物品的详细提示
+Draws a tracer to all entities in render distance	为视野内所有实体画追踪线
+Renders the trajectory path of projectiles	渲染投掷物的弹道
+Tridents util	三叉戟相关工具
+Displays the true durability of unbreakable items	显示不可破坏物品的真实耐久
+Allows you to see invisible entities	让你看到隐身实体
+Adds an additional bind on the button	为按键增加额外绑定
+Opens the clickgui screen	打开 ClickGUI 界面
+Reduces the amount of player knockback velocity	减少击退速度
+Changes the first-person viewmodel	改变第一人称手持模型
+Renders a waypoint at marked locations	在标记位置渲染路径点
+Allow player to carry items in the crafting slots	允许在合成栏中携带物品
+Locks player yaw to a cardinal axis	把视角朝向锁定到正方向
+Zooms in the camera perspective	拉近视角
+Custom crosshairs	自定义准星
+Notification	通知
+Configure baritone	配置 Baritone 寻路
