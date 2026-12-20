@@ -1,3 +1,5 @@
+语言：[英文](README.md) / [中文](README.zh-CN.md)
+
 <p align="center">
   <img src="icon/arc_256x256.png" width="150" alt="Arc logo" />
 </p>
@@ -18,7 +20,7 @@
 
 > [!WARNING]
 > <details>
-> <summary>关于https://github.com/HexTech-91/arc-EzOpenSource-4XiQ》</summary>
+> <summary>About [https://github.com/HexTech-91/arc-EzOpenSource-4XiQ](https://github.com/HexTech-91/arc-EzOpenSource-4XiQ)</summary>
 >
 > This is an open-source client that I made. **There are no backdoors.**
 >
@@ -47,7 +49,7 @@
 | Version | 1.0.0 |
 | Author | G255 |
 | License | [GNU GPL v3.0](LICENSE) |
-| Credits | Client logic ported from [OpenHachimi](https://github.com/Hachimi-me); the older version was based on a modified Alien base |
+| Credits | Client logic ported from [OpenHachimi](https://github.com/GzSakura1338/OpenHachimi); the older version was based on a modified Alien base |
 
 ## Features
 
