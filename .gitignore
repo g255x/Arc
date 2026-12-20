@@ -26,9 +26,6 @@ tools/
 # 上游参考客户端（体积巨大，且各自有独立许可证，不随本项目分发）
 clients/
 
-# 编辑器/工具临时目录
-.workbuddy/
-*.log
 
 #rebuild
 rebuild/
@@ -36,3 +33,5 @@ rebuild/
 #upload
 push-github.bat
 push-github.ps1
+
+.gitignore
