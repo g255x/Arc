@@ -33,5 +33,3 @@ rebuild/
 #upload
 push-github.bat
 push-github.ps1
-
-.gitignore
