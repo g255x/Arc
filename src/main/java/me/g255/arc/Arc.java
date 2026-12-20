@@ -18,7 +18,7 @@ public class Arc implements ModInitializer {
     public static final String VERSION = FabricLoader.getInstance()
             .getModContainer(ID)
             .map(container -> container.getMetadata().getVersion().getFriendlyString())
-            .orElse("1.0.0");
+            .orElse("1.1.0");
 
     private static final Logger LOGGER = LogManager.getLogger(NAME);
 

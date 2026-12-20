@@ -47,7 +47,7 @@
 | Fabric API | 0.116.19+1.21.1 |
 | Mappings | Yarn 1.21.1+build.3 |
 | Java | 21 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Author | G255 |
 | License | [GNU GPL v3.0](LICENSE) |
 | Credits | Client logic ported from [OpenHachimi](https://github.com/GzSakura1338/OpenHachimi); the older version was based on a modified Alien base |
@@ -68,7 +68,7 @@
 Requires **JDK 21**; the Gradle wrapper is included in the repository.
 
 ```bash
-./gradlew build      # built jar: build/libs/Arc-1.0.0.jar
+./gradlew build      # built jar: build/libs/Arc-1.1.0.jar
 ./gradlew runClient  # start the development client
 ```
 

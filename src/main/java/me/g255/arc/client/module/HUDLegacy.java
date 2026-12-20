@@ -214,7 +214,7 @@ public class HUDLegacy extends RenderModule {
             RenderSystem.disableBlend();
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          } else {
-            Object[] objs2 = new Object[]{"Arc", "1.0.0"};
+            Object[] objs2 = new Object[]{"Arc", "1.1.0"};
             this.adr(context, String.format("%s §f%s", objs2), 2.0F, this.T, this.jU(l2 - this.S));
          }
 

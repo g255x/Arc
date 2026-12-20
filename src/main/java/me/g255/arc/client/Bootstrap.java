@@ -44,7 +44,7 @@ import me.g255.arc.client.utils.render.UnidentifiedUtils10;
 
 public class Bootstrap {
    public static final String a = "Arc";
-   public static final String b = "1.0.0";
+   public static final String b = "1.1.0";
    private static final Logger c = LogManager.getLogger("Arc");
    public static ClientPaths clientPaths;
    public static Thread thread;
