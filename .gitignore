@@ -31,3 +31,7 @@ clients/
 
 #rebuild
 rebuild/
+
+#upload
+push-github.bat
+push-github.ps1
