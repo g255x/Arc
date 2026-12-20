@@ -1,8 +1,10 @@
 <p align="left">
   <span>语言：<a href="README.md">English</a> / <a href="README.zh-CN.md">中文</a></span>
+</p>
+<p align="middle">
   &nbsp;&nbsp;&nbsp;
   <img src="icon/arc_256x256.png" width="64" align="absmiddle" alt="Arc icon" />
-  <img src="src/main/resources/assets/arc/textures/logo.png" width="64" align="absmiddle" alt="Arc icon" />
+  <img src="src/main/resources/assets/arc/textures/logo.png" width="384" align="absmiddle" alt="Arc icon" />
 </p>
 
 <h1 align="center">Arc</h1>
