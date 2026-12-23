@@ -1,2 +1,28 @@
-# Only ignore the local tools folder
+# MacOS DS_Store files
+.DS_Store
+
+# Gradle cache folder
+.gradle
+
+# Gradle build folder
+build
+
+# IntelliJ
+out/
+.idea
+*.iml
+.idea_modules/
+
+# virtual machine crash logs
+hs_err_pid*
+
+# Common working directory
+run
+
+# Agent
+AGENTS.md
+
+# Local helpers / reference clients (not distributed with this project)
 tools/
+clients/
+rebuild/
