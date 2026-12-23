@@ -36,9 +36,25 @@ public class AntiCrawl extends ClientModule {
       super("AntiCrawl", "Auto mine target blocks", ModuleCategory.COMBAT);
    }
 
+   @Override
+   public void awe() {
+      BlockPosBoxMultitask speedMine = BlockPosBoxMultitask.alv();
+      if (speedMine != null) {
+         speedMine.setAntiCrawlTarget(null);
+      }
+   }
+
    @EventListener
    public void ahH(TickEntitiesPreEvent tickEntitiesPreEvent) {
       BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.alv();
+      if (blockPosBoxMultitask == null) {
+         return;
+      }
+
+      this.scanCrawlTarget(blockPosBoxMultitask);
+   }
+
+   private void scanCrawlTarget(BlockPosBoxMultitask blockPosBoxMultitask) {
       Iterator iterator2 = WorldUtils.MY().iterator();
 
       while (iterator2.hasNext()) {
@@ -58,6 +74,7 @@ public class AntiCrawl extends ClientModule {
                   ClientWorld temp = client.world;
                   BlockPos pos3 = pos2.down();
                   if (temp.isAir(pos3) && blockPosBoxMultitask.alH(pos2, (Integer)this.priority.atx())) {
+                     blockPosBoxMultitask.setAntiCrawlTarget(pos2);
                      return;
                   }
                }
@@ -70,6 +87,7 @@ public class AntiCrawl extends ClientModule {
             while (iterator4.hasNext()) {
                BlockPos pos4 = (BlockPos)iterator4.next();
                if (this.ahI(pos4) && blockPosBoxMultitask.alH(pos4, (Integer)this.priority.atx())) {
+                  blockPosBoxMultitask.setAntiCrawlTarget(pos4);
                   return;
                }
             }
@@ -79,6 +97,7 @@ public class AntiCrawl extends ClientModule {
             while (iterator5.hasNext()) {
                BlockPos pos5 = (BlockPos)iterator5.next();
                if (this.ahI(pos5) && Managers.breakManager.Ru(pos5.down()) && blockPosBoxMultitask.alH(pos5, (Integer)this.priority.atx())) {
+                  blockPosBoxMultitask.setAntiCrawlTarget(pos5);
                   return;
                }
             }

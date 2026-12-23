@@ -46,7 +46,7 @@
 | Fabric API | 0.116.19+1.21.1 |
 | 映射 | Yarn 1.21.1+build.3 |
 | Java | 21 |
-| 版本 | 1.1.0 |
+| 版本 | 1.1.1 |
 | 作者 | G255 |
 | 许可证 | [GNU GPL v3.0](LICENSE) |
 | 致谢 | 客户端逻辑移植自 [OpenHachimi](https://github.com/GzSakura1338/OpenHachimi)；更早的版本基于 Alien 魔改 base |
@@ -67,7 +67,7 @@
 需要 **JDK 21**；仓库内已包含 Gradle Wrapper。
 
 ```bash
-./gradlew build      # 产物：build/libs/Arc-1.1.0.jar
+./gradlew build      # 产物：build/libs/Arc-1.1.1.jar
 ./gradlew runClient  # 启动开发客户端
 ```
 

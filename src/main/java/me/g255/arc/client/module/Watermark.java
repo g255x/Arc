@@ -18,7 +18,7 @@ public class Watermark extends RenderModule {
 
    public Watermark() {
       super("Watermark", "");
-      Object[] objs = new Object[]{"Arc", "1.1.0"};
+      Object[] objs = new Object[]{"Arc", "1.1.1"};
       this.text = String.format("%s §fv%s", objs);
       this.awb();
       this.numberSetting1_1.aty(0.0F);

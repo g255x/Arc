@@ -193,24 +193,76 @@ public class AutoAnchor extends Multitask {
 
                   int n = Managers.inventoryTracker.JS();
                   boolean isAnchor = state2.getBlock() instanceof RespawnAnchorBlock;
+                  boolean tagged = Penetrate.isTagged(pos2);
 
                   // 还没锚 → 先放一个（aan 内部按“假想 air”算支撑面，锚/空气都能放）
                   if (!isAnchor && !this.aan(blockPosBlockItemHelper)) {
-                     return;
+                     if (!tagged || !this.placeAnchorDirect(pos2)) {
+                        return;
+                     }
                   }
 
                   // 连炸：充能 → 引爆 → 立刻补锚。
-                  // 原版只在 antiSurround+SpamPlace 分支补锚，普通光环引爆后不补，下一 tick 才重放，
-                  // 中间留一个“空气间隙”把连炸打断；这里改成每次引爆都补（Alien 的 Spam 手法）。
+                  // 标签位必须每轮引爆后立刻补锚（不看 SpamPlace/DetectMining，实体挡着也用直接发包兜底），
+                  // 否则会出现“空气间隙”把连炸打断。
                   this.aao(pos2, direction, this.stackSlotHelper, n);
                   this.aao(pos2, direction, this.stackSlotHelper2, n);
-                  if ((Boolean)this.spamPlace.atx() && !this.aap(pos2)) {
+                  if (tagged) {
+                     if (!this.aan(blockPosBlockItemHelper)) {
+                        this.placeAnchorDirect(pos2);
+                     }
+                  } else if ((Boolean)this.spamPlace.atx() && !this.aap(pos2)) {
                      this.aan(blockPosBlockItemHelper);
                   }
                }
             }
          }
       }
+   }
+
+   /**
+    * 连炸补锚专用：直接往 pos 发一次重生锚放置包。
+    * 不走 BlockPosBlockItemHelper 的实体碰撞检查（avO 在目标格被实体占住时会拒发，
+    * 连炸就断成空气间隙）。
+    */
+   private boolean placeAnchorDirect(BlockPos pos) {
+      double reach = (Double)this.placeRange.atx();
+      Direction side = PlacementUtils.Fj(pos, reach);
+      boolean air = false;
+      if (side == null) {
+         side = PlacementUtils.Fi(pos, reach);
+         air = side != null;
+      }
+      if (side == null) {
+         return false;
+      }
+
+      StackSlotHelper helper = new StackSlotHelper(Items.RESPAWN_ANCHOR, (SwapMode)this.placeSwitch.atx()).LK();
+      if (!helper.LL()) {
+         return false;
+      }
+
+      int original = Managers.inventoryTracker.JS();
+      boolean hotbar = this.placeSwitch.atx() == SwapMode.Hotbar;
+      if (hotbar) {
+         Managers.inventoryTracker.JU(helper.LM());
+      } else {
+         helper.LO(original);
+      }
+      try {
+         if (air) {
+            PlacementUtils.Fc(pos, side, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+         } else {
+            PlacementUtils.Fd(pos, side, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+         }
+      } finally {
+         if (hotbar) {
+            Managers.inventoryTracker.JU(original);
+         } else {
+            helper.LP(original);
+         }
+      }
+      return true;
    }
 
    private boolean aan(BlockPosBlockItemHelper blockPosBlockItemHelper) {
@@ -284,10 +336,16 @@ public class AutoAnchor extends Multitask {
             continue;
          }
 
-         targetEntities.add(entity4);
-      }
+            targetEntities.add(entity4);
+         }
 
-      Iterator iterator2 = this.aau(client.player.getPos()).iterator();
+         // 塞锚标签位：优先作为连炸备选位置
+         AttackTargetPos tagged = this.aaqTagged(targetEntities);
+         if (tagged != null) {
+            return tagged;
+         }
+
+         Iterator iterator2 = this.aau(client.player.getPos()).iterator();
       while (iterator2.hasNext()) {
          BlockPos pos3 = (BlockPos)iterator2.next();
          BlockState blockState = client.world.getBlockState(pos3);
@@ -347,6 +405,73 @@ public class AutoAnchor extends Multitask {
       }
 
       return new AttackTargetPos(entity2, pos2, blockPosBlockItemHelper, flag2, d, d2);
+   }
+
+   /**
+    * 塞入成功打了标签的锚位：作为重生锚光环的备选连炸位置优先选出来，
+    * 即使客户端暂时还没收到连炸补锚的更新也继续盯这一格。
+    */
+   private AttackTargetPos aaqTagged(List<Entity> targetEntities) {
+      Entity bestEntity = null;
+      BlockPos bestPos = null;
+      double bestDamage = 0.0;
+      double bestSelf = 0.0;
+      boolean bestAnti = false;
+      BlockPosBlockItemHelper bestHelper = null;
+
+      for (BlockPos pos : Penetrate.getTaggedAnchors()) {
+         if (client.player.getEyePos().distanceTo(pos.toCenterPos()) > (Double)this.placeRange.atx() + 0.5) {
+            continue;
+         }
+
+         double selfDamage = Vec3dEntityUtils.vT(
+            client.player, pos.toCenterPos(), (Boolean)this.blockDestruction.atx(), 10.0F, Set.of(pos),
+            (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false
+         );
+         if (this.aas(selfDamage)) {
+            continue;
+         }
+
+         BlockPosBlockItemHelper helper = new BlockPosBlockItemHelper(
+            pos, Items.RESPAWN_ANCHOR, (Boolean)this.airPlace.atx(), (SwapMode)this.placeSwitch.atx()
+         );
+
+         for (Entity entity : targetEntities) {
+            boolean anti = false;
+            if (entity instanceof PlayerEntity player) {
+               anti = WorldUtils.Nb(player, pos, true, true);
+            }
+
+            if (pos.getSquaredDistance(entity.getPos()) > 144.0) {
+               continue;
+            }
+
+            if (client.player.squaredDistanceTo(entity) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+               continue;
+            }
+
+            double damage = Vec3dEntityUtils.vT(
+               entity, pos.toCenterPos(), (Boolean)this.blockDestruction.atx(), 10.0F, Set.of(pos),
+               (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx()
+            );
+            if (this.aat(damage, selfDamage) || damage <= bestDamage) {
+               continue;
+            }
+
+            bestEntity = entity;
+            bestPos = pos;
+            bestDamage = damage;
+            bestSelf = selfDamage;
+            bestAnti = anti;
+            bestHelper = helper;
+         }
+      }
+
+      if (bestPos == null || bestDamage < (double)((Float)this.minDamage.atx()).floatValue()) {
+         return null;
+      }
+
+      return new AttackTargetPos(bestEntity, bestPos, bestHelper, bestAnti, bestDamage, bestSelf);
    }
 
    private void aar(BlockPos pos2, Direction direction) {

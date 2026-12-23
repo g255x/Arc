@@ -47,7 +47,7 @@ public class ClientPathsFileHelper4 extends FileBase {
 
          jsonObject2 = new JsonObject();
          JsonObject jsonObject3 = jsonObject2;
-         Object[] objs = new Object[]{"Arc", "1.1.0"};
+         Object[] objs = new Object[]{"Arc", "1.1.1"};
          jsonObject3.addProperty("version", String.format("%s %s", objs));
          jsonArray = new JsonArray();
          Iterator iterator2 = Managers.moduleManager.XM().iterator();

@@ -217,6 +217,12 @@ public class SelfAnchorCleaner extends ClientModule {
             long[] anchorState = entry.getValue();
             boolean isAnchor = client.world.getBlockState(pos).getBlock() == Blocks.RESPAWN_ANCHOR;
 
+            // 塞锚标签位：不引爆，也不回填黑曜石
+            if (Penetrate.isTagged(pos)) {
+               iterator.remove();
+               continue;
+            }
+
             // 锚还在：交给下一轮扫描处理
             if (isAnchor) {
                continue;
@@ -263,6 +269,11 @@ public class SelfAnchorCleaner extends ClientModule {
    }
 
    private boolean isExcluded(BlockPos pos) {
+      // 塞锚成功打上标签的锚位：反锚不引爆、不覆盖
+      if (Penetrate.isTagged(pos)) {
+         return true;
+      }
+
       // 自己的锚位一律不引爆：
       // 1) 重生锚光环（AutoAnchor）正在用的 / 塞入交过来的锚
       AutoAnchor autoAnchor = AutoAnchor.aaj();

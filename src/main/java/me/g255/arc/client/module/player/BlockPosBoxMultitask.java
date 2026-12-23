@@ -43,6 +43,7 @@ import me.g255.arc.client.model.render.Easing;
 import me.g255.arc.client.model.render.ShapeMode;
 import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.module.Multitask;
+import me.g255.arc.client.module.combat.Penetrate;
 import me.g255.arc.client.setting.BlockListSetting;
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.ColorSetting;
@@ -109,6 +110,10 @@ public class BlockPosBoxMultitask extends Multitask {
    public Setting booleanSetting17 = this.registerSetting(new BooleanSetting("OnlyOnGround", "Works only when you are standing on blocks", false, this::isBooleanSetting17Visible));
    public Setting booleanSetting18 = this.registerSetting(new BooleanSetting("PauseOnFlying", "Pauses the current process while you are flying", false, this::isBooleanSetting18Visible));
    public Setting booleanSetting19 = this.registerSetting(new BooleanSetting("PauseInFluid", "Pauses the current process while you are swimming", false, this::isBooleanSetting19Visible));
+   public Setting fakeSwitch = this.registerSetting(new BooleanSetting("NoFakeSwitch", "When progress reaches 100% but the block is still not broken, really switch to a pickaxe until it breaks and then switch back", false));
+   public Setting onlyAntiCrawl = this.registerSetting(new BooleanSetting("OnlyAntiCrawl", "Only apply the NoFakeSwitch fix to AntiCrawl mining", false));
+   /** 反趴下（AntiCrawl）请求的挖掘目标；OnlyAntiCrawl 时只对这次目标做防假切 */
+   private BlockPos antiCrawlTarget;
    Setting settingSetting1_1;
    Setting settingSetting2_1;
    Setting settingSetting3;
@@ -158,6 +163,15 @@ public class BlockPosBoxMultitask extends Multitask {
       return INSTANCE;
    }
 
+   public void setAntiCrawlTarget(BlockPos pos) {
+      this.antiCrawlTarget = pos;
+   }
+
+   public boolean isAntiCrawlTarget(BlockPos pos) {
+      return pos != null && pos.equals(this.antiCrawlTarget)
+         && this.blockPosPlayerHelper2 != null && pos.equals(this.blockPosPlayerHelper2.pos);
+   }
+
    public void alw() {
       if (this.awg()) {
          if (this.runnable != null && !this.e) {
@@ -166,6 +180,9 @@ public class BlockPosBoxMultitask extends Multitask {
             this.d = false;
          }
 
+         if (this.blockPosPlayerHelper2 != null) {
+            this.blockPosPlayerHelper2.restoreFakeSwitch();
+         }
          this.blockPosPlayerHelper2 = null;
       }
    }
@@ -178,6 +195,9 @@ public class BlockPosBoxMultitask extends Multitask {
          this.runnable.run();
       }
 
+      if (this.blockPosPlayerHelper2 != null) {
+         this.blockPosPlayerHelper2.restoreFakeSwitch();
+      }
       this.blockPosPlayerHelper2 = null;
       this.runnable = null;
       this.blockPosPlayerHelper = null;
@@ -316,6 +336,11 @@ public class BlockPosBoxMultitask extends Multitask {
    }
 
    public boolean alI(BlockPos pos2, int n) {
+      // 塞锚标签格：包挖不挖（连炸中的补锚格也不能被抢挖）
+      if (Penetrate.isTagged(pos2)) {
+         return false;
+      }
+
       if (!BlockUtils.TP(pos2)) {
          if (!this.alM(client.world.getBlockState(pos2).getBlock())) {
             return false;
@@ -341,6 +366,9 @@ public class BlockPosBoxMultitask extends Multitask {
                this.d = false;
             }
 
+            if (this.blockPosPlayerHelper2 != null) {
+               this.blockPosPlayerHelper2.restoreFakeSwitch();
+            }
             this.blockPosPlayerHelper2 = new BlockPosPlayerHelper(this, pos2, n, (Float)this.numberSetting1.atx());
             if (this.blockPosPlayerHelper != null) {
                this.blockPosPlayerHelper2.xq();

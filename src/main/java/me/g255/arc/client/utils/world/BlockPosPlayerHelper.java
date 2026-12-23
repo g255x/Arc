@@ -3,10 +3,10 @@ package me.g255.arc.client.utils.world;
 import java.util.Iterator;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LadderBlock;
-import net.minecraft.block.RespawnAnchorBlock;
 import net.minecraft.client.network.SequencedPacketCreator;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.PickaxeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
@@ -24,8 +24,8 @@ import me.g255.arc.client.model.NoneNormalMode;
 import me.g255.arc.client.model.network.DisablerNewDisablerMode;
 import me.g255.arc.client.model.player.SwapMode;
 import me.g255.arc.client.model.player.SwingMode;
-import me.g255.arc.client.module.combat.AutoAnchor;
 import me.g255.arc.client.module.combat.MainHand;
+import me.g255.arc.client.module.combat.Penetrate;
 import me.g255.arc.client.module.exploit.Blink;
 import me.g255.arc.client.module.player.BlockPosBoxMultitask;
 import me.g255.arc.client.utils.player.RotationUtils;
@@ -51,6 +51,10 @@ public class BlockPosPlayerHelper {
    public double p;
    final BlockPosBoxMultitask blockPosBoxMultitask;
    public static boolean a;
+   /** 防假切：切镐子前玩家原来的快捷栏槽位 */
+   private int fakeOriginalSlot = -1;
+   /** 防假切：当前切过去的镐子槽位 */
+   private int fakePickSlot = -1;
 
    public BlockPosPlayerHelper(BlockPosBoxMultitask blockPosBoxMultitask2, BlockPos pos2, int n2, float f2) {
       this.blockPosBoxMultitask = blockPosBoxMultitask2;
@@ -60,6 +64,24 @@ public class BlockPosPlayerHelper {
    }
 
    public void xq() {
+      // 塞锚标签格：包挖停手并中止服务端挖掘进度，别把刚塞的锚误挖掉
+      if (Penetrate.isTagged(this.pos)) {
+         this.restoreFakeSwitch();
+         if (this.f) {
+            Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
+            final Direction abortDirection = direction == null ? Direction.UP : direction;
+            final BlockPos abortPos = this.pos;
+            Managers.serverManager.iQ(sequence -> new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, abortPos, abortDirection, sequence));
+            this.f = false;
+         }
+         this.d = 0.0F;
+         this.c = 0.0F;
+         this.e = true;
+         this.l = 0;
+         this.m = 0;
+         return;
+      }
+
       if (!Blink.bm()) {
          label99: {
             if ((Boolean)this.blockPosBoxMultitask.booleanSetting17.atx() && !ConfigContainer.client.player.isOnGround()) {
@@ -82,17 +104,12 @@ public class BlockPosPlayerHelper {
                   this.xs();
                }
 
-                // 这一格如果已经变成重生锚（塞锚塞进去的自己的锚），包挖就不发 STOP、不要把它挖掉；
-                // 原版靠 AutoAnchor.aax()（要等光环算完目标才非空），有一两 tick 空窗会被包挖抢挖掉。
-                // 这里 AutoAnchor 可能尚未构造完成，aaj() 可能返回 null，必须先判空再取 aax()。
-                if (this.d >= 1.0F && !BlockUtils.TP(this.pos)
-                   && !(ConfigContainer.client.world.getBlockState(this.pos).getBlock() instanceof RespawnAnchorBlock)) {
-                   if (!ConfigContainer.client.world.isAir(this.pos)) {
-                      AutoAnchor autoAnchor = AutoAnchor.aaj();
-                      BlockPos anchorTarget = autoAnchor == null ? null : autoAnchor.aax();
-                      if (anchorTarget == null || !anchorTarget.equals(this.pos)) {
-                         this.xt();
-                      }
+                // 塞锚标签格不发 STOP（保护塞入的锚）；其他格子正常处理
+                if (this.d >= 1.0F && !BlockUtils.TP(this.pos)) {
+                   if (!ConfigContainer.client.world.isAir(this.pos) && !Penetrate.isTagged(this.pos)) {
+                      // 本来该挖掉了（进度 100%）但方块还在：真实切一下镐子，破块后再切回原槽位
+                      this.maybeFakeSwitch();
+                      this.xt();
                    }
                 }
 
@@ -188,6 +205,7 @@ public class BlockPosPlayerHelper {
       BlockPos pos2 = this.pos;
       this.state = ConfigContainer.client.world.getBlockState(pos2);
       if (this.state.isAir()) {
+         this.restoreFakeSwitch();
          this.m = 0;
          if (!this.o) {
             if (!(Boolean)this.blockPosBoxMultitask.booleanSetting6.atx()) {
@@ -254,6 +272,82 @@ public class BlockPosPlayerHelper {
             this.d = f3;
             this.o = false;
          }
+      }
+   }
+
+   /**
+    * 防假切：只在“进度已经 100%、但方块还没掉”时调用。
+    * 用真实切槽（JU：改客户端 selectedSlot 并发 UpdateSelectedSlot 包）切到热栏镐子，
+    * 让服务端按镐子继续累计挖掘进度；方块破掉后 restoreFakeSwitch() 切回原槽位。
+    */
+   private void maybeFakeSwitch() {
+      BlockPosBoxMultitask speedMine = this.blockPosBoxMultitask;
+      if (speedMine == null || !(Boolean)speedMine.fakeSwitch.atx()) {
+         return;
+      }
+      if ((Boolean)speedMine.onlyAntiCrawl.atx() && !speedMine.isAntiCrawlTarget(this.pos)) {
+         return;
+      }
+      if (this.fakeOriginalSlot != -1) {
+         return;
+      }
+      if (ConfigContainer.client.player == null || ConfigContainer.client.world.isAir(this.pos)) {
+         return;
+      }
+
+      int pickSlot = this.findPickaxeSlot();
+      if (pickSlot == -1) {
+         return;
+      }
+
+      int current = ConfigContainer.client.player.getInventory().selectedSlot;
+      if (current == pickSlot) {
+         return;
+      }
+
+      this.fakeOriginalSlot = current;
+      this.fakePickSlot = pickSlot;
+      Managers.inventoryTracker.JU(pickSlot);
+   }
+
+   private int findPickaxeSlot() {
+      BlockState state = ConfigContainer.client.world.getBlockState(this.pos);
+      int best = -1;
+      float bestSpeed = 1.0F;
+
+      for (int i = 0; i < 9; i++) {
+         ItemStack stack = ConfigContainer.client.player.getInventory().getStack(i);
+         if (!(stack.getItem() instanceof PickaxeItem)) {
+            continue;
+         }
+
+         float speed = StackPlayerUtils.oR(state, stack);
+         if (speed > bestSpeed) {
+            bestSpeed = speed;
+            best = i;
+         }
+      }
+
+      if (best == -1) {
+         for (int i = 0; i < 9; i++) {
+            if (ConfigContainer.client.player.getInventory().getStack(i).getItem() instanceof PickaxeItem) {
+               return i;
+            }
+         }
+      }
+
+      return best;
+   }
+
+   public void restoreFakeSwitch() {
+      if (this.fakeOriginalSlot != -1) {
+         if (ConfigContainer.client.player != null
+            && (this.fakePickSlot == -1
+               || ConfigContainer.client.player.getInventory().selectedSlot == this.fakePickSlot)) {
+            Managers.inventoryTracker.JU(this.fakeOriginalSlot);
+         }
+         this.fakeOriginalSlot = -1;
+         this.fakePickSlot = -1;
       }
    }
 

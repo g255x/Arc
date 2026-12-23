@@ -31,7 +31,7 @@ public abstract class TitleScreenMixin extends Screen {
       float f3 = this.doBackgroundFade ? MathHelper.clamp(f2 - 1.0F, 0.0F, 1.0F) : 1.0F;
       int n3 = MathHelper.ceil(f3 * 255.0F) << 24;
       if ((n3 & -67108864) != 0) {
-         context.drawTextWithShadow(this.client.textRenderer, String.format("%s %s", "Arc", "1.1.0"), 2, this.height - 9 * 2 - 2, 16777215 | n3);
+         context.drawTextWithShadow(this.client.textRenderer, String.format("%s %s", "Arc", "1.1.1"), 2, this.height - 9 * 2 - 2, 16777215 | n3);
       }
    }
 
