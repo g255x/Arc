@@ -62,6 +62,16 @@
   自定义窗口图标和鸣谢页
 - **诊断** — 卡死看门狗：渲染线程卡住 3 秒会把全部线程栈写到 `logs/arc-stall-*.txt`
 
+## 更新内容
+
+### 1.1.1
+
+- **Penetrate（塞锚）** — 新增 `Ready`：除包挖进度外满足全部塞入条件、但进度未到 InsertPercent 时，HUD 在目标格显示 `Ready...`；新增 `ClearDelay`（毫秒）：目标失效（没目标 / 不是锚 / 没在包挖这一格）后 HUD 延迟消失；塞入成功后 HUD 显示 `[n]`（发包数），塞入的锚会打标签保护直到被消耗。
+- **AutoAnchor** — 优先使用 Penetrate 打过标签的锚位（仍按正常伤害 / 自伤规则筛选）；新增直接放锚路径，避免多余换槽。
+- **AntiAnchor（SelfAnchorCleaner / 反锚包围）** — 跳过塞锚打过标签的锚位：不引爆、不回填黑曜石。
+- **SpeedMine（包挖）** — 新增 `NoFakeSwitch`（防假切）：进度 100% 但方块还没破时真实切到镐子、破块后切回；新增 `OnlyAntiCrawl`（仅反趴下）：只对反趴下模块的包挖启用防假切。
+- **AntiCrawl（反趴下）** — 把当前挖掘目标交给包挖（供 `OnlyAntiCrawl` 使用）。
+
 ## 构建
 
 需要 **JDK 21**；仓库内已包含 Gradle Wrapper。

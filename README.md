@@ -63,6 +63,16 @@
   custom window icon and a credits page
 - **Diagnostics** — a stall watchdog that dumps every thread stack to `logs/arc-stall-*.txt` when the render thread hangs for 3 seconds
 
+## Updates
+
+### 1.1.1
+
+- **Penetrate (anchor insert)** — new `Ready` option: shows `Ready...` on the target while every insert condition except the mining-progress threshold is met; new `ClearDelay` option (ms) controls when the HUD disappears after the target stops being valid (no target / not an anchor / no longer packet-mined); after a successful insert the HUD shows `[n]` (packets sent), and inserted anchors are tagged and protected until consumed.
+- **AutoAnchor** — prefers anchors tagged by Penetrate (normal damage / self-damage checks still apply); added a direct anchor-placement path that avoids extra slot switching.
+- **AntiAnchor (SelfAnchorCleaner)** — skips tagged insert anchors: no detonation, no obsidian refill.
+- **SpeedMine** — new `NoFakeSwitch` option: when progress reaches 100% but the block has not broken yet, really switches to a pickaxe and switches back once the block breaks; new `OnlyAntiCrawl` option applies that only to AntiCrawl mining.
+- **AntiCrawl** — hands its current mining target to SpeedMine (used by `OnlyAntiCrawl`).
+
 ## Build
 
 Requires **JDK 21**; the Gradle wrapper is included in the repository.
