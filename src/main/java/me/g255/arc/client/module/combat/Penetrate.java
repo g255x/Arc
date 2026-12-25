@@ -2,6 +2,7 @@ package me.g255.arc.client.module.combat;
 
 import java.awt.Color;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -110,21 +111,28 @@ public class Penetrate extends Multitask {
    private int l;
 
    // ===== 塞锚状态 =====
-   /** 最近一次塞锚的目标格，HUD 画在这格上面 */
+   /** 最近一次操作的目标格（兼容旧引用） */
    public BlockPos insertPos;
-   /** 已经塞入成功的格子，交给 AutoAnchor 接管 */
+   /** 最近一次塞入成功的格子，交给 AutoAnchor 接管 */
    public BlockPos insertedPos;
-   /** 已发出的放置包数 */
+   /** 最近一次操作的放置包数 */
    public int insertAttempts;
-   /** 塞入成功（成功后模块信息显示 [pack]） */
+   /** 最近一次操作是否已成功 */
    private boolean insertSucceeded;
-   /** 除了包挖进度之外条件都满足时，HUD 显示 Ready... 的目标格 */
-   private BlockPos readyPos;
-   /** HUD 满足消失条件后的计时起点（0=未计时） */
-   private long insertEmptySince;
+   /** 同时追踪多个塞锚目标：每个目标一条 HUD */
+   private final Map<BlockPos, InsertTarget> insertTargets = new LinkedHashMap<>();
+   /** 破块前这一格是重生锚：挖掉重生锚时不要再重复塞锚 */
+   private final Set<BlockPos> breakingAnchors = ConcurrentHashMap.newKeySet();
    private long lastInsertAttempt;
    private long lastDebugTime;
    private String lastDebugMessage;
+
+   private static final class InsertTarget {
+      int attempts;
+      boolean succeeded;
+      boolean ready;
+      long emptySince;
+   }
 
    /** 塞锚标签位：位置不再是重生锚（宽限后）自动移除 */
    private static final Set<BlockPos> TAGGED_ANCHORS = ConcurrentHashMap.newKeySet();
@@ -151,6 +159,13 @@ public class Penetrate extends Multitask {
    private void tagInsert(BlockPos pos) {
       TAGGED_ANCHORS.add(pos);
       PENDING_TAGS.put(pos, System.currentTimeMillis() + PENDING_TAG_MS);
+      MISSING_SINCE.remove(pos);
+   }
+
+   /** HUD 消失/目标移除时一并清掉这一格的塞锚标签（包挖兼容等不再保护它）。 */
+   private void untagInsert(BlockPos pos) {
+      TAGGED_ANCHORS.remove(pos);
+      PENDING_TAGS.remove(pos);
       MISSING_SINCE.remove(pos);
    }
 
@@ -188,17 +203,24 @@ public class Penetrate extends Multitask {
 
    @Override
    public void awe() {
-      this.insertPos = null;
-      this.insertedPos = null;
-      this.insertAttempts = 0;
-      this.insertSucceeded = false;
-      this.readyPos = null;
-      this.insertEmptySince = 0L;
-      this.lastInsertAttempt = 0L;
+      this.clearInsertTargets();
       AutoAnchor anchor = AutoAnchor.aaj();
       if (anchor != null) {
          anchor.setInsertedAnchorPos(null);
       }
+   }
+
+   private void clearInsertTargets() {
+      for (BlockPos pos : this.insertTargets.keySet()) {
+         this.untagInsert(pos);
+      }
+      this.insertTargets.clear();
+      this.breakingAnchors.clear();
+      this.insertPos = null;
+      this.insertedPos = null;
+      this.insertAttempts = 0;
+      this.insertSucceeded = false;
+      this.lastInsertAttempt = 0L;
    }
 
    private Boolean isInsertSettingVisible() {
@@ -224,6 +246,9 @@ public class Penetrate extends Multitask {
       }
 
       BlockPos pos = blockPosEvent.getPos();
+      if (this.breakingAnchors.remove(pos)) {
+         return;
+      }
       if (!this.isInsertableNow(pos)) {
          return;
       }
@@ -232,30 +257,55 @@ public class Penetrate extends Multitask {
       this.debug("破块塞锚 " + pos.toShortString());
    }
 
-   /** 往这一格发一次塞锚包，累计本次目标的包数；同一个目标继续累计，换目标/成功过则重新计数。 */
+   /** 破块包发出前先记下：这一格是重生锚（挖掉它时不要又被塞锚逻辑放回去）。 */
+   @EventListener
+   public void onAnchorBreakPre(BlockPosEvent blockPosEvent) {
+      if (blockPosEvent.getEventPhase() == EventPhase.PRE
+         && this.glassLeafMode.atx() == PenetrateGlassLeafMode.Anchor
+         && client.world != null
+         && client.world.getBlockState(blockPosEvent.getPos()).getBlock() instanceof RespawnAnchorBlock) {
+         this.breakingAnchors.add(blockPosEvent.getPos());
+      }
+   }
+
+   /** 往这一格发一次塞锚包；包才计数，同一个目标继续累计，成功后不再对它发包。 */
    private void attemptInsert(BlockPos pos) {
-      if (this.insertSucceeded && pos.equals(this.insertPos)) {
+      InsertTarget target = this.insertTargets.get(pos);
+      if (target != null && target.succeeded) {
          return;
       }
-      if (this.insertPos == null || !this.insertPos.equals(pos) || this.insertSucceeded) {
-         this.insertAttempts = 0;
+      if (!this.placeInsertAnchor(pos)) {
+         return;
       }
-      this.insertPos = pos;
-      this.insertedPos = null;
-      this.insertSucceeded = false;
-      if (this.placeInsertAnchor(pos)) {
-         this.insertAttempts++;
+      if (target == null) {
+         target = new InsertTarget();
+         this.insertTargets.put(pos, target);
+      }
+      target.ready = false;
+      target.attempts++;
+      // 只有方块确实已经被挖开（可替换）才打标签；
+      // 进度未到时方块还是实心的，若此时就打标签会被 SpeedMine 的 PenetrateCompat 拦停，反而挖不开
+      if (client.world.getBlockState(pos).isReplaceable()) {
          this.tagInsert(pos);
       }
+      this.insertPos = pos;
+      this.insertAttempts = target.attempts;
+      this.insertSucceeded = target.succeeded;
    }
 
    /** 塞入成功后模块信息显示 [pack]，pack 是这次塞入发出的包数。 */
    @Override
    public String hy() {
-      if (this.insertSucceeded) {
-         return Integer.toString(this.insertAttempts);
+      InsertTarget current = this.insertPos == null ? null : this.insertTargets.get(this.insertPos);
+      if (current != null && current.succeeded) {
+         return Integer.toString(current.attempts);
       }
-      return this.readyPos != null ? "Ready..." : super.hy();
+      for (InsertTarget target : this.insertTargets.values()) {
+         if (target.ready) {
+            return "Ready...";
+         }
+      }
+      return super.hy();
    }
 
    /** 地面/飞行/流体/使用物品这些通用暂停条件。 */
@@ -273,7 +323,7 @@ public class Penetrate extends Multitask {
       return (Boolean)this.breakSetting.atx() || !client.player.isUsingItem();
    }
 
-   /** 每 tick：更新 Ready...、塞入成功状态，以及 HUD 自动消失。 */
+   /** 每 tick：多目标塞锚（敌人附近所有可塞的包围位 + 当前包挖目标），每个目标一条 HUD。 */
    @EventListener
    public void onInsertTick(TickPreEvent tickPreEvent) {
       if (tickPreEvent.getEventPhase() != EventPhase.POST) {
@@ -281,13 +331,11 @@ public class Penetrate extends Multitask {
       }
       this.cleanupAnchorTags();
       if (!this.awg() || client.player == null || client.world == null) {
-         this.readyPos = null;
-         this.insertEmptySince = 0L;
+         this.clearInsertTargets();
          return;
       }
       if (this.glassLeafMode.atx() != PenetrateGlassLeafMode.Anchor) {
-         this.readyPos = null;
-         this.insertEmptySince = 0L;
+         this.clearInsertTargets();
          return;
       }
 
@@ -300,60 +348,64 @@ public class Penetrate extends Multitask {
       double insertPct = (Boolean)this.insertAggressive.atx() ? 0.0 : ((Number)this.insertPercent.atx()).doubleValue();
       boolean canInsert = mining && this.canInsertNow() && this.isInsertableNow(miningPos) && this.hasInsertAnchor();
 
-      // Ready...：除了进度之外都满足，且进度还没到 InsertPercent
-      this.readyPos = (Boolean)this.insertReady.atx() && canInsert && progressPct < insertPct
-         ? miningPos : null;
-
-      // 成功检测：目标格变成重生锚 → [pack]
-      if (this.insertPos != null && !this.insertSucceeded
-         && client.world.getBlockState(this.insertPos).getBlock() instanceof RespawnAnchorBlock) {
-         this.insertSucceeded = true;
-         this.insertedPos = this.insertPos;
-         TAGGED_ANCHORS.add(this.insertPos);
-         PENDING_TAGS.remove(this.insertPos);
-         MISSING_SINCE.remove(this.insertPos);
-         AutoAnchor anchor = AutoAnchor.aaj();
-         if (anchor != null) {
-            anchor.setInsertedAnchorPos(this.insertedPos);
-         }
-         this.debug("塞入成功 " + this.insertPos.toShortString());
+      // 每 tick 重置 Ready，只有当前包挖目标可能 Ready
+      for (InsertTarget target : this.insertTargets.values()) {
+         target.ready = false;
+      }
+      if ((Boolean)this.insertReady.atx() && canInsert && progressPct < insertPct) {
+         this.insertTargets.computeIfAbsent(miningPos, ignored -> new InsertTarget()).ready = true;
       }
 
-      // 到达指定进度后按 InsertInterval 发包塞锚（直到进度走完/破块）
-      if (canInsert && progressPct >= insertPct
-         && !(this.insertSucceeded && miningPos.equals(this.insertPos))) {
+      // 每个目标：检测成功（变成重生锚 → [pack]）/ 清理过期 HUD
+      AutoAnchor autoAnchor = AutoAnchor.aaj();
+      BlockPos anchorTarget = autoAnchor == null || !autoAnchor.awg() ? null : autoAnchor.aax();
+      long clearDelay = ((Number)this.insertClearDelay.atx()).longValue();
+      Iterator<Map.Entry<BlockPos, InsertTarget>> iterator = this.insertTargets.entrySet().iterator();
+      while (iterator.hasNext()) {
+         Map.Entry<BlockPos, InsertTarget> entry = iterator.next();
+         BlockPos pos = entry.getKey();
+         InsertTarget target = entry.getValue();
+         boolean isAnchor = client.world.getBlockState(pos).getBlock() instanceof RespawnAnchorBlock;
+         if (isAnchor && !target.succeeded) {
+            target.succeeded = true;
+            target.ready = false;
+            TAGGED_ANCHORS.add(pos);
+            PENDING_TAGS.remove(pos);
+            MISSING_SINCE.remove(pos);
+            this.insertPos = pos;
+            this.insertedPos = pos;
+            this.insertAttempts = target.attempts;
+            this.insertSucceeded = true;
+            if (autoAnchor != null) {
+               autoAnchor.setInsertedAnchorPos(pos);
+            }
+            this.debug("塞入成功 " + pos.toShortString());
+         }
+
+         // 即使这一格还是重生锚：光环不把它当目标、又没在包挖这里，等 ClearDelay 后 HUD 同样消失
+         boolean noAnchorTarget = anchorTarget == null || !anchorTarget.equals(pos);
+         boolean notMining = !mining || miningPos == null || !miningPos.equals(pos);
+         if (noAnchorTarget && notMining) {
+            if (target.emptySince == 0L) {
+               target.emptySince = now;
+            } else if (now - target.emptySince >= clearDelay) {
+               this.untagInsert(pos);
+               iterator.remove();
+            }
+         } else {
+            target.emptySince = 0L;
+         }
+      }
+
+      // 到达进度阈值或敌人附近所有可塞的包围位：按 InsertInterval 批量塞，一次多个目标
+      if (this.canInsertNow() && this.hasInsertAnchor()) {
          long interval = Math.max(20L, ((Number)this.insertInterval.atx()).longValue());
          if (now - this.lastInsertAttempt >= interval) {
             this.lastInsertAttempt = now;
-            this.attemptInsert(miningPos);
-         }
-      }
-
-      // HUD 清理：光环没把这里当目标 + 这里不是锚 + 没有包挖这里 → 等 ClearDelay 后消失
-      if (this.insertPos != null) {
-         boolean isAnchor = client.world.getBlockState(this.insertPos).getBlock() instanceof RespawnAnchorBlock;
-         AutoAnchor anchor = AutoAnchor.aaj();
-         BlockPos anchorTarget = anchor == null || !anchor.awg() ? null : anchor.aax();
-         boolean noTarget = anchorTarget == null || !anchorTarget.equals(this.insertPos);
-         boolean notMining = !mining || miningPos == null || !miningPos.equals(this.insertPos);
-         if (!isAnchor && noTarget && notMining) {
-            if (this.insertEmptySince == 0L) {
-               this.insertEmptySince = now;
-            } else if (now - this.insertEmptySince >= ((Number)this.insertClearDelay.atx()).longValue()) {
-               this.insertPos = null;
-               this.insertedPos = null;
-               this.insertSucceeded = false;
-               this.insertAttempts = 0;
-               this.insertEmptySince = 0L;
-               if (anchor != null) {
-                  anchor.setInsertedAnchorPos(null);
-               }
+            if (canInsert && progressPct >= insertPct) {
+               this.attemptInsert(miningPos);
             }
-         } else {
-            this.insertEmptySince = 0L;
          }
-      } else {
-         this.insertEmptySince = 0L;
       }
    }
 
@@ -364,6 +416,10 @@ public class Penetrate extends Multitask {
    /** 这一格是敌人包围位、没有玩家占着，并且在放置距离内。 */
    private boolean isInsertableNow(BlockPos pos) {
       if (pos == null || client.player == null || client.world == null) {
+         return false;
+      }
+      // 这一格已经是重生锚（比如塞进去的锚 / 别的模块放的锚）：不再重复塞
+      if (client.world.getBlockState(pos).getBlock() instanceof RespawnAnchorBlock) {
          return false;
       }
       if (this.findSurroundOwner(pos) == null || this.isOccupiedByPlayer(pos)) {
@@ -466,6 +522,21 @@ public class Penetrate extends Multitask {
       // 不再只靠 pending 槽——之前 pending 槽和本地槽不一致时，服务端看到的槽、包挖判断的槽、
       // 实际交互发的槽经常对不上，塞锚就容易失败。
       int original = Managers.inventoryTracker.JS();
+      BlockPosPlayerHelper fakeSwitchedHelper = null;
+      BlockPosBoxMultitask speedMine = BlockPosBoxMultitask.alv();
+      if (speedMine != null) {
+         BlockPosPlayerHelper[] helpers = new BlockPosPlayerHelper[]{
+            speedMine.blockPosPlayerHelper2, speedMine.blockPosPlayerHelper
+         };
+         for (BlockPosPlayerHelper helper2 : helpers) {
+            if (helper2 != null && pos.equals(helper2.pos) && helper2.getFakeOriginalSlot() != -1) {
+               // 包挖防假切临时切到了镐子槽：塞锚结束要恢复的是防假切之前的真正原槽位
+               original = helper2.getFakeOriginalSlot();
+               fakeSwitchedHelper = helper2;
+               break;
+            }
+         }
+      }
       boolean hotbarDirect = this.swapAction.atx() == SwapMode.Hotbar;
       if (hotbarDirect) {
          Managers.inventoryTracker.JU(helper.LM());
@@ -483,6 +554,9 @@ public class Penetrate extends Multitask {
             Managers.inventoryTracker.JU(original);
          } else {
             helper.LP(original);
+         }
+         if (fakeSwitchedHelper != null) {
+            fakeSwitchedHelper.restoreFakeSwitch();
          }
       }
 
@@ -510,7 +584,7 @@ public class Penetrate extends Multitask {
       ChatUtils.UB("§7[塞锚] §f" + message);
    }
 
-   /** 塞锚 HUD：成功显示 [pack]；等待进度显示 Ready...；否则显示当前包数。 */
+   /** 塞锚 HUD：每个目标一条；成功显示 [pack]；等待进度显示 Ready...；否则显示包数。 */
    @EventListener
    public void onRender3D(Render3DContext render3DContext) {
       if (!this.awg() || client.player == null || client.world == null) {
@@ -520,36 +594,39 @@ public class Penetrate extends Multitask {
       if (this.glassLeafMode.atx() != PenetrateGlassLeafMode.Anchor || !(Boolean)this.insertRender.atx()) {
          return;
       }
-
-      String text;
-      BlockPos displayPos;
-      if (this.insertSucceeded && this.insertPos != null) {
-         text = "[" + this.insertAttempts + "]";
-         displayPos = this.insertPos;
-      } else if (this.readyPos != null) {
-         text = "Ready...";
-         displayPos = this.readyPos;
-      } else if (this.insertPos != null) {
-         text = Integer.toString(this.insertAttempts);
-         displayPos = this.insertPos;
-      } else {
+      if (this.insertTargets.isEmpty()) {
          return;
       }
 
       final boolean underline = false;
       double offset = ((Number)this.insertTextOffset.atx()).doubleValue();
-      Vec3d textPos = displayPos.toCenterPos().add(0.0, -offset, 0.0);
       float scale = ((Number)this.insertTextScale.atx()).floatValue();
       final MatrixStack matrices = render3DContext.matrices;
       final float textScale = -0.025F * scale;
       final int color = ((Color)this.insertColor.atx()).getRGB();
       // 走 RenderUtils 的世界文字队列：在 onRenderWorldEvent2 里关深度测试后绘制，所以能穿墙
-      RenderUtils.acu(new Runnable() {
-         @Override
-         public void run() {
-            RenderUtils.acx(matrices, text, textPos.x, textPos.y, textPos.z, textScale, color, underline);
+      for (Map.Entry<BlockPos, InsertTarget> entry : this.insertTargets.entrySet()) {
+         InsertTarget target = entry.getValue();
+         String text;
+         if (target.succeeded) {
+            text = "[" + target.attempts + "]";
+         } else if (target.ready) {
+            text = "Ready...";
+         } else if (target.attempts > 0) {
+            text = Integer.toString(target.attempts);
+         } else {
+            continue;
          }
-      });
+
+         final String drawText = text;
+         final Vec3d textPos = entry.getKey().toCenterPos().add(0.0, -offset, 0.0);
+         RenderUtils.acu(new Runnable() {
+            @Override
+            public void run() {
+               RenderUtils.acx(matrices, drawText, textPos.x, textPos.y, textPos.z, textScale, color, underline);
+            }
+         });
+      }
    }
 
    @EventListener

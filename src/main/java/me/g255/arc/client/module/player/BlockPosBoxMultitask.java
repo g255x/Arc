@@ -111,6 +111,7 @@ public class BlockPosBoxMultitask extends Multitask {
    public Setting booleanSetting18 = this.registerSetting(new BooleanSetting("PauseOnFlying", "Pauses the current process while you are flying", false, this::isBooleanSetting18Visible));
    public Setting booleanSetting19 = this.registerSetting(new BooleanSetting("PauseInFluid", "Pauses the current process while you are swimming", false, this::isBooleanSetting19Visible));
    public Setting fakeSwitch = this.registerSetting(new BooleanSetting("NoFakeSwitch", "When progress reaches 100% but the block is still not broken, really switch to a pickaxe until it breaks and then switch back", false));
+   public Setting penetrateCompat = this.registerSetting(new BooleanSetting("PenetrateCompat", "Do not mine anchors inserted by Penetrate (prevents mis-mining)", true));
    public Setting onlyAntiCrawl = this.registerSetting(new BooleanSetting("OnlyAntiCrawl", "Only apply the NoFakeSwitch fix to AntiCrawl mining", false));
    /** 反趴下（AntiCrawl）请求的挖掘目标；OnlyAntiCrawl 时只对这次目标做防假切 */
    private BlockPos antiCrawlTarget;
@@ -337,7 +338,7 @@ public class BlockPosBoxMultitask extends Multitask {
 
    public boolean alI(BlockPos pos2, int n) {
       // 塞锚标签格：包挖不挖（连炸中的补锚格也不能被抢挖）
-      if (Penetrate.isTagged(pos2)) {
+      if ((Boolean)this.penetrateCompat.atx() && Penetrate.isTagged(pos2)) {
          return false;
       }
 

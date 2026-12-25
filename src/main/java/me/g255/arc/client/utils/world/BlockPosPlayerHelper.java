@@ -65,7 +65,7 @@ public class BlockPosPlayerHelper {
 
    public void xq() {
       // 塞锚标签格：包挖停手并中止服务端挖掘进度，别把刚塞的锚误挖掉
-      if (Penetrate.isTagged(this.pos)) {
+      if ((Boolean)this.blockPosBoxMultitask.penetrateCompat.atx() && Penetrate.isTagged(this.pos)) {
          this.restoreFakeSwitch();
          if (this.f) {
             Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
@@ -80,6 +80,11 @@ public class BlockPosPlayerHelper {
          this.l = 0;
          this.m = 0;
          return;
+      }
+
+      // 方块已经没了（被挖掉 / 被替换）：防假切必须恢复，避免镐子留在手上
+      if (ConfigContainer.client.world.getBlockState(this.pos).isAir()) {
+         this.restoreFakeSwitch();
       }
 
       if (!Blink.bm()) {
@@ -106,7 +111,8 @@ public class BlockPosPlayerHelper {
 
                 // 塞锚标签格不发 STOP（保护塞入的锚）；其他格子正常处理
                 if (this.d >= 1.0F && !BlockUtils.TP(this.pos)) {
-                   if (!ConfigContainer.client.world.isAir(this.pos) && !Penetrate.isTagged(this.pos)) {
+                   if (!ConfigContainer.client.world.isAir(this.pos)
+                      && !((Boolean)this.blockPosBoxMultitask.penetrateCompat.atx() && Penetrate.isTagged(this.pos))) {
                       // 本来该挖掉了（进度 100%）但方块还在：真实切一下镐子，破块后再切回原槽位
                       this.maybeFakeSwitch();
                       this.xt();
@@ -136,6 +142,7 @@ public class BlockPosPlayerHelper {
       Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
       if (direction != null) {
          if (this.state.isAir()) {
+            this.restoreFakeSwitch();
             if (!(Boolean)this.blockPosBoxMultitask.booleanSetting11.atx()) {
                return;
             }
@@ -349,6 +356,11 @@ public class BlockPosPlayerHelper {
          this.fakeOriginalSlot = -1;
          this.fakePickSlot = -1;
       }
+   }
+
+   /** 防假切当前保存的真正原槽位；没在防假切时返回 -1。 */
+   public int getFakeOriginalSlot() {
+      return this.fakeOriginalSlot;
    }
 
    public void xt() {

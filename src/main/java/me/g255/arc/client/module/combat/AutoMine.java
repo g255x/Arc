@@ -238,6 +238,7 @@ public class AutoMine extends Multitask {
                      }
                   }
                }
+
             }
          } else {
             this.entity = null;
