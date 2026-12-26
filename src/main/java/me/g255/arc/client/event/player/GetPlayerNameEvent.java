@@ -2,28 +2,28 @@ package me.g255.arc.client.event.player;
 
 import java.util.UUID;
 import net.minecraft.text.Text;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetPlayerNameEvent extends Event {
-   private final UUID uuid;
+   private final UUID event35;
    private Text text;
 
-   public GetPlayerNameEvent(Text text2, UUID uuid2) {
-      this.text = text2;
-      this.uuid = uuid2;
+   public GetPlayerNameEvent(Text event196, UUID event197) {
+      this.text = event196;
+      this.event35 = event197;
    }
 
    public Text getText() {
       return this.text;
    }
 
-   public void setText(Text text2) {
-      this.text = text2;
+   public void setText(Text event198) {
+      this.text = event198;
    }
 
    public UUID getUuid() {
-      return this.uuid;
+      return this.event35;
    }
 }

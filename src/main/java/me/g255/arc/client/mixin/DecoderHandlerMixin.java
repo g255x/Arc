@@ -21,8 +21,8 @@ public class DecoderHandlerMixin {
    )
    private void hookDecode(ChannelHandlerContext channelHandlerContext, ByteBuf byteBuf, List list, CallbackInfo callbackInfo) {
       DecodeEvent decodeEvent = new DecodeEvent();
-      EventBusImpl.INSTANCE.rC(decodeEvent);
-      if (decodeEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(decodeEvent);
+      if (decodeEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

@@ -1,15 +1,15 @@
 package me.g255.arc.client.model.movement;
 
 public enum SpinBotOffStaticMode2 {
-   OFF,
+   MOVEMENT13,
    STATIC,
-   ZERO,
-   SPIN,
+   MOVEMENT14,
+   MOVEMENT15,
    JITTER;
 
-   private static final SpinBotOffStaticMode2[] f = WM();
+   private static final SpinBotOffStaticMode2[] movement8 = createValue23();
 
-   private static SpinBotOffStaticMode2[] WM() {
-      return new SpinBotOffStaticMode2[]{OFF, STATIC, ZERO, SPIN, JITTER};
+   private static SpinBotOffStaticMode2[] createValue23() {
+      return new SpinBotOffStaticMode2[]{MOVEMENT13, STATIC, MOVEMENT14, MOVEMENT15, JITTER};
    }
 }

@@ -2,12 +2,12 @@ package me.g255.arc.client.model.combat;
 
 public enum MaceSpoofNormalAirMode {
    Normal,
-   Air,
+   MACESPOOFNORMALAIRMODE,
    Ground;
 
-   private static final MaceSpoofNormalAirMode[] d = bO();
+   private static final MaceSpoofNormalAirMode[] value17 = createValue50();
 
-   private static MaceSpoofNormalAirMode[] bO() {
-      return new MaceSpoofNormalAirMode[]{Normal, Air, Ground};
+   private static MaceSpoofNormalAirMode[] createValue50() {
+      return new MaceSpoofNormalAirMode[]{Normal, MACESPOOFNORMALAIRMODE, Ground};
    }
 }

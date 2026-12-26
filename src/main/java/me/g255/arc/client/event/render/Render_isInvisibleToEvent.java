@@ -1,13 +1,13 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.entity.LivingEntity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class Render_isInvisibleToEvent extends Event {
    private final LivingEntity living;
-   public static boolean bc;
+   public static boolean isEvent133;
 
    public Render_isInvisibleToEvent(LivingEntity living2) {
       this.living = living2;

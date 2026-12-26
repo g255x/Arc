@@ -11,32 +11,32 @@ import me.g255.arc.client.Mc;
 import me.g255.arc.client.event.DisconnectEvent;
 import me.g255.arc.client.event.MouseButtonEvent;
 import me.g255.arc.client.event.OnKeyEvent;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class PlayerScreenManager {
    private final Set set = new HashSet();
-   public static boolean a;
+   public static boolean isEvent158;
 
    public PlayerScreenManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      for (Object obj : new ArrayList(this.set)) {
-         UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)obj;
+      for (Object event373 : new ArrayList(this.set)) {
+         KeybindAction unidentifiedHelper17 = (KeybindAction)event373;
 
          try {
-            if (unidentifiedHelper17.agt() != -1 && unidentifiedHelper17.c) {
-               unidentifiedHelper17.agy();
-               if (unidentifiedHelper17.d) {
-                  unidentifiedHelper17.agq();
+            if (unidentifiedHelper17.createValue35() != -1 && unidentifiedHelper17.currentIsConfig) {
+               unidentifiedHelper17.createConfig9();
+               if (unidentifiedHelper17.lastIsConfig) {
+                  unidentifiedHelper17.computeValue6();
                }
             }
          } catch (Throwable throwable) {
-            Bootstrap.Ob("Bind release failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
+            Bootstrap.logError("Bind release failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
          }
       }
    }
@@ -58,23 +58,23 @@ public class PlayerScreenManager {
             // 如果每个绑定都实时判断 currentScreen，那么 UI 先执行后，
             // 同一按键上排在后面的绑定就会被全部跳过（只看到第一个模块的通知）。
             boolean screenFree = Mc.client.currentScreen == null;
-            for (Object obj : new ArrayList(this.set)) {
-               UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)obj;
+            for (Object event374 : new ArrayList(this.set)) {
+               KeybindAction unidentifiedHelper17 = (KeybindAction)event374;
 
                try {
-                  if (unidentifiedHelper17.agt() < 1000 && onKeyEvent.KC() != -1 && onKeyEvent.KC() == unidentifiedHelper17.agt()) {
-                     if (onKeyEvent.KD() == 1 && screenFree) {
-                        unidentifiedHelper17.agx();
-                        unidentifiedHelper17.agq();
-                     } else if (onKeyEvent.KD() == 0 && unidentifiedHelper17.c) {
-                        unidentifiedHelper17.agy();
-                        if (unidentifiedHelper17.d) {
-                           unidentifiedHelper17.agq();
+                  if (unidentifiedHelper17.createValue35() < 1000 && onKeyEvent.getEvent18() != -1 && onKeyEvent.getEvent18() == unidentifiedHelper17.createValue35()) {
+                     if (onKeyEvent.getEvent19() == 1 && screenFree) {
+                        unidentifiedHelper17.createConfig8();
+                        unidentifiedHelper17.computeValue6();
+                     } else if (onKeyEvent.getEvent19() == 0 && unidentifiedHelper17.currentIsConfig) {
+                        unidentifiedHelper17.createConfig9();
+                        if (unidentifiedHelper17.lastIsConfig) {
+                           unidentifiedHelper17.computeValue6();
                         }
                      }
                   }
                } catch (Throwable throwable) {
-                  Bootstrap.Ob("Keybind dispatch failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
+                  Bootstrap.logError("Keybind dispatch failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
                }
             }
          }
@@ -86,70 +86,70 @@ public class PlayerScreenManager {
       if (Mc.client.player != null && Mc.client.world != null) {
          if (!this.set.isEmpty()) {
             boolean screenFree = Mc.client.currentScreen == null;
-            for (Object obj : new ArrayList(this.set)) {
-               UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)obj;
+            for (Object event375 : new ArrayList(this.set)) {
+               KeybindAction unidentifiedHelper17 = (KeybindAction)event375;
 
                try {
-                  if (unidentifiedHelper17.agt() >= 1000 && mouseButtonEvent.WC() != -1 && mouseButtonEvent.WC() + 1000 == unidentifiedHelper17.agt()) {
-                     if (mouseButtonEvent.WD() == 1 && screenFree) {
-                        unidentifiedHelper17.agx();
-                        unidentifiedHelper17.agq();
-                     } else if (mouseButtonEvent.WD() == 0 && unidentifiedHelper17.c) {
-                        unidentifiedHelper17.agy();
-                        if (unidentifiedHelper17.d) {
-                           unidentifiedHelper17.agq();
+                  if (unidentifiedHelper17.createValue35() >= 1000 && mouseButtonEvent.getEvent29() != -1 && mouseButtonEvent.getEvent29() + 1000 == unidentifiedHelper17.createValue35()) {
+                     if (mouseButtonEvent.getEvent30() == 1 && screenFree) {
+                        unidentifiedHelper17.createConfig8();
+                        unidentifiedHelper17.computeValue6();
+                     } else if (mouseButtonEvent.getEvent30() == 0 && unidentifiedHelper17.currentIsConfig) {
+                        unidentifiedHelper17.createConfig9();
+                        if (unidentifiedHelper17.lastIsConfig) {
+                           unidentifiedHelper17.computeValue6();
                         }
                      }
                   }
                } catch (Throwable throwable) {
-                  Bootstrap.Ob("Mouse bind dispatch failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
+                  Bootstrap.logError("Mouse bind dispatch failed: " + unidentifiedHelper17.getText() + " -> " + throwable);
                }
             }
          }
       }
    }
 
-   public void akp(UnidentifiedHelper17 unidentifiedHelper17, int n) {
-      final UnidentifiedHelper17 unidentifiedHelper172 = unidentifiedHelper17;
-      UnidentifiedHelper17 unidentifiedHelper173 = this.akt(new Predicate() {
+   public void createWidget10(KeybindAction unidentifiedHelper17, int widget130) {
+      final KeybindAction unidentifiedHelper172 = unidentifiedHelper17;
+      KeybindAction unidentifiedHelper173 = this.findMovement(new Predicate() {
          @Override
          public boolean test(Object unidentifiedHelper17) {
-            return PlayerScreenManager.akv(unidentifiedHelper172, (UnidentifiedHelper17)unidentifiedHelper17);
+            return PlayerScreenManager.isFlag34(unidentifiedHelper172, (KeybindAction)unidentifiedHelper17);
          }
       });
       if (unidentifiedHelper173 != null) {
-         unidentifiedHelper173.agu(n);
+         unidentifiedHelper173.createValue36(widget130);
       }
    }
 
-   public void akq(UnidentifiedHelper17... value) {
-      int n = value.length;
+   public void setWidget4(KeybindAction... value) {
+      int widget131 = value.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         UnidentifiedHelper17 unidentifiedHelper17 = value[n2];
-         this.akr(unidentifiedHelper17);
+      for (int index61 = 0; index61 < widget131; index61++) {
+         KeybindAction unidentifiedHelper17 = value[index61];
+         this.setMovement(unidentifiedHelper17);
       }
    }
 
-   public void akr(UnidentifiedHelper17 unidentifiedHelper17) {
+   public void setMovement(KeybindAction unidentifiedHelper17) {
       this.set.add(unidentifiedHelper17);
    }
 
-   public void aks(UnidentifiedHelper17 unidentifiedHelper17) {
+   public void setMovement2(KeybindAction unidentifiedHelper17) {
       this.set.remove(unidentifiedHelper17);
    }
 
-   public UnidentifiedHelper17 akt(Predicate predicate) {
-      return (UnidentifiedHelper17)this.set.stream().filter(predicate).findFirst().orElse(null);
+   public KeybindAction findMovement(Predicate predicate) {
+      return (KeybindAction)this.set.stream().filter(predicate).findFirst().orElse(null);
    }
 
    public Collection getSet() {
       return this.set;
    }
 
-   static boolean akv(UnidentifiedHelper17 unidentifiedHelper17, UnidentifiedHelper17 unidentifiedHelper172) {
-      String temp = unidentifiedHelper172.Kn();
-      String str = unidentifiedHelper17.Kn();
-      return temp.equals(str);
+   static boolean isFlag34(KeybindAction unidentifiedHelper17, KeybindAction unidentifiedHelper172) {
+      String prevText = unidentifiedHelper172.getConfigKey();
+      String str = unidentifiedHelper17.getConfigKey();
+      return prevText.equals(str);
    }
 }

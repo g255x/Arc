@@ -19,7 +19,7 @@ import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper22;
+import me.g255.arc.client.utils.TickStopwatch;
 import me.g255.arc.client.utils.player.EnchantmentUtils;
 import me.g255.arc.client.utils.player.StackPlayerUtils2;
 import me.g255.arc.client.utils.player.StackSlotHelper;
@@ -27,7 +27,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoXP extends Module5 {
    private static AutoXP INSTANCE;
-   private final UnidentifiedHelper22 unidentifiedHelper22 = new UnidentifiedHelper22();
+   private final TickStopwatch unidentifiedHelper22 = new TickStopwatch();
    Setting multiTask = this.registerSetting(new BooleanSetting("MultiTask", "Allows you to throw xp while using items", false));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "Delay to throw xp in ticks", 1.0F, 1.0F, 10.0F, DefaultDegreesMode.DEFAULT));
    Setting shiftTicks = this.registerSetting(new NumberSetting("ShiftTicks", "The number of xp bottles to throw in one tick", 1, 1, 64));
@@ -38,82 +38,82 @@ public class AutoXP extends Module5 {
    Setting swing = this.registerSetting(new EnumSetting("Swing", "Swing side for throw", SwingMode.Normal, SwingMode.values()));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting autoDisable = this.registerSetting(new BooleanSetting("AutoDisable", "Auto disable the module when mending finish or no xp bottles", false));
-   public static boolean ej;
+   public static boolean isModule24;
 
    public AutoXP() {
       super("AutoXP", "Automatically throws xp silently.", ModuleCategory.COMBAT, 850);
       INSTANCE = this;
    }
 
-   public static AutoXP Ra() {
+   public static AutoXP createModule3() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return String.valueOf(StackPlayerUtils2.abK(Items.EXPERIENCE_BOTTLE));
+   public String getModuleInfo() {
+      return String.valueOf(StackPlayerUtils2.computeSlot20(Items.EXPERIENCE_BOTTLE));
    }
 
    @EventListener
-   public void Rb(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.durabilityCheck.atx() && this.Rc()) {
-         if ((Boolean)this.autoDisable.atx()) {
-            this.awc();
+   public void createEvent30(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.durabilityCheck.getValue() && this.isSlot5()) {
+         if ((Boolean)this.autoDisable.getValue()) {
+            this.disable();
          }
-      } else if (!Blink.bm()) {
-         if (client.player != null && this.unidentifiedHelper22.afq((Number)this.delay.atx())) {
-            if (!client.player.isUsingItem() || (Boolean)this.multiTask.atx()) {
-               StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.EXPERIENCE_BOTTLE, (SwapMode)this.swapAction.atx()).LK();
-               if (stackSlotHelper.LL()) {
-                  if ((Boolean)this.rotate.atx()) {
-                     float temp = client.player.getYaw();
-                     boolean flag = (Boolean)this.throwAtFeet.atx();
-                     float f = temp;
-                     float f2;
-                     if (flag) {
-                        f = 90.0F;
-                        f2 = f;
+      } else if (!Blink.isSetting41()) {
+         if (client.player != null && this.unidentifiedHelper22.hasElapsed((Number)this.delay.getValue())) {
+            if (!client.player.isUsingItem() || (Boolean)this.multiTask.getValue()) {
+               StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.EXPERIENCE_BOTTLE, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+               if (stackSlotHelper.isSlotValid()) {
+                  if ((Boolean)this.rotate.getValue()) {
+                     float slot288 = client.player.getYaw();
+                     boolean isSlot21 = (Boolean)this.throwAtFeet.getValue();
+                     float slot289 = slot288;
+                     float slot290;
+                     if (isSlot21) {
+                        slot289 = 90.0F;
+                        slot290 = slot289;
                      } else {
-                        f = client.player.getPitch();
-                        f2 = f;
+                        slot289 = client.player.getPitch();
+                        slot290 = slot289;
                      }
 
-                     this.ajM(f2, f);
-                     if (this.ajO()) {
+                     this.getMovement2(slot290, slot289);
+                     if (this.isMovement()) {
                         return;
                      }
 
-                     float f3 = Managers.movementTracker.Mt();
-                     if ((Boolean)this.throwAtFeet.atx() && f3 < 70.0F) {
+                     float slot291 = Managers.movementTracker.computeEvent33();
+                     if ((Boolean)this.throwAtFeet.getValue() && slot291 < 70.0F) {
                         return;
                      }
                   }
 
-                  int n = Managers.inventoryTracker.JS();
-                  stackSlotHelper.LO(n);
+                  int slot292 = Managers.inventoryTracker.getSelectedSlot();
+                  stackSlotHelper.swapToSlot(slot292);
 
-                  for (int n2 = 0; n2 < (Integer)this.shiftTicks.atx(); n2++) {
-                     Managers.serverManager.iQ(this::Re);
-                     ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
+                  for (int index108 = 0; index108 < (Integer)this.shiftTicks.getValue(); index108++) {
+                     Managers.serverManager.sendSequencedPacket(this::computePacket4);
+                     ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
                   }
 
-                  stackSlotHelper.LP(n);
-                  this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
-               } else if ((Boolean)this.autoDisable.atx()) {
-                  this.awc();
+                  stackSlotHelper.swapToSlotWithMode(slot292);
+                  this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
+               } else if ((Boolean)this.autoDisable.getValue()) {
+                  this.disable();
                }
             }
          }
       }
    }
 
-   private boolean Rc() {
-      if ((this.Rd(Managers.inventoryTracker.JW()) || !(Boolean)this.mendHandItem.atx()) && this.Rd(client.player.getOffHandStack())) {
-         Iterator iterator2 = client.player.getArmorItems().iterator();
+   private boolean isSlot5() {
+      if ((this.isDamage4(Managers.inventoryTracker.computeSlot12()) || !(Boolean)this.mendHandItem.getValue()) && this.isDamage4(client.player.getOffHandStack())) {
+         Iterator slot293 = client.player.getArmorItems().iterator();
 
-         while (iterator2.hasNext()) {
-            ItemStack stack = (ItemStack)iterator2.next();
-            if (!this.Rd(stack)) {
+         while (slot293.hasNext()) {
+            ItemStack stack = (ItemStack)slot293.next();
+            if (!this.isDamage4(stack)) {
                return false;
             }
          }
@@ -124,45 +124,45 @@ public class AutoXP extends Module5 {
       }
    }
 
-   private boolean Rd(ItemStack stack) {
+   private boolean isDamage4(ItemStack stack) {
       if (stack.isEmpty()) {
          return true;
       }
 
-      if (EnchantmentUtils.VN(stack, Enchantments.MENDING) == 0) {
+      if (EnchantmentUtils.computeItemStack4(stack, Enchantments.MENDING) == 0) {
          return true;
       }
 
-      int n = stack.getMaxDamage();
-      boolean flag;
-      if (stack.getDamage() != 0 && n != 0) {
-         flag = false;
+      int packet111 = stack.getMaxDamage();
+      boolean isPacket38;
+      if (stack.getDamage() != 0 && packet111 != 0) {
+         isPacket38 = false;
       } else {
-         flag = true;
+         isPacket38 = true;
       }
 
-      return flag;
+      return isPacket38;
    }
 
-   private Packet Re(int n) {
-      Hand temp = Hand.MAIN_HAND;
-      float temp2 = client.player.getYaw();
-      boolean flag = (Boolean)this.throwAtFeet.atx();
-      float f = temp2;
-      Hand hand = temp;
-      float f2;
-      if (flag) {
-         temp = hand;
-         f = 90.0F;
-         f2 = f;
-         hand = temp;
+   private Packet computePacket4(int packet112) {
+      Hand packet113 = Hand.MAIN_HAND;
+      float packet114 = client.player.getYaw();
+      boolean isPacket39 = (Boolean)this.throwAtFeet.getValue();
+      float packet115 = packet114;
+      Hand hand = packet113;
+      float packet116;
+      if (isPacket39) {
+         packet113 = hand;
+         packet115 = 90.0F;
+         packet116 = packet115;
+         hand = packet113;
       } else {
-         temp = hand;
-         f = client.player.getPitch();
-         f2 = f;
-         hand = temp;
+         packet113 = hand;
+         packet115 = client.player.getPitch();
+         packet116 = packet115;
+         hand = packet113;
       }
 
-      return new PlayerInteractItemC2SPacket(hand, n, f2, f);
+      return new PlayerInteractItemC2SPacket(hand, packet112, packet116, packet115);
    }
 }

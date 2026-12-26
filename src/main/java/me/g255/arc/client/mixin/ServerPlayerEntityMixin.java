@@ -14,6 +14,6 @@ public class ServerPlayerEntityMixin {
    @Inject(method = "worldChanged(Lnet/minecraft/server/world/ServerWorld;)V", at = @At("HEAD"))
    private void hookMoveToWorld(ServerWorld serverWorld, CallbackInfo callbackInfo) {
       MoveToWorldEvent moveToWorldEvent = new MoveToWorldEvent();
-      EventBusImpl.INSTANCE.rC(moveToWorldEvent);
+      EventBusImpl.INSTANCE.computeEvent2(moveToWorldEvent);
    }
 }

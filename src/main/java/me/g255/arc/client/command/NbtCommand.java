@@ -7,24 +7,24 @@ import net.minecraft.item.ItemStack;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class NbtCommand extends ClientCommand {
-   public static boolean j;
+   public static boolean firstIsCommand;
 
    public NbtCommand() {
-      super("Nbt", "Displays all nbt tags on the held item", aep("nbt"));
+      super("Nbt", "Displays all nbt tags on the held item", literal("nbt"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(NbtCommand::Wv);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(NbtCommand::executeCommand13);
    }
 
-   private static int Wv(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand13(CommandContext commandContext) throws CommandSyntaxException {
       ItemStack stack = client.player.getMainHandStack();
       if (!stack.getComponents().isEmpty()) {
-         ChatUtils.UL("No Nbt tags on this item!");
+         ChatUtils.sendError("No Nbt tags on this item!");
          return 0;
       } else {
-         ChatUtils.UB(stack.getComponents().toString());
+         ChatUtils.sendMessage(stack.getComponents().toString());
          return 1;
       }
    }

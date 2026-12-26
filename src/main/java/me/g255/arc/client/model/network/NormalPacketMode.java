@@ -5,9 +5,9 @@ public enum NormalPacketMode {
    PACKET,
    SOUND_PACKET;
 
-   private static final NormalPacketMode[] d = yu();
+   private static final NormalPacketMode[] oldPacket = createPacket72();
 
-   private static NormalPacketMode[] yu() {
+   private static NormalPacketMode[] createPacket72() {
       return new NormalPacketMode[]{NORMAL, PACKET, SOUND_PACKET};
    }
 }

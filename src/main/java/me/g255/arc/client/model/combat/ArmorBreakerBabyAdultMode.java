@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum ArmorBreakerBabyAdultMode {
-   Baby,
+   ARMORBREAKERBABYADULTMODE,
    Adult,
-   Both;
+   otherARMORBREAKERBABYADULTMODE;
 
-   private static final ArmorBreakerBabyAdultMode[] d = qE();
+   private static final ArmorBreakerBabyAdultMode[] value5 = createValue69();
 
-   private static ArmorBreakerBabyAdultMode[] qE() {
-      return new ArmorBreakerBabyAdultMode[]{Baby, Adult, Both};
+   private static ArmorBreakerBabyAdultMode[] createValue69() {
+      return new ArmorBreakerBabyAdultMode[]{ARMORBREAKERBABYADULTMODE, Adult, otherARMORBREAKERBABYADULTMODE};
    }
 }

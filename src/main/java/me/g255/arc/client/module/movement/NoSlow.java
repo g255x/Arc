@@ -70,116 +70,116 @@ public class NoSlow extends ClientModule {
    Setting shields = this.registerSetting(new BooleanSetting("Shields", "Removes the slowdown effect caused by shields", true, this::isShieldsVisible));
    Setting sneak = this.registerSetting(new BooleanSetting("Sneak", "Removes sneak slowdown", false));
    Setting crawl = this.registerSetting(new BooleanSetting("Crawl", "Removes crawl slowdown", false));
-   Setting webs = this.registerSetting(new EnumSetting("Webs", "Removes the slowdown caused when moving through webs", NoSlowDisabledVanillaMode.Disabled, NoSlowDisabledVanillaMode.values()));
+   Setting module86 = this.registerSetting(new EnumSetting("Webs", "Removes the slowdown caused when moving through webs", NoSlowDisabledVanillaMode.Disabled, NoSlowDisabledVanillaMode.values()));
    Setting berryBush = this.registerSetting(new BooleanSetting("BerryBush", "Removes the slowdown caused when moving through webs", false));
    Setting webMultiplier = this.registerSetting(new NumberSetting("WebMultiplier", "Speed to fall through webs", 0.0F, 1.0F, 1.0F, this::isWebMultiplierVisible));
    Setting soulSand = this.registerSetting(new BooleanSetting("SoulSand", "Removes the slowdown effect caused by walking over SoulSand blocks", false));
    Setting honeyBlock = this.registerSetting(new BooleanSetting("HoneyBlock", "Removes the slowdown effect caused by walking over Honey blocks", false));
    Setting slimeBlock = this.registerSetting(new BooleanSetting("SlimeBlock", "Removes the slowdown effect caused by walking over Slime blocks", false));
-   private boolean n;
-   private int o;
-   public static boolean cx;
+   private boolean isSetting71;
+   private int setting79;
+   public static boolean isSetting70;
 
    public NoSlow() {
       super("NoSlow", "Prevents items from slowing down player", ModuleCategory.MOVEMENT);
       INSTANCE = this;
    }
 
-   public static NoSlow Vi() {
+   public static NoSlow createSetting48() {
       return INSTANCE;
    }
 
    @Override
-   public void awe() {
-      if ((Boolean)this.airStrict.atx() && this.n) {
-         Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
+   public void enable() {
+      if ((Boolean)this.airStrict.getValue() && this.isSetting71) {
+         Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
       }
 
-      this.n = false;
-      Managers.entityManager.rT(1.0F);
+      this.isSetting71 = false;
+      Managers.entityManager.computeEvent95(1.0F);
    }
 
    @EventListener
    public void onSetCurrentHand(SetCurrentHandEvent setCurrentHandEvent) {
-      if ((Boolean)this.airStrict.atx() && !this.n && this.Vx()) {
-         this.n = true;
-         Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.PRESS_SHIFT_KEY));
+      if ((Boolean)this.airStrict.getValue() && !this.isSetting71 && this.isPlayer2()) {
+         this.isSetting71 = true;
+         Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.PRESS_SHIFT_KEY));
       }
    }
 
    @EventListener
    public void onSendMovementPacketsTail(SendMovementPacketsTailEvent sendMovementPacketsTailEvent) {
-      if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.PRE && this.items.atx() == NoSlowDisabledVanillaMode2.GrimLegacy && client.player.isUsingItem()) {
-         if (client.player.getActiveHand() == Hand.OFF_HAND && this.Vl(Managers.inventoryTracker.JW())) {
-            Managers.serverManager.iQ(NoSlow::VC);
-         } else if (this.Vl(client.player.getOffHandStack())) {
-            Managers.serverManager.iQ(NoSlow::VB);
+      if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.EVENT && this.items.getValue() == NoSlowDisabledVanillaMode2.GrimLegacy && client.player.isUsingItem()) {
+         if (client.player.getActiveHand() == Hand.OFF_HAND && this.isEvent11(Managers.inventoryTracker.computeSlot12())) {
+            Managers.serverManager.sendSequencedPacket(NoSlow::createPacket28);
+         } else if (this.isEvent11(client.player.getOffHandStack())) {
+            Managers.serverManager.sendSequencedPacket(NoSlow::createPacket27);
          }
       }
    }
 
-   private boolean Vl(ItemStack stack) {
-      ComponentMap temp = stack.getComponents();
+   private boolean isEvent11(ItemStack stack) {
+      ComponentMap event1173 = stack.getComponents();
       ComponentType componentType = DataComponentTypes.FOOD;
-      boolean flag;
-      if (!temp.contains(componentType) && stack.getItem() != Items.BOW && stack.getItem() != Items.CROSSBOW && stack.getItem() != Items.SHIELD) {
-         flag = true;
+      boolean isEvent223;
+      if (!event1173.contains(componentType) && stack.getItem() != Items.BOW && stack.getItem() != Items.CROSSBOW && stack.getItem() != Items.SHIELD) {
+         isEvent223 = true;
       } else {
-         flag = false;
+         isEvent223 = false;
       }
 
-      return flag;
+      return isEvent223;
    }
 
    @EventListener
-   private void Vm(Render3DContext render3DContext) {
-      if ((Boolean)this.arrowMove.atx() && this.VA()) {
-         long l = client.getWindow().getHandle();
-         float f = client.player.getYaw();
-         float f2 = client.player.getPitch();
-         float f3 = (float)render3DContext.e / 10.0F;
-         if (InputUtil.isKeyPressed(l, 265)) {
-            f2 -= f3;
+   private void computeEvent45(Render3DContext render3DContext) {
+      if ((Boolean)this.arrowMove.getValue() && this.isChat()) {
+         long event1174 = client.getWindow().getHandle();
+         float event1175 = client.player.getYaw();
+         float event1176 = client.player.getPitch();
+         float event1177 = (float)render3DContext.tempMatrix / 10.0F;
+         if (InputUtil.isKeyPressed(event1174, 265)) {
+            event1176 -= event1177;
          }
 
-         if (InputUtil.isKeyPressed(l, 264)) {
-            f2 += f3;
+         if (InputUtil.isKeyPressed(event1174, 264)) {
+            event1176 += event1177;
          }
 
-         if (InputUtil.isKeyPressed(l, 263)) {
-            f -= f3;
+         if (InputUtil.isKeyPressed(event1174, 263)) {
+            event1175 -= event1177;
          }
 
-         if (InputUtil.isKeyPressed(l, 262)) {
-            f += f3;
+         if (InputUtil.isKeyPressed(event1174, 262)) {
+            event1175 += event1177;
          }
 
-         client.player.setYaw(f);
-         ClientPlayerEntity temp = client.player;
-         float f4 = MathHelper.clamp(f2, -90.0F, 90.0F);
-         temp.setPitch(f4);
+         client.player.setYaw(event1175);
+         ClientPlayerEntity event1178 = client.player;
+         float event1179 = MathHelper.clamp(event1176, -90.0F, 90.0F);
+         event1178.setPitch(event1179);
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if ((Boolean)this.airStrict.atx() && !client.player.isUsingItem()) {
-            this.n = false;
-            Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if ((Boolean)this.airStrict.getValue() && !client.player.isUsingItem()) {
+            this.isSetting71 = false;
+            Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
          }
 
-         if ((Boolean)this.inventoryMove.atx() && this.VA()) {
-            long l = client.getWindow().getHandle();
+         if ((Boolean)this.inventoryMove.getValue() && this.isChat()) {
+            long event1180 = client.getWindow().getHandle();
             KeyBinding[] keyBindings = new KeyBinding[]{
                client.options.jumpKey, client.options.forwardKey, client.options.backKey, client.options.rightKey, client.options.leftKey
             };
-            int n2 = keyBindings.length;
+            int event1181 = keyBindings.length;
 
-            for (int n3 = 0; n3 < n2; n3++) {
-               KeyBinding keyBinding = keyBindings[n3];
-               boolean flag = InputUtil.isKeyPressed(l, ((KeyBindingMixin2)keyBinding).getBoundKey().getCode());
-               keyBinding.setPressed(flag);
+            for (int index178 = 0; index178 < event1181; index178++) {
+               KeyBinding keyBinding = keyBindings[index178];
+               boolean isEvent224 = InputUtil.isKeyPressed(event1180, ((KeyBindingMixin2)keyBinding).getBoundKey().getCode());
+               keyBinding.setPressed(isEvent224);
             }
          }
       }
@@ -187,29 +187,29 @@ public class NoSlow extends ClientModule {
 
    @EventListener(priority = 100)
    public void onTick_Pre(Tick_PreEvent tickPreEvent) {
-      if (client.player != null && (Boolean)this.inventoryMove.atx() && this.VA() && tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         long l = client.getWindow().getHandle();
+      if (client.player != null && (Boolean)this.inventoryMove.getValue() && this.isChat() && tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         long event1182 = client.getWindow().getHandle();
          KeyBinding[] keyBindings = new KeyBinding[]{
             client.options.jumpKey, client.options.forwardKey, client.options.backKey, client.options.rightKey, client.options.leftKey
          };
-         int n2 = keyBindings.length;
+         int event1183 = keyBindings.length;
 
-         for (int n3 = 0; n3 < n2; n3++) {
-            KeyBinding keyBinding = keyBindings[n3];
-            boolean flag = InputUtil.isKeyPressed(l, ((KeyBindingMixin2)keyBinding).getBoundKey().getCode());
-            keyBinding.setPressed(flag);
+         for (int index179 = 0; index179 < event1183; index179++) {
+            KeyBinding keyBinding = keyBindings[index179];
+            boolean isEvent225 = InputUtil.isKeyPressed(event1182, ((KeyBindingMixin2)keyBinding).getBoundKey().getCode());
+            keyBinding.setPressed(isEvent225);
          }
       }
    }
 
    @EventListener
    public void onSendMovementPacketsTail2(SendMovementPacketsTailEvent sendMovementPacketsTailEvent) {
-      if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.PRE && this.webs.atx() != NoSlowDisabledVanillaMode.Vanilla && this.Vw()) {
-         Iterator iterator2 = WorldUtils.Nh(client.player.getBoundingBox()).iterator();
+      if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.EVENT && this.module86.getValue() != NoSlowDisabledVanillaMode.Vanilla && this.isPosition31()) {
+         Iterator event1184 = WorldUtils.createPosition11(client.player.getBoundingBox()).iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos = (BlockPos)iterator2.next();
-            Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, pos, Direction.DOWN));
+         while (event1184.hasNext()) {
+            BlockPos pos = (BlockPos)event1184.next();
+            Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, pos, Direction.DOWN));
          }
       }
    }
@@ -217,98 +217,98 @@ public class NoSlow extends ClientModule {
    @EventListener
    public void onSlowMovement(SlowMovementEvent slowMovementEvent) {
       Block block2 = slowMovementEvent.getState().getBlock();
-      if (block2 instanceof CobwebBlock && this.Vw() || block2 instanceof SweetBerryBushBlock && (Boolean)this.berryBush.atx()) {
-         float f = (Float)this.webMultiplier.atx();
-         if ((Float)this.webMultiplier.atx() == 1.0F) {
-            f = 0.0F;
+      if (block2 instanceof CobwebBlock && this.isPosition31() || block2 instanceof SweetBerryBushBlock && (Boolean)this.berryBush.getValue()) {
+         float event1185 = (Float)this.webMultiplier.getValue();
+         if ((Float)this.webMultiplier.getValue() == 1.0F) {
+            event1185 = 0.0F;
          }
 
-         slowMovementEvent.aim();
-         slowMovementEvent.WW(f);
+         slowMovementEvent.cancel();
+         slowMovementEvent.computeBlock(event1185);
       }
    }
 
    @EventListener
    public void onTickMovementPost(TickMovementPostEvent tickMovementPostEvent) {
-      if ((Boolean)this.sneak.atx() && client.player.isSneaking() || (Boolean)this.crawl.atx() && client.player.isCrawling()) {
+      if ((Boolean)this.sneak.getValue() && client.player.isSneaking() || (Boolean)this.crawl.getValue() && client.player.isCrawling()) {
          RegistryEntry registryEntry = EntityAttributes.PLAYER_SNEAKING_SPEED;
-         float f = 1.0F / (float)client.player.getAttributeValue(registryEntry);
-         float f2 = tickMovementPostEvent.input.movementForward * f;
-         tickMovementPostEvent.input.movementForward = f2;
-         float f3 = tickMovementPostEvent.input.movementSideways * f;
-         tickMovementPostEvent.input.movementSideways = f3;
+         float event1186 = 1.0F / (float)client.player.getAttributeValue(registryEntry);
+         float event1187 = tickMovementPostEvent.input.movementForward * event1186;
+         tickMovementPostEvent.input.movementForward = event1187;
+         float event1188 = tickMovementPostEvent.input.movementSideways * event1186;
+         tickMovementPostEvent.input.movementSideways = event1188;
       }
 
-      if (this.Vx()) {
-         float f4 = tickMovementPostEvent.input.movementForward * 5.0F;
-         tickMovementPostEvent.input.movementForward = f4;
-         float f5 = tickMovementPostEvent.input.movementSideways * 5.0F;
-         tickMovementPostEvent.input.movementSideways = f5;
+      if (this.isPlayer2()) {
+         float event1189 = tickMovementPostEvent.input.movementForward * 5.0F;
+         tickMovementPostEvent.input.movementForward = event1189;
+         float event1190 = tickMovementPostEvent.input.movementSideways * 5.0F;
+         tickMovementPostEvent.input.movementSideways = event1190;
       }
    }
 
    @EventListener
    public void onGetVelocityMultiplier(GetVelocityMultiplierEvent getVelocityMultiplierEvent) {
-      if (getVelocityMultiplierEvent.aqh() == Blocks.SOUL_SAND && (Boolean)this.soulSand.atx() || getVelocityMultiplierEvent.aqh() == Blocks.HONEY_BLOCK && (Boolean)this.honeyBlock.atx()) {
-         getVelocityMultiplierEvent.aim();
+      if (getVelocityMultiplierEvent.computeEvent62() == Blocks.SOUL_SAND && (Boolean)this.soulSand.getValue() || getVelocityMultiplierEvent.computeEvent62() == Blocks.HONEY_BLOCK && (Boolean)this.honeyBlock.getValue()) {
+         getVelocityMultiplierEvent.cancel();
       }
    }
 
    @EventListener
    public void onOnSteppedOn(OnSteppedOnEvent onSteppedOnEvent) {
-      if ((Boolean)this.slimeBlock.atx()) {
-         onSteppedOnEvent.aim();
+      if ((Boolean)this.slimeBlock.getValue()) {
+         onSteppedOnEvent.cancel();
       }
    }
 
    @EventListener
    public void onGetSlipperiness(GetSlipperinessEvent getSlipperinessEvent) {
-      if (getSlipperinessEvent.getBlock() == Blocks.SLIME_BLOCK && (Boolean)this.slimeBlock.atx()) {
-         getSlipperinessEvent.aim();
-         getSlipperinessEvent.lV();
+      if (getSlipperinessEvent.getBlock() == Blocks.SLIME_BLOCK && (Boolean)this.slimeBlock.getValue()) {
+         getSlipperinessEvent.cancel();
+         getSlipperinessEvent.computeBlock2();
       }
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null && client.world != null && !client.isInSingleplayer()) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerMoveC2SPacket
-            && ((PlayerMoveC2SPacket)packet2).changesPosition()
-            && this.items.atx() == NoSlowDisabledVanillaMode2.NCP
-            && this.Vx()) {
-            Managers.inventoryTracker.JH(client.player.getInventory().selectedSlot);
-         } else if (sendImmediatelyEvent.getPacket() instanceof ClickSlotC2SPacket && this.items.atx() == NoSlowDisabledVanillaMode2.NCP) {
+         Packet event1191 = sendImmediatelyEvent.getPacket();
+         if (event1191 instanceof PlayerMoveC2SPacket
+            && ((PlayerMoveC2SPacket)event1191).changesPosition()
+            && this.items.getValue() == NoSlowDisabledVanillaMode2.MOVEMENT3
+            && this.isPlayer2()) {
+            Managers.inventoryTracker.createPacket16(client.player.getInventory().selectedSlot);
+         } else if (sendImmediatelyEvent.getPacket() instanceof ClickSlotC2SPacket && this.items.getValue() == NoSlowDisabledVanillaMode2.MOVEMENT3) {
             if (client.player.isUsingItem()) {
                client.player.stopUsingItem();
             }
 
-            if (this.n || Managers.vec3dPlayerHelper.BV()) {
-               Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
+            if (this.isSetting71 || Managers.vec3dPlayerHelper.isPosition5()) {
+               Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.RELEASE_SHIFT_KEY));
             }
 
-            if (Managers.vec3dPlayerHelper.BW()) {
-               Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.STOP_SPRINTING));
+            if (Managers.vec3dPlayerHelper.isPosition6()) {
+               Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.STOP_SPRINTING));
             }
          }
       }
    }
 
    @Override
-   public String hy() {
-      return this.items.atx() != NoSlowDisabledVanillaMode2.Disabled ? ((NoSlowDisabledVanillaMode2)this.items.atx()).name() : super.hy();
+   public String getModuleInfo() {
+      return this.items.getValue() != NoSlowDisabledVanillaMode2.Disabled ? ((NoSlowDisabledVanillaMode2)this.items.getValue()).name() : super.getModuleInfo();
    }
 
-   public boolean Vw() {
-      if (this.webs.atx() != NoSlowDisabledVanillaMode.Disabled) {
-         if (this.webs.atx() != NoSlowDisabledVanillaMode.GrimMineable) {
+   public boolean isPosition31() {
+      if (this.module86.getValue() != NoSlowDisabledVanillaMode.Disabled) {
+         if (this.module86.getValue() != NoSlowDisabledVanillaMode.GrimMineable) {
             return true;
          }
 
-         if (BlockPosBoxMultitask.alv().alG() != null) {
-            ClientWorld temp = client.world;
-            BlockPos pos = BlockPosBoxMultitask.alv().alG();
-            if (!temp.isAir(pos)) {
+         if (BlockPosBoxMultitask.createSetting74().computeSetting25() != null) {
+            ClientWorld position284 = client.world;
+            BlockPos pos = BlockPosBoxMultitask.createSetting74().computeSetting25();
+            if (!position284.isAir(pos)) {
                return false;
             }
          }
@@ -319,13 +319,13 @@ public class NoSlow extends ClientModule {
       }
    }
 
-   public boolean Vx() {
-      if (this.items.atx() == NoSlowDisabledVanillaMode2.Disabled) {
+   public boolean isPlayer2() {
+      if (this.items.getValue() == NoSlowDisabledVanillaMode2.Disabled) {
          return false;
       }
 
-      if (this.items.atx() != NoSlowDisabledVanillaMode2.Grim50 || client.player.getItemUseTime() > 1 && client.player.getItemUseTime() % 2 != 0) {
-         if (this.items.atx() == NoSlowDisabledVanillaMode2.Grim95) {
+      if (this.items.getValue() != NoSlowDisabledVanillaMode2.MOVEMENT4 || client.player.getItemUseTime() > 1 && client.player.getItemUseTime() % 2 != 0) {
+         if (this.items.getValue() == NoSlowDisabledVanillaMode2.MOVEMENT5) {
             if (client.player.isFallFlying()) {
                return false;
             }
@@ -338,7 +338,7 @@ public class NoSlow extends ClientModule {
                return false;
             }
 
-            if (this.Vz() == -1) {
+            if (this.computeWidget7() == -1) {
                return false;
             }
 
@@ -347,7 +347,7 @@ public class NoSlow extends ClientModule {
             }
          }
 
-         return !client.player.isRiding() && (client.player.isUsingItem() || client.player.isBlocking() && (Boolean)this.shields.atx());
+         return !client.player.isRiding() && (client.player.isUsingItem() || client.player.isBlocking() && (Boolean)this.shields.getValue());
       } else {
          return false;
       }
@@ -355,96 +355,96 @@ public class NoSlow extends ClientModule {
 
    @EventListener
    public void onSendMovementPacketsTail3(SendMovementPacketsTailEvent sendMovementPacketsTailEvent) {
-      if (this.items.atx() == NoSlowDisabledVanillaMode2.Grim95
-         && this.Vx()
+      if (this.items.getValue() == NoSlowDisabledVanillaMode2.MOVEMENT5
+         && this.isPlayer2()
          && client.player.getActiveHand() != Hand.OFF_HAND
          && (client.player.getItemUseTime() <= 1 || client.player.getItemUseTime() % 2 == 0)
          && client.player.getItemUseTime() >= 2) {
-         if (sendMovementPacketsTailEvent.getEventPhase() != EventPhase.PRE) {
-            if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.POST && this.o != -1) {
-               ClientPlayerInteractionManager temp = client.interactionManager;
-               int temp2 = client.player.playerScreenHandler.syncId;
-               int temp3 = this.o;
-               int temp4 = Managers.inventoryTracker.JS();
-               ClientPlayerEntity player2 = client.player;
+         if (sendMovementPacketsTailEvent.getEventPhase() != EventPhase.EVENT) {
+            if (sendMovementPacketsTailEvent.getEventPhase() == EventPhase.otherEVENT && this.setting79 != -1) {
+               ClientPlayerInteractionManager event1192 = client.interactionManager;
+               int event1193 = client.player.playerScreenHandler.syncId;
+               int event1194 = this.setting79;
+               int event1195 = Managers.inventoryTracker.getSelectedSlot();
+               ClientPlayerEntity event1196 = client.player;
                SlotActionType slotActionType = SlotActionType.SWAP;
-               int n2 = temp4;
-               int n3 = temp3;
-               int n4 = temp2;
-               temp.clickSlot(n4, n3, n2, slotActionType, (PlayerEntity)player2);
+               int event1197 = event1195;
+               int event1198 = event1194;
+               int event1199 = event1193;
+               event1192.clickSlot(event1199, event1198, event1197, slotActionType, (PlayerEntity)event1196);
             }
          } else {
-            this.o = this.Vz();
-            if (this.o != -1) {
+            this.setting79 = this.computeWidget7();
+            if (this.setting79 != -1) {
                ClientPlayerInteractionManager interaction = client.interactionManager;
-               int n5 = client.player.playerScreenHandler.syncId;
-               int n6 = this.o;
-               int n7 = Managers.inventoryTracker.JS();
-               ClientPlayerEntity player3 = client.player;
+               int widget297 = client.player.playerScreenHandler.syncId;
+               int widget298 = this.setting79;
+               int widget299 = Managers.inventoryTracker.getSelectedSlot();
+               ClientPlayerEntity widget300 = client.player;
                SlotActionType slotActionType2 = SlotActionType.SWAP;
-               int n8 = n7;
-               int n9 = n6;
-               int n10 = n5;
-               interaction.clickSlot(n10, n9, n8, slotActionType2, (PlayerEntity)player3);
+               int widget301 = widget299;
+               int widget302 = widget298;
+               int widget303 = widget297;
+               interaction.clickSlot(widget303, widget302, widget301, slotActionType2, (PlayerEntity)widget300);
             }
          }
       }
    }
 
-   private int Vz() {
-      Iterator iterator2 = client.player.playerScreenHandler.slots.iterator();
+   private int computeWidget7() {
+      Iterator widget304 = client.player.playerScreenHandler.slots.iterator();
 
-      while (iterator2.hasNext()) {
-         Slot slot2 = (Slot)iterator2.next();
-         if ((slot2.id > 0 && slot2.id < 5 || slot2.id > 8) && slot2.getStack().isEmpty()) {
-            return slot2.id;
+      while (widget304.hasNext()) {
+         Slot widget305 = (Slot)widget304.next();
+         if ((widget305.id > 0 && widget305.id < 5 || widget305.id > 8) && widget305.getStack().isEmpty()) {
+            return widget305.id;
          }
       }
 
       return -1;
    }
 
-   public boolean VA() {
-      boolean flag;
+   public boolean isChat() {
+      boolean lastIsChat;
       if (client.currentScreen != null
          && !(client.currentScreen instanceof ChatScreen)
          && !(client.currentScreen instanceof SignEditScreen)
          && !(client.currentScreen instanceof DeathScreen)) {
-         flag = true;
+         lastIsChat = true;
       } else {
-         flag = false;
+         lastIsChat = false;
       }
 
-      return flag;
+      return lastIsChat;
    }
 
-   private static Packet VB(int n2) {
-      return new PlayerInteractItemC2SPacket(Hand.OFF_HAND, n2, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket27(int packet273) {
+      return new PlayerInteractItemC2SPacket(Hand.OFF_HAND, packet273, client.player.getYaw(), client.player.getPitch());
    }
 
-   private static Packet VC(int n2) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n2, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket28(int packet274) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet274, client.player.getYaw(), client.player.getPitch());
    }
 
    private Boolean isWebMultiplierVisible() {
-      boolean flag;
-      if (this.webs.atx() == NoSlowDisabledVanillaMode.Disabled && !(Boolean)this.berryBush.atx()) {
-         flag = false;
+      boolean isPacket58;
+      if (this.module86.getValue() == NoSlowDisabledVanillaMode.Disabled && !(Boolean)this.berryBush.getValue()) {
+         isPacket58 = false;
       } else {
-         flag = true;
+         isPacket58 = true;
       }
 
-      return flag;
+      return isPacket58;
    }
 
    private Boolean isShieldsVisible() {
-      boolean flag;
-      if (this.items.atx() != NoSlowDisabledVanillaMode2.Disabled) {
-         flag = true;
+      boolean newIsItemStack;
+      if (this.items.getValue() != NoSlowDisabledVanillaMode2.Disabled) {
+         newIsItemStack = true;
       } else {
-         flag = false;
+         newIsItemStack = false;
       }
 
-      return flag;
+      return newIsItemStack;
    }
 }

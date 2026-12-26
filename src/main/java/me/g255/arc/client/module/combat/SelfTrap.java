@@ -62,23 +62,23 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class SelfTrap extends Multitask {
-   private static final List a = new ArrayList();
-   private static final Set b_ = new LinkedHashSet();
-   private static final Set c = new LinkedHashSet();
-   private static final Set d = new LinkedHashSet();
+   private static final List crystal44 = new ArrayList();
+   private static final Set crystal46 = new LinkedHashSet();
+   private static final Set crystal48 = new LinkedHashSet();
+   private static final Set crystal49 = new LinkedHashSet();
    private static SelfTrap INSTANCE;
-   Setting timing = this.registerSetting(new EnumSetting("Timing", "Timing for replacing blocks", SelfTrapOption.a_, SelfTrapOption.values()));
+   Setting timing = this.registerSetting(new EnumSetting("Timing", "Timing for replacing blocks", SelfTrapOption.SELFTRAPOPTION, SelfTrapOption.values()));
    Setting explosions = this.registerSetting(new BooleanSetting("Explosions", "Pre places before explosions", false, this::isExplosionsVisible));
    Setting spawn = this.registerSetting(new BooleanSetting("Spawn", "Pre places before end crystal spawn", false, this::isSpawnVisible));
    Setting broke = this.registerSetting(new BooleanSetting("Broke", "Pre places when block broke", false, this::isBrokeVisible));
    Setting surround = this.registerSetting(new BooleanSetting("Surround", "Surround your self", true));
-   Setting trap = this.registerSetting(new BooleanSetting("Trap", "Trap your self", false));
+   Setting crystal53 = this.registerSetting(new BooleanSetting("Trap", "Trap your self", false));
    Setting standHead = this.registerSetting(new BooleanSetting("StandHead", "Trap your head when you standing", false));
    Setting crawlHead = this.registerSetting(new BooleanSetting("CrawlHead", "Trap your head when you crawling", false));
    Setting mineDownward = this.registerSetting(new BooleanSetting("MineDownward", "Allow you to mine down", false));
    Setting blocks = this.registerSetting(new BlockListSetting("Blocks", "What blocks to use for surround", Blocks.OBSIDIAN, Blocks.ENDER_CHEST));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "Delay, in ticks, between placements", 0, 2, 20));
-   Setting bpt = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
+   Setting crystal47 = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting center = this.registerSetting(new EnumSetting("Center", "Teleports you to the center of the block", SelfTrapNeverOnActivateMode.OnActivate, SelfTrapNeverOnActivateMode.values()));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Automatically faces towards the obsidian being placed", true));
@@ -100,111 +100,111 @@ public class SelfTrap extends Multitask {
    Setting disableOnYDiff = this.registerSetting(new BooleanSetting("DisableOnYDiff", "Automatically disables when your y level changes", false));
    Setting disableOnJump = this.registerSetting(new BooleanSetting("DisableOnJump", "Automatically disables when you jumping", true));
    Setting disableOnDeath = this.registerSetting(new BooleanSetting("DisableOnDeath", "Toggles off when you die", true));
-   private int L;
-   private int M;
-   private int N;
-   private static final long b = 0L;
-   private static final String[] j = null;
-   private static final String[] k = null;
-   private static final Map l = new HashMap();
+   private int crystal41;
+   private int crystal42;
+   private int crystal43;
+   private static final long crystal45 = 0L;
+   private static final String[] crystal50 = null;
+   private static final String[] crystal51 = null;
+   private static final Map crystal52 = new HashMap();
 
    public SelfTrap() {
       super("SelfTrap", "Surrounds you in blocks to prevent massive crystal damage", ModuleCategory.COMBAT, 950);
       INSTANCE = this;
    }
 
-   public static SelfTrap Zf() {
+   public static SelfTrap createCrystal13() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null) {
-         if (this.center.atx() == SelfTrapNeverOnActivateMode.OnActivate) {
-            WorldUtils.Ni();
+         if (this.center.getValue() == SelfTrapNeverOnActivateMode.OnActivate) {
+            WorldUtils.setPacket();
          }
 
-         this.L = 0;
-         this.M = 0;
+         this.crystal41 = 0;
+         this.crystal42 = 0;
       }
    }
 
    @EventListener
-   private void Zg(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      this.Zm();
-      if ((Boolean)this.disableOnYDiff.atx() && client.player.prevY < client.player.getY()) {
-         this.awc();
-      } else if ((Boolean)this.disableOnJump.atx() && client.player.input.jumping) {
-         this.awc();
-      } else if (this.L > 0) {
-         this.L--;
+   private void computeEvent49(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      this.createPacket30();
+      if ((Boolean)this.disableOnYDiff.getValue() && client.player.prevY < client.player.getY()) {
+         this.disable();
+      } else if ((Boolean)this.disableOnJump.getValue() && client.player.input.jumping) {
+         this.disable();
+      } else if (this.crystal41 > 0) {
+         this.crystal41--;
       } else {
-         if ((Boolean)this.groundOnly.atx() && !client.player.isOnGround()) {
-            ClientWorld temp = client.world;
+         if ((Boolean)this.groundOnly.getValue() && !client.player.isOnGround()) {
+            ClientWorld setting360 = client.world;
             BlockPos pos = client.player.getBlockPos();
-            if (!(temp.getBlockState(pos).getBlock() instanceof LadderBlock)) {
+            if (!(setting360.getBlockState(pos).getBlock() instanceof LadderBlock)) {
                return;
             }
          }
 
-         if (!(Boolean)this.pauseOnFlying.atx() || !client.player.isFallFlying()) {
-            if (!(Boolean)this.pauseInFluid.atx() || !client.player.isInFluid()) {
-               if ((Boolean)this.breakSetting.atx() || !client.player.isUsingItem()) {
-                  if (!Blink.bm()) {
-                     if (this.center.atx() == SelfTrapNeverOnActivateMode.Always) {
-                        WorldUtils.Ni();
+         if (!(Boolean)this.pauseOnFlying.getValue() || !client.player.isFallFlying()) {
+            if (!(Boolean)this.pauseInFluid.getValue() || !client.player.isInFluid()) {
+               if ((Boolean)this.breakSetting.getValue() || !client.player.isUsingItem()) {
+                  if (!Blink.isSetting41()) {
+                     if (this.center.getValue() == SelfTrapNeverOnActivateMode.Always) {
+                        WorldUtils.setPacket();
                      }
 
-                     this.N = 0;
-                     Set set = d;
+                     this.crystal43 = 0;
+                     Set set = crystal49;
                      final SelfTrap selfTrap = this;
                      Predicate predicate = new Predicate() {
                         @Override
                         public boolean test(Object tickEntitiesPreEvent) {
-                           return selfTrap.Zy((BlockPos)tickEntitiesPreEvent);
+                           return selfTrap.isPosition38((BlockPos)tickEntitiesPreEvent);
                         }
                      };
                      set.removeIf(predicate);
-                     set = c;
-                     final char c2 = 11465;
-                     final int n = 1641317894;
+                     set = crystal48;
+                     final char event800 = 11465;
+                     final int event801 = 1641317894;
                      final SelfTrap selfTrap2 = this;
                      Predicate predicate2 = new Predicate() {
                         @Override
                         public boolean test(Object tickEntitiesPreEvent) {
-                           return selfTrap2.Zh(n, c2, (BlockPos)tickEntitiesPreEvent);
+                           return selfTrap2.isSlot6(event801, event800, (BlockPos)tickEntitiesPreEvent);
                         }
                      };
                      set.removeIf(predicate2);
-                     if (!b_.isEmpty()) {
-                        set = b_;
-                        final char c3 = 11465;
-                        final int n2 = 1641317894;
+                     if (!crystal46.isEmpty()) {
+                        set = crystal46;
+                        final char event802 = 11465;
+                        final int event803 = 1641317894;
                         final SelfTrap selfTrap3 = this;
                         Predicate predicate3 = new Predicate() {
                            @Override
                            public boolean test(Object tickEntitiesPreEvent) {
-                              return selfTrap3.Zh(n2, c3, (BlockPos)tickEntitiesPreEvent);
+                              return selfTrap3.isSlot6(event803, event802, (BlockPos)tickEntitiesPreEvent);
                            }
                         };
                         set.removeIf(predicate3);
-                        set = d;
+                        set = crystal49;
                         final SelfTrap selfTrap4 = this;
                         Predicate predicate4 = new Predicate() {
                            @Override
                            public boolean test(Object tickEntitiesPreEvent) {
-                              return selfTrap4.Zx((BlockPos)tickEntitiesPreEvent);
+                              return selfTrap4.isCrystal12((BlockPos)tickEntitiesPreEvent);
                            }
                         };
                         set.removeIf(predicate4);
-                        set = c;
-                        final char c4 = 11465;
-                        final int n3 = 1641317894;
+                        set = crystal48;
+                        final char event804 = 11465;
+                        final int event805 = 1641317894;
                         final SelfTrap selfTrap5 = this;
                         Predicate predicate5 = new Predicate() {
                            @Override
                            public boolean test(Object tickEntitiesPreEvent) {
-                              return selfTrap5.Zh(n3, c4, (BlockPos)tickEntitiesPreEvent);
+                              return selfTrap5.isSlot6(event805, event804, (BlockPos)tickEntitiesPreEvent);
                            }
                         };
                         set.removeIf(predicate5);
@@ -216,314 +216,314 @@ public class SelfTrap extends Multitask {
       }
    }
 
-   boolean Zh(int n, char c2, BlockPos pos) {
-      if (this.N < ((Integer)this.bpt.atx()).intValue() && this.Zi(pos, false)) {
-         this.N++;
-         this.L = ((Integer)this.delay.atx()).intValue();
+   boolean isSlot6(int slot323, char slot324, BlockPos pos) {
+      if (this.crystal43 < ((Integer)this.crystal47.getValue()).intValue() && this.isCrystal10(pos, false)) {
+         this.crystal43++;
+         this.crystal41 = ((Integer)this.delay.getValue()).intValue();
          return true;
       }
 
       return false;
    }
 
-   private boolean Zi(BlockPos pos, boolean flag) {
-      BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos, (List)this.blocks.atx(), (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx());
-      PlayerBlockPosHelper playerBlockPosHelper = Managers.breakManager.Rt(pos);
-      boolean flag2;
-      if ((!(Boolean)this.assumeBreak.atx() || playerBlockPosHelper == null || !playerBlockPosHelper.stopwatchImpl.afq((Double)this.breakTime.atx() * 1000.0) && !playerBlockPosHelper.f) && !flag) {
-         flag2 = blockPosBlockItemHelper.avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
+   private boolean isCrystal10(BlockPos pos, boolean isCrystal111) {
+      BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos, (List)this.blocks.getValue(), (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue());
+      PlayerBlockPosHelper playerBlockPosHelper = Managers.breakManager.computeDistance6(pos);
+      boolean isCrystal112;
+      if ((!(Boolean)this.assumeBreak.getValue() || playerBlockPosHelper == null || !playerBlockPosHelper.stopwatchImpl.hasElapsed((Double)this.breakTime.getValue() * 1000.0) && !playerBlockPosHelper.isPosition66) && !isCrystal111) {
+         isCrystal112 = blockPosBlockItemHelper.isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
       } else {
-         flag2 = blockPosBlockItemHelper.avO((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
+         isCrystal112 = blockPosBlockItemHelper.isSlot16((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
       }
 
-      if ((Boolean)this.protect.atx() && Managers.antiCheatManager.Uc() && (client.world.getBlockState(pos).isReplaceable() || playerBlockPosHelper != null)) {
+      if ((Boolean)this.protect.getValue() && Managers.antiCheatManager.isEvent10() && (client.world.getBlockState(pos).isReplaceable() || playerBlockPosHelper != null)) {
          Box box = new Box(pos.getX() - 1, pos.getY() - 1, pos.getZ() - 1, pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1);
          Predicate predicate = new Predicate() {
             @Override
             public boolean test(Object pos) {
-               return SelfTrap.Zw((Entity)pos);
+               return SelfTrap.isCrystal11((Entity)pos);
             }
          };
-         Iterator iterator2 = client.world.getOtherEntities((Entity)null, box, predicate).iterator();
+         Iterator event806 = client.world.getOtherEntities((Entity)null, box, predicate).iterator();
 
-         while (iterator2.hasNext()) {
-            PlacementUtils.Fp((Entity)iterator2.next(), (Double)this.breakRange.atx(), (Boolean)this.rotate.atx());
+         while (event806.hasNext()) {
+            PlacementUtils.isYaw3((Entity)event806.next(), (Double)this.breakRange.getValue(), (Boolean)this.rotate.getValue());
          }
       }
 
-      return flag2;
+      return isCrystal112;
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof BundleS2CPacket) {
-            Iterator iterator2 = ((BundleS2CPacket)packet2).getPackets().iterator();
+         Packet event807 = channelRead0Event.getPacket();
+         if (event807 instanceof BundleS2CPacket) {
+            Iterator event808 = ((BundleS2CPacket)event807).getPackets().iterator();
 
-            while (iterator2.hasNext()) {
-               Packet packet3 = (Packet)iterator2.next();
-               this.Zk(packet3);
+            while (event808.hasNext()) {
+               Packet event809 = (Packet)event808.next();
+               this.createEvent33(event809);
             }
          } else {
-            this.Zk(channelRead0Event.getPacket());
+            this.createEvent33(channelRead0Event.getPacket());
          }
       }
    }
 
-   private void Zk(Packet packet2) {
-      if (this.timing.atx() == SelfTrapOption.b) {
-         MinecraftClient temp = client;
-         final Packet packet3 = packet2;
+   private void createEvent33(Packet event810) {
+      if (this.timing.getValue() == SelfTrapOption.otherSELFTRAPOPTION) {
+         MinecraftClient event811 = client;
+         final Packet event812 = event810;
          final SelfTrap selfTrap = this;
          Runnable runnable = new Runnable() {
             @Override
             public void run() {
-               selfTrap.Zv(packet3);
+               selfTrap.setPacket2(event812);
             }
          };
-         temp.execute(runnable);
+         event811.execute(runnable);
       }
    }
 
    @EventListener
    private void onChannelRead02(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof DeathMessageS2CPacket) {
-            ClientWorld temp = client.world;
-            int n = ((DeathMessageS2CPacket)packet2).playerId();
-            if (temp.getEntityById(n) == client.player && (Boolean)this.disableOnDeath.atx()) {
-               this.awc();
+         Packet event813 = channelRead0Event.getPacket();
+         if (event813 instanceof DeathMessageS2CPacket) {
+            ClientWorld event814 = client.world;
+            int event815 = ((DeathMessageS2CPacket)event813).playerId();
+            if (event814.getEntityById(event815) == client.player && (Boolean)this.disableOnDeath.getValue()) {
+               this.disable();
             }
          }
       }
    }
 
-   private void Zm() {
+   private void createPacket30() {
       List list;
       label131: {
-         this.Zn();
-         Iterator iterator2;
-         if ((Boolean)this.standHead.atx() && !client.player.isCrawling() || (Boolean)this.crawlHead.atx() && client.player.isCrawling()) {
+         this.setPosition6();
+         Iterator position218;
+         if ((Boolean)this.standHead.getValue() && !client.player.isCrawling() || (Boolean)this.crawlHead.getValue() && client.player.isCrawling()) {
             BlockPos pos = new Mutable(client.player.getX(), client.player.getBoundingBox().getLengthY() + client.player.getY(), client.player.getZ()).up();
-            c.add(pos);
-            if (this.Zq()) {
-               this.Zr(pos);
+            crystal48.add(pos);
+            if (this.isPosition36()) {
+               this.computeSurroundBlock2(pos);
             }
 
-            list = WorldUtils.MZ(client.player.getPos());
-            iterator2 = list.iterator();
+            list = WorldUtils.createPosition10(client.player.getPos());
+            position218 = list.iterator();
 
             while (true) {
-               if (!iterator2.hasNext()) {
+               if (!position218.hasNext()) {
                   break label131;
                }
 
-               BlockPos pos2 = (BlockPos)iterator2.next();
-               if ((Boolean)this.surround.atx()) {
-                  Direction[] directions = BoxUtils.b;
-                  int n = directions.length;
-                  int n2 = 0;
+               BlockPos surroundBlock61 = (BlockPos)position218.next();
+               if ((Boolean)this.surround.getValue()) {
+                  Direction[] directions = BoxUtils.position9;
+                  int surroundBlock62 = directions.length;
+                  int surroundBlock63 = 0;
 
                   do {
-                     Direction direction = directions[n2];
-                     BlockPos pos3 = pos2.offset(direction);
-                     if (!list.contains(pos3)) {
-                        this.Zo(pos3, c, true, false);
+                     Direction direction = directions[surroundBlock63];
+                     BlockPos surroundBlock64 = surroundBlock61.offset(direction);
+                     if (!list.contains(surroundBlock64)) {
+                        this.setMineTarget(surroundBlock64, crystal48, true, false);
                      }
-                  } while (++n2 < 4);
+                  } while (++surroundBlock63 < 4);
 
-                  List list2 = list;
-                  BlockPos pos4 = pos2.down();
-                  if (!list2.contains(pos4)) {
-                     this.Zo(pos2.down(), d, false, false);
+                  List position219 = list;
+                  BlockPos position220 = surroundBlock61.down();
+                  if (!position219.contains(position220)) {
+                     this.setMineTarget(surroundBlock61.down(), crystal49, false, false);
                   }
                   break;
                }
 
-               List temp = list;
-               BlockPos pos5 = pos2.down();
-               if (!temp.contains(pos5)) {
-                  this.Zo(pos2.down(), d, false, false);
+               List position221 = list;
+               BlockPos position222 = surroundBlock61.down();
+               if (!position221.contains(position222)) {
+                  this.setMineTarget(surroundBlock61.down(), crystal49, false, false);
                }
             }
          } else {
-            list = WorldUtils.MZ(client.player.getPos());
-            iterator2 = list.iterator();
+            list = WorldUtils.createPosition10(client.player.getPos());
+            position218 = list.iterator();
          }
 
-         while (iterator2.hasNext()) {
-            BlockPos pos6 = (BlockPos)iterator2.next();
-            if ((Boolean)this.surround.atx()) {
-               Direction[] directions2 = BoxUtils.b;
-               int n3 = directions2.length;
-               int n4 = 0;
+         while (position218.hasNext()) {
+            BlockPos surroundBlock65 = (BlockPos)position218.next();
+            if ((Boolean)this.surround.getValue()) {
+               Direction[] directions2 = BoxUtils.position9;
+               int surroundBlock66 = directions2.length;
+               int surroundBlock67 = 0;
                if (0 < 4) {
                   do {
-                     Direction direction2 = directions2[n4];
-                     BlockPos pos7 = pos6.offset(direction2);
-                     if (!list.contains(pos7)) {
-                        this.Zo(pos7, c, true, false);
+                     Direction surroundBlock68 = directions2[surroundBlock67];
+                     BlockPos surroundBlock69 = surroundBlock65.offset(surroundBlock68);
+                     if (!list.contains(surroundBlock69)) {
+                        this.setMineTarget(surroundBlock69, crystal48, true, false);
                      }
-                  } while (++n4 < 4);
+                  } while (++surroundBlock67 < 4);
 
-                  List list3 = list;
-                  BlockPos pos8 = pos6.down();
-                  if (!list3.contains(pos8)) {
-                     this.Zo(pos6.down(), d, false, false);
+                  List position223 = list;
+                  BlockPos position224 = surroundBlock65.down();
+                  if (!position223.contains(position224)) {
+                     this.setMineTarget(surroundBlock65.down(), crystal49, false, false);
                   }
                   continue;
                }
             }
 
-            List list4 = list;
-            BlockPos pos9 = pos6.down();
-            if (!list4.contains(pos9)) {
-               this.Zo(pos6.down(), d, false, false);
+            List position225 = list;
+            BlockPos position226 = surroundBlock65.down();
+            if (!position225.contains(position226)) {
+               this.setMineTarget(surroundBlock65.down(), crystal49, false, false);
             }
          }
       }
 
-      if ((Boolean)this.trap.atx()) {
-         Iterator iterator3 = list.iterator();
+      if ((Boolean)this.crystal53.getValue()) {
+         Iterator position227 = list.iterator();
 
-         while (iterator3.hasNext()) {
-            BlockPos pos10 = (BlockPos)iterator3.next();
-            Direction[] directions3 = BoxUtils.b;
-            int n5 = directions3.length;
+         while (position227.hasNext()) {
+            BlockPos position228 = (BlockPos)position227.next();
+            Direction[] directions3 = BoxUtils.position9;
+            int position229 = directions3.length;
 
-            for (int n6 = 0; n6 < 4; n6++) {
-               Direction direction3 = directions3[n6];
-               BlockPos pos11 = pos10.offset(direction3);
-               if (!list.contains(pos11)) {
-                  this.Zo(pos11.up(), c, false, true);
+            for (int index129 = 0; index129 < 4; index129++) {
+               Direction position230 = directions3[index129];
+               BlockPos position231 = position228.offset(position230);
+               if (!list.contains(position231)) {
+                  this.setMineTarget(position231.up(), crystal48, false, true);
                }
             }
          }
       }
 
-      this.Zt();
-      int n7;
-      if (this.M > 0) {
-         n7 = this.M - 1;
+      this.createSide2();
+      int position232;
+      if (this.crystal42 > 0) {
+         position232 = this.crystal42 - 1;
       } else {
-         n7 = (Integer)this.calcDelay.atx();
+         position232 = (Integer)this.calcDelay.getValue();
       }
 
-      this.M = n7;
+      this.crystal42 = position232;
    }
 
-   private void Zn() {
-      c.clear();
-      b_.clear();
-      d.clear();
-      if (this.M <= 0) {
-         a.clear();
+   private void setPosition6() {
+      crystal48.clear();
+      crystal46.clear();
+      crystal49.clear();
+      if (this.crystal42 <= 0) {
+         crystal44.clear();
       }
    }
 
-   private void Zo(BlockPos pos, Set set, boolean flag, boolean flag2) {
+   private void setMineTarget(BlockPos pos, Set set, boolean isMineTarget6, boolean isMineTarget7) {
       set.add(pos);
-      if (flag) {
-         if (this.extend.atx() == SelfTrapAlwaysMiningMode.Always || Managers.breakManager.Rv(pos) && this.extend.atx() == SelfTrapAlwaysMiningMode.Mining) {
-            this.Zp(pos);
+      if (isMineTarget6) {
+         if (this.extend.getValue() == SelfTrapAlwaysMiningMode.Always || Managers.breakManager.isDistance10(pos) && this.extend.getValue() == SelfTrapAlwaysMiningMode.Mining) {
+            this.getMineTarget(pos);
          }
-      } else if (flag2
+      } else if (isMineTarget7
          && (
-            this.trapExtend.atx() == SelfTrapAlwaysMiningMode.Always
-               || Managers.breakManager.Rv(pos) && this.trapExtend.atx() == SelfTrapAlwaysMiningMode.Mining
+            this.trapExtend.getValue() == SelfTrapAlwaysMiningMode.Always
+               || Managers.breakManager.isDistance10(pos) && this.trapExtend.getValue() == SelfTrapAlwaysMiningMode.Mining
          )) {
-         this.Zp(pos);
+         this.getMineTarget(pos);
       }
 
-      if (this.Zq()) {
-         this.Zr(pos);
+      if (this.isPosition36()) {
+         this.computeSurroundBlock2(pos);
       }
    }
 
-   private void Zp(BlockPos pos) {
-      Direction[] directions = BoxUtils.b;
-      int temp = directions.length;
-      int n = 0;
+   private void getMineTarget(BlockPos pos) {
+      Direction[] directions = BoxUtils.position9;
+      int position233 = directions.length;
+      int position234 = 0;
 
       do {
-         Direction direction = directions[n];
-         BlockPos pos2 = pos.offset(direction);
-         this.Zo(pos2, c, false, false);
-      } while (++n < 4);
+         Direction direction = directions[position234];
+         BlockPos position235 = pos.offset(direction);
+         this.setMineTarget(position235, crystal48, false, false);
+      } while (++position234 < 4);
 
-      this.Zo(pos.up(), c, false, false);
+      this.setMineTarget(pos.up(), crystal48, false, false);
    }
 
-   private boolean Zq() {
-      boolean flag;
-      if (this.M <= 0 && (Integer)this.support.atx() > 0) {
-         flag = true;
+   private boolean isPosition36() {
+      boolean isSurroundBlock24;
+      if (this.crystal42 <= 0 && (Integer)this.support.getValue() > 0) {
+         isSurroundBlock24 = true;
       } else {
-         flag = false;
+         isSurroundBlock24 = false;
       }
 
-      return flag;
+      return isSurroundBlock24;
    }
 
-   private void Zr(BlockPos pos) {
+   private void computeSurroundBlock2(BlockPos pos) {
       if (client.world.getBlockState(pos).getBlock() != Blocks.BEDROCK) {
-         if (PlacementUtils.Fk(pos, (Double)this.placeRange.atx()) == null) {
-            double temp = (Double)this.placeRange.atx();
-            int n = (Integer)this.support.atx();
-            double d2 = temp;
-            List list = PlacementUtils.Fs(pos, d2, n);
-            if (this.Zs(list)) {
-               a.add(list);
+         if (PlacementUtils.computePosition3(pos, (Double)this.placeRange.getValue()) == null) {
+            double surroundBlock70 = (Double)this.placeRange.getValue();
+            int surroundBlock71 = (Integer)this.support.getValue();
+            double surroundBlock72 = surroundBlock70;
+            List list = PlacementUtils.createPosition4(pos, surroundBlock72, surroundBlock71);
+            if (this.isPosition37(list)) {
+               crystal44.add(list);
             }
          }
       }
    }
 
-   private boolean Zs(List list) {
-      boolean flag;
-      if (!list.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list.getLast()).getPos())) {
-         flag = true;
+   private boolean isPosition37(List list) {
+      boolean isPosition80;
+      if (!list.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)list.getLast()).getPos())) {
+         isPosition80 = true;
       } else {
-         flag = false;
+         isPosition80 = false;
       }
 
-      return flag;
+      return isPosition80;
    }
 
-   private void Zt() {
-      if (!a.isEmpty()) {
-         if ((Boolean)this.multi.atx()) {
-            Iterator iterator2 = a.iterator();
+   private void createSide2() {
+      if (!crystal44.isEmpty()) {
+         if ((Boolean)this.multi.getValue()) {
+            Iterator side8 = crystal44.iterator();
 
-            while (iterator2.hasNext()) {
-               List list = (List)iterator2.next();
-               Set temp = b_;
-               Stream temp2 = list.stream();
+            while (side8.hasNext()) {
+               List list = (List)side8.next();
+               Set side9 = crystal46;
+               Stream side10 = list.stream();
                Function function2 = new Function() {
                   @Override
-                  public Object apply(Object obj) {
-                     return ((PosNeedPlaceSide)obj).getPos();
+                  public Object apply(Object side11) {
+                     return ((PosNeedPlaceSide)side11).getPos();
                   }
                };
-               Stream stream2 = temp2;
-               temp = temp;
-               temp2 = stream2.map(function2);
+               Stream stream2 = side10;
+               side9 = side9;
+               side10 = stream2.map(function2);
                Supplier supplier = HashSet::new;
-               stream2 = temp2;
-               Set set = temp;
+               stream2 = side10;
+               Set set = side9;
                Stream stream3 = stream2;
                Collector collector = Collectors.toCollection(supplier);
                Collection collection = (Collection)stream3.collect(collector);
                set.addAll(collection);
             }
          } else {
-            Stream stream4 = a.stream();
+            Stream stream4 = crystal44.stream();
             ToIntFunction toIntFunction = new ToIntFunction() {
                @Override
-               public int applyAsInt(Object obj) {
-                  return ((List)obj).size();
+               public int applyAsInt(Object index130) {
+                  return ((List)index130).size();
                }
             };
             stream4 = stream4;
@@ -531,8 +531,8 @@ public class SelfTrap extends Multitask {
             Optional optional = stream4.min(comparator);
             Consumer consumer = new Consumer() {
                @Override
-               public void accept(Object obj) {
-                  SelfTrap.Zu((List)obj);
+               public void accept(Object index131) {
+                  SelfTrap.createSide3((List)index131);
                }
             };
             optional.ifPresent(consumer);
@@ -540,145 +540,145 @@ public class SelfTrap extends Multitask {
       }
    }
 
-   static void Zu(List list) {
-      Set temp = b_;
-      Stream temp2 = list.stream();
+   static void createSide3(List list) {
+      Set side12 = crystal46;
+      Stream side13 = list.stream();
       Function function2 = new Function() {
          @Override
          public Object apply(Object function2) {
             return ((PosNeedPlaceSide)function2).getPos();
          }
       };
-      Stream stream2 = temp2;
-      temp = temp;
-      temp2 = stream2.map(function2);
+      Stream stream2 = side13;
+      side12 = side12;
+      side13 = stream2.map(function2);
       Supplier supplier = HashSet::new;
-      stream2 = temp2;
-      Set set = temp;
+      stream2 = side13;
+      Set set = side12;
       Stream stream3 = stream2;
       Collector collector = Collectors.toCollection(supplier);
       Collection collection = (Collection)stream3.collect(collector);
       set.addAll(collection);
    }
 
-   void Zv(Packet packet2) {
-      if (packet2 instanceof BlockUpdateS2CPacket && (Boolean)this.broke.atx()) {
-         BlockPos pos = ((BlockUpdateS2CPacket)packet2).getPos();
-         if (c.contains(pos) && ((BlockUpdateS2CPacket)packet2).getState().isReplaceable()) {
-            this.Zi(pos, true);
+   void setPacket2(Packet crystal379) {
+      if (crystal379 instanceof BlockUpdateS2CPacket && (Boolean)this.broke.getValue()) {
+         BlockPos pos = ((BlockUpdateS2CPacket)crystal379).getPos();
+         if (crystal48.contains(pos) && ((BlockUpdateS2CPacket)crystal379).getState().isReplaceable()) {
+            this.isCrystal10(pos, true);
          }
       }
 
-      if (packet2 instanceof ExplosionS2CPacket && (Boolean)this.explosions.atx()) {
-         BlockPos pos2 = BlockPos.ofFloored(((ExplosionS2CPacket)packet2).getX(), ((ExplosionS2CPacket)packet2).getY(), ((ExplosionS2CPacket)packet2).getZ());
-         if (c.contains(pos2)) {
-            this.Zh(1641317894, 'ⳉ', pos2);
+      if (crystal379 instanceof ExplosionS2CPacket && (Boolean)this.explosions.getValue()) {
+         BlockPos crystal380 = BlockPos.ofFloored(((ExplosionS2CPacket)crystal379).getX(), ((ExplosionS2CPacket)crystal379).getY(), ((ExplosionS2CPacket)crystal379).getZ());
+         if (crystal48.contains(crystal380)) {
+            this.isSlot6(1641317894, 'ⳉ', crystal380);
          }
       }
 
-      if (packet2 instanceof EntitySpawnS2CPacket && ((EntitySpawnS2CPacket)packet2).getEntityType().equals(EntityType.END_CRYSTAL) && (Boolean)this.spawn.atx()) {
-         Iterator iterator2 = c.iterator();
+      if (crystal379 instanceof EntitySpawnS2CPacket && ((EntitySpawnS2CPacket)crystal379).getEntityType().equals(EntityType.END_CRYSTAL) && (Boolean)this.spawn.getValue()) {
+         Iterator crystal381 = crystal48.iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos3 = (BlockPos)iterator2.next();
-            BlockPos temp = pos3;
-            BlockPos pos4 = BlockPos.ofFloored(((EntitySpawnS2CPacket)packet2).getX(), ((EntitySpawnS2CPacket)packet2).getY(), ((EntitySpawnS2CPacket)packet2).getZ());
-            if (temp.equals(pos4) && this.Zh(1641317894, 'ⳉ', pos3)) {
+         while (crystal381.hasNext()) {
+            BlockPos crystal382 = (BlockPos)crystal381.next();
+            BlockPos crystal383 = crystal382;
+            BlockPos crystal384 = BlockPos.ofFloored(((EntitySpawnS2CPacket)crystal379).getX(), ((EntitySpawnS2CPacket)crystal379).getY(), ((EntitySpawnS2CPacket)crystal379).getZ());
+            if (crystal383.equals(crystal384) && this.isSlot6(1641317894, 'ⳉ', crystal382)) {
                break;
             }
          }
       }
    }
 
-   static boolean Zw(Entity entity2) {
-      boolean flag;
-      if (entity2 instanceof EndCrystalEntity && Vec3dEntityUtils.vK(client.player, entity2.getPos(), true) < WorldUtils.NL()) {
-         flag = true;
+   static boolean isCrystal11(Entity crystal385) {
+      boolean isCrystal113;
+      if (crystal385 instanceof EndCrystalEntity && Vec3dEntityUtils.getConfig6(client.player, crystal385.getPos(), true) < WorldUtils.computeDamage()) {
+         isCrystal113 = true;
       } else {
-         flag = false;
+         isCrystal113 = false;
       }
 
-      return flag;
+      return isCrystal113;
    }
 
-   boolean Zx(BlockPos pos) {
-      if ((Boolean)this.mineDownward.atx()) {
-         BlockPos pos2 = WorldUtils.MX(client.player, false).down();
-         if (pos.equals(pos2) && Managers.breakManager.Rx(pos)) {
+   boolean isCrystal12(BlockPos pos) {
+      if ((Boolean)this.mineDownward.getValue()) {
+         BlockPos position236 = WorldUtils.createPosition8(client.player, false).down();
+         if (pos.equals(position236) && Managers.breakManager.isPosition22(pos)) {
             return false;
          }
       }
 
-      return this.Zh(1641317894, 'ⳉ', pos);
+      return this.isSlot6(1641317894, 'ⳉ', pos);
    }
 
-   boolean Zy(BlockPos pos) {
-      if ((Boolean)this.mineDownward.atx()) {
-         BlockPos pos2 = WorldUtils.MX(client.player, false).down();
-         if (pos.equals(pos2) && Managers.breakManager.Rx(pos)) {
+   boolean isPosition38(BlockPos pos) {
+      if ((Boolean)this.mineDownward.getValue()) {
+         BlockPos position237 = WorldUtils.createPosition8(client.player, false).down();
+         if (pos.equals(position237) && Managers.breakManager.isPosition22(pos)) {
             return false;
          }
       }
 
-      return this.Zh(1641317894, 'ⳉ', pos);
+      return this.isSlot6(1641317894, 'ⳉ', pos);
    }
 
    private Boolean isMultiVisible() {
-      boolean flag;
-      if ((Integer)this.support.atx() > 0) {
-         flag = true;
+      boolean isPosition81;
+      if ((Integer)this.support.getValue() > 0) {
+         isPosition81 = true;
       } else {
-         flag = false;
+         isPosition81 = false;
       }
 
-      return flag;
+      return isPosition81;
    }
 
    private Boolean isCalcDelayVisible() {
-      boolean flag;
-      if ((Integer)this.support.atx() > 0) {
-         flag = true;
+      boolean targetIsDelay;
+      if ((Integer)this.support.getValue() > 0) {
+         targetIsDelay = true;
       } else {
-         flag = false;
+         targetIsDelay = false;
       }
 
-      return flag;
+      return targetIsDelay;
    }
 
    private Boolean isBreakTimeVisible() {
-      return (Boolean)this.assumeBreak.atx();
+      return (Boolean)this.assumeBreak.getValue();
    }
 
    private Boolean isBrokeVisible() {
-      boolean flag;
-      if (this.timing.atx() == SelfTrapOption.b) {
-         flag = true;
+      boolean isFlag115;
+      if (this.timing.getValue() == SelfTrapOption.otherSELFTRAPOPTION) {
+         isFlag115 = true;
       } else {
-         flag = false;
+         isFlag115 = false;
       }
 
-      return flag;
+      return isFlag115;
    }
 
    private Boolean isSpawnVisible() {
-      boolean flag;
-      if (this.timing.atx() == SelfTrapOption.b) {
-         flag = true;
+      boolean isFlag116;
+      if (this.timing.getValue() == SelfTrapOption.otherSELFTRAPOPTION) {
+         isFlag116 = true;
       } else {
-         flag = false;
+         isFlag116 = false;
       }
 
-      return flag;
+      return isFlag116;
    }
 
    private Boolean isExplosionsVisible() {
-      boolean flag;
-      if (this.timing.atx() == SelfTrapOption.b) {
-         flag = true;
+      boolean isFlag117;
+      if (this.timing.getValue() == SelfTrapOption.otherSELFTRAPOPTION) {
+         isFlag117 = true;
       } else {
-         flag = false;
+         isFlag117 = false;
       }
 
-      return flag;
+      return isFlag117;
    }
 }

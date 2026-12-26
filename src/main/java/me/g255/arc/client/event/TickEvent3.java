@@ -1,12 +1,12 @@
 package me.g255.arc.client.event;
 
 import net.minecraft.entity.projectile.FireworkRocketEntity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class TickEvent3 extends Event {
    private final FireworkRocketEntity fireworkRocketEntity;
-   public static boolean fy;
+   public static boolean isEvent54;
 
    public TickEvent3(FireworkRocketEntity fireworkRocketEntity2) {
       this.fireworkRocketEntity = fireworkRocketEntity2;

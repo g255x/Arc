@@ -5,109 +5,109 @@ import me.g255.arc.client.module.movement.ElytraFly;
 import me.g255.arc.client.module.movement.FakeFly;
 
 public enum AutoCrystalNonePlaceMode {
-   NONE,
+   currentCRYSTAL,
    PLACE,
    BREAK,
    NORMAL,
    PACKET,
-   GRIM;
+   lastCRYSTAL;
 
-   private static final AutoCrystalNonePlaceMode[] g = afB();
+   private static final AutoCrystalNonePlaceMode[] crystal3 = createCrystal16();
 
-   public boolean afx() {
-      if (this == GRIM) {
-         if (FakeFly.qr() != null && FakeFly.qr().awg()) {
+   public boolean isCrystal15() {
+      if (this == lastCRYSTAL) {
+         if (FakeFly.getEvent67() != null && FakeFly.getEvent67().isEnabled()) {
             return false;
          }
 
-         boolean flag;
-         if (!ElytraFly.di().awg() && !ConfigContainer.client.player.isFallFlying()) {
-            flag = true;
+         boolean isCrystal46;
+         if (!ElytraFly.getMovement4().isEnabled() && !ConfigContainer.client.player.isFallFlying()) {
+            isCrystal46 = true;
          } else {
-            flag = false;
+            isCrystal46 = false;
          }
 
-         return flag;
+         return isCrystal46;
       } else {
-         boolean flag2;
-         if (this != NONE && this != PACKET) {
-            flag2 = true;
+         boolean isConfig19;
+         if (this != currentCRYSTAL && this != PACKET) {
+            isConfig19 = true;
          } else {
-            flag2 = false;
+            isConfig19 = false;
          }
 
-         return flag2;
+         return isConfig19;
       }
    }
 
-   public boolean afy() {
-      if (this == GRIM) {
-         if (FakeFly.qr() != null && FakeFly.qr().awg()) {
+   public boolean isConfig() {
+      if (this == lastCRYSTAL) {
+         if (FakeFly.getEvent67() != null && FakeFly.getEvent67().isEnabled()) {
             return false;
          }
 
-         boolean flag;
-         if (!ElytraFly.di().awg() && !ConfigContainer.client.player.isFallFlying()) {
-            flag = true;
+         boolean isConfig20;
+         if (!ElytraFly.getMovement4().isEnabled() && !ConfigContainer.client.player.isFallFlying()) {
+            isConfig20 = true;
          } else {
-            flag = false;
+            isConfig20 = false;
          }
 
-         return flag;
+         return isConfig20;
       } else {
-         boolean flag2;
+         boolean isConfig21;
          if (this != PLACE && this != NORMAL) {
-            flag2 = false;
+            isConfig21 = false;
          } else {
-            flag2 = true;
+            isConfig21 = true;
          }
 
-         return flag2;
+         return isConfig21;
       }
    }
 
-   public boolean afz() {
-      if (this == GRIM) {
-         if (FakeFly.qr() != null && FakeFly.qr().awg()) {
+   public boolean isConfig2() {
+      if (this == lastCRYSTAL) {
+         if (FakeFly.getEvent67() != null && FakeFly.getEvent67().isEnabled()) {
             return false;
          }
 
-         boolean flag;
-         if (!ElytraFly.di().awg() && !ConfigContainer.client.player.isFallFlying()) {
-            flag = true;
+         boolean isConfig22;
+         if (!ElytraFly.getMovement4().isEnabled() && !ConfigContainer.client.player.isFallFlying()) {
+            isConfig22 = true;
          } else {
-            flag = false;
+            isConfig22 = false;
          }
 
-         return flag;
+         return isConfig22;
       } else {
-         boolean flag2;
+         boolean isConfig23;
          if (this != BREAK && this != NORMAL) {
-            flag2 = false;
+            isConfig23 = false;
          } else {
-            flag2 = true;
+            isConfig23 = true;
          }
 
-         return flag2;
+         return isConfig23;
       }
    }
 
-   public boolean afA() {
-      if (this == GRIM) {
-         return FakeFly.qr() != null && FakeFly.qr().awg() ? true : ElytraFly.di().awg();
+   public boolean isPacket13() {
+      if (this == lastCRYSTAL) {
+         return FakeFly.getEvent67() != null && FakeFly.getEvent67().isEnabled() ? true : ElytraFly.getMovement4().isEnabled();
       }
 
-      boolean flag;
+      boolean isCrystal47;
       if (this == PACKET) {
-         flag = true;
+         isCrystal47 = true;
       } else {
-         flag = false;
+         isCrystal47 = false;
       }
 
-      return flag;
+      return isCrystal47;
    }
 
-   private static AutoCrystalNonePlaceMode[] afB() {
-      return new AutoCrystalNonePlaceMode[]{NONE, PLACE, BREAK, NORMAL, PACKET, GRIM};
+   private static AutoCrystalNonePlaceMode[] createCrystal16() {
+      return new AutoCrystalNonePlaceMode[]{currentCRYSTAL, PLACE, BREAK, NORMAL, PACKET, lastCRYSTAL};
    }
 }

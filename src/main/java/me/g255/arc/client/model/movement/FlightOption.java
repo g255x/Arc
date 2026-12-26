@@ -1,14 +1,14 @@
 package me.g255.arc.client.model.movement;
 
 public enum FlightOption {
-   a_,
-   b,
-   c;
+   firstMOVEMENT,
+   tempMOVEMENT,
+   newMOVEMENT;
 
-   private static final FlightOption[] d = new FlightOption[]{a_, b, c};
-   private static final long a = 0L;
+   private static final FlightOption[] oldMovement = new FlightOption[]{firstMOVEMENT, tempMOVEMENT, newMOVEMENT};
+   private static final long newMovement = 0L;
 
-   private static FlightOption[] PH() {
-      return new FlightOption[]{a_, b, c};
+   private static FlightOption[] createMovement4() {
+      return new FlightOption[]{firstMOVEMENT, tempMOVEMENT, newMOVEMENT};
    }
 }

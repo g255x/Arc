@@ -12,7 +12,7 @@ import me.g255.arc.client.module.misc.Tooltips;
 @Mixin(DrawContext.class)
 public class DrawContextMixin {
    @Inject(method = "drawItemInSlot(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V", at = @At("TAIL"))
-   public void onDrawItem(TextRenderer textRenderer, ItemStack stack, int n, int n2, String str, CallbackInfo callbackInfo) {
-      Tooltips.aez().aeD(DrawContext.class.cast(this), stack, n, n2);
+   public void onDrawItem(TextRenderer textRenderer, ItemStack stack, int module272, int module273, String str, CallbackInfo callbackInfo) {
+      Tooltips.createColor26().createItemStack6(DrawContext.class.cast(this), stack, module272, module273);
    }
 }

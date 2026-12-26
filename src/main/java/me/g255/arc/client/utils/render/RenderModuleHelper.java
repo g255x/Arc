@@ -4,57 +4,57 @@ import me.g255.arc.client.model.render.LeftMiddleMode;
 import me.g255.arc.client.model.render.TopMiddleMode;
 
 public class RenderModuleHelper {
-   public static final int[] a = new int[LeftMiddleMode.values().length];
-   public static final int[] b = new int[TopMiddleMode.values().length];
+   public static final int[] targetOffset = new int[LeftMiddleMode.values().length];
+   public static final int[] prevOffset = new int[TopMiddleMode.values().length];
 
    static {
       try {
-         a[LeftMiddleMode.LEFT.ordinal()] = 1;
+         targetOffset[LeftMiddleMode.OFFSET.ordinal()] = 1;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[LeftMiddleMode.RIGHT.ordinal()] = 2;
+         targetOffset[LeftMiddleMode.RIGHT.ordinal()] = 2;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[LeftMiddleMode.LEFT_OFFSET.ordinal()] = 3;
+         targetOffset[LeftMiddleMode.LEFT_OFFSET.ordinal()] = 3;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[LeftMiddleMode.RIGHT_OFFSET.ordinal()] = 4;
+         targetOffset[LeftMiddleMode.RIGHT_OFFSET.ordinal()] = 4;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[LeftMiddleMode.MIDDLE.ordinal()] = 5;
+         targetOffset[LeftMiddleMode.MIDDLE.ordinal()] = 5;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         b[TopMiddleMode.TOP.ordinal()] = 1;
+         prevOffset[TopMiddleMode.otherOFFSET.ordinal()] = 1;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         b[TopMiddleMode.BOTTOM.ordinal()] = 2;
+         prevOffset[TopMiddleMode.BOTTOM.ordinal()] = 2;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         b[TopMiddleMode.TOP_OFFSET.ordinal()] = 3;
+         prevOffset[TopMiddleMode.TOP_OFFSET.ordinal()] = 3;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         b[TopMiddleMode.BOTTOM_OFFSET.ordinal()] = 4;
+         prevOffset[TopMiddleMode.BOTTOM_OFFSET.ordinal()] = 4;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         b[TopMiddleMode.MIDDLE.ordinal()] = 5;
+         prevOffset[TopMiddleMode.MIDDLE.ordinal()] = 5;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
    }

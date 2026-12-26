@@ -16,5 +16,5 @@ public interface ClientPlayerEntityMixin2 {
    double getLastZ();
 
    @Accessor("ticksSinceLastPositionPacketSent")
-   void hookSetTicksSinceLastPositionPacketSent(int var1);
+   void hookSetTicksSinceLastPositionPacketSent(int packet55);
 }

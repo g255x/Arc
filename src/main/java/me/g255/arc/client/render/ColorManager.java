@@ -12,87 +12,87 @@ import me.g255.arc.client.utils.render.RenderUtils2;
 
 public class ColorManager {
    public static ColorManager colorManager;
-   private final int b;
+   private final int matrix;
    private final Object2IntMap object2IntMap;
 
-   public ColorManager(String str, String str2) {
+   public ColorManager(String str, String matrix477) {
       this.object2IntMap = new Object2IntOpenHashMap();
-      int n = RenderUtils2.II(35633);
-      RenderUtils2.IJ(n, this.ajA(str));
-      String str3 = RenderUtils2.IK(n);
-      if (str3 != null) {
-         Bootstrap.Ob("Failed to compile vertex shader (" + str + "): " + str3);
-         throw new RuntimeException("Failed to compile vertex shader (" + str + "): " + str3);
+      int shader66 = RenderUtils2.createShader8(35633);
+      RenderUtils2.createShader9(shader66, this.createShader20(str));
+      String shader67 = RenderUtils2.createShader10(shader66);
+      if (shader67 != null) {
+         Bootstrap.logError("Failed to compile vertex shader (" + str + "): " + shader67);
+         throw new RuntimeException("Failed to compile vertex shader (" + str + "): " + shader67);
       }
 
-      int n2 = RenderUtils2.II(35632);
-      RenderUtils2.IJ(n2, this.ajA(str2));
-      String str4 = RenderUtils2.IK(n2);
-      if (str4 != null) {
-         Bootstrap.Ob("Failed to compile fragment shader (" + str2 + "): " + str4);
-         throw new RuntimeException("Failed to compile fragment shader (" + str2 + "): " + str4);
+      int shader68 = RenderUtils2.createShader8(35632);
+      RenderUtils2.createShader9(shader68, this.createShader20(matrix477));
+      String shader69 = RenderUtils2.createShader10(shader68);
+      if (shader69 != null) {
+         Bootstrap.logError("Failed to compile fragment shader (" + matrix477 + "): " + shader69);
+         throw new RuntimeException("Failed to compile fragment shader (" + matrix477 + "): " + shader69);
       }
 
-      this.b = RenderUtils2.IL();
-      String str5 = RenderUtils2.IM(this.b, n, n2);
-      if (str5 != null) {
-         Bootstrap.Ob("Failed to link program: " + str5);
-         throw new RuntimeException("Failed to link program: " + str5);
+      this.matrix = RenderUtils2.createShader11();
+      String shader70 = RenderUtils2.createShader12(this.matrix, shader66, shader68);
+      if (shader70 != null) {
+         Bootstrap.logError("Failed to link program: " + shader70);
+         throw new RuntimeException("Failed to link program: " + shader70);
       }
 
-      RenderUtils2.Iw(n);
-      RenderUtils2.Iw(n2);
+      RenderUtils2.getShader7(shader66);
+      RenderUtils2.getShader7(shader68);
    }
 
-   private String ajA(String str) {
+   private String createShader20(String str) {
       try {
-         return IOUtils.toString(Bootstrap.Od("assets/arc/shaders/" + str), StandardCharsets.UTF_8);
+         return IOUtils.toString(Bootstrap.createFile3("assets/arc/shaders/" + str), StandardCharsets.UTF_8);
       } catch (Exception exception) {
          throw new IllegalStateException("Could not read shader '" + str + "'", exception);
       }
    }
 
-   public void ajB() {
-      RenderUtils2.IN(this.b);
+   public void createShader21() {
+      RenderUtils2.createShader13(this.matrix);
       colorManager = this;
    }
 
-   private int ajC(String str) {
+   private int createShader22(String str) {
       if (this.object2IntMap.containsKey(str)) {
          return this.object2IntMap.getInt(str);
       }
 
-      int n = RenderUtils2.IP(this.b, str);
-      this.object2IntMap.put(str, n);
-      return n;
+      int color639 = RenderUtils2.computeShader2(this.matrix, str);
+      this.object2IntMap.put(str, color639);
+      return color639;
    }
 
-   public void ajD(String str, boolean flag) {
-      RenderUtils2.IQ(this.ajC(str), flag ? 1 : 0);
+   public void computeValue7(String str, boolean isFlag143) {
+      RenderUtils2.computeShader3(this.createShader22(str), isFlag143 ? 1 : 0);
    }
 
-   public void ajE(String str) {
-      RenderUtils2.IQ(this.ajC(str), 0);
+   public void getValue53(String str) {
+      RenderUtils2.computeShader3(this.createShader22(str), 0);
    }
 
-   public void ajF(String str, double d) {
-      RenderUtils2.IR(this.ajC(str), (float)d);
+   public void computeColor21(String str, double color640) {
+      RenderUtils2.computeShader4(this.createShader22(str), (float)color640);
    }
 
-   public void ajG(String str, double d, double d2) {
-      RenderUtils2.IS(this.ajC(str), (float)d, (float)d2);
+   public void computeMatrix13(String str, double matrix478, double matrix479) {
+      RenderUtils2.getShader3(this.createShader22(str), (float)matrix478, (float)matrix479);
    }
 
-   public void ajH(String str, Color color) {
-      RenderUtils2.IU(this.ajC(str), color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
+   public void computeMatrix14(String str, Color color) {
+      RenderUtils2.computeMatrix2(this.createShader22(str), color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
    }
 
-   public void ajI(String str, Matrix4f matrix4f) {
-      RenderUtils2.IW(this.ajC(str), matrix4f);
+   public void renderMatrix33(String str, Matrix4f matrix4f) {
+      RenderUtils2.renderMatrix7(this.createShader22(str), matrix4f);
    }
 
-   public void ajJ() {
-      this.ajI("u_Proj", RenderSystem.getProjectionMatrix());
-      this.ajI("u_ModelView", RenderSystem.getModelViewStack());
+   public void computeMatrix15() {
+      this.renderMatrix33("u_Proj", RenderSystem.getProjectionMatrix());
+      this.renderMatrix33("u_ModelView", RenderSystem.getModelViewStack());
    }
 }

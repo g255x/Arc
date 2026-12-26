@@ -36,7 +36,7 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
 import me.g255.arc.client.utils.combat.TargetUtils;
-import me.g255.arc.client.utils.movement.UnidentifiedUtils;
+import me.g255.arc.client.utils.movement.BaritoneUtils;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
@@ -61,123 +61,123 @@ public class Follower extends Multitask {
       INSTANCE = this;
    }
 
-   public static Follower dM() {
+   public static Follower createSetting104() {
       return INSTANCE;
    }
 
    @EventListener
-   public void dN(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void createSetting105(TickEntitiesPreEvent tickEntitiesPreEvent) {
       this.list.clear();
-      if (!(Boolean)this.booleanSetting2_1.atx() || ElytraFly.di().dt()) {
+      if (!(Boolean)this.booleanSetting2_1.getValue() || ElytraFly.getMovement4().isEntity15()) {
          final Follower follower = this;
-         TargetUtils.WY(this.list, new Predicate() {
+         TargetUtils.createTarget7(this.list, new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return follower.dT((Entity)tickEntitiesPreEvent);
+               return follower.isEntity12((Entity)tickEntitiesPreEvent);
             }
-         }, (TargetPriority)this.sortPriority.atx(), 1);
-         if (!this.list.isEmpty() && HitResultWorldHelper.Sq().SK()) {
-            int n;
-            if ((n = ((FollowerNormalMaceMode)this.mode.atx()).ordinal()) != 0) {
-               if (n == 1) {
-                  Iterator iterator2 = this.list.iterator();
+         }, (TargetPriority)this.sortPriority.getValue(), 1);
+         if (!this.list.isEmpty() && HitResultWorldHelper.getInstance().isSetting12()) {
+            int setting554;
+            if ((setting554 = ((FollowerNormalMaceMode)this.mode.getValue()).ordinal()) != 0) {
+               if (setting554 == 1) {
+                  Iterator event1147 = this.list.iterator();
 
-                  while (iterator2.hasNext()) {
-                     Object obj = iterator2.next();
-                     Vec3d temp = ((Entity)obj).getEyePos();
-                     double temp2 = (((Entity)obj).getX() - ((Entity)obj).prevX) * (Double)this.predictTicks.atx();
-                     double temp3 = (((Entity)obj).getY() - ((Entity)obj).prevY) * (Double)this.predictTicks.atx();
-                     double d = (((Entity)obj).getZ() - ((Entity)obj).prevZ) * (Double)this.predictTicks.atx();
-                     double d2 = temp3;
-                     double d3 = temp2;
-                     Vec3d vec = temp.add(d3, d2, d);
-                     Vec3d vec2 = vec;
-                     if (obj instanceof PlayerEntity && this.dU((PlayerEntity)obj)) {
-                        Vec3d vec3 = this.dV((PlayerEntity)obj);
-                        vec2 = vec.add(vec3);
+                  while (event1147.hasNext()) {
+                     Object event1148 = event1147.next();
+                     Vec3d yaw73 = ((Entity)event1148).getEyePos();
+                     double target30 = (((Entity)event1148).getX() - ((Entity)event1148).prevX) * (Double)this.predictTicks.getValue();
+                     double vector79 = (((Entity)event1148).getY() - ((Entity)event1148).prevY) * (Double)this.predictTicks.getValue();
+                     double vector80 = (((Entity)event1148).getZ() - ((Entity)event1148).prevZ) * (Double)this.predictTicks.getValue();
+                     double target31 = vector79;
+                     double distance113 = target30;
+                     Vec3d vec = yaw73.add(distance113, target31, vector80);
+                     Vec3d distance114 = vec;
+                     if (event1148 instanceof PlayerEntity && this.isEntity13((PlayerEntity)event1148)) {
+                        Vec3d distance115 = this.computeYaw7((PlayerEntity)event1148);
+                        distance114 = vec.add(distance115);
                      }
 
-                     Vec3d vec4 = this.dO(vec2);
-                     if (vec4 != null) {
-                        if (!this.stopwatch.afq((Number)this.attackDelay.atx())) {
-                           double d4 = 0.5 + (Double)this.fallDistance.atx();
-                           temp = vec4.add(0.0, d4, 0.0);
+                     Vec3d yaw74 = this.computeVector7(distance114);
+                     if (yaw74 != null) {
+                        if (!this.stopwatch.hasElapsed((Number)this.attackDelay.getValue())) {
+                           double yaw75 = 0.5 + (Double)this.fallDistance.getValue();
+                           yaw73 = yaw74.add(0.0, yaw75, 0.0);
                         } else {
-                           temp = vec4;
+                           yaw73 = yaw74;
                         }
 
-                        float[] fs = RotationUtils.nM(temp);
-                        this.ajM(fs[0], fs[1]);
+                        float[] yaw76 = RotationUtils.createVector24(yaw73);
+                        this.getMovement2(yaw76[0], yaw76[1]);
                         return;
                      }
                   }
 
-                  iterator2 = this.list.iterator();
+                  event1147 = this.list.iterator();
 
-                  while (iterator2.hasNext()) {
-                     Object obj2 = iterator2.next();
-                     Vec3d vec5 = ((Entity)obj2).getEyePos();
-                     double d5 = (((Entity)obj2).getX() - ((Entity)obj2).prevX) * (Double)this.predictTicks.atx();
-                     double d6 = (((Entity)obj2).getY() - ((Entity)obj2).prevY) * (Double)this.predictTicks.atx();
-                     double d7 = (((Entity)obj2).getZ() - ((Entity)obj2).prevZ) * (Double)this.predictTicks.atx();
-                     double d8 = d6;
-                     double d9 = d5;
-                     Vec3d vec6 = vec5.add(d9, d8, d7);
-                     Vec3d vec7 = vec6;
-                     if (obj2 instanceof PlayerEntity && this.dU((PlayerEntity)obj2)) {
-                        Vec3d vec8 = this.dV((PlayerEntity)obj2);
-                        vec7 = vec6.add(vec8);
+                  while (event1147.hasNext()) {
+                     Object yaw77 = event1147.next();
+                     Vec3d yaw78 = ((Entity)yaw77).getEyePos();
+                     double vector81 = (((Entity)yaw77).getX() - ((Entity)yaw77).prevX) * (Double)this.predictTicks.getValue();
+                     double distance116 = (((Entity)yaw77).getY() - ((Entity)yaw77).prevY) * (Double)this.predictTicks.getValue();
+                     double distance117 = (((Entity)yaw77).getZ() - ((Entity)yaw77).prevZ) * (Double)this.predictTicks.getValue();
+                     double distance118 = distance116;
+                     double yaw79 = vector81;
+                     Vec3d yaw80 = yaw78.add(yaw79, distance118, distance117);
+                     Vec3d yaw81 = yaw80;
+                     if (yaw77 instanceof PlayerEntity && this.isEntity13((PlayerEntity)yaw77)) {
+                        Vec3d yaw82 = this.computeYaw7((PlayerEntity)yaw77);
+                        yaw81 = yaw80.add(yaw82);
                      }
 
-                     double d10 = 0.5 + (Double)this.fallDistance.atx();
-                     Vec3d vec9 = vec7.add(0.0, d10, 0.0);
-                     if (!this.dP(client.player.getPos(), vec9)) {
-                        float[] fs2 = RotationUtils.nM(vec9);
-                        this.ajM(fs2[0], fs2[1]);
+                     double yaw83 = 0.5 + (Double)this.fallDistance.getValue();
+                     Vec3d yaw84 = yaw81.add(0.0, yaw83, 0.0);
+                     if (!this.isVector6(client.player.getPos(), yaw84)) {
+                        float[] yaw85 = RotationUtils.createVector24(yaw84);
+                        this.getMovement2(yaw85[0], yaw85[1]);
                         return;
                      }
                   }
 
-                  Vec3d vec10 = client.player.getEyePos().add(0.0, 10.0, 0.0);
-                  if (!this.dP(client.player.getPos(), vec10)) {
-                     float[] fs3 = RotationUtils.nM(vec10);
-                     this.ajM(fs3[0], fs3[1]);
+                  Vec3d yaw86 = client.player.getEyePos().add(0.0, 10.0, 0.0);
+                  if (!this.isVector6(client.player.getPos(), yaw86)) {
+                     float[] yaw87 = RotationUtils.createVector24(yaw86);
+                     this.getMovement2(yaw87[0], yaw87[1]);
                   }
                }
             } else {
-               Object obj3 = this.list.getFirst();
-               Vec3d vec11 = ((Entity)obj3).getEyePos();
-               double d11 = (((Entity)obj3).getX() - ((Entity)obj3).prevX) * (Double)this.predictTicks.atx();
-               double d12 = (((Entity)obj3).getY() - ((Entity)obj3).prevY) * (Double)this.predictTicks.atx();
-               double d13 = (((Entity)obj3).getZ() - ((Entity)obj3).prevZ) * (Double)this.predictTicks.atx();
-               double d14 = d12;
-               double d15 = d11;
-               float[] fs4 = RotationUtils.nM(vec11.add(d15, d14, d13));
-               this.ajM(fs4[0], fs4[1]);
+               Object yaw88 = this.list.getFirst();
+               Vec3d yaw89 = ((Entity)yaw88).getEyePos();
+               double yaw90 = (((Entity)yaw88).getX() - ((Entity)yaw88).prevX) * (Double)this.predictTicks.getValue();
+               double yaw91 = (((Entity)yaw88).getY() - ((Entity)yaw88).prevY) * (Double)this.predictTicks.getValue();
+               double yaw92 = (((Entity)yaw88).getZ() - ((Entity)yaw88).prevZ) * (Double)this.predictTicks.getValue();
+               double yaw93 = yaw91;
+               double yaw94 = yaw90;
+               float[] yaw95 = RotationUtils.createVector24(yaw89.add(yaw94, yaw93, yaw92));
+               this.getMovement2(yaw95[0], yaw95[1]);
             }
          }
       }
    }
 
    @Override
-   protected int ajP() {
+   protected int createColor5() {
       return 114514;
    }
 
-   public Vec3d dO(Vec3d vec) {
-      Vec3d vec2 = client.player.getPos();
-      if (!this.dP(vec, vec2)) {
+   public Vec3d computeVector7(Vec3d vec) {
+      Vec3d vector82 = client.player.getPos();
+      if (!this.isVector6(vec, vector82)) {
          return vec;
       }
 
-      for (int n = -1; n <= 1; n++) {
-         for (int n2 = -1; n2 <= 1; n2++) {
-            double temp = n;
-            double d = n2;
-            double d2 = temp;
-            Vec3d vec3 = vec.add(d2, 0.5, d);
-            if (!this.dP(vec3, vec2)) {
-               return vec3;
+      for (int vector83 = -1; vector83 <= 1; vector83++) {
+         for (int vector84 = -1; vector84 <= 1; vector84++) {
+            double vector85 = vector83;
+            double vector86 = vector84;
+            double vector87 = vector85;
+            Vec3d vector88 = vec.add(vector87, 0.5, vector86);
+            if (!this.isVector6(vector88, vector82)) {
+               return vector88;
             }
          }
       }
@@ -185,89 +185,89 @@ public class Follower extends Multitask {
       return null;
    }
 
-   public boolean dP(Vec3d vec, Vec3d vec2) {
-      ClientWorld temp = client.world;
-      RaycastContext raycastContext = new RaycastContext(vec, vec2, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
-      boolean flag;
-      if (temp.raycast(raycastContext).getType() == Type.BLOCK) {
-         flag = true;
+   public boolean isVector6(Vec3d vec, Vec3d vector89) {
+      ClientWorld vector90 = client.world;
+      RaycastContext raycastContext = new RaycastContext(vec, vector89, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+      boolean isEvent222;
+      if (vector90.raycast(raycastContext).getType() == Type.BLOCK) {
+         isEvent222 = true;
       } else {
-         flag = false;
+         isEvent222 = false;
       }
 
-      return flag;
+      return isEvent222;
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.world != null && client.player != null) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof EntityHandler && ((EntityHandler)packet2).Qd() == EntityInteractType.ATTACK) {
-            this.stopwatch.afr(29432, 5265492, (byte)40);
+         Packet event1149 = sendImmediatelyEvent.getPacket();
+         if (event1149 instanceof EntityHandler && ((EntityHandler)event1149).createPacket() == EntityInteractType.ATTACK) {
+            this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          }
       }
    }
 
    @EventListener(priority = -99)
    public void onTick_Pre(Tick_PreEvent tickPreEvent) {
-      if (!Bootstrap.NV() || !UnidentifiedUtils.eP()) {
-         if (HitResultWorldHelper.Sq().SK() && !this.list.isEmpty()) {
+      if (!Bootstrap.isMouse() || !BaritoneUtils.isMovement7()) {
+         if (HitResultWorldHelper.getInstance().isSetting12() && !this.list.isEmpty()) {
             client.player.input.movementForward = 1.0F;
             client.player.input.movementSideways = 0.0F;
-            if ((Boolean)this.autoSprint.atx()) {
+            if ((Boolean)this.autoSprint.getValue()) {
                client.player.setSprinting(true);
             }
          }
       }
    }
 
-   public boolean dS() {
-      boolean flag;
-      if (this.awg() && !this.list.isEmpty()) {
-         flag = true;
+   public boolean isSprint() {
+      boolean prevIsSprint;
+      if (this.isEnabled() && !this.list.isEmpty()) {
+         prevIsSprint = true;
       } else {
-         flag = false;
+         prevIsSprint = false;
       }
 
-      return flag;
+      return prevIsSprint;
    }
 
-   boolean dT(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if (entity2 instanceof PlayerEntity) {
-               if (((PlayerEntity)entity2).isDead()) {
+   boolean isEntity12(Entity friend69) {
+      ClientPlayerEntity entity65 = client.player;
+      if (!friend69.equals(entity65)) {
+         Entity entity66 = client.cameraEntity;
+         if (!friend69.equals(entity66)) {
+            if (friend69 instanceof PlayerEntity) {
+               if (((PlayerEntity)friend69).isDead()) {
                   return false;
                }
 
-               if (!((PlayerEntity)entity2).isAlive()) {
+               if (!((PlayerEntity)friend69).isAlive()) {
                   return false;
                }
 
-               if (((PlayerEntity)entity2).isCreative()) {
+               if (((PlayerEntity)friend69).isCreative()) {
                   return false;
                }
 
-               Vec3d temp = client.player.getEyePos();
-               Vec3d vec = ((PlayerEntity)entity2).getPos();
-               if (temp.distanceTo(vec) > (Double)this.numberSetting1.atx()) {
+               Vec3d friend70 = client.player.getEyePos();
+               Vec3d vec = ((PlayerEntity)friend69).getPos();
+               if (friend70.distanceTo(vec) > (Double)this.numberSetting1.getValue()) {
                   return false;
                }
 
-               if ((Boolean)this.ignoreNakeds.atx() && WorldUtils.NO((PlayerEntity)entity2)) {
+               if ((Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2((PlayerEntity)friend69)) {
                   return false;
                }
 
-               boolean flag;
-               if (!(Boolean)this.booleanSetting1_1.atx() && Managers.friendManager.awr((PlayerEntity)entity2)) {
-                  flag = false;
+               boolean isFriend17;
+               if (!(Boolean)this.booleanSetting1_1.getValue() && Managers.friendManager.isColor21((PlayerEntity)friend69)) {
+                  isFriend17 = false;
                } else {
-                  flag = true;
+                  isFriend17 = true;
                }
 
-               return flag;
+               return isFriend17;
             }
 
             return false;
@@ -277,13 +277,13 @@ public class Follower extends Multitask {
       return false;
    }
 
-   private boolean dU(PlayerEntity player2) {
-      ItemStack temp = player2.getMainHandStack();
-      Item item2 = Items.SHIELD;
-      if (!temp.isOf(item2)) {
-         temp = player2.getOffHandStack();
-         Item item3 = Items.SHIELD;
-         if (!temp.isOf(item3)) {
+   private boolean isEntity13(PlayerEntity entity67) {
+      ItemStack entity68 = entity67.getMainHandStack();
+      Item entity69 = Items.SHIELD;
+      if (!entity68.isOf(entity69)) {
+         entity68 = entity67.getOffHandStack();
+         Item yaw96 = Items.SHIELD;
+         if (!entity68.isOf(yaw96)) {
             return false;
          }
       }
@@ -291,35 +291,35 @@ public class Follower extends Multitask {
       return true;
    }
 
-   private Vec3d dV(PlayerEntity player2) {
-      Vec3d vec = RotationUtils.nS(0.0F, player2.getYaw());
-      Vec3d vec2 = t(-vec.x, -vec.z);
-      return vec2.lengthSquared() == 0.0 ? Vec3d.ZERO : vec2.normalize().multiply(0.8);
+   private Vec3d computeYaw7(PlayerEntity yaw97) {
+      Vec3d vec = RotationUtils.createVector30(0.0F, yaw97.getYaw());
+      Vec3d yaw98 = createVector37(-vec.x, -vec.z);
+      return yaw98.lengthSquared() == 0.0 ? Vec3d.ZERO : yaw98.normalize().multiply(0.8);
    }
 
    private Boolean isAttackDelayVisible() {
-      boolean flag;
-      if (this.mode.atx() == FollowerNormalMaceMode.Mace) {
-         flag = true;
+      boolean currentIsYaw;
+      if (this.mode.getValue() == FollowerNormalMaceMode.oldMOVEMENT) {
+         currentIsYaw = true;
       } else {
-         flag = false;
+         currentIsYaw = false;
       }
 
-      return flag;
+      return currentIsYaw;
    }
 
    private Boolean isFallDistanceVisible() {
-      boolean flag;
-      if (this.mode.atx() == FollowerNormalMaceMode.Mace) {
-         flag = true;
+      boolean isDistance21;
+      if (this.mode.getValue() == FollowerNormalMaceMode.oldMOVEMENT) {
+         isDistance21 = true;
       } else {
-         flag = false;
+         isDistance21 = false;
       }
 
-      return flag;
+      return isDistance21;
    }
 
-   private static Vec3d t(double d, double d2) {
-      return new Vec3d(d, 0.0, d2);
+   private static Vec3d createVector37(double vector91, double vector92) {
+      return new Vec3d(vector91, 0.0, vector92);
    }
 }

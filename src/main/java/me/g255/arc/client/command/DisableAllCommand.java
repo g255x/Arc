@@ -11,25 +11,25 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class DisableAllCommand extends ClientCommand {
    public DisableAllCommand() {
-      super("DisableAll", "Disables all enabled modules", aep("disableall"));
+      super("DisableAll", "Disables all enabled modules", literal("disableall"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(DisableAllCommand::hH);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(DisableAllCommand::executeModule20);
    }
 
-   private static int hH(CommandContext commandContext) throws CommandSyntaxException {
-      Iterator iterator2 = Managers.moduleManager.XM().iterator();
+   private static int executeModule20(CommandContext commandContext) throws CommandSyntaxException {
+      Iterator module200 = Managers.moduleManager.createModule11().iterator();
 
-      while (iterator2.hasNext()) {
-         ModuleBase moduleBase = (ModuleBase)iterator2.next();
-         if (moduleBase instanceof ClientModule && ((ClientModule)moduleBase).awg()) {
-            ((ClientModule)moduleBase).awc();
+      while (module200.hasNext()) {
+         ModuleBase moduleBase = (ModuleBase)module200.next();
+         if (moduleBase instanceof ClientModule && ((ClientModule)moduleBase).isEnabled()) {
+            ((ClientModule)moduleBase).disable();
          }
       }
 
-      ChatUtils.UB("All modules are disabled");
+      ChatUtils.sendMessage("All modules are disabled");
       return 1;
    }
 }

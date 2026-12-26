@@ -17,123 +17,123 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoAnchorVec3dBoxHelper {
    public Vec3d vec;
-   public Vec3d vec2;
-   public double c = 0.0;
+   public Vec3d anchor15;
+   public double anchor14 = 0.0;
 
    @EventListener
-   public void a(Render3DContext render3DContext) {
-      AutoAnchor autoAnchor = AutoAnchor.aaj();
-      if ((Boolean)autoAnchor.render.atx()) {
-         BlockPos pos2 = autoAnchor.pos;
-         if (pos2 != null) {
-            this.vec = pos2.toCenterPos();
+   public void getAnchor(Render3DContext render3DContext) {
+      AutoAnchor autoAnchor = AutoAnchor.createAnchor();
+      if ((Boolean)autoAnchor.render.getValue()) {
+         BlockPos anchor55 = autoAnchor.pos;
+         if (anchor55 != null) {
+            this.vec = anchor55.toCenterPos();
          }
 
          if (this.vec == null) {
             return;
          }
 
-         if ((Double)autoAnchor.fadeSpeed.atx() >= 1.0) {
-            double d;
-            if (autoAnchor.stopwatch.afq((long)((Double)autoAnchor.startFade.atx() * 1000.0))) {
-               d = 0.0;
+         if ((Double)autoAnchor.fadeSpeed.getValue() >= 1.0) {
+            double anchor56;
+            if (autoAnchor.stopwatch.hasElapsed((long)((Double)autoAnchor.startFade.getValue() * 1000.0))) {
+               anchor56 = 0.0;
             } else {
-               d = 0.5;
+               anchor56 = 0.5;
             }
 
-            this.c = d;
+            this.anchor14 = anchor56;
          } else {
-            double temp = this.c;
-            boolean flag = autoAnchor.stopwatch.afq((long)((Double)autoAnchor.startFade.atx() * 1000.0));
-            double d2 = temp;
-            double d3;
-            if (flag) {
-               d2 = 0.0;
-               d3 = d2;
+            double anchor57 = this.anchor14;
+            boolean newIsAnchor = autoAnchor.stopwatch.hasElapsed((long)((Double)autoAnchor.startFade.getValue() * 1000.0));
+            double anchor58 = anchor57;
+            double anchor59;
+            if (newIsAnchor) {
+               anchor58 = 0.0;
+               anchor59 = anchor58;
             } else {
-               d2 = 0.5;
-               d3 = d2;
+               anchor58 = 0.5;
+               anchor59 = anchor58;
             }
 
-            this.c = PhantomView.DH(d3, d2, (Double)autoAnchor.fadeSpeed.atx() / 10.0);
+            this.anchor14 = PhantomView.getBlock3(anchor59, anchor58, (Double)autoAnchor.fadeSpeed.getValue() / 10.0);
          }
 
-         if (this.c == 0.0) {
-            this.vec2 = null;
+         if (this.anchor14 == 0.0) {
+            this.anchor15 = null;
             return;
          }
 
-         if (this.vec2 != null && !((Double)autoAnchor.sliderSpeed.atx() >= 1.0)) {
-            this.vec2 = new Vec3d(
-               PhantomView.DH(this.vec2.x, this.vec.x, (Double)autoAnchor.sliderSpeed.atx() / 10.0),
-               PhantomView.DH(this.vec2.y, this.vec.y, (Double)autoAnchor.sliderSpeed.atx() / 10.0),
-               PhantomView.DH(this.vec2.z, this.vec.z, (Double)autoAnchor.sliderSpeed.atx() / 10.0)
+         if (this.anchor15 != null && !((Double)autoAnchor.sliderSpeed.getValue() >= 1.0)) {
+            this.anchor15 = new Vec3d(
+               PhantomView.getBlock3(this.anchor15.x, this.vec.x, (Double)autoAnchor.sliderSpeed.getValue() / 10.0),
+               PhantomView.getBlock3(this.anchor15.y, this.vec.y, (Double)autoAnchor.sliderSpeed.getValue() / 10.0),
+               PhantomView.getBlock3(this.anchor15.z, this.vec.z, (Double)autoAnchor.sliderSpeed.getValue() / 10.0)
             );
          } else {
-            this.vec2 = this.vec;
+            this.anchor15 = this.vec;
          }
 
-         Box box = new Box(this.vec2, this.vec2);
-         if ((Boolean)autoAnchor.shrink.atx()) {
-            Box box2 = box;
-            double d4 = this.c;
-            box = box2.expand(d4);
+         Box box = new Box(this.anchor15, this.anchor15);
+         if ((Boolean)autoAnchor.shrink.getValue()) {
+            Box anchor60 = box;
+            double anchor61 = this.anchor14;
+            box = anchor60.expand(anchor61);
          } else {
             box = box.expand(0.5);
          }
 
-         Setting setting2 = autoAnchor.side;
+         Setting anchor62 = autoAnchor.side;
          BoxRenderer boxRenderer2 = render3DContext.boxRenderer;
-         Color temp2 = ColorUtils.iE((Color)setting2.atx(), (int)(((Color)autoAnchor.side.atx()).getAlpha() * this.c * 2.0));
-         setting2 = autoAnchor.line;
-         Color color = temp2;
+         Color anchor63 = ColorUtils.withAlpha((Color)anchor62.getValue(), (int)(((Color)autoAnchor.side.getValue()).getAlpha() * this.anchor14 * 2.0));
+         anchor62 = autoAnchor.line;
+         Color color = anchor63;
          boxRenderer2 = boxRenderer2;
-         temp2 = color;
-         Color temp3 = ColorUtils.iE((Color)setting2.atx(), (int)(((Color)autoAnchor.line.atx()).getAlpha() * this.c * 2.0));
-         setting2 = autoAnchor.boxMode;
-         color = temp3;
-         Color color2 = temp2;
+         anchor63 = color;
+         Color anchor64 = ColorUtils.withAlpha((Color)anchor62.getValue(), (int)(((Color)autoAnchor.line.getValue()).getAlpha() * this.anchor14 * 2.0));
+         anchor62 = autoAnchor.boxMode;
+         color = anchor64;
+         Color anchor65 = anchor63;
          boxRenderer2 = boxRenderer2;
-         temp2 = color2;
-         temp3 = color;
-         ShapeMode shapeMode = (ShapeMode)setting2.atx();
-         color = temp3;
-         color2 = temp2;
-         boxRenderer2.Za(box, color2, color, shapeMode, 0);
-         if ((Boolean)autoAnchor.renderDamage.atx() && this.vec2 != null && !autoAnchor.stopwatch.afq((long)((Double)autoAnchor.startFade.atx() * 1000.0))) {
+         anchor63 = anchor65;
+         anchor64 = color;
+         ShapeMode shapeMode = (ShapeMode)anchor62.getValue();
+         color = anchor64;
+         anchor65 = anchor63;
+         boxRenderer2.computeColor16(box, anchor65, color, shapeMode, 0);
+         if ((Boolean)autoAnchor.renderDamage.getValue() && this.anchor15 != null && !autoAnchor.stopwatch.hasElapsed((long)((Double)autoAnchor.startFade.getValue() * 1000.0))) {
             StringBuilder stringBuilder = new StringBuilder();
-            if ((Boolean)autoAnchor.renderDamage.atx()) {
-               if ((Boolean)autoAnchor.targetDamage.atx()) {
-                  StringBuilder stringBuilder2 = stringBuilder;
-                  double d5 = UnidentifiedUtils3.rx(autoAnchor.e, 1);
-                  stringBuilder2.append(d5);
+            if ((Boolean)autoAnchor.renderDamage.getValue()) {
+               if ((Boolean)autoAnchor.targetDamage.getValue()) {
+                  StringBuilder anchor66 = stringBuilder;
+                  double anchor67 = RoundingUtils.createScale(autoAnchor.anchor9, 1);
+                  anchor66.append(anchor67);
                }
 
-               if ((Boolean)autoAnchor.targetDamage.atx() && (Boolean)autoAnchor.selfDamage.atx()) {
+               if ((Boolean)autoAnchor.targetDamage.getValue() && (Boolean)autoAnchor.selfDamage.getValue()) {
                   stringBuilder.append("/");
                }
 
-               if ((Boolean)autoAnchor.selfDamage.atx()) {
-                  StringBuilder stringBuilder3 = stringBuilder;
-                  double d6 = UnidentifiedUtils3.rx(autoAnchor.f, 1);
-                  stringBuilder3.append(d6);
+               if ((Boolean)autoAnchor.selfDamage.getValue()) {
+                  StringBuilder anchor68 = stringBuilder;
+                  double anchor69 = RoundingUtils.createScale(autoAnchor.anchor10, 1);
+                  anchor68.append(anchor69);
                }
             }
 
             MatrixStack matrices2 = render3DContext.matrices;
             String str = stringBuilder.toString();
-            Vec3d vec3 = this.vec2;
-            Color color3 = a((int)(255.0 * this.c * 2.0));
-            Vec3d vec4 = vec3;
-            String str2 = str;
+            Vec3d anchor70 = this.anchor15;
+            Color anchor71 = colorFromInt((int)(255.0 * this.anchor14 * 2.0));
+            Vec3d anchor72 = anchor70;
+            String anchor73 = str;
             MatrixStack matrices3 = matrices2;
-            int n = color3.getRGB();
-            RenderUtils.acv(matrices3, str2, vec4, n);
+            int matrix544 = anchor71.getRGB();
+            RenderUtils.renderMatrix26(matrices3, anchor73, anchor72, matrix544);
          }
       }
    }
 
-   private static Color a(int n) {
-      return new Color(255, 255, 255, n);
+   private static Color colorFromInt(int matrix545) {
+      return new Color(255, 255, 255, matrix545);
    }
 }

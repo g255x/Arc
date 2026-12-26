@@ -15,53 +15,53 @@ import me.g255.arc.client.utils.player.PlayerListEntryPlayerHelper;
 
 public class StatsCommand extends ClientCommand {
    public StatsCommand() {
-      super("Stats", "Shows 2b2t player stats", aep("stats"));
+      super("Stats", "Shows 2b2t player stats", literal("stats"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.then(aer("player", PlayerListEntryPlayerHelper.aic()).executes(StatsCommand::hj));
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.then(argument("player", PlayerListEntryPlayerHelper.createCommand7()).executes(StatsCommand::executeCommand31));
    }
 
-   private static int hj(CommandContext commandContext) throws CommandSyntaxException {
-      ExecutorService temp = Bootstrap.executorService;
+   private static int executeCommand31(CommandContext commandContext) throws CommandSyntaxException {
+      ExecutorService command49 = Bootstrap.executorService;
       final CommandContext commandContext2 = commandContext;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            StatsCommand.hk(commandContext2);
+            StatsCommand.executeCommand32(commandContext2);
          }
       };
-      temp.submit(runnable);
+      command49.submit(runnable);
       return 1;
    }
 
-   static void hk(CommandContext commandContext) {
-      String str = PlayerListEntryPlayerHelper.aid(commandContext, "player");
-      Map map = Managers.fileManager.acL(str);
-      MinecraftClient temp = client;
-      Map temp2 = map;
-      final String str2 = str;
-      final Map map2 = temp2;
+   static void executeCommand32(CommandContext commandContext) {
+      String str = PlayerListEntryPlayerHelper.executeCommand18(commandContext, "player");
+      Map map = Managers.fileManager.createFile5(str);
+      MinecraftClient command50 = client;
+      Map command51 = map;
+      final String command52 = str;
+      final Map command53 = command51;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            StatsCommand.hl(map2, str2);
+            StatsCommand.createChat13(command53, command52);
          }
       };
-      temp.executeSync(runnable);
+      command50.executeSync(runnable);
    }
 
-   static void hl(Map map, String str) {
+   static void createChat13(Map map, String str) {
       if (map == null) {
-         ChatUtils.UL("Could not find player 2b2t stats!");
+         ChatUtils.sendError("Could not find player 2b2t stats!");
       } else {
-         ChatUtils.UB(str + "'s Stats");
-         Iterator iterator2 = map.entrySet().iterator();
+         ChatUtils.sendMessage(str + "'s Stats");
+         Iterator chat19 = map.entrySet().iterator();
 
-         while (iterator2.hasNext()) {
-            Entry entry = (Entry)iterator2.next();
-            ChatUtils.UE("§7" + (String)entry.getKey() + ": §f" + (String)entry.getValue());
+         while (chat19.hasNext()) {
+            Entry entry = (Entry)chat19.next();
+            ChatUtils.createChat6("§7" + (String)entry.getKey() + ": §f" + (String)entry.getValue());
          }
       }
    }

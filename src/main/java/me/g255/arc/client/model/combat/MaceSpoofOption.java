@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum MaceSpoofOption {
-   a_,
-   b;
+   MACESPOOFOPTION,
+   otherMACESPOOFOPTION;
 
-   private static final MaceSpoofOption[] c = new MaceSpoofOption[]{a_, b};
-   private static final long a = 0L;
+   private static final MaceSpoofOption[] value18 = new MaceSpoofOption[]{MACESPOOFOPTION, otherMACESPOOFOPTION};
+   private static final long targetTimestamp = 0L;
 
-   private static MaceSpoofOption[] VQ() {
-      return new MaceSpoofOption[]{a_, b};
+   private static MaceSpoofOption[] createValue20() {
+      return new MaceSpoofOption[]{MACESPOOFOPTION, otherMACESPOOFOPTION};
    }
 }

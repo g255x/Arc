@@ -6,53 +6,53 @@ public enum CheatPlaceMode {
    ATTACK,
    ROTATE;
 
-   private static final CheatPlaceMode[] e = xp();
+   private static final CheatPlaceMode[] otherTarget = createTarget16();
 
-   public boolean xl() {
-      boolean flag;
+   public boolean isTarget8() {
+      boolean nextIsTarget;
       if (this == CHEAT) {
-         flag = true;
+         nextIsTarget = true;
       } else {
-         flag = false;
+         nextIsTarget = false;
       }
 
-      return flag;
+      return nextIsTarget;
    }
 
-   public boolean xm() {
-      boolean flag;
+   public boolean isFlag61() {
+      boolean isFlag86;
       if (this == PLACE) {
-         flag = true;
+         isFlag86 = true;
       } else {
-         flag = false;
+         isFlag86 = false;
       }
 
-      return flag;
+      return isFlag86;
    }
 
-   public boolean xn() {
-      boolean flag;
+   public boolean isTarget9() {
+      boolean targetIsTarget;
       if (this == ATTACK) {
-         flag = true;
+         targetIsTarget = true;
       } else {
-         flag = false;
+         targetIsTarget = false;
       }
 
-      return flag;
+      return targetIsTarget;
    }
 
-   public boolean xo() {
-      boolean flag;
+   public boolean isTarget10() {
+      boolean prevIsTarget;
       if (this == ROTATE) {
-         flag = true;
+         prevIsTarget = true;
       } else {
-         flag = false;
+         prevIsTarget = false;
       }
 
-      return flag;
+      return prevIsTarget;
    }
 
-   private static CheatPlaceMode[] xp() {
+   private static CheatPlaceMode[] createTarget16() {
       return new CheatPlaceMode[]{CHEAT, PLACE, ATTACK, ROTATE};
    }
 }

@@ -22,13 +22,13 @@ import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.ItemListSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper22;
-import me.g255.arc.client.utils.player.UnidentifiedUtils6;
+import me.g255.arc.client.utils.TickStopwatch;
+import me.g255.arc.client.utils.player.NamedCounter;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class InventoryManager extends ClientModule {
    private static InventoryManager INSTANCE;
-   private final UnidentifiedHelper22 unidentifiedHelper22 = new UnidentifiedHelper22();
+   private final TickStopwatch unidentifiedHelper22 = new TickStopwatch();
    Setting stack = this.registerSetting(new BooleanSetting("Stack", "Automatically sorts stacks in inventory", true));
    Setting kitMode = this.registerSetting(new BooleanSetting("KitMode", "Manage the items according to the kit", false));
    Setting sort = this.registerSetting(new BooleanSetting("Sort", "Automatically sorts stacks in inventory", false));
@@ -39,82 +39,82 @@ public class InventoryManager extends ClientModule {
    Setting cleanerDelay = this.registerSetting(new NumberSetting("CleanerDelay", "The delay between removing items from the inventory", 0, 0, 20, this::isCleanerDelayVisible));
    Setting blacklist = this.registerSetting(new ItemListSetting("Blacklist", "The items to throw"));
    Setting whiteList = this.registerSetting(new ItemListSetting("WhiteList", "The white list of items"));
-   public static boolean fd;
+   public static boolean isSetting81;
 
    public InventoryManager() {
       super("InventoryManager", "Automatically organizes your inventory", ModuleCategory.PLAYER);
       INSTANCE = this;
    }
 
-   public static InventoryManager aiK() {
+   public static InventoryManager createSetting68() {
       return INSTANCE;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE && client.player.currentScreenHandler.syncId == client.player.playerScreenHandler.syncId) {
-         if (this.unidentifiedHelper22.afq((Number)this.cleanerDelay.atx()) && (Boolean)this.cleaner.atx()) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT && client.player.currentScreenHandler.syncId == client.player.playerScreenHandler.syncId) {
+         if (this.unidentifiedHelper22.hasElapsed((Number)this.cleanerDelay.getValue()) && (Boolean)this.cleaner.getValue()) {
             HashMap hashMap = null;
-            if ((Boolean)this.kitMode.atx()) {
+            if ((Boolean)this.kitMode.getValue()) {
                hashMap = new HashMap();
-               aiO(hashMap);
+               createItemStack7(hashMap);
             }
 
-            if (this.aiN(hashMap)) {
+            if (this.isSlot11(hashMap)) {
                return;
             }
          }
 
-         if (this.unidentifiedHelper22.afq((Number)this.sortDelay.atx()) && (!(Boolean)this.stack.atx() || !this.aiM()) && (Boolean)this.sort.atx()) {
-            if (!(Boolean)this.kitMode.atx()) {
-               int n = 9;
+         if (this.unidentifiedHelper22.hasElapsed((Number)this.sortDelay.getValue()) && (!(Boolean)this.stack.getValue() || !this.isSlot10()) && (Boolean)this.sort.getValue()) {
+            if (!(Boolean)this.kitMode.getValue()) {
+               int slot459 = 9;
 
                do {
-                  PlayerInventory temp = client.player.getInventory();
-                  int n2 = n;
-                  int n3 = Item.getRawId(temp.getStack(n2).getItem());
-                  temp = client.player.getInventory();
-                  int n4 = n;
-                  if (temp.getStack(n4).isEmpty()) {
-                     n3 = 114514;
+                  PlayerInventory slot460 = client.player.getInventory();
+                  int slot461 = slot459;
+                  int slot462 = Item.getRawId(slot460.getStack(slot461).getItem());
+                  slot460 = client.player.getInventory();
+                  int slot463 = slot459;
+                  if (slot460.getStack(slot463).isEmpty()) {
+                     slot462 = 114514;
                   }
 
-                  int n5 = this.aiP(n, n3);
-                  if (n5 < n3) {
-                     for (int n6 = 35; n6 > n; n6--) {
-                        temp = client.player.getInventory();
-                        int n7 = n6;
-                        ItemStack stack2 = temp.getStack(n7);
-                        if (!stack2.isEmpty() && Item.getRawId(stack2.getItem()) == n5) {
-                           this.aiR(n, n6);
-                           this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                  int slot464 = this.computeSlot21(slot459, slot462);
+                  if (slot464 < slot462) {
+                     for (int slot465 = 35; slot465 > slot459; slot465--) {
+                        slot460 = client.player.getInventory();
+                        int slot466 = slot465;
+                        ItemStack slot467 = slot460.getStack(slot466);
+                        if (!slot467.isEmpty() && Item.getRawId(slot467.getItem()) == slot464) {
+                           this.getWidget12(slot459, slot465);
+                           this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                            return;
                         }
                      }
                   }
-               } while (++n < 36);
+               } while (++slot459 < 36);
             } else {
                ItemStack[] stacks = new ItemStack[36];
-               UnidentifiedUtils6[] unidentifiedUtils6s = new UnidentifiedUtils6[36];
-               UnidentifiedUtils6[] unidentifiedUtils6s2 = new UnidentifiedUtils6[36];
-               int n8 = 0;
+               NamedCounter[] unidentifiedUtils6s = new NamedCounter[36];
+               NamedCounter[] unidentifiedUtils6s2 = new NamedCounter[36];
+               int slot468 = 0;
 
                do {
                   PlayerInventory playerInventory = client.player.getInventory();
-                  int n9 = n8;
-                  ItemStack stack3 = playerInventory.getStack(n9);
-                  stacks[n8] = stack3;
-                  unidentifiedUtils6s[n8] = !stack3.isEmpty() ? StackPotionContentsComponentManager.Pb(stack3) : null;
-                  HashMap temp2 = StackPotionContentsComponentManager.a_;
-                  Integer integer = n8;
-                  unidentifiedUtils6s2[n8] = (UnidentifiedUtils6)temp2.get(integer);
-               } while (++n8 < 36);
+                  int slot469 = slot468;
+                  ItemStack slot470 = playerInventory.getStack(slot469);
+                  stacks[slot468] = slot470;
+                  unidentifiedUtils6s[slot468] = !slot470.isEmpty() ? StackPotionContentsComponentManager.computeIndex2(slot470) : null;
+                  HashMap slot471 = StackPotionContentsComponentManager.setting20;
+                  Integer integer = slot468;
+                  unidentifiedUtils6s2[slot468] = (NamedCounter)slot471.get(integer);
+               } while (++slot468 < 36);
 
-               n8 = 0;
+               slot468 = 0;
 
                do {
-                  UnidentifiedUtils6 unidentifiedUtils6 = unidentifiedUtils6s2[n8];
-                  UnidentifiedUtils6 unidentifiedUtils62 = unidentifiedUtils6s[n8];
+                  NamedCounter unidentifiedUtils6 = unidentifiedUtils6s2[slot468];
+                  NamedCounter unidentifiedUtils62 = unidentifiedUtils6s[slot468];
                   if (unidentifiedUtils6 != null) {
                      if (unidentifiedUtils62 != null) {
                         String str = unidentifiedUtils62.text;
@@ -123,50 +123,50 @@ public class InventoryManager extends ClientModule {
                         }
                      }
 
-                     int n10 = 0;
+                     int itemStack47 = 0;
 
                      do {
-                        if (!stacks[n10].isEmpty()) {
-                           UnidentifiedUtils6 unidentifiedUtils63 = unidentifiedUtils6s[n10];
+                        if (!stacks[itemStack47].isEmpty()) {
+                           NamedCounter unidentifiedUtils63 = unidentifiedUtils6s[itemStack47];
                            if (unidentifiedUtils63 != null) {
-                              UnidentifiedUtils6 unidentifiedUtils64 = unidentifiedUtils6s2[n10];
+                              NamedCounter unidentifiedUtils64 = unidentifiedUtils6s2[itemStack47];
                               if (unidentifiedUtils64 != null) {
-                                 String str2 = unidentifiedUtils63.text;
-                                 if (unidentifiedUtils64.text.equals(str2)) {
+                                 String itemStack48 = unidentifiedUtils63.text;
+                                 if (unidentifiedUtils64.text.equals(itemStack48)) {
                                     continue;
                                  }
                               }
 
-                              String str3 = unidentifiedUtils63.text;
-                              if (unidentifiedUtils6.text.equals(str3)) {
-                                 this.aiR(n8, n10);
-                                 this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                              String newText = unidentifiedUtils63.text;
+                              if (unidentifiedUtils6.text.equals(newText)) {
+                                 this.getWidget12(slot468, itemStack47);
+                                 this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                  return;
                               }
                            }
                         }
-                     } while (++n10 < 36);
+                     } while (++itemStack47 < 36);
                   }
-               } while (++n8 < 36);
+               } while (++slot468 < 36);
             }
          }
       }
    }
 
-   private boolean aiM() {
-      for (int n = 9; n < 36; n++) {
-         PlayerInventory temp = client.player.getInventory();
-         int n2 = n;
-         ItemStack stack2 = temp.getStack(n2);
-         if (!stack2.isEmpty() && stack2.isStackable() && stack2.getCount() != stack2.getMaxCount()) {
-            for (int n3 = 35; n3 >= 9; n3--) {
-               if (n != n3) {
-                  temp = client.player.getInventory();
-                  int n4 = n3;
-                  ItemStack stack3 = temp.getStack(n4);
-                  if (stack3.getCount() != stack3.getMaxCount() && this.aiQ(stack2, stack3)) {
-                     this.aiR(n, n3);
-                     this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+   private boolean isSlot10() {
+      for (int slot472 = 9; slot472 < 36; slot472++) {
+         PlayerInventory slot473 = client.player.getInventory();
+         int slot474 = slot472;
+         ItemStack slot475 = slot473.getStack(slot474);
+         if (!slot475.isEmpty() && slot475.isStackable() && slot475.getCount() != slot475.getMaxCount()) {
+            for (int slot476 = 35; slot476 >= 9; slot476--) {
+               if (slot472 != slot476) {
+                  slot473 = client.player.getInventory();
+                  int slot477 = slot476;
+                  ItemStack slot478 = slot473.getStack(slot477);
+                  if (slot478.getCount() != slot478.getMaxCount() && this.isWidget8(slot475, slot478)) {
+                     this.getWidget12(slot472, slot476);
+                     this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                      return true;
                   }
                }
@@ -177,56 +177,56 @@ public class InventoryManager extends ClientModule {
       return false;
    }
 
-   private boolean aiN(Map map) {
-      List list = (List)this.whiteList.atx();
-      List list2 = (List)this.blacklist.atx();
-      boolean flag = (Boolean)this.rename.atx();
-      boolean flag2 = (Boolean)this.kitMode.atx();
-      byte b2;
-      if ((Boolean)this.hotbar.atx()) {
-         b2 = 0;
+   private boolean isSlot11(Map map) {
+      List list = (List)this.whiteList.getValue();
+      List slot479 = (List)this.blacklist.getValue();
+      boolean isSlot36 = (Boolean)this.rename.getValue();
+      boolean isSlot37 = (Boolean)this.kitMode.getValue();
+      byte slot480;
+      if ((Boolean)this.hotbar.getValue()) {
+         slot480 = 0;
       } else {
-         b2 = 9;
+         slot480 = 9;
       }
 
-      byte b3 = b2;
+      byte slot481 = slot480;
 
-      for (int n = 35; n >= b3; n--) {
-         PlayerInventory temp = client.player.getInventory();
-         int n2 = n;
-         ItemStack stack2 = temp.getStack(n2);
-         if (!stack2.isEmpty()) {
-            List list3 = list;
-            Item item2 = stack2.getItem();
-            if (!list3.contains(item2)) {
-               if (flag && this.aiU(stack2)) {
-                  this.aiS(n);
-                  this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+      for (int slot482 = 35; slot482 >= slot481; slot482--) {
+         PlayerInventory slot483 = client.player.getInventory();
+         int slot484 = slot482;
+         ItemStack slot485 = slot483.getStack(slot484);
+         if (!slot485.isEmpty()) {
+            List slot486 = list;
+            Item slot487 = slot485.getItem();
+            if (!slot486.contains(slot487)) {
+               if (isSlot36 && this.isItemStack6(slot485)) {
+                  this.getWidget13(slot482);
+                  this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                   return true;
                }
 
-               if (flag2) {
-                  UnidentifiedUtils6 unidentifiedUtils6 = StackPotionContentsComponentManager.Pb(stack2);
+               if (isSlot37) {
+                  NamedCounter unidentifiedUtils6 = StackPotionContentsComponentManager.computeIndex2(slot485);
                   if (unidentifiedUtils6 == null) {
-                     this.aiS(n);
-                     this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                     this.getWidget13(slot482);
+                     this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                      return true;
                   }
 
                   Integer integer = 0;
-                  int n3 = (Integer)map.getOrDefault(unidentifiedUtils6, integer);
-                  if (n3 < 0 && (n3 <= -stack2.getMaxCount() || stack2.getCount() <= Math.abs(n3))) {
-                     this.aiS(n);
-                     this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                  int itemStack49 = (Integer)map.getOrDefault(unidentifiedUtils6, integer);
+                  if (itemStack49 < 0 && (itemStack49 <= -slot485.getMaxCount() || slot485.getCount() <= Math.abs(itemStack49))) {
+                     this.getWidget13(slot482);
+                     this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                      return true;
                   }
                }
 
-               List list4 = list2;
-               Item item3 = stack2.getItem();
-               if (list4.contains(item3)) {
-                  this.aiS(n);
-                  this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+               List itemStack50 = slot479;
+               Item itemStack51 = slot485.getItem();
+               if (itemStack50.contains(itemStack51)) {
+                  this.getWidget13(slot482);
+                  this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                   return true;
                }
             }
@@ -236,165 +236,165 @@ public class InventoryManager extends ClientModule {
       return false;
    }
 
-   private static void aiO(Map map) {
+   private static void createItemStack7(Map map) {
       HashMap hashMap = new HashMap();
-      Iterator iterator2 = StackPotionContentsComponentManager.a_.values().iterator();
-      int n;
-      HashMap hashMap2;
-      if (iterator2.hasNext()) {
+      Iterator itemStack52 = StackPotionContentsComponentManager.setting20.values().iterator();
+      int itemStack53;
+      HashMap itemStack54;
+      if (itemStack52.hasNext()) {
          while (true) {
-            UnidentifiedUtils6 unidentifiedUtils6 = (UnidentifiedUtils6)iterator2.next();
-            HashMap temp = hashMap;
-            String temp2 = unidentifiedUtils6.text;
-            Integer temp3 = unidentifiedUtils6.b;
+            NamedCounter unidentifiedUtils6 = (NamedCounter)itemStack52.next();
+            HashMap itemStack55 = hashMap;
+            String itemStack56 = unidentifiedUtils6.text;
+            Integer itemStack57 = unidentifiedUtils6.player5;
             BiFunction biFunction = new BiFunction() {
                @Override
-               public Object apply(Object obj, Object obj2) {
-                  return new Integer(Integer.sum(((Integer)obj).intValue(), ((Integer)obj2).intValue()));
+               public Object apply(Object slot488, Object slot489) {
+                  return new Integer(Integer.sum(((Integer)slot488).intValue(), ((Integer)slot489).intValue()));
                }
             };
-            Integer integer = temp3;
-            String str = temp2;
-            temp.merge(str, integer, biFunction);
-            if (!iterator2.hasNext()) {
-               hashMap2 = new HashMap();
-               n = 0;
-               ItemStack stack2 = client.player.getInventory().getStack(0);
-               UnidentifiedUtils6 unidentifiedUtils62 = StackPotionContentsComponentManager.Pb(stack2);
+            Integer integer = itemStack57;
+            String str = itemStack56;
+            itemStack55.merge(str, integer, biFunction);
+            if (!itemStack52.hasNext()) {
+               itemStack54 = new HashMap();
+               itemStack53 = 0;
+               ItemStack slot490 = client.player.getInventory().getStack(0);
+               NamedCounter unidentifiedUtils62 = StackPotionContentsComponentManager.computeIndex2(slot490);
                if (unidentifiedUtils62 != null) {
-                  temp = hashMap2;
-                  temp2 = unidentifiedUtils62.text;
-                  temp3 = stack2.getCount();
+                  itemStack55 = itemStack54;
+                  itemStack56 = unidentifiedUtils62.text;
+                  itemStack57 = slot490.getCount();
                   BiFunction biFunction2 = new BiFunction() {
                      @Override
-                     public Object apply(Object obj, Object obj2) {
-                        return new Integer(Integer.sum(((Integer)obj).intValue(), ((Integer)obj2).intValue()));
+                     public Object apply(Object slot491, Object slot492) {
+                        return new Integer(Integer.sum(((Integer)slot491).intValue(), ((Integer)slot492).intValue()));
                      }
                   };
-                  Integer integer2 = temp3;
-                  String str2 = temp2;
-                  temp.merge(str2, integer2, biFunction2);
+                  Integer integer2 = itemStack57;
+                  String itemStack58 = itemStack56;
+                  itemStack55.merge(itemStack58, integer2, biFunction2);
                }
 
-               n++;
+               itemStack53++;
                break;
             }
          }
       } else {
-         hashMap2 = new HashMap();
-         n = 0;
+         itemStack54 = new HashMap();
+         itemStack53 = 0;
       }
 
-      for (; n < 41; n++) {
+      for (; itemStack53 < 41; itemStack53++) {
          PlayerInventory playerInventory = client.player.getInventory();
-         int n2 = n;
-         ItemStack stack3 = playerInventory.getStack(n2);
-         UnidentifiedUtils6 unidentifiedUtils63 = StackPotionContentsComponentManager.Pb(stack3);
+         int slot493 = itemStack53;
+         ItemStack slot494 = playerInventory.getStack(slot493);
+         NamedCounter unidentifiedUtils63 = StackPotionContentsComponentManager.computeIndex2(slot494);
          if (unidentifiedUtils63 != null) {
-            HashMap hashMap3 = hashMap2;
-            String str3 = unidentifiedUtils63.text;
-            Integer integer3 = stack3.getCount();
+            HashMap slot495 = itemStack54;
+            String slot496 = unidentifiedUtils63.text;
+            Integer integer3 = slot494.getCount();
             BiFunction biFunction3 = new BiFunction() {
                @Override
-               public Object apply(Object obj, Object obj2) {
-                  return new Integer(Integer.sum(((Integer)obj).intValue(), ((Integer)obj2).intValue()));
+               public Object apply(Object slot497, Object slot498) {
+                  return new Integer(Integer.sum(((Integer)slot497).intValue(), ((Integer)slot498).intValue()));
                }
             };
             Integer integer4 = integer3;
-            String str4 = str3;
-            hashMap3.merge(str4, integer4, biFunction3);
+            String slot499 = slot496;
+            slot495.merge(slot499, integer4, biFunction3);
          }
       }
 
-      for (int n3 = 0; n3 < 36; n3++) {
+      for (int index205 = 0; index205 < 36; index205++) {
          PlayerInventory playerInventory2 = client.player.getInventory();
-         int n4 = n3;
-         ItemStack stack4 = playerInventory2.getStack(n4);
-         if (!stack4.isEmpty()) {
-            UnidentifiedUtils6 unidentifiedUtils64 = StackPotionContentsComponentManager.Pb(stack4);
+         int slot500 = index205;
+         ItemStack slot501 = playerInventory2.getStack(slot500);
+         if (!slot501.isEmpty()) {
+            NamedCounter unidentifiedUtils64 = StackPotionContentsComponentManager.computeIndex2(slot501);
             if (unidentifiedUtils64 != null && !map.containsKey(unidentifiedUtils64)) {
-               HashMap hashMap4 = hashMap;
-               String str5 = unidentifiedUtils64.text;
+               HashMap slot502 = hashMap;
+               String slot503 = unidentifiedUtils64.text;
                Integer integer5 = 0;
-               String str6 = str5;
-               int n5 = (Integer)hashMap4.getOrDefault(str6, integer5);
-               HashMap hashMap5 = hashMap2;
-               str5 = unidentifiedUtils64.text;
+               String slot504 = slot503;
+               int slot505 = (Integer)slot502.getOrDefault(slot504, integer5);
+               HashMap slot506 = itemStack54;
+               slot503 = unidentifiedUtils64.text;
                Integer integer6 = 0;
-               String str7 = str5;
-               int n6 = (Integer)hashMap5.getOrDefault(str7, integer6);
-               int n7 = n5 - n6;
-               Integer integer7 = n7;
+               String itemStack59 = slot503;
+               int value122 = (Integer)slot506.getOrDefault(itemStack59, integer6);
+               int index206 = slot505 - value122;
+               Integer integer7 = index206;
                map.put(unidentifiedUtils64, integer7);
             }
          }
       }
    }
 
-   private int aiP(int n, int n2) {
-      int n3 = n2;
+   private int computeSlot21(int slot507, int slot508) {
+      int slot509 = slot508;
 
-      for (int n4 = n + 1; n4 < 36; n4++) {
-         ItemStack stack2 = client.player.getInventory().getStack(n4);
-         if (!stack2.isEmpty()) {
-            int n5 = Item.getRawId(stack2.getItem());
-            if (n5 < n3) {
-               n3 = n5;
+      for (int slot510 = slot507 + 1; slot510 < 36; slot510++) {
+         ItemStack slot511 = client.player.getInventory().getStack(slot510);
+         if (!slot511.isEmpty()) {
+            int slot512 = Item.getRawId(slot511.getItem());
+            if (slot512 < slot509) {
+               slot509 = slot512;
             }
          }
       }
 
-      return n3;
+      return slot509;
    }
 
-   private boolean aiQ(ItemStack stack2, ItemStack stack3) {
-      return ItemStack.areItemsAndComponentsEqual(stack2, stack3);
+   private boolean isWidget8(ItemStack widget361, ItemStack widget362) {
+      return ItemStack.areItemsAndComponentsEqual(widget361, widget362);
    }
 
-   private void aiR(int n, int n2) {
-      int n3 = client.player.playerScreenHandler.syncId;
-      int n4 = this.aiT(n);
-      int n5 = this.aiT(n2);
-      ClientPlayerEntity player2 = client.player;
+   private void getWidget12(int widget363, int widget364) {
+      int widget365 = client.player.playerScreenHandler.syncId;
+      int widget366 = this.getWidget14(widget363);
+      int widget367 = this.getWidget14(widget364);
+      ClientPlayerEntity widget368 = client.player;
       SlotActionType slotActionType = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n3, n4, 0, slotActionType, (PlayerEntity)player2);
-      ClientPlayerEntity player3 = client.player;
+      client.interactionManager.clickSlot(widget365, widget366, 0, slotActionType, (PlayerEntity)widget368);
+      ClientPlayerEntity widget369 = client.player;
       SlotActionType slotActionType2 = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n3, n5, 0, slotActionType2, (PlayerEntity)player3);
-      ClientPlayerEntity player4 = client.player;
+      client.interactionManager.clickSlot(widget365, widget367, 0, slotActionType2, (PlayerEntity)widget369);
+      ClientPlayerEntity widget370 = client.player;
       SlotActionType slotActionType3 = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n3, n4, 0, slotActionType3, (PlayerEntity)player4);
+      client.interactionManager.clickSlot(widget365, widget366, 0, slotActionType3, (PlayerEntity)widget370);
    }
 
-   private void aiS(int n) {
-      ClientPlayerInteractionManager temp = client.interactionManager;
-      int temp2 = client.player.currentScreenHandler.syncId;
-      int temp3 = this.aiT(n);
-      ClientPlayerEntity player2 = client.player;
+   private void getWidget13(int widget371) {
+      ClientPlayerInteractionManager widget372 = client.interactionManager;
+      int widget373 = client.player.currentScreenHandler.syncId;
+      int widget374 = this.getWidget14(widget371);
+      ClientPlayerEntity widget375 = client.player;
       SlotActionType slotActionType = SlotActionType.THROW;
-      int n2 = temp3;
-      int n3 = temp2;
-      temp.clickSlot(n3, n2, 1, slotActionType, (PlayerEntity)player2);
+      int widget376 = widget374;
+      int widget377 = widget373;
+      widget372.clickSlot(widget377, widget376, 1, slotActionType, (PlayerEntity)widget375);
    }
 
-   private int aiT(int n) {
-      int n2;
-      if (n < 9) {
-         n2 = n + 36;
+   private int getWidget14(int widget378) {
+      int widget379;
+      if (widget378 < 9) {
+         widget379 = widget378 + 36;
       } else {
-         n2 = n;
+         widget379 = widget378;
       }
 
-      return n2;
+      return widget379;
    }
 
-   private boolean aiU(ItemStack stack2) {
-      Item item2 = stack2.getItem();
-      if (item2 != Items.COMPASS && item2 != Items.EMERALD) {
-         if (stack2.isStackable()) {
-            String temp = stack2.getName().getString();
-            String str = item2.getName().getString();
-            if (!temp.equals(str)) {
+   private boolean isItemStack6(ItemStack itemStack60) {
+      Item itemStack61 = itemStack60.getItem();
+      if (itemStack61 != Items.COMPASS && itemStack61 != Items.EMERALD) {
+         if (itemStack60.isStackable()) {
+            String itemStack62 = itemStack60.getName().getString();
+            String str = itemStack61.getName().getString();
+            if (!itemStack62.equals(str)) {
                return true;
             }
          }
@@ -406,25 +406,25 @@ public class InventoryManager extends ClientModule {
    }
 
    private Boolean isCleanerDelayVisible() {
-      return (Boolean)this.cleaner.atx();
+      return (Boolean)this.cleaner.getValue();
    }
 
    private Boolean isHotbarVisible() {
-      return (Boolean)this.cleaner.atx();
+      return (Boolean)this.cleaner.getValue();
    }
 
    private Boolean isRenameVisible() {
-      return (Boolean)this.cleaner.atx();
+      return (Boolean)this.cleaner.getValue();
    }
 
    private Boolean isSortDelayVisible() {
-      boolean flag;
-      if (!(Boolean)this.sort.atx() && !(Boolean)this.stack.atx()) {
-         flag = false;
+      boolean isSlot38;
+      if (!(Boolean)this.sort.getValue() && !(Boolean)this.stack.getValue()) {
+         isSlot38 = false;
       } else {
-         flag = true;
+         isSlot38 = true;
       }
 
-      return flag;
+      return isSlot38;
    }
 }

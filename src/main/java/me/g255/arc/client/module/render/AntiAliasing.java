@@ -9,21 +9,21 @@ import me.g255.arc.client.setting.Setting;
 
 public class AntiAliasing extends ClientModule {
    private static AntiAliasing INSTANCE;
-   Setting mode = this.registerSetting(new EnumSetting("Mode", "mode", AntiAliasingOption.a_, AntiAliasingOption.values()));
+   Setting mode = this.registerSetting(new EnumSetting("Mode", "mode", AntiAliasingOption.ANTIALIASINGOPTION, AntiAliasingOption.values()));
    Setting sample = this.registerSetting(new NumberSetting("Sample", "MSAA sampling number", 0, 8, 32));
-   public static boolean bi;
+   public static boolean isModule76;
 
    public AntiAliasing() {
       super("AntiAliasing", "Combat the problems of aliasing in a sampled signal such as a digital image", ModuleCategory.RENDER);
       INSTANCE = this;
-      this.WT(true);
+      this.setHidden(true);
    }
 
-   public static AntiAliasing Dj() {
+   public static AntiAliasing createSetting21() {
       return INSTANCE;
    }
 
-   public int Dk() {
-      return (Integer)this.sample.atx();
+   public int getValue5() {
+      return (Integer)this.sample.getValue();
    }
 }

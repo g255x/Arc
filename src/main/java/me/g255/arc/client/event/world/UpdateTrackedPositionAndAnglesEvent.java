@@ -5,43 +5,43 @@ import me.g255.arc.client.event.Event;
 
 public class UpdateTrackedPositionAndAnglesEvent extends Event {
    private final LivingEntity living;
-   private final double b;
-   private final double c;
-   private final double d;
-   private final float e;
-   private final float f;
-   public static boolean gr;
+   private final double event90;
+   private final double event91;
+   private final double event92;
+   private final float event93;
+   private final float event94;
+   public static boolean isEvent150;
 
-   public UpdateTrackedPositionAndAnglesEvent(LivingEntity living2, double d2, double d3, double d4, float f2, float f3) {
+   public UpdateTrackedPositionAndAnglesEvent(LivingEntity living2, double event305, double event306, double event307, float event308, float event309) {
       this.living = living2;
-      this.b = d2;
-      this.c = d3;
-      this.d = d4;
-      this.e = f2;
-      this.f = f3;
+      this.event90 = event305;
+      this.event91 = event306;
+      this.event92 = event307;
+      this.event93 = event308;
+      this.event94 = event309;
    }
 
    public LivingEntity getLiving() {
       return this.living;
    }
 
-   public double aD() {
-      return this.b;
+   public double computeEntity4() {
+      return this.event90;
    }
 
-   public double aE() {
-      return this.c;
+   public double computeEntity5() {
+      return this.event91;
    }
 
-   public double aF() {
-      return this.d;
+   public double getAmount19() {
+      return this.event92;
    }
 
-   public float aG() {
-      return this.e;
+   public float getAmount20() {
+      return this.event93;
    }
 
-   public float aH() {
-      return this.f;
+   public float getAmount21() {
+      return this.event94;
    }
 }

@@ -2,11 +2,11 @@ package me.g255.arc.client.model.movement;
 
 public enum FollowerNormalMaceMode {
    Normal,
-   Mace;
+   oldMOVEMENT;
 
-   private static final FollowerNormalMaceMode[] c = acl();
+   private static final FollowerNormalMaceMode[] movement2 = createMovement10();
 
-   private static FollowerNormalMaceMode[] acl() {
-      return new FollowerNormalMaceMode[]{Normal, Mace};
+   private static FollowerNormalMaceMode[] createMovement10() {
+      return new FollowerNormalMaceMode[]{Normal, oldMOVEMENT};
    }
 }

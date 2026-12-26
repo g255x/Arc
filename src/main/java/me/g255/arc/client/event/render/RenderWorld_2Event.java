@@ -5,18 +5,18 @@ import me.g255.arc.client.event.Event;
 
 public class RenderWorld_2Event extends Event {
    private final MatrixStack matrices;
-   private final float b;
+   private final float event80;
 
-   public RenderWorld_2Event(MatrixStack matrices2, float f) {
+   public RenderWorld_2Event(MatrixStack matrices2, float event263) {
       this.matrices = matrices2;
-      this.b = f;
+      this.event80 = event263;
    }
 
    public MatrixStack getMatrices() {
       return this.matrices;
    }
 
-   public float acs() {
-      return this.b;
+   public float computeEvent52() {
+      return this.event80;
    }
 }

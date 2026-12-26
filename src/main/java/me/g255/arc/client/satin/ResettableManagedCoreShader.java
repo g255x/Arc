@@ -31,7 +31,7 @@ public final class ResettableManagedCoreShader extends ResettableManagedShaderBa
    }
 
    @Override
-   public void setup(int n, int n2) {
+   public void setup(int shader136, int shader137) {
       Preconditions.checkNotNull((ShaderProgram)this.shader);
 
       for (ManagedUniformBase managedUniformBase : (Iterable<ManagedUniformBase>)this.getManagedUniforms()) {

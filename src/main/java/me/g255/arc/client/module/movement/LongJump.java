@@ -37,272 +37,272 @@ public class LongJump extends ClientModule {
    Setting mode = this.registerSetting(new EnumSetting("Mode", "The mode for long jump", LongJumpNormalGlideMode.NORMAL, LongJumpNormalGlideMode.values()));
    Setting boost = this.registerSetting(new NumberSetting("Boost", "The jump boost speed", 0.1F, 4.5F, 10.0F, this::isBoostVisible));
    Setting autoDisable = this.registerSetting(new BooleanSetting("AutoDisable", "Automatically disables when rubberband is detected", true));
-   private int d;
-   private double e;
-   private double f;
-   private int g;
-   private int h;
+   private int module78;
+   private double module79;
+   private double module80;
+   private int module81;
+   private int module82;
 
    public LongJump() {
       super("LongJump", "Allows the player to jump farther", ModuleCategory.MOVEMENT);
       INSTANCE = this;
    }
 
-   public static LongJump rs() {
+   public static LongJump getJump2() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return DirectionUtils.apW((Enum)this.mode.atx());
+   public String getModuleInfo() {
+      return DirectionUtils.getWorld2((Enum)this.mode.getValue());
    }
 
    @Override
-   public void awd() {
-      this.h = 0;
+   public void onDisable() {
+      this.module82 = 0;
    }
 
    @Override
-   public void awe() {
-      this.d = 0;
-      this.e = 0.0;
+   public void enable() {
+      this.module78 = 0;
+      this.module79 = 0.0;
    }
 
    @EventListener
    public void onMove(MoveEvent moveEvent) {
-      if (this.mode.atx() == LongJumpNormalGlideMode.NORMAL) {
-         if (client.player == null || client.world == null || Flight.adS().awg() || PacketFly.Gj().awg() || !MovementUtils.awH()) {
+      if (this.mode.getValue() == LongJumpNormalGlideMode.NORMAL) {
+         if (client.player == null || client.world == null || Flight.getMovement().isEnabled() || PacketFly.getPacket4().isEnabled() || !MovementUtils.isSlot17()) {
             return;
          }
 
-         double d2 = 1.0;
-         double d3 = 1.0;
+         double event1150 = 1.0;
+         double event1151 = 1.0;
          RegistryEntry registryEntry = StatusEffects.SPEED;
          if (client.player.hasStatusEffect(registryEntry)) {
             RegistryEntry registryEntry2 = StatusEffects.SPEED;
-            double d4 = client.player.getStatusEffect(registryEntry2).getAmplifier();
-            d2 = 1.0 + 0.2 * (d4 + 1.0);
+            double packet267 = client.player.getStatusEffect(registryEntry2).getAmplifier();
+            event1150 = 1.0 + 0.2 * (packet267 + 1.0);
          }
 
          RegistryEntry registryEntry3 = StatusEffects.SLOWNESS;
          if (client.player.hasStatusEffect(registryEntry3)) {
             RegistryEntry registryEntry4 = StatusEffects.SLOWNESS;
-            double d5 = client.player.getStatusEffect(registryEntry4).getAmplifier();
-            d3 = 1.0 + 0.2 * (d5 + 1.0);
+            double event1152 = client.player.getStatusEffect(registryEntry4).getAmplifier();
+            event1151 = 1.0 + 0.2 * (event1152 + 1.0);
          }
 
-         double d6 = 0.2873F * d2 / d3;
-         if (this.d == 0) {
-            this.d = 1;
-            this.f = ((Float)this.boost.atx()).floatValue() * d6 - 0.01;
-         } else if (this.d == 1) {
-            this.d = 2;
-            Managers.playerStateManager.rJ(0.42);
-            moveEvent.yo(0.42);
-            this.f *= 2.149;
-         } else if (this.d == 2) {
-            this.d = 3;
-            double d7 = 0.66 * (this.e - d6);
-            this.f = this.e - d7;
+         double event1153 = 0.2873F * event1150 / event1151;
+         if (this.module78 == 0) {
+            this.module78 = 1;
+            this.module80 = ((Float)this.boost.getValue()).floatValue() * event1153 - 0.01;
+         } else if (this.module78 == 1) {
+            this.module78 = 2;
+            Managers.playerStateManager.setEvent22(0.42);
+            moveEvent.getValue98(0.42);
+            this.module80 *= 2.149;
+         } else if (this.module78 == 2) {
+            this.module78 = 3;
+            double event1154 = 0.66 * (this.module79 - event1153);
+            this.module80 = this.module79 - event1154;
          } else {
-            ClientWorld temp = client.world;
-            ClientPlayerEntity temp2 = client.player;
-            Box temp3 = client.player.getBoundingBox();
-            ClientPlayerEntity player2 = client.player;
-            Box box = temp3;
-            ClientPlayerEntity player3 = temp2;
-            ClientWorld world2 = temp;
-            double d8 = player2.getVelocity().getY();
-            temp = world2;
-            Box box2 = box.offset(0.0, d8, 0.0);
-            if (!temp.isSpaceEmpty((Entity)player3, box2) || client.player.verticalCollision) {
-               this.d = 0;
+            ClientWorld event1155 = client.world;
+            ClientPlayerEntity event1156 = client.player;
+            Box event1157 = client.player.getBoundingBox();
+            ClientPlayerEntity event1158 = client.player;
+            Box box = event1157;
+            ClientPlayerEntity velocity35 = event1156;
+            ClientWorld world2 = event1155;
+            double event1159 = event1158.getVelocity().getY();
+            event1155 = world2;
+            Box event1160 = box.offset(0.0, event1159, 0.0);
+            if (!event1155.isSpaceEmpty((Entity)velocity35, event1160) || client.player.verticalCollision) {
+               this.module78 = 0;
             }
 
-            this.f = this.e - this.e / 159.0;
+            this.module80 = this.module79 - this.module79 / 159.0;
          }
 
-         this.f = Math.max(this.f, d6);
-         moveEvent.aim();
-         Vec2f vec2f = Speed.lq().lu((float)this.f);
-         moveEvent.ym(vec2f.x);
-         moveEvent.yq(vec2f.y);
+         this.module80 = Math.max(this.module80, event1153);
+         moveEvent.cancel();
+         Vec2f vec2f = Speed.getSpeed3().computeEvent82((float)this.module80);
+         moveEvent.createVector42(vec2f.x);
+         moveEvent.getValue99(vec2f.y);
       }
    }
 
    @EventListener
    public void onSendMovementPacketsTail(SendMovementPacketsTailEvent sendMovementPacketsTailEvent) {
-      if (sendMovementPacketsTailEvent.getEventPhase() != EventPhase.PRE) {
+      if (sendMovementPacketsTailEvent.getEventPhase() != EventPhase.EVENT) {
          return;
       }
 
-      if (this.mode.atx() != LongJumpNormalGlideMode.GLIDE) {
+      if (this.mode.getValue() != LongJumpNormalGlideMode.GLIDE) {
          return;
       }
 
-      if (Flight.adS().awg() || client.player.isFallFlying() || client.player.isHoldingOntoLadder() || client.player.isTouchingWater()) {
+      if (Flight.getMovement().isEnabled() || client.player.isFallFlying() || client.player.isHoldingOntoLadder() || client.player.isTouchingWater()) {
          return;
       }
 
       if (client.player.isOnGround()) {
-         this.e = 0.0;
+         this.module79 = 0.0;
       }
 
-      float f2 = client.player.getYaw();
-      f2 += client.player.forwardSpeed < 0.0F ? 180 : 0;
-      float f3 = 0.0F;
+      float speed8 = client.player.getYaw();
+      speed8 += client.player.forwardSpeed < 0.0F ? 180 : 0;
+      float speed9 = 0.0F;
       if (client.player.sidewaysSpeed > 0.0F) {
-         float f4;
+         float speed10;
          if (client.player.forwardSpeed < 0.0F) {
-            f4 = -0.5F;
+            speed10 = -0.5F;
          } else if (client.player.forwardSpeed > 0.0F) {
-            f4 = 0.5F;
+            speed10 = 0.5F;
          } else {
-            f4 = 1.0F;
+            speed10 = 1.0F;
          }
 
-         f3 = -90.0F * f4;
+         speed9 = -90.0F * speed10;
       }
 
-      f2 += f3;
-      float f5 = 0.0F;
+      speed8 += speed9;
+      float speed11 = 0.0F;
       if (client.player.sidewaysSpeed < 0.0F) {
-         float f6;
+         float speed12;
          if (client.player.forwardSpeed < 0.0F) {
-            f6 = -0.5F;
+            speed12 = -0.5F;
          } else if (client.player.forwardSpeed > 0.0F) {
-            f6 = 0.5F;
+            speed12 = 0.5F;
          } else {
-            f6 = 1.0F;
+            speed12 = 1.0F;
          }
 
-         f5 = -90.0F * f6;
+         speed11 = -90.0F * speed12;
       }
 
-      float f7 = f2 - f5;
-      float f8 = (float)Math.cos((f7 + 90.0F) * Math.PI / 180.0);
-      float f9 = (float)Math.sin((f7 + 90.0F) * Math.PI / 180.0);
+      float packet268 = speed8 - speed11;
+      float packet269 = (float)Math.cos((packet268 + 90.0F) * Math.PI / 180.0);
+      float packet270 = (float)Math.sin((packet268 + 90.0F) * Math.PI / 180.0);
       if (!client.player.verticalCollision) {
-         this.g++;
+         this.module81++;
          if (client.player.input.sneaking) {
             client.player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(0.0, 2.147483647E9, 0.0, false));
          }
 
-         this.h = 0;
+         this.module82 = 0;
          if (!client.player.verticalCollision) {
             if (client.player.getVelocity().y == -0.07190068807140403) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.35F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.35F);
             }
 
             if (client.player.getVelocity().y == -0.10306193759436909) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.55F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.55F);
             }
 
             if (client.player.getVelocity().y == -0.13395038817442878) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.67F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.67F);
             }
 
             if (client.player.getVelocity().y == -0.16635183030382) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.69F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.69F);
             }
 
             if (client.player.getVelocity().y == -0.19088711097794803) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.71F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.71F);
             }
 
             if (client.player.getVelocity().y == -0.21121925191528862) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.2F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.2F);
             }
 
             if (client.player.getVelocity().y == -0.11979897632390576) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.93F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.93F);
             }
 
             if (client.player.getVelocity().y == -0.18758479151225355) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.72F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.72F);
             }
 
             if (client.player.getVelocity().y == -0.21075983825251726) {
-               Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.76F);
+               Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.76F);
             }
 
-            if (this.rw(client.player, 70.0) < 0.5) {
+            if (this.computeEvent97(client.player, 70.0) < 0.5) {
                if (client.player.getVelocity().y == -0.23537393014173347) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.03F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.03F);
                }
 
                if (client.player.getVelocity().y == -0.08531999505205401) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * -0.5);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * -0.5);
                }
 
                if (client.player.getVelocity().y == -0.03659320313669756) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * -0.1F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * -0.1F);
                }
 
                if (client.player.getVelocity().y == -0.07481386749524899) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * -0.07F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * -0.07F);
                }
 
                if (client.player.getVelocity().y == -0.0732677700939672) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * -0.05F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * -0.05F);
                }
 
                if (client.player.getVelocity().y == -0.07480988066790395) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * -0.04F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * -0.04F);
                }
 
                if (client.player.getVelocity().y == -0.0784000015258789) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.1F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.1F);
                }
 
                if (client.player.getVelocity().y == -0.08608320193943977) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.1F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.1F);
                }
 
                if (client.player.getVelocity().y == -0.08683615560584318) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.05F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.05F);
                }
 
                if (client.player.getVelocity().y == -0.08265497329678266) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.05F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.05F);
                }
 
                if (client.player.getVelocity().y == -0.08245009535659828) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.05F);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.05F);
                }
 
                if (client.player.getVelocity().y == -0.08244005633718426) {
-                  Managers.playerStateManager.rJ(-0.08243956442521608);
+                  Managers.playerStateManager.setEvent22(-0.08243956442521608);
                }
 
                if (client.player.getVelocity().y == -0.08243956442521608) {
-                  Managers.playerStateManager.rJ(-0.08244005590677261);
+                  Managers.playerStateManager.setEvent22(-0.08244005590677261);
                }
 
                if (client.player.getVelocity().y > -0.1 && client.player.getVelocity().y < -0.08 && !client.player.isOnGround() && client.player.input.pressingForward) {
-                  Managers.playerStateManager.rJ(-1.0E-4F);
+                  Managers.playerStateManager.setEvent22(-1.0E-4F);
                }
             } else {
                if (client.player.getVelocity().y < -0.2 && client.player.getVelocity().y > -0.24) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.7);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.7);
                }
 
                if (client.player.getVelocity().y < -0.25 && client.player.getVelocity().y > -0.32) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.8);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.8);
                }
 
                if (client.player.getVelocity().y < -0.35 && client.player.getVelocity().y > -0.8) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.98);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.98);
                }
 
                if (client.player.getVelocity().y < -0.8 && client.player.getVelocity().y > -1.6) {
-                  Managers.playerStateManager.rJ(client.player.getVelocity().y * 0.99);
+                  Managers.playerStateManager.setEvent22(client.player.getVelocity().y * 0.99);
                }
             }
          }
 
-         Managers.entityManager.rT(0.85F);
-         double[] ds = new double[]{
+         Managers.entityManager.computeEvent95(0.85F);
+         double[] velocity36 = new double[]{
             0.420606, 0.417924, 0.415258, 0.412609, 0.409977, 0.407361, 0.404761, 0.402178, 0.399611, 0.39706,
             0.394525, 0.392, 0.3894, 0.38644, 0.383655, 0.381105, 0.37867, 0.37625, 0.37384, 0.37145,
             0.369, 0.3666, 0.3642, 0.3618, 0.35945, 0.357, 0.354, 0.351, 0.348, 0.345,
@@ -314,18 +314,18 @@ public class LongJump extends ClientModule {
          };
          if (client.player.input.pressingForward) {
             try {
-               Managers.playerStateManager.rK(f8 * ds[this.g - 1] * 3.0, f9 * ds[this.g - 1] * 3.0);
+               Managers.playerStateManager.setEvent23(packet269 * velocity36[this.module81 - 1] * 3.0, packet270 * velocity36[this.module81 - 1] * 3.0);
             } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
             }
          } else {
-            Managers.playerStateManager.rK(0.0, 0.0);
+            Managers.playerStateManager.setEvent23(0.0, 0.0);
          }
       } else {
-         Managers.entityManager.rT(1.0F);
-         this.g = 0;
-         this.h++;
-         Managers.playerStateManager.rK(client.player.getVelocity().x / 13.0, client.player.getVelocity().z / 13.0);
-         if (this.h == 1) {
+         Managers.entityManager.computeEvent95(1.0F);
+         this.module81 = 0;
+         this.module82++;
+         Managers.playerStateManager.setEvent23(client.player.getVelocity().x / 13.0, client.player.getVelocity().z / 13.0);
+         if (this.module82 == 1) {
             client.player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(client.player.getX(), client.player.getY(), client.player.getZ(), client.player.isOnGround()));
             client.player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(client.player.getX() + 0.0624, client.player.getY(), client.player.getZ(), client.player.isOnGround()));
             client.player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(client.player.getX(), client.player.getY() + 0.419, client.player.getZ(), client.player.isOnGround()));
@@ -333,10 +333,10 @@ public class LongJump extends ClientModule {
             client.player.networkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(client.player.getX(), client.player.getY() + 0.419, client.player.getZ(), client.player.isOnGround()));
          }
 
-         if (this.h > 2) {
-            this.h = 0;
-            Managers.playerStateManager.rK(f8 * 0.3, f9 * 0.3);
-            Managers.playerStateManager.rJ(0.424F);
+         if (this.module82 > 2) {
+            this.module82 = 0;
+            Managers.playerStateManager.setEvent23(packet269 * 0.3, packet270 * 0.3);
+            Managers.playerStateManager.setEvent22(0.424F);
          }
       }
    }
@@ -344,41 +344,41 @@ public class LongJump extends ClientModule {
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null && !(client.currentScreen instanceof DownloadingTerrainScreen)) {
-         if (channelRead0Event.getPacket() instanceof PlayerPositionLookS2CPacket && (Boolean)this.autoDisable.atx()) {
-            this.awc();
+         if (channelRead0Event.getPacket() instanceof PlayerPositionLookS2CPacket && (Boolean)this.autoDisable.getValue()) {
+            this.disable();
          }
       }
    }
 
-   private double rw(PlayerEntity player2, double d2) {
-      ClientWorld temp = client.world;
-      Box box = player2.getBoundingBox().expand(0.0, -70.0, 0.0);
-      ArrayList arrayList = Lists.newArrayList(temp.getCollisions((Entity)player2, box));
+   private double computeEvent97(PlayerEntity event1161, double event1162) {
+      ClientWorld event1163 = client.world;
+      Box box = event1161.getBoundingBox().expand(0.0, -70.0, 0.0);
+      ArrayList arrayList = Lists.newArrayList(event1163.getCollisions((Entity)event1161, box));
       if (arrayList.isEmpty()) {
          return 0.0;
       }
 
-      d2 = 0.0;
-      Iterator iterator2 = arrayList.iterator();
+      event1162 = 0.0;
+      Iterator box32 = arrayList.iterator();
 
-      while (iterator2.hasNext()) {
-         Box box2 = ((VoxelShape)iterator2.next()).getBoundingBox();
-         if (!(box2.maxY <= d2)) {
-            d2 = box2.maxY;
+      while (box32.hasNext()) {
+         Box tempJump = ((VoxelShape)box32.next()).getBoundingBox();
+         if (!(tempJump.maxY <= event1162)) {
+            event1162 = tempJump.maxY;
          }
       }
 
-      return player2.getY() - d2;
+      return event1161.getY() - event1162;
    }
 
    private Boolean isBoostVisible() {
-      boolean flag;
-      if (this.mode.atx() == LongJumpNormalGlideMode.NORMAL) {
-         flag = true;
+      boolean firstIsJump;
+      if (this.mode.getValue() == LongJumpNormalGlideMode.NORMAL) {
+         firstIsJump = true;
       } else {
-         flag = false;
+         firstIsJump = false;
       }
 
-      return flag;
+      return firstIsJump;
    }
 }

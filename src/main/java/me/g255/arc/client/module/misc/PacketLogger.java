@@ -62,274 +62,274 @@ public class PacketLogger extends ClientModule {
    Setting clientStatus = this.registerSetting(new BooleanSetting("ClientStatus", "Logs ClientStatusC2SPacket", false));
    Setting closeScreen = this.registerSetting(new BooleanSetting("CloseScreen", "Logs CloseHandledScreenC2SPacket", false));
    Setting teleportConfirm = this.registerSetting(new BooleanSetting("TeleportConfirm", "Logs TeleportConfirmC2SPacket", false));
-   Setting pong = this.registerSetting(new BooleanSetting("Pong", "Logs CommonPongC2SPacket", false));
+   Setting setting59 = this.registerSetting(new BooleanSetting("Pong", "Logs CommonPongC2SPacket", false));
 
    public PacketLogger() {
-      super("PacketLogger", "Logs client packets", ModuleCategory.MISC);
+      super("PacketLogger", "Logs client packets", ModuleCategory.MOVEMENT25);
    }
 
    @Override
-   public void awd() {
-      Bootstrap.NZ("PacketLogger enabled ..");
+   public void onDisable() {
+      Bootstrap.logInfo("PacketLogger enabled ..");
    }
 
    @Override
-   public void awe() {
-      Bootstrap.NZ("PacketLogger disabled ..");
+   public void enable() {
+      Bootstrap.logInfo("PacketLogger disabled ..");
    }
 
-   private void akw(Packet packet2, String str, Object... value) {
-      String str2 = String.format(str, value);
-      if ((Boolean)this.log.atx()) {
-         Bootstrap.NZ(str2);
+   private void createPacket38(Packet packet201, String str, Object... value) {
+      String packet202 = String.format(str, value);
+      if ((Boolean)this.log.getValue()) {
+         Bootstrap.logInfo(packet202);
       }
 
-      if ((Boolean)this.logChat.atx()) {
-         this.hr(str2);
+      if ((Boolean)this.logChat.getValue()) {
+         this.createModule21(packet202);
       }
 
-      List temp = this.list;
-      PacketTime packetTime = new PacketTime(packet2, System.currentTimeMillis());
-      temp.add(packetTime);
+      List event994 = this.list;
+      PacketTime packetTime = new PacketTime(packet201, System.currentTimeMillis());
+      event994.add(packetTime);
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         List temp = this.list;
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         List event995 = this.list;
          Predicate predicate = new Predicate() {
             @Override
             public boolean test(Object tickPreEvent) {
-               return PacketLogger.akA((PacketTime)tickPreEvent);
+               return PacketLogger.isEvent16((PacketTime)tickPreEvent);
             }
          };
-         temp.removeIf(predicate);
+         event995.removeIf(predicate);
       }
    }
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      if ((Boolean)this.logDisconnect.atx()) {
+      if ((Boolean)this.logDisconnect.getValue()) {
          HashMap hashMap = new HashMap();
-         Iterator iterator2 = this.list.iterator();
+         Iterator event996 = this.list.iterator();
 
-         while (iterator2.hasNext()) {
-            Identifier id2 = ((PacketTime)iterator2.next()).packet().getPacketId().id();
-            if (hashMap.containsKey(id2)) {
-               Integer integer = (Integer)hashMap.get(id2) + 1;
-               hashMap.replace(id2, integer);
+         while (event996.hasNext()) {
+            Identifier event997 = ((PacketTime)event996.next()).packet().getPacketId().id();
+            if (hashMap.containsKey(event997)) {
+               Integer integer = (Integer)hashMap.get(event997) + 1;
+               hashMap.replace(event997, integer);
             } else {
-               HashMap temp = hashMap;
+               HashMap packet203 = hashMap;
                Integer integer2 = 1;
-               temp.put(id2, integer2);
+               packet203.put(event997, integer2);
             }
          }
 
          ArrayList arrayList = new ArrayList();
-         Iterator iterator3 = hashMap.entrySet().iterator();
+         Iterator iterator5 = hashMap.entrySet().iterator();
 
-         while (iterator3.hasNext()) {
-            Entry entry = (Entry)iterator3.next();
-            Identifier id3 = (Identifier)entry.getKey();
-            ArrayList arrayList2 = arrayList;
-            String str = id3.toShortTranslationKey() + ": " + entry.getValue();
-            arrayList2.add(str);
+         while (iterator5.hasNext()) {
+            Entry entry = (Entry)iterator5.next();
+            Identifier event998 = (Identifier)entry.getKey();
+            ArrayList event999 = arrayList;
+            String str = event998.toShortTranslationKey() + ": " + entry.getValue();
+            event999.add(str);
          }
 
-         Bootstrap.NZ(String.join(",", arrayList));
+         Bootstrap.logInfo(String.join(",", arrayList));
       }
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      Packet packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof Full) {
-         Full full = (Full)packet2;
-         if ((Boolean)this.playerMoveFull.atx()) {
+      Packet event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof Full) {
+         Full event1001 = (Full)event1000;
+         if ((Boolean)this.playerMoveFull.getValue()) {
             StringBuilder stringBuilder = new StringBuilder();
             stringBuilder.append("PlayerMove Full - ");
-            if (full.changesPosition()) {
-               StringBuilder temp = stringBuilder.append("x: ");
-               double d2 = full.getX(0.0);
-               temp = temp.append(d2).append(", y: ");
-               double d3 = full.getY(0.0);
-               temp = temp.append(d3).append(", z: ");
-               double d4 = full.getZ(0.0);
-               temp.append(d4).append(" ");
+            if (event1001.changesPosition()) {
+               StringBuilder event1002 = stringBuilder.append("x: ");
+               double event1003 = event1001.getX(0.0);
+               event1002 = event1002.append(event1003).append(", y: ");
+               double event1004 = event1001.getY(0.0);
+               event1002 = event1002.append(event1004).append(", z: ");
+               double packet204 = event1001.getZ(0.0);
+               event1002.append(packet204).append(" ");
             }
 
-            if (full.changesLook()) {
-               StringBuilder stringBuilder2 = stringBuilder.append("yaw: ");
-               float f = full.getYaw(0.0F);
-               stringBuilder2 = stringBuilder2.append(f).append(", pitch: ");
-               float f2 = full.getPitch(0.0F);
-               stringBuilder2.append(f2).append(" ");
+            if (event1001.changesLook()) {
+               StringBuilder yaw64 = stringBuilder.append("yaw: ");
+               float yaw65 = event1001.getYaw(0.0F);
+               yaw64 = yaw64.append(yaw65).append(", pitch: ");
+               float event1005 = event1001.getPitch(0.0F);
+               yaw64.append(event1005).append(" ");
             }
 
-            StringBuilder stringBuilder3 = stringBuilder.append(" onground: ");
-            boolean flag = full.isOnGround();
-            stringBuilder3.append(flag);
-            this.akw(full, stringBuilder.toString());
+            StringBuilder event1006 = stringBuilder.append(" onground: ");
+            boolean isEvent212 = event1001.isOnGround();
+            event1006.append(isEvent212);
+            this.createPacket38(event1001, stringBuilder.toString());
          }
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PositionAndOnGround) {
-         PositionAndOnGround positionAndOnGround = (PositionAndOnGround)packet2;
-         if ((Boolean)this.playerMovePosition.atx()) {
-            StringBuilder stringBuilder4 = new StringBuilder();
-            stringBuilder4.append("PlayerMove PosGround - ");
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PositionAndOnGround) {
+         PositionAndOnGround positionAndOnGround = (PositionAndOnGround)event1000;
+         if ((Boolean)this.playerMovePosition.getValue()) {
+            StringBuilder event1007 = new StringBuilder();
+            event1007.append("PlayerMove PosGround - ");
             if (positionAndOnGround.changesPosition()) {
-               StringBuilder stringBuilder5 = stringBuilder4.append("x: ");
-               double d5 = positionAndOnGround.getX(0.0);
-               stringBuilder5 = stringBuilder5.append(d5).append(", y: ");
-               double d6 = positionAndOnGround.getY(0.0);
-               stringBuilder5 = stringBuilder5.append(d6).append(", z: ");
-               double d7 = positionAndOnGround.getZ(0.0);
-               stringBuilder5.append(d7).append(" ");
+               StringBuilder event1008 = event1007.append("x: ");
+               double event1009 = positionAndOnGround.getX(0.0);
+               event1008 = event1008.append(event1009).append(", y: ");
+               double event1010 = positionAndOnGround.getY(0.0);
+               event1008 = event1008.append(event1010).append(", z: ");
+               double event1011 = positionAndOnGround.getZ(0.0);
+               event1008.append(event1011).append(" ");
             }
 
-            StringBuilder stringBuilder6 = stringBuilder4.append(" onground: ");
-            boolean flag2 = positionAndOnGround.isOnGround();
-            stringBuilder6.append(flag2);
-            this.akw(positionAndOnGround, stringBuilder4.toString());
+            StringBuilder event1012 = event1007.append(" onground: ");
+            boolean isEvent213 = positionAndOnGround.isOnGround();
+            event1012.append(isEvent213);
+            this.createPacket38(positionAndOnGround, event1007.toString());
          }
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof LookAndOnGround) {
-         LookAndOnGround lookAndOnGround = (LookAndOnGround)packet2;
-         if ((Boolean)this.playerMoveLook.atx()) {
-            StringBuilder stringBuilder7 = new StringBuilder();
-            stringBuilder7.append("PlayerMove LookGround - ");
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof LookAndOnGround) {
+         LookAndOnGround lookAndOnGround = (LookAndOnGround)event1000;
+         if ((Boolean)this.playerMoveLook.getValue()) {
+            StringBuilder event1013 = new StringBuilder();
+            event1013.append("PlayerMove LookGround - ");
             if (lookAndOnGround.changesLook()) {
-               StringBuilder stringBuilder8 = stringBuilder7.append("yaw: ");
-               float f3 = lookAndOnGround.getYaw(0.0F);
-               stringBuilder8 = stringBuilder8.append(f3).append(", pitch: ");
-               float f4 = lookAndOnGround.getPitch(0.0F);
-               stringBuilder8.append(f4).append(" ");
+               StringBuilder event1014 = event1013.append("yaw: ");
+               float event1015 = lookAndOnGround.getYaw(0.0F);
+               event1014 = event1014.append(event1015).append(", pitch: ");
+               float event1016 = lookAndOnGround.getPitch(0.0F);
+               event1014.append(event1016).append(" ");
             }
 
-            StringBuilder stringBuilder9 = stringBuilder7.append(" onground: ");
-            boolean flag3 = lookAndOnGround.isOnGround();
-            stringBuilder9.append(flag3);
-            this.akw(lookAndOnGround, stringBuilder7.toString());
+            StringBuilder event1017 = event1013.append(" onground: ");
+            boolean isEvent214 = lookAndOnGround.isOnGround();
+            event1017.append(isEvent214);
+            this.createPacket38(lookAndOnGround, event1013.toString());
          }
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof OnGroundOnly) {
-         OnGroundOnly onGroundOnly = (OnGroundOnly)packet2;
-         if ((Boolean)this.playerMoveGround.atx()) {
-            String str = "PlayerMove Ground - onground: " + ((OnGroundOnly)packet2).isOnGround();
-            this.akw(onGroundOnly, str);
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof OnGroundOnly) {
+         OnGroundOnly onGroundOnly = (OnGroundOnly)event1000;
+         if ((Boolean)this.playerMoveGround.getValue()) {
+            String str = "PlayerMove Ground - onground: " + ((OnGroundOnly)event1000).isOnGround();
+            this.createPacket38(onGroundOnly, str);
          }
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof VehicleMoveC2SPacket && (Boolean)this.vehicleMove.atx()) {
-         this.akw(
-            (VehicleMoveC2SPacket)packet2,
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof VehicleMoveC2SPacket && (Boolean)this.vehicleMove.getValue()) {
+         this.createPacket38(
+            (VehicleMoveC2SPacket)event1000,
             "VehicleMove - x: %s, y: %s, z: %s, yaw: %s, pitch: %s",
-            ((VehicleMoveC2SPacket)packet2).getX(),
-            ((VehicleMoveC2SPacket)packet2).getY(),
-            ((VehicleMoveC2SPacket)packet2).getZ(),
-            ((VehicleMoveC2SPacket)packet2).getYaw(),
-            ((VehicleMoveC2SPacket)packet2).getPitch()
+            ((VehicleMoveC2SPacket)event1000).getX(),
+            ((VehicleMoveC2SPacket)event1000).getY(),
+            ((VehicleMoveC2SPacket)event1000).getZ(),
+            ((VehicleMoveC2SPacket)event1000).getYaw(),
+            ((VehicleMoveC2SPacket)event1000).getPitch()
          );
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PlayerActionC2SPacket && (Boolean)this.playerAction.atx()) {
-         this.akw(
-            (PlayerActionC2SPacket)packet2,
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PlayerActionC2SPacket && (Boolean)this.playerAction.getValue()) {
+         this.createPacket38(
+            (PlayerActionC2SPacket)event1000,
             "PlayerAction - action: %s, direction: %s, pos: %s",
-            ((PlayerActionC2SPacket)packet2).getAction().name(),
-            ((PlayerActionC2SPacket)packet2).getDirection().name(),
-            ((PlayerActionC2SPacket)packet2).getPos().toShortString()
+            ((PlayerActionC2SPacket)event1000).getAction().name(),
+            ((PlayerActionC2SPacket)event1000).getDirection().name(),
+            ((PlayerActionC2SPacket)event1000).getPos().toShortString()
          );
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof UpdateSelectedSlotC2SPacket && (Boolean)this.updateSelectedSlot.atx()) {
-         this.akw((UpdateSelectedSlotC2SPacket)packet2, "UpdateSlot - slot: %d", ((UpdateSelectedSlotC2SPacket)packet2).getSelectedSlot());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof UpdateSelectedSlotC2SPacket && (Boolean)this.updateSelectedSlot.getValue()) {
+         this.createPacket38((UpdateSelectedSlotC2SPacket)event1000, "UpdateSlot - slot: %d", ((UpdateSelectedSlotC2SPacket)event1000).getSelectedSlot());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof HandSwingC2SPacket && (Boolean)this.handSwing.atx()) {
-         this.akw((HandSwingC2SPacket)packet2, "HandSwing - hand: %s", ((HandSwingC2SPacket)packet2).getHand().name());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof HandSwingC2SPacket && (Boolean)this.handSwing.getValue()) {
+         this.createPacket38((HandSwingC2SPacket)event1000, "HandSwing - hand: %s", ((HandSwingC2SPacket)event1000).getHand().name());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof CommonPongC2SPacket && (Boolean)this.pong.atx()) {
-         this.akw((CommonPongC2SPacket)packet2, "Pong - %d", ((CommonPongC2SPacket)packet2).getParameter());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof CommonPongC2SPacket && (Boolean)this.setting59.getValue()) {
+         this.createPacket38((CommonPongC2SPacket)event1000, "Pong - %d", ((CommonPongC2SPacket)event1000).getParameter());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PlayerInteractEntityC2SPacket && client.world != null && (Boolean)this.interactEntity.atx()) {
-         this.akw((PlayerInteractEntityC2SPacket)packet2, "InteractEntity");
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PlayerInteractEntityC2SPacket && client.world != null && (Boolean)this.interactEntity.getValue()) {
+         this.createPacket38((PlayerInteractEntityC2SPacket)event1000, "InteractEntity");
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PlayerInteractBlockC2SPacket) {
-         PlayerInteractBlockC2SPacket playerInteractBlockC2SPacket = (PlayerInteractBlockC2SPacket)packet2;
-         if ((Boolean)this.interactBlock.atx()) {
-            BlockHitResult blockHitResult = ((PlayerInteractBlockC2SPacket)packet2).getBlockHitResult();
-            this.akw(playerInteractBlockC2SPacket, "InteractBlock - pos: %s, dir: %s, hand: %s", blockHitResult.getBlockPos().toShortString(), blockHitResult.getSide().name(), playerInteractBlockC2SPacket.getHand().name());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PlayerInteractBlockC2SPacket) {
+         PlayerInteractBlockC2SPacket playerInteractBlockC2SPacket = (PlayerInteractBlockC2SPacket)event1000;
+         if ((Boolean)this.interactBlock.getValue()) {
+            BlockHitResult blockHitResult = ((PlayerInteractBlockC2SPacket)event1000).getBlockHitResult();
+            this.createPacket38(playerInteractBlockC2SPacket, "InteractBlock - pos: %s, dir: %s, hand: %s", blockHitResult.getBlockPos().toShortString(), blockHitResult.getSide().name(), playerInteractBlockC2SPacket.getHand().name());
          }
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PlayerInteractItemC2SPacket && (Boolean)this.interactItem.atx()) {
-         this.akw((PlayerInteractItemC2SPacket)packet2, "InteractItem - hand: %s", ((PlayerInteractItemC2SPacket)packet2).getHand().name());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PlayerInteractItemC2SPacket && (Boolean)this.interactItem.getValue()) {
+         this.createPacket38((PlayerInteractItemC2SPacket)event1000, "InteractItem - hand: %s", ((PlayerInteractItemC2SPacket)event1000).getHand().name());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof CloseHandledScreenC2SPacket && (Boolean)this.closeScreen.atx()) {
-         this.akw((CloseHandledScreenC2SPacket)packet2, "CloseScreen - id: %s", ((CloseHandledScreenC2SPacket)packet2).getSyncId());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof CloseHandledScreenC2SPacket && (Boolean)this.closeScreen.getValue()) {
+         this.createPacket38((CloseHandledScreenC2SPacket)event1000, "CloseScreen - id: %s", ((CloseHandledScreenC2SPacket)event1000).getSyncId());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof ClientCommandC2SPacket && (Boolean)this.clientCommand.atx()) {
-         this.akw((ClientCommandC2SPacket)packet2, "ClientCommand - mode: %s", ((ClientCommandC2SPacket)packet2).getMode().name());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof ClientCommandC2SPacket && (Boolean)this.clientCommand.getValue()) {
+         this.createPacket38((ClientCommandC2SPacket)event1000, "ClientCommand - mode: %s", ((ClientCommandC2SPacket)event1000).getMode().name());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof ClientStatusC2SPacket && (Boolean)this.clientStatus.atx()) {
-         this.akw((ClientStatusC2SPacket)packet2, "ClientStatus - mode: %s", ((ClientStatusC2SPacket)packet2).getMode().name());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof ClientStatusC2SPacket && (Boolean)this.clientStatus.getValue()) {
+         this.createPacket38((ClientStatusC2SPacket)event1000, "ClientStatus - mode: %s", ((ClientStatusC2SPacket)event1000).getMode().name());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof ClickSlotC2SPacket && (Boolean)this.clickSlot.atx()) {
-         this.akw(
-            (ClickSlotC2SPacket)packet2,
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof ClickSlotC2SPacket && (Boolean)this.clickSlot.getValue()) {
+         this.createPacket38(
+            (ClickSlotC2SPacket)event1000,
             "ClickSlot - type: %s, slot: %s, button: %s, id: %s",
-            ((ClickSlotC2SPacket)packet2).getActionType().name(),
-            ((ClickSlotC2SPacket)packet2).getSlot(),
-            ((ClickSlotC2SPacket)packet2).getButton(),
-            ((ClickSlotC2SPacket)packet2).getSyncId()
+            ((ClickSlotC2SPacket)event1000).getActionType().name(),
+            ((ClickSlotC2SPacket)event1000).getSlot(),
+            ((ClickSlotC2SPacket)event1000).getButton(),
+            ((ClickSlotC2SPacket)event1000).getSyncId()
          );
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof PickFromInventoryC2SPacket && (Boolean)this.pickInventory.atx()) {
-         this.akw((PickFromInventoryC2SPacket)packet2, "PickInventory - slot: %s", ((PickFromInventoryC2SPacket)packet2).getSlot());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof PickFromInventoryC2SPacket && (Boolean)this.pickInventory.getValue()) {
+         this.createPacket38((PickFromInventoryC2SPacket)event1000, "PickInventory - slot: %s", ((PickFromInventoryC2SPacket)event1000).getSlot());
       }
 
-      packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof TeleportConfirmC2SPacket && (Boolean)this.teleportConfirm.atx()) {
-         this.akw((TeleportConfirmC2SPacket)packet2, "TeleportConfirm - id: %s", ((TeleportConfirmC2SPacket)packet2).getTeleportId());
+      event1000 = sendImmediatelyEvent.getPacket();
+      if (event1000 instanceof TeleportConfirmC2SPacket && (Boolean)this.teleportConfirm.getValue()) {
+         this.createPacket38((TeleportConfirmC2SPacket)event1000, "TeleportConfirm - id: %s", ((TeleportConfirmC2SPacket)event1000).getTeleportId());
       }
    }
 
-   static boolean akA(PacketTime packetTime) {
-      boolean flag;
+   static boolean isEvent16(PacketTime packetTime) {
+      boolean isEvent215;
       if (System.currentTimeMillis() - packetTime.getTime() > 3000L) {
-         flag = true;
+         isEvent215 = true;
       } else {
-         flag = false;
+         isEvent215 = false;
       }
 
-      return flag;
+      return isEvent215;
    }
 }

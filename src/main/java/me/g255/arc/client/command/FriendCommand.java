@@ -14,62 +14,62 @@ import me.g255.arc.client.utils.player.PlayerListEntryPlayerHelper;
 
 public class FriendCommand extends ClientCommand {
    public FriendCommand() {
-      super("Friend", "Adds/Removes a friend from the player list", aep("friend"));
+      super("Friend", "Adds/Removes a friend from the player list", literal("friend"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = aer("add/del", StringArgumentType.string());
-      String[] strs = new String[]{"add", "del", "delete", "remove", "list"};
-      temp = (RequiredArgumentBuilder)temp.suggests(aes(strs))
-         .then(aer("friend_name", PlayerListEntryPlayerHelper.aic()).executes(FriendCommand::avh));
-      Command command2 = FriendCommand::avg;
-      ArgumentBuilder argumentBuilder = temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder currentFriend = argument("add/del", StringArgumentType.string());
+      String[] lastFriend = new String[]{"add", "del", "delete", "remove", "list"};
+      currentFriend = (RequiredArgumentBuilder)currentFriend.suggests(createCommand4(lastFriend))
+         .then(argument("friend_name", PlayerListEntryPlayerHelper.createCommand7()).executes(FriendCommand::executeFriend3));
+      Command command2 = FriendCommand::executeFriend2;
+      ArgumentBuilder argumentBuilder = currentFriend.executes(command2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder);
-      Command command3 = this::avf;
+      Command command3 = this::executeFriend;
       literalArgumentBuilder2.executes(command3);
    }
 
-   private int avf(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Invalid usage! Usage: " + this.aex());
+   private int executeFriend(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Invalid usage! Usage: " + this.createCommand5());
       return 1;
    }
 
-   private static int avg(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeFriend2(CommandContext commandContext) throws CommandSyntaxException {
       if (StringArgumentType.getString(commandContext, "add/del").equalsIgnoreCase("list")) {
-         if (Managers.friendManager.awA().isEmpty()) {
-            ChatUtils.UL("No friends in list!");
+         if (Managers.friendManager.computeEntries().isEmpty()) {
+            ChatUtils.sendError("No friends in list!");
             return 0;
          } else {
-            Collection collection = Managers.friendManager.awA();
-            ChatUtils.UB("§7Friends: §f" + String.join(", ", collection));
+            Collection collection = Managers.friendManager.computeEntries();
+            ChatUtils.sendMessage("§7Friends: §f" + String.join(", ", collection));
             return 1;
          }
       } else {
-         ChatUtils.UL("Must provide player to friend!");
+         ChatUtils.sendError("Must provide player to friend!");
          return 1;
       }
    }
 
-   private static int avh(CommandContext commandContext) throws CommandSyntaxException {
-      String str = PlayerListEntryPlayerHelper.aid(commandContext, "friend_name");
-      String str2 = StringArgumentType.getString(commandContext, "add/del");
-      if (str2.equalsIgnoreCase("add")) {
-         if (Managers.friendManager.aws(str)) {
-            ChatUtils.UL("Player is already friended!");
+   private static int executeFriend3(CommandContext commandContext) throws CommandSyntaxException {
+      String str = PlayerListEntryPlayerHelper.executeCommand18(commandContext, "friend_name");
+      String firstFriend = StringArgumentType.getString(commandContext, "add/del");
+      if (firstFriend.equalsIgnoreCase("add")) {
+         if (Managers.friendManager.isColor22(str)) {
+            ChatUtils.sendError("Player is already friended!");
             return 0;
          }
 
-         ChatUtils.UB("Added friend with name §s" + str);
-         Managers.friendManager.awv(str);
-      } else if (str2.equalsIgnoreCase("remove") || str2.equalsIgnoreCase("del") || str2.equalsIgnoreCase("delete")) {
-         if (!Managers.friendManager.aws(str)) {
-            ChatUtils.UL("Player is not friended!");
+         ChatUtils.sendMessage("Added friend with name §s" + str);
+         Managers.friendManager.computeFriend7(str);
+      } else if (firstFriend.equalsIgnoreCase("remove") || firstFriend.equalsIgnoreCase("del") || firstFriend.equalsIgnoreCase("delete")) {
+         if (!Managers.friendManager.isColor22(str)) {
+            ChatUtils.sendError("Player is not friended!");
             return 0;
          }
 
-         ChatUtils.UB("Removed friend with name §c" + str);
-         Managers.friendManager.awx(str);
+         ChatUtils.sendMessage("Removed friend with name §c" + str);
+         Managers.friendManager.createMovement15(str);
       }
 
       return 1;

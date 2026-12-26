@@ -84,42 +84,42 @@ public class Search extends ClientModule {
    );
    Setting tracers = this.registerSetting(new BooleanSetting("Tracers", "Draws tracers to highlighted blocks", false));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the tracer", 1.0F, 1.0F, 5.0F, this::isWidthVisible));
-   Setting fill = this.registerSetting(new BooleanSetting("Fill", "Fills the render", true));
+   Setting setting93 = this.registerSetting(new BooleanSetting("Fill", "Fills the render", true));
    Setting softReload = this.registerSetting(new BooleanSetting("SoftReload", "Reloads without clearing the renders", false));
    Setting asynchronous = this.registerSetting(new BooleanSetting("Asynchronous", "Performs calculations on separate threads", true));
-   private boolean i;
+   private boolean isSetting88;
 
    public Search() {
       super("Search", "Highlights specified blocks in the world", ModuleCategory.RENDER);
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.world != null && client.getNetworkHandler() != null) {
-         if ((Boolean)this.asynchronous.atx()) {
-            ExecutorService temp = this.executorService;
-            Runnable runnable = this::Po;
-            temp.submit(runnable);
+         if ((Boolean)this.asynchronous.getValue()) {
+            ExecutorService thread23 = this.executorService;
+            Runnable runnable = this::createPosition13;
+            thread23.submit(runnable);
          } else {
-            this.Po();
+            this.createPosition13();
          }
       }
    }
 
-   private void Po() {
-      Iterator iterator2 = CollisionUtils.aiu().iterator();
+   private void createPosition13() {
+      Iterator position408 = CollisionUtils.getPosition8().iterator();
 
-      while (iterator2.hasNext()) {
-         Chunk chunk2 = (Chunk)iterator2.next();
-         int n = chunk2.getPos().getStartX();
-         int n2 = chunk2.getPos().getStartZ();
+      while (position408.hasNext()) {
+         Chunk chunk2 = (Chunk)position408.next();
+         int position409 = chunk2.getPos().getStartX();
+         int position410 = chunk2.getPos().getStartZ();
 
-         for (int n3 = chunk2.getBottomY(); n3 < chunk2.getHeight(); n3++) {
-            for (int n4 = n; n4 < n + 16; n4++) {
-               for (int n5 = n2; n5 < n2 + 16; n5++) {
-                  BlockPos pos = new BlockPos(n4, n3, n5);
+         for (int position411 = chunk2.getBottomY(); position411 < chunk2.getHeight(); position411++) {
+            for (int position412 = position409; position412 < position409 + 16; position412++) {
+               for (int position413 = position410; position413 < position410 + 16; position413++) {
+                  BlockPos pos = new BlockPos(position412, position411, position413);
                   BlockState state = chunk2.getBlockState(pos);
-                  if (!state.isAir() && this.Py(state) && !this.map.containsKey(pos)) {
+                  if (!state.isAir() && this.isSetting9(state) && !this.map.containsKey(pos)) {
                      this.map.put(pos, state);
                   }
                }
@@ -127,22 +127,22 @@ public class Search extends ClientModule {
          }
       }
 
-      MinecraftClient temp = client;
-      Runnable runnable = this::PA;
-      temp.executeSync(runnable);
-      if (!this.i) {
-         this.hr(Formatting.RED + "This module may cause lag when loading new chunks");
-         this.i = true;
+      MinecraftClient module339 = client;
+      Runnable runnable = this::findSetting;
+      module339.executeSync(runnable);
+      if (!this.isSetting88) {
+         this.createModule21(Formatting.RED + "This module may cause lag when loading new chunks");
+         this.isSetting88 = true;
       }
    }
 
    @Override
-   public String hy() {
+   public String getModuleInfo() {
       return this.map.size() + "";
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.map.clear();
    }
 
@@ -158,85 +158,85 @@ public class Search extends ClientModule {
 
    @EventListener
    public void onOnChunkData(OnChunkDataEvent onChunkDataEvent) {
-      ClientChunkManager temp = client.world.getChunkManager();
-      int n = onChunkDataEvent.getChunkDataS2CPacket().getChunkZ();
-      int n2 = onChunkDataEvent.getChunkDataS2CPacket().getChunkX();
-      WorldChunk worldChunk = temp.getWorldChunk(n2, n, false);
-      int n3 = worldChunk.getPos().getStartX();
-      int n4 = worldChunk.getPos().getStartZ();
+      ClientChunkManager event1492 = client.world.getChunkManager();
+      int event1493 = onChunkDataEvent.getChunkDataS2CPacket().getChunkZ();
+      int event1494 = onChunkDataEvent.getChunkDataS2CPacket().getChunkX();
+      WorldChunk worldChunk = event1492.getWorldChunk(event1494, event1493, false);
+      int event1495 = worldChunk.getPos().getStartX();
+      int event1496 = worldChunk.getPos().getStartZ();
 
-      for (int n5 = worldChunk.getBottomY(); n5 < worldChunk.getHeight(); n5++) {
-         for (int n6 = n3; n6 < n3 + 16; n6++) {
-            for (int n7 = n4; n7 < n4 + 16; n7++) {
-               BlockPos pos = new BlockPos(n6, n5, n7);
+      for (int event1497 = worldChunk.getBottomY(); event1497 < worldChunk.getHeight(); event1497++) {
+         for (int event1498 = event1495; event1498 < event1495 + 16; event1498++) {
+            for (int event1499 = event1496; event1499 < event1496 + 16; event1499++) {
+               BlockPos pos = new BlockPos(event1498, event1497, event1499);
                BlockState state = worldChunk.getBlockState(pos);
-               this.Ps(pos, state);
+               this.createEvent29(pos, state);
             }
          }
       }
    }
 
-   public void Ps(BlockPos pos, BlockState state) {
-      if (!state.isAir() && this.Py(state) && !this.map.containsKey(pos)) {
+   public void createEvent29(BlockPos pos, BlockState state) {
+      if (!state.isAir() && this.isSetting9(state) && !this.map.containsKey(pos)) {
          this.map.put(pos, state);
       }
    }
 
    @EventListener
    public void onUnloadBlockEntities(UnloadBlockEntitiesEvent unloadBlockEntitiesEvent) {
-      Set temp = this.map.entrySet();
+      Set event1500 = this.map.entrySet();
       final UnloadBlockEntitiesEvent unloadBlockEntitiesEvent2 = unloadBlockEntitiesEvent;
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object unloadBlockEntitiesEvent) {
-            return Search.Pz(unloadBlockEntitiesEvent2, (Entry)unloadBlockEntitiesEvent);
+            return Search.isSetting10(unloadBlockEntitiesEvent2, (Entry)unloadBlockEntitiesEvent);
          }
       };
-      temp.removeIf(predicate);
+      event1500.removeIf(predicate);
    }
 
    @EventListener
    public void onSetBlockState(SetBlockStateEvent setBlockStateEvent) {
-      if (this.Py(setBlockStateEvent.getState())) {
-         Map temp = this.map;
+      if (this.isSetting9(setBlockStateEvent.getState())) {
+         Map event1501 = this.map;
          BlockPos pos = setBlockStateEvent.getPos();
-         if (!temp.containsKey(pos)) {
-            temp = this.map;
+         if (!event1501.containsKey(pos)) {
+            event1501 = this.map;
             BlockState state = setBlockStateEvent.getState();
-            BlockPos pos2 = setBlockStateEvent.getPos();
-            temp.put(pos2, state);
+            BlockPos event1502 = setBlockStateEvent.getPos();
+            event1501.put(event1502, state);
          }
       } else {
-         Map map2 = this.map;
-         BlockPos pos3 = setBlockStateEvent.getPos();
-         map2.remove(pos3);
+         Map setting764 = this.map;
+         BlockPos setting765 = setBlockStateEvent.getPos();
+         setting764.remove(setting765);
       }
    }
 
    @EventListener
-   public void Pv(UnknownEvent3 unknownEvent3) {
-      if (unknownEvent3.getSetting() == this.blocks && unknownEvent3.getEventPhase() == EventPhase.POST) {
-         this.awc();
-         this.awb();
+   public void setSetting3(UnknownEvent3 unknownEvent3) {
+      if (unknownEvent3.getSetting() == this.blocks && unknownEvent3.getEventPhase() == EventPhase.otherEVENT) {
+         this.disable();
+         this.computeSetting();
       }
    }
 
    @EventListener
-   public void Pw(Render3DContext render3DContext) {
-      Entity entity2 = client.getCameraEntity();
-      if (entity2 instanceof PlayerEntity) {
-         PlayerEntity player2 = (PlayerEntity)entity2;
-         if ((Boolean)this.tracers.atx()) {
+   public void createSetting44(Render3DContext render3DContext) {
+      Entity setting766 = client.getCameraEntity();
+      if (setting766 instanceof PlayerEntity) {
+         PlayerEntity setting767 = (PlayerEntity)setting766;
+         if ((Boolean)this.tracers.getValue()) {
             Vector3f vector3f = new Vector3f(0.0F, 0.0F, 1.0F);
-            if ((Boolean)client.options.getBobView().getValue() && !Freecam.gP().awg()) {
+            if ((Boolean)client.options.getBobView().getValue() && !Freecam.createSetting110().isEnabled()) {
                MatrixStack matrices = new MatrixStack();
-               float f = client.getRenderTickCounter().getTickDelta(true);
-               float f2 = player2.horizontalSpeed - player2.prevHorizontalSpeed;
-               float f3 = -(player2.horizontalSpeed + f2 * f);
-               float f4 = MathHelper.lerp(f, player2.prevStrideDistance, player2.strideDistance);
-               matrices.translate(-(double)(MathHelper.sin(f3 * (float) Math.PI) * f4) * 0.5, Math.abs(MathHelper.cos(f3 * (float) Math.PI) * f4), 0.0);
-               matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(MathHelper.sin(f3 * (float) Math.PI) * f4 * 3.0F));
-               matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(Math.abs(MathHelper.cos(f3 * (float) Math.PI - 0.2F) * f4) * 5.0F));
+               float event1503 = client.getRenderTickCounter().getTickDelta(true);
+               float event1504 = setting767.horizontalSpeed - setting767.prevHorizontalSpeed;
+               float matrix283 = -(setting767.horizontalSpeed + event1504 * event1503);
+               float matrix284 = MathHelper.lerp(event1503, setting767.prevStrideDistance, setting767.strideDistance);
+               matrices.translate(-(double)(MathHelper.sin(matrix283 * (float) Math.PI) * matrix284) * 0.5, Math.abs(MathHelper.cos(matrix283 * (float) Math.PI) * matrix284), 0.0);
+               matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(MathHelper.sin(matrix283 * (float) Math.PI) * matrix284 * 3.0F));
+               matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(Math.abs(MathHelper.cos(matrix283 * (float) Math.PI - 0.2F) * matrix284) * 5.0F));
                vector3f.mulPosition(matrices.peek().getPositionMatrix().invert());
             }
 
@@ -244,62 +244,62 @@ public class Search extends ClientModule {
             vec = vec.rotateX(-(float)Math.toRadians(client.gameRenderer.getCamera().getPitch()));
             vec = vec.rotateY(-(float)Math.toRadians(client.gameRenderer.getCamera().getYaw()));
             vec = vec.add(client.gameRenderer.getCamera().getPos());
-            Iterator iterator2 = this.map.entrySet().iterator();
+            Iterator color249 = this.map.entrySet().iterator();
 
-            while (iterator2.hasNext()) {
-               Entry entry = (Entry)iterator2.next();
-               BlockPos pos2 = (BlockPos)entry.getKey();
-               Color color = this.Px(pos2, (BlockState)entry.getValue(), 255);
-               render3DContext.boxRenderer.YL(vec.x, vec.y, vec.z, pos2.getX() + 0.5, pos2.getY() + 0.5, pos2.getZ() + 0.5, color, ((Float)this.width.atx()).floatValue());
+            while (color249.hasNext()) {
+               Entry entry = (Entry)color249.next();
+               BlockPos color250 = (BlockPos)entry.getKey();
+               Color color = this.createColor11(color250, (BlockState)entry.getValue(), 255);
+               render3DContext.boxRenderer.computeColor10(vec.x, vec.y, vec.z, color250.getX() + 0.5, color250.getY() + 0.5, color250.getZ() + 0.5, color, ((Float)this.width.getValue()).floatValue());
             }
          }
 
-         Iterator iterator3 = this.map.entrySet().iterator();
+         Iterator color251 = this.map.entrySet().iterator();
 
-         while (iterator3.hasNext()) {
-            Entry entry2 = (Entry)iterator3.next();
-            BlockPos pos3 = (BlockPos)entry2.getKey();
-            VoxelShape voxelShape = ((BlockState)entry2.getValue()).getOutlineShape((BlockView)client.world, pos3);
+         while (color251.hasNext()) {
+            Entry entry2 = (Entry)color251.next();
+            BlockPos color252 = (BlockPos)entry2.getKey();
+            VoxelShape voxelShape = ((BlockState)entry2.getValue()).getOutlineShape((BlockView)client.world, color252);
             if (!voxelShape.isEmpty()) {
                Box box = voxelShape.getBoundingBox();
-               Box box2 = new Box(
-                  pos3.getX() + box.minX, pos3.getY() + box.minY, pos3.getZ() + box.minZ, pos3.getX() + box.maxX, pos3.getY() + box.maxY, pos3.getZ() + box.maxZ
+               Box color253 = new Box(
+                  color252.getX() + box.minX, color252.getY() + box.minY, color252.getZ() + box.minZ, color252.getX() + box.maxX, color252.getY() + box.maxY, color252.getZ() + box.maxZ
                );
-               Color color2 = this.Px(pos3, (BlockState)entry2.getValue(), 40);
-               Color color3 = this.Px(pos3, (BlockState)entry2.getValue(), 145);
-               ShapeMode shapeMode = (Boolean)this.fill.atx() ? ShapeMode.Both : ShapeMode.Lines;
-               render3DContext.boxRenderer.Zd(box2, color2, color3, shapeMode);
+               Color color254 = this.createColor11(color252, (BlockState)entry2.getValue(), 40);
+               Color color255 = this.createColor11(color252, (BlockState)entry2.getValue(), 145);
+               ShapeMode shapeMode = (Boolean)this.setting93.getValue() ? ShapeMode.SIDE : ShapeMode.Lines;
+               render3DContext.boxRenderer.computeColor18(color253, color254, color255, shapeMode);
             }
          }
       }
    }
 
-   private Color Px(BlockPos pos, BlockState state, int n) {
+   private Color createColor11(BlockPos pos, BlockState state, int color256) {
       ClientWorld world2 = client.world;
-      int n2 = state.getMapColor((BlockView)world2, pos).color;
+      int color257 = state.getMapColor((BlockView)world2, pos).color;
       if (state.getBlock() == Blocks.NETHER_PORTAL) {
-         n2 = -7141377;
+         color257 = -7141377;
       }
 
-      int n3 = Argb.getRed(n2);
-      int n4 = Argb.getGreen(n2);
-      int n5 = Argb.getBlue(n2);
-      return new Color(n3, n4, n5, n);
+      int setting768 = Argb.getRed(color257);
+      int setting769 = Argb.getGreen(color257);
+      int setting770 = Argb.getBlue(color257);
+      return new Color(setting768, setting769, setting770, color256);
    }
 
-   private boolean Py(BlockState state) {
-      return ((BlockListSetting)this.blocks).afW(state.getBlock());
+   private boolean isSetting9(BlockState state) {
+      return ((BlockListSetting)this.blocks).isEvent14(state.getBlock());
    }
 
-   static boolean Pz(UnloadBlockEntitiesEvent unloadBlockEntitiesEvent, Entry entry) {
-      return unloadBlockEntitiesEvent.yr((BlockPos)entry.getKey());
+   static boolean isSetting10(UnloadBlockEntitiesEvent unloadBlockEntitiesEvent, Entry entry) {
+      return unloadBlockEntitiesEvent.isEvent37((BlockPos)entry.getKey());
    }
 
-   private void PA() {
-      SearchPlayerWorldRendererUtils.UA((Boolean)this.softReload.atx());
+   private void findSetting() {
+      SearchPlayerWorldRendererUtils.findDistance((Boolean)this.softReload.getValue());
    }
 
    private Boolean isWidthVisible() {
-      return (Boolean)this.tracers.atx();
+      return (Boolean)this.tracers.getValue();
    }
 }

@@ -3,11 +3,11 @@ package me.g255.arc.client.model.combat;
 public enum AuraIgnoreBreakMode {
    Ignore,
    Break,
-   None;
+   AURAIGNOREBREAKMODE;
 
-   private static final AuraIgnoreBreakMode[] d = pv();
+   private static final AuraIgnoreBreakMode[] value7 = createValue67();
 
-   private static AuraIgnoreBreakMode[] pv() {
-      return new AuraIgnoreBreakMode[]{Ignore, Break, None};
+   private static AuraIgnoreBreakMode[] createValue67() {
+      return new AuraIgnoreBreakMode[]{Ignore, Break, AURAIGNOREBREAKMODE};
    }
 }

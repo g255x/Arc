@@ -3,19 +3,19 @@ package me.g255.arc.client.event.world;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class InteractBlockEvent extends Event {
    private final ClientPlayerEntity player;
    private final Hand hand;
    private final BlockHitResult blockHitResult;
-   public static boolean ab;
+   public static boolean isEvent143;
 
-   public InteractBlockEvent(ClientPlayerEntity player2, Hand hand2, BlockHitResult blockHitResult2) {
-      this.player = player2;
-      this.hand = hand2;
+   public InteractBlockEvent(ClientPlayerEntity event292, Hand event293, BlockHitResult blockHitResult2) {
+      this.player = event292;
+      this.hand = event293;
       this.blockHitResult = blockHitResult2;
    }
 

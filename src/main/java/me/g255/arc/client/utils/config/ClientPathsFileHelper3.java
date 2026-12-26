@@ -12,10 +12,10 @@ import java.util.Iterator;
 import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.config.FileBase;
 import me.g255.arc.client.manager.Managers;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 
 public class ClientPathsFileHelper3 extends FileBase {
-   public static boolean e;
+   public static boolean firstIsConfig;
 
    public ClientPathsFileHelper3(Path path) {
       super(path, "macros");
@@ -27,80 +27,80 @@ public class ClientPathsFileHelper3 extends FileBase {
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    @Override
-   public void aoP() {
-      ClientPathsFileHelper3 temp = this;
+   public void load() {
+      ClientPathsFileHelper3 file18 = this;
 
       Path path;
       JsonArray jsonArray;
       try {
-         path = temp.getPath();
-         Path path2 = path;
+         path = file18.getPath();
+         Path widget413 = path;
          LinkOption[] linkOptions = new LinkOption[0];
-         if (!Files.exists(path2, linkOptions)) {
-            Path path3 = path;
+         if (!Files.exists(widget413, linkOptions)) {
+            Path widget414 = path;
             FileAttribute[] fileAttributes = new FileAttribute[0];
-            Files.createFile(path3, fileAttributes);
+            Files.createFile(widget414, fileAttributes);
          }
 
          jsonArray = new JsonArray();
-         Iterator iterator2 = Managers.playerScreenManager.getSet().iterator();
+         Iterator widget415 = Managers.playerScreenManager.getSet().iterator();
 
-         while (iterator2.hasNext()) {
-            UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)iterator2.next();
-            jsonArray.add(unidentifiedHelper17.LT(25681, 44222, '\u218e'));
+         while (widget415.hasNext()) {
+            KeybindAction unidentifiedHelper17 = (KeybindAction)widget415.next();
+            jsonArray.add(unidentifiedHelper17.encodeConfigValue(25681, 44222, '\u218e'));
          }
       } catch (IOException ioException) {
-         Bootstrap.Ob("Could not save macro file!");
+         Bootstrap.logError("Could not save macro file!");
          ioException.printStackTrace();
          return;
       }
 
-      temp = this;
-      Path temp2 = path;
+      file18 = this;
+      Path file19 = path;
 
       try {
-         temp.aoM(temp2, this.aoI(jsonArray));
+         file18.createIndex9(file19, this.getConfig2(jsonArray));
       } catch (IOException ioException2) {
-         Bootstrap.Ob("Could not save macro file!");
+         Bootstrap.logError("Could not save macro file!");
          ioException2.printStackTrace();
       }
    }
 
    @Override
-   public void aoQ() {
+   public void save() {
       try {
          Path path = this.getPath();
          if (!Files.exists(path, new LinkOption[0])) {
             return;
          }
 
-         String str = this.aoH(path);
-         JsonArray jsonArray = this.aoK(str);
-         Iterator iterator2 = jsonArray.getAsJsonArray().iterator();
+         String str = this.createFile6(path);
+         JsonArray jsonArray = this.getConfig4(str);
+         Iterator config134 = jsonArray.getAsJsonArray().iterator();
 
-         while (iterator2.hasNext()) {
-            JsonObject jsonObject = ((JsonElement)iterator2.next()).getAsJsonObject();
+         while (config134.hasNext()) {
+            JsonObject jsonObject = ((JsonElement)config134.next()).getAsJsonObject();
             if (jsonObject.has("id")) {
-               String str2 = jsonObject.get("id").getAsString();
-               UnidentifiedHelper17 unidentifiedHelper17 = Managers.playerScreenManager.akt(helper -> ys(str2, (UnidentifiedHelper17)helper));
+               String config135 = jsonObject.get("id").getAsString();
+               KeybindAction unidentifiedHelper17 = Managers.playerScreenManager.findMovement(helper -> isFile9(config135, (KeybindAction)helper));
                if (unidentifiedHelper17 != null) {
                   if (jsonObject.has("runOnRelease")) {
-                     unidentifiedHelper17.d = jsonObject.get("runOnRelease").getAsBoolean();
+                     unidentifiedHelper17.lastIsConfig = jsonObject.get("runOnRelease").getAsBoolean();
                   }
 
                   if (jsonObject.has("value")) {
-                     unidentifiedHelper17.agu(jsonObject.get("value").getAsInt());
+                     unidentifiedHelper17.createValue36(jsonObject.get("value").getAsInt());
                   }
                }
             }
          }
       } catch (IOException ioException) {
-         Bootstrap.Ob("Could not read macro file!");
+         Bootstrap.logError("Could not read macro file!");
          ioException.printStackTrace();
       }
    }
 
-   static boolean ys(String str, UnidentifiedHelper17 unidentifiedHelper17) {
-      return unidentifiedHelper17.Kn().equals(str);
+   static boolean isFile9(String str, KeybindAction unidentifiedHelper17) {
+      return unidentifiedHelper17.getConfigKey().equals(str);
    }
 }

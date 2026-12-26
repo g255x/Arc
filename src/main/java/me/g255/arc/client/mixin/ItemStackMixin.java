@@ -16,14 +16,14 @@ public abstract class ItemStackMixin {
    public abstract int getDamage();
 
    @Shadow
-   public abstract void setDamage(int var1);
+   public abstract void setDamage(int event616);
 
    @Inject(method = "<init>(Lnet/minecraft/item/ItemConvertible;I)V", at = @At("RETURN"))
-   private void hookInitItem(ItemConvertible itemConvertible, int n, CallbackInfo callbackInfo) {
+   private void hookInitItem(ItemConvertible itemConvertible, int event617, CallbackInfo callbackInfo) {
       InitItemEvent initItemEvent = new InitItemEvent(this.getDamage());
-      EventBusImpl.INSTANCE.rC(initItemEvent);
-      if (initItemEvent.aik()) {
-         this.setDamage(initItemEvent.abM());
+      EventBusImpl.INSTANCE.computeEvent2(initItemEvent);
+      if (initItemEvent.isCancelled()) {
+         this.setDamage(initItemEvent.getEvent32());
       }
    }
 }

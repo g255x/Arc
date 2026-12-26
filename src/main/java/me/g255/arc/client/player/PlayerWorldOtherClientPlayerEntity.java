@@ -13,56 +13,56 @@ import me.g255.arc.client.Mc;
 import me.g255.arc.client.mixin.LimbAnimatorMixin2;
 
 public class PlayerWorldOtherClientPlayerEntity extends OtherClientPlayerEntity {
-   public static final AtomicInteger d_ = new AtomicInteger(1000000);
+   public static final AtomicInteger targetYaw = new AtomicInteger(1000000);
    private final PlayerEntity player;
-   private static final String d = "8667ba71-b85a-4004-af54-457a9734eed7";
+   private static final String nextYaw = "8667ba71-b85a-4004-af54-457a9734eed7";
 
-   public PlayerWorldOtherClientPlayerEntity(PlayerEntity player2, String str, boolean flag) {
-      super(MinecraftClient.getInstance().world, new GameProfile(UUID.fromString(d), str));
-      this.player = player2;
-      this.copyPositionAndRotation(player2);
+   public PlayerWorldOtherClientPlayerEntity(PlayerEntity yaw143, String str, boolean firstIsYaw) {
+      super(MinecraftClient.getInstance().world, new GameProfile(UUID.fromString(nextYaw), str));
+      this.player = yaw143;
+      this.copyPositionAndRotation(yaw143);
       this.prevYaw = this.getYaw();
       this.prevPitch = this.getPitch();
-      this.headYaw = player2.headYaw;
+      this.headYaw = yaw143.headYaw;
       this.prevHeadYaw = this.headYaw;
-      this.bodyYaw = player2.bodyYaw;
+      this.bodyYaw = yaw143.bodyYaw;
       this.prevBodyYaw = this.bodyYaw;
-      ((LimbAnimatorMixin2)this.limbAnimator).hookSetPos(player2.limbAnimator.getPos());
-      this.limbAnimator.setSpeed(player2.limbAnimator.getSpeed());
-      Byte temp = (Byte)player2.getDataTracker().get(PlayerEntity.PLAYER_MODEL_PARTS);
-      this.getDataTracker().set(PlayerEntity.PLAYER_MODEL_PARTS, temp);
-      this.getAttributes().setFrom(player2.getAttributes());
-      this.setSneaking(player2.isSneaking());
-      this.setSwimming(player2.isSwimming());
-      this.setPose(player2.getPose());
-      this.setHealth(player2.getHealth());
-      this.setAbsorptionAmount(player2.getAbsorptionAmount());
-      if (flag) {
-         this.getInventory().clone(player2.getInventory());
+      ((LimbAnimatorMixin2)this.limbAnimator).hookSetPos(yaw143.limbAnimator.getPos());
+      this.limbAnimator.setSpeed(yaw143.limbAnimator.getSpeed());
+      Byte slot570 = (Byte)yaw143.getDataTracker().get(PlayerEntity.PLAYER_MODEL_PARTS);
+      this.getDataTracker().set(PlayerEntity.PLAYER_MODEL_PARTS, slot570);
+      this.getAttributes().setFrom(yaw143.getAttributes());
+      this.setSneaking(yaw143.isSneaking());
+      this.setSwimming(yaw143.isSwimming());
+      this.setPose(yaw143.getPose());
+      this.setHealth(yaw143.getHealth());
+      this.setAbsorptionAmount(yaw143.getAbsorptionAmount());
+      if (firstIsYaw) {
+         this.getInventory().clone(yaw143.getInventory());
       }
 
-      this.setId(d_.incrementAndGet());
+      this.setId(targetYaw.incrementAndGet());
       this.age = 100;
    }
 
-   public PlayerWorldOtherClientPlayerEntity(PlayerEntity player2) {
-      this(player2, player2.getName().getString(), true);
+   public PlayerWorldOtherClientPlayerEntity(PlayerEntity slot571) {
+      this(slot571, slot571.getName().getString(), true);
    }
 
-   public void Cp() {
+   public void setEntity() {
       if (Mc.client.world != null) {
          this.unsetRemoved();
          Mc.client.world.addEntity((Entity)this);
       }
    }
 
-   public void Cq() {
+   public void setEntity2() {
       if (Mc.client.world != null) {
-         ClientWorld temp = Mc.client.world;
-         int temp2 = this.getId();
+         ClientWorld entity132 = Mc.client.world;
+         int entity133 = this.getId();
          RemovalReason removalReason = RemovalReason.DISCARDED;
-         int n = temp2;
-         temp.removeEntity(n, removalReason);
+         int entity134 = entity133;
+         entity132.removeEntity(entity134, removalReason);
          RemovalReason removalReason2 = RemovalReason.DISCARDED;
          this.setRemoved(removalReason2);
       }

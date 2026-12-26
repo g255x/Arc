@@ -38,7 +38,7 @@ public class PearlBlocker extends Multitask {
    Setting numberSetting1 = this.registerSetting(new NumberSetting("ExtrapolationTicks", "Accounts for motion when calculating ender pearl positions", 0, 20, 500));
    Setting numberSetting2 = this.registerSetting(new NumberSetting("MinExtrapolationTicks", "Min motion predict ticks", 0, 4, 20));
    Setting numberSetting3 = this.registerSetting(new NumberSetting("Delay", "Delay between placements (ms)", 0, 60, 1000));
-   Setting bpt = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
+   Setting crystal31 = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Rotates to block before placing", false));
    Setting pearlRange = this.registerSetting(new NumberSetting("PearlRange", "Valid ender pearl distance", 0.0, 4.5, 6.0));
@@ -52,44 +52,44 @@ public class PearlBlocker extends Multitask {
    Setting ignoreFriends = this.registerSetting(new BooleanSetting("IgnoreFriends", "Ignore friend's ender pearl", true));
    private final Map map = new HashMap();
    private final Stopwatch stopwatch = new StopwatchImpl();
-   public static boolean cd;
+   public static boolean tempIsCrystal;
 
    public PearlBlocker() {
       super("PearlBlocker", "Block enemy's ender pearl", ModuleCategory.COMBAT);
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.map.clear();
    }
 
    @EventListener
-   public void avs(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (((Boolean)this.breakSetting.atx() || !this.RG()) && this.stopwatch.afq((Number)this.numberSetting3.atx())) {
-         Set temp = this.map.entrySet();
+   public void createSetting94(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (((Boolean)this.breakSetting.getValue() || !this.isDistance6()) && this.stopwatch.hasElapsed((Number)this.numberSetting3.getValue())) {
+         Set setting335 = this.map.entrySet();
          Predicate predicate = new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return PearlBlocker.avt((Entry)tickEntitiesPreEvent);
+               return PearlBlocker.isEntity11((Entry)tickEntitiesPreEvent);
             }
          };
-         temp.removeIf(predicate);
-         int n2 = 0;
+         setting335.removeIf(predicate);
+         int setting336 = 0;
          Vec3d vec = client.player.getEyePos();
-         Iterator iterator2 = client.world.getEntities().iterator();
+         Iterator event794 = client.world.getEntities().iterator();
 
          label796:
-         while (iterator2.hasNext()) {
-            Object obj = iterator2.next();
-            if (n2 <= (Integer)this.bpt.atx()) {
-               if (!(obj instanceof EnderPearlEntity)) {
+         while (event794.hasNext()) {
+            Object friend25 = event794.next();
+            if (setting336 <= (Integer)this.crystal31.getValue()) {
+               if (!(friend25 instanceof EnderPearlEntity)) {
                   continue;
                }
 
-               Entity entity2 = ((EnderPearlEntity)obj).getOwner();
-               if (!(entity2 instanceof PlayerEntity)
-                  || entity2 == client.player
-                  || (Boolean)this.ignoreFriends.atx() && Managers.friendManager.awr((PlayerEntity)entity2)) {
+               Entity friend26 = ((EnderPearlEntity)friend25).getOwner();
+               if (!(friend26 instanceof PlayerEntity)
+                  || friend26 == client.player
+                  || (Boolean)this.ignoreFriends.getValue() && Managers.friendManager.isColor21((PlayerEntity)friend26)) {
                   continue;
                }
 
@@ -100,88 +100,88 @@ public class PearlBlocker extends Multitask {
                      label851: {
                         List list;
                         ProjectileEntityVec3dProjectileEntity projectileEntityVec3dProjectileEntity;
-                        int n3;
+                        int setting337;
                         label787: {
                            Mutable mutable;
                            BlockPosBlockItemHelper blockPosBlockItemHelper2;
-                           List list2;
+                           List setting338;
                            label805: {
                               label806: {
-                                 projectileEntityVec3dProjectileEntity = new ProjectileEntityVec3dProjectileEntity((ProjectileEntity)obj);
-                                 if (this.map.containsKey(obj)) {
-                                    for (n3 = (Integer)this.numberSetting2.atx(); n3 < (Integer)this.numberSetting1.atx(); n3++) {
-                                       HitResult hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                 projectileEntityVec3dProjectileEntity = new ProjectileEntityVec3dProjectileEntity((ProjectileEntity)friend25);
+                                 if (this.map.containsKey(friend25)) {
+                                    for (setting337 = (Integer)this.numberSetting2.getValue(); setting337 < (Integer)this.numberSetting1.getValue(); setting337++) {
+                                       HitResult hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                        if (hitResult != null) {
-                                          Vec3d vec2 = ((BlockPos)this.map.get(obj)).toCenterPos();
-                                          Vec3d vec3 = hitResult.getPos();
-                                          if (vec2.distanceTo(vec3) < 1.0) {
+                                          Vec3d setting339 = ((BlockPos)this.map.get(friend25)).toCenterPos();
+                                          Vec3d setting340 = hitResult.getPos();
+                                          if (setting339.distanceTo(setting340) < 1.0) {
                                              pos = BlockPos.ORIGIN;
                                              if (pos != null) {
                                                 break label789;
                                              }
 
-                                             n3 = (Integer)this.numberSetting2.atx();
+                                             setting337 = (Integer)this.numberSetting2.getValue();
 
                                              while (true) {
-                                                if (n3 >= (Integer)this.numberSetting1.atx()) {
+                                                if (setting337 >= (Integer)this.numberSetting1.getValue()) {
                                                    break label789;
                                                 }
 
-                                                hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                                hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                                 if (hitResult != null) {
-                                                   if (hitResult.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx()) {
+                                                   if (hitResult.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue()) {
                                                       continue label796;
                                                    }
                                                    break label789;
                                                 }
 
-                                                Vec3d vec4 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                                                Vec3d distance91 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
                                                 label771:
-                                                if (!(vec4.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                                                   mutable = new Mutable(vec4.x, vec4.y, vec4.z);
+                                                if (!(distance91.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                                                   mutable = new Mutable(distance91.x, distance91.y, distance91.z);
                                                    if (pos != null) {
-                                                      Vec3d vec5 = ((BlockPos)mutable).toCenterPos();
-                                                      double d = vec.distanceTo(vec5);
-                                                      Vec3d vec6 = pos.toCenterPos();
-                                                      if (!(d < vec.distanceTo(vec6))) {
+                                                      Vec3d crystal292 = ((BlockPos)mutable).toCenterPos();
+                                                      double crystal293 = vec.distanceTo(crystal292);
+                                                      Vec3d crystal294 = pos.toCenterPos();
+                                                      if (!(crystal293 < vec.distanceTo(crystal294))) {
                                                          break label771;
                                                       }
                                                    }
 
                                                    blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(
-                                                      mutable, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                      mutable, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                                    );
-                                                   if (blockPosBlockItemHelper2.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                                                   if (blockPosBlockItemHelper2.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                                       break label806;
                                                    }
 
-                                                   if (pos == null && blockPosBlockItemHelper2.m && blockPosBlockItemHelper2.n && (blockPosBlockItemHelper2.h || blockPosBlockItemHelper2.o) && blockPosBlockItemHelper2.stackSlotHelper.LL()) {
-                                                      list2 = PlacementUtils.Fs(mutable, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                                      if (!list2.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list2.getLast()).getPos())) {
+                                                   if (pos == null && blockPosBlockItemHelper2.lastIsSlot && blockPosBlockItemHelper2.currentIsSurroundBlock && (blockPosBlockItemHelper2.currentIsSlot || blockPosBlockItemHelper2.lastIsSurroundBlock) && blockPosBlockItemHelper2.stackSlotHelper.isSlotValid()) {
+                                                      setting338 = PlacementUtils.createPosition4(mutable, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                                      if (!setting338.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)setting338.getLast()).getPos())) {
                                                          break label805;
                                                       }
                                                    }
                                                 }
 
-                                                n3++;
+                                                setting337++;
                                              }
                                           }
                                           break;
                                        }
 
                                        Mutable mutable2 = new Mutable(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                       if (((BlockPos)this.map.get(obj)).equals(mutable2)) {
+                                       if (((BlockPos)this.map.get(friend25)).equals(mutable2)) {
                                           label837: {
                                              BlockPosBlockItemHelper blockPosBlockItemHelper3 = new BlockPosBlockItemHelper(
-                                                mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                              );
-                                             if (!blockPosBlockItemHelper3.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
-                                                if (!blockPosBlockItemHelper3.m || !blockPosBlockItemHelper3.n || !blockPosBlockItemHelper3.h && !blockPosBlockItemHelper3.o || !blockPosBlockItemHelper3.stackSlotHelper.LL()) {
+                                             if (!blockPosBlockItemHelper3.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
+                                                if (!blockPosBlockItemHelper3.lastIsSlot || !blockPosBlockItemHelper3.currentIsSurroundBlock || !blockPosBlockItemHelper3.currentIsSlot && !blockPosBlockItemHelper3.lastIsSurroundBlock || !blockPosBlockItemHelper3.stackSlotHelper.isSlotValid()) {
                                                    continue;
                                                 }
 
-                                                List list3 = PlacementUtils.Fs(mutable2, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                                if (list3.isEmpty() || !CollisionUtils.aiD(((PosNeedPlaceSide)list3.getLast()).getPos())) {
+                                                List crystal295 = PlacementUtils.createPosition4(mutable2, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                                if (crystal295.isEmpty() || !CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal295.getLast()).getPos())) {
                                                    continue;
                                                 }
 
@@ -189,39 +189,39 @@ public class PearlBlocker extends Multitask {
                                                 while (true) {
                                                    pos = mutable2;
                                                    blockPosBlockItemHelper = blockPosBlockItemHelper3;
-                                                   list = list3;
+                                                   list = crystal295;
 
                                                    while (true) {
-                                                      if (++n3 >= (Integer)this.numberSetting1.atx()) {
+                                                      if (++setting337 >= (Integer)this.numberSetting1.getValue()) {
                                                          break label837;
                                                       }
 
-                                                      hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                                      hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                                       if (hitResult != null) {
-                                                         Vec3d vec7 = ((BlockPos)this.map.get(obj)).toCenterPos();
-                                                         Vec3d vec8 = hitResult.getPos();
-                                                         if (vec7.distanceTo(vec8) < 1.0) {
+                                                         Vec3d surroundBlock52 = ((BlockPos)this.map.get(friend25)).toCenterPos();
+                                                         Vec3d surroundBlock53 = hitResult.getPos();
+                                                         if (surroundBlock52.distanceTo(surroundBlock53) < 1.0) {
                                                             pos = BlockPos.ORIGIN;
                                                          }
                                                          break label837;
                                                       }
 
                                                       mutable2 = new Mutable(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                                      if (((BlockPos)this.map.get(obj)).equals(mutable2)) {
+                                                      if (((BlockPos)this.map.get(friend25)).equals(mutable2)) {
                                                          blockPosBlockItemHelper3 = new BlockPosBlockItemHelper(
-                                                            mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                            mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                                          );
-                                                         if (blockPosBlockItemHelper3.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                                                         if (blockPosBlockItemHelper3.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                                             break label729;
                                                          }
 
                                                          if ((pos == null || list != null)
-                                                            && blockPosBlockItemHelper3.m
-                                                            && blockPosBlockItemHelper3.n
-                                                            && (blockPosBlockItemHelper3.h || blockPosBlockItemHelper3.o)
-                                                            && blockPosBlockItemHelper3.stackSlotHelper.LL()) {
-                                                            list3 = PlacementUtils.Fs(mutable2, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                                            if (!list3.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list3.getLast()).getPos())) {
+                                                            && blockPosBlockItemHelper3.lastIsSlot
+                                                            && blockPosBlockItemHelper3.currentIsSurroundBlock
+                                                            && (blockPosBlockItemHelper3.currentIsSlot || blockPosBlockItemHelper3.lastIsSurroundBlock)
+                                                            && blockPosBlockItemHelper3.stackSlotHelper.isSlotValid()) {
+                                                            crystal295 = PlacementUtils.createPosition4(mutable2, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                                            if (!crystal295.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal295.getLast()).getPos())) {
                                                                break;
                                                             }
                                                          }
@@ -235,69 +235,69 @@ public class PearlBlocker extends Multitask {
                                                 pos = mutable2;
                                                 blockPosBlockItemHelper = blockPosBlockItemHelper3;
 
-                                                while (++n3 < (Integer)this.numberSetting1.atx()) {
-                                                   hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                                while (++setting337 < (Integer)this.numberSetting1.getValue()) {
+                                                   hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                                    if (hitResult != null) {
-                                                      Vec3d vec9 = ((BlockPos)this.map.get(obj)).toCenterPos();
-                                                      Vec3d vec10 = hitResult.getPos();
-                                                      if (vec9.distanceTo(vec10) < 1.0) {
+                                                      Vec3d surroundBlock54 = ((BlockPos)this.map.get(friend25)).toCenterPos();
+                                                      Vec3d surroundBlock55 = hitResult.getPos();
+                                                      if (surroundBlock54.distanceTo(surroundBlock55) < 1.0) {
                                                          pos = BlockPos.ORIGIN;
                                                       }
                                                       break;
                                                    }
 
                                                    mutable2 = new Mutable(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                                   if (((BlockPos)this.map.get(obj)).equals(mutable2)) {
+                                                   if (((BlockPos)this.map.get(friend25)).equals(mutable2)) {
                                                       blockPosBlockItemHelper3 = new BlockPosBlockItemHelper(
-                                                         mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                         mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                                       );
-                                                      if (blockPosBlockItemHelper3.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                                                      if (blockPosBlockItemHelper3.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                                          continue label667;
                                                       }
 
-                                                      if (pos == null && blockPosBlockItemHelper3.m && blockPosBlockItemHelper3.n && (blockPosBlockItemHelper3.h || blockPosBlockItemHelper3.o) && blockPosBlockItemHelper3.stackSlotHelper.LL()) {
-                                                         List list4 = PlacementUtils.Fs(mutable2, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                                         if (!list4.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list4.getLast()).getPos())) {
+                                                      if (pos == null && blockPosBlockItemHelper3.lastIsSlot && blockPosBlockItemHelper3.currentIsSurroundBlock && (blockPosBlockItemHelper3.currentIsSlot || blockPosBlockItemHelper3.lastIsSurroundBlock) && blockPosBlockItemHelper3.stackSlotHelper.isSlotValid()) {
+                                                         List crystal296 = PlacementUtils.createPosition4(mutable2, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                                         if (!crystal296.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal296.getLast()).getPos())) {
                                                             label642:
                                                             while (true) {
                                                                pos = mutable2;
                                                                blockPosBlockItemHelper = blockPosBlockItemHelper3;
-                                                               list = list4;
+                                                               list = crystal296;
 
                                                                while (true) {
-                                                                  if (++n3 >= (Integer)this.numberSetting1.atx()) {
+                                                                  if (++setting337 >= (Integer)this.numberSetting1.getValue()) {
                                                                      break label642;
                                                                   }
 
-                                                                  hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                                                  hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                                                   if (hitResult != null) {
-                                                                     Vec3d vec11 = ((BlockPos)this.map.get(obj)).toCenterPos();
-                                                                     Vec3d vec12 = hitResult.getPos();
-                                                                     if (vec11.distanceTo(vec12) < 1.0) {
+                                                                     Vec3d surroundBlock56 = ((BlockPos)this.map.get(friend25)).toCenterPos();
+                                                                     Vec3d surroundBlock57 = hitResult.getPos();
+                                                                     if (surroundBlock56.distanceTo(surroundBlock57) < 1.0) {
                                                                         pos = BlockPos.ORIGIN;
                                                                      }
                                                                      break label642;
                                                                   }
 
                                                                   mutable2 = new Mutable(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                                                  if (((BlockPos)this.map.get(obj)).equals(mutable2)) {
+                                                                  if (((BlockPos)this.map.get(friend25)).equals(mutable2)) {
                                                                      blockPosBlockItemHelper3 = new BlockPosBlockItemHelper(
-                                                                        mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                                        mutable2, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                                                      );
-                                                                     if (blockPosBlockItemHelper3.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                                                                     if (blockPosBlockItemHelper3.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                                                         continue label667;
                                                                      }
 
                                                                      if ((pos == null || list != null)
-                                                                        && blockPosBlockItemHelper3.m
-                                                                        && blockPosBlockItemHelper3.n
-                                                                        && (blockPosBlockItemHelper3.h || blockPosBlockItemHelper3.o)
-                                                                        && blockPosBlockItemHelper3.stackSlotHelper.LL()) {
-                                                                        list4 = PlacementUtils.Fs(
-                                                                           mutable2, (Double)this.placeRange.atx(), (Integer)this.support.atx()
+                                                                        && blockPosBlockItemHelper3.lastIsSlot
+                                                                        && blockPosBlockItemHelper3.currentIsSurroundBlock
+                                                                        && (blockPosBlockItemHelper3.currentIsSlot || blockPosBlockItemHelper3.lastIsSurroundBlock)
+                                                                        && blockPosBlockItemHelper3.stackSlotHelper.isSlotValid()) {
+                                                                        crystal296 = PlacementUtils.createPosition4(
+                                                                           mutable2, (Double)this.placeRange.getValue(), (Integer)this.support.getValue()
                                                                         );
-                                                                        if (!list4.isEmpty()
-                                                                           && CollisionUtils.aiD(((PosNeedPlaceSide)list4.getLast()).getPos())) {
+                                                                        if (!crystal296.isEmpty()
+                                                                           && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal296.getLast()).getPos())) {
                                                                            break;
                                                                         }
                                                                      }
@@ -310,72 +310,72 @@ public class PearlBlocker extends Multitask {
                                                                   continue label796;
                                                                }
 
-                                                               Object obj2 = pos;
-                                                               this.map.put(obj, obj2);
-                                                               this.stopwatch.afr(29432, 5265492, (byte)40);
+                                                               Object crystal297 = pos;
+                                                               this.map.put(friend25, crystal297);
+                                                               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                                                                if (list == null) {
-                                                                  blockPosBlockItemHelper.avN(
-                                                                     (Boolean)this.rotate.atx(),
-                                                                     (Boolean)this.breakCrystal.atx(),
-                                                                     (Double)this.breakRange.atx()
+                                                                  blockPosBlockItemHelper.computeSlot22(
+                                                                     (Boolean)this.rotate.getValue(),
+                                                                     (Boolean)this.breakCrystal.getValue(),
+                                                                     (Double)this.breakRange.getValue()
                                                                   );
-                                                                  n2++;
+                                                                  setting336++;
                                                                   continue label796;
                                                                }
 
-                                                               if (!(Boolean)this.multi.atx()) {
+                                                               if (!(Boolean)this.multi.getValue()) {
                                                                   new BlockPosBlockItemHelper(
                                                                         ((PosNeedPlaceSide)list.getFirst()).getPos(),
                                                                         Items.OBSIDIAN,
-                                                                        (Boolean)this.airPlace.atx(),
-                                                                        (SwapMode)this.swapAction.atx()
+                                                                        (Boolean)this.airPlace.getValue(),
+                                                                        (SwapMode)this.swapAction.getValue()
                                                                      )
-                                                                     .avM(
-                                                                        (Double)this.placeRange.atx(),
-                                                                        (Boolean)this.rotate.atx(),
-                                                                        (Boolean)this.breakCrystal.atx(),
-                                                                        (Double)this.breakRange.atx()
+                                                                     .isSlot15(
+                                                                        (Double)this.placeRange.getValue(),
+                                                                        (Boolean)this.rotate.getValue(),
+                                                                        (Boolean)this.breakCrystal.getValue(),
+                                                                        (Double)this.breakRange.getValue()
                                                                      );
-                                                                  if (++n2 > (Integer)this.bpt.atx()) {
+                                                                  if (++setting336 > (Integer)this.crystal31.getValue()) {
                                                                      return;
                                                                   }
                                                                } else {
-                                                                  Iterator iterator3 = list.iterator();
+                                                                  Iterator crystal298 = list.iterator();
 
-                                                                  while (iterator3.hasNext()) {
-                                                                     Object obj3 = iterator3.next();
+                                                                  while (crystal298.hasNext()) {
+                                                                     Object crystal299 = crystal298.next();
                                                                      new BlockPosBlockItemHelper(
-                                                                           ((PosNeedPlaceSide)obj3).getPos(),
+                                                                           ((PosNeedPlaceSide)crystal299).getPos(),
                                                                            Items.OBSIDIAN,
-                                                                           (Boolean)this.airPlace.atx(),
-                                                                           (SwapMode)this.swapAction.atx()
+                                                                           (Boolean)this.airPlace.getValue(),
+                                                                           (SwapMode)this.swapAction.getValue()
                                                                         )
-                                                                        .avM(
-                                                                           (Double)this.placeRange.atx(),
-                                                                           (Boolean)this.rotate.atx(),
-                                                                           (Boolean)this.breakCrystal.atx(),
-                                                                           (Double)this.breakRange.atx()
+                                                                        .isSlot15(
+                                                                           (Double)this.placeRange.getValue(),
+                                                                           (Boolean)this.rotate.getValue(),
+                                                                           (Boolean)this.breakCrystal.getValue(),
+                                                                           (Double)this.breakRange.getValue()
                                                                         );
-                                                                     if (++n2 > (Integer)this.bpt.atx()) {
+                                                                     if (++setting336 > (Integer)this.crystal31.getValue()) {
                                                                         return;
                                                                      }
                                                                   }
                                                                }
 
-                                                               blockPosBlockItemHelper.avM(
-                                                                  (Double)this.placeRange.atx(),
-                                                                  (Boolean)this.rotate.atx(),
-                                                                  (Boolean)this.breakCrystal.atx(),
-                                                                  (Double)this.breakRange.atx()
+                                                               blockPosBlockItemHelper.isSlot15(
+                                                                  (Double)this.placeRange.getValue(),
+                                                                  (Boolean)this.rotate.getValue(),
+                                                                  (Boolean)this.breakCrystal.getValue(),
+                                                                  (Double)this.breakRange.getValue()
                                                                );
-                                                               if (++n2 <= (Integer)this.bpt.atx()) {
+                                                               if (++setting336 <= (Integer)this.crystal31.getValue()) {
                                                                   continue label796;
                                                                }
 
                                                                return;
                                                             }
 
-                                                            n3 = (Integer)this.numberSetting2.atx();
+                                                            setting337 = (Integer)this.numberSetting2.getValue();
                                                             break label787;
                                                          }
                                                       }
@@ -384,54 +384,54 @@ public class PearlBlocker extends Multitask {
 
                                                 if (pos != null) {
                                                    if (pos != null && blockPosBlockItemHelper != null) {
-                                                      Object obj4 = pos;
-                                                      this.map.put(obj, obj4);
-                                                      this.stopwatch.afr(29432, 5265492, (byte)40);
-                                                      blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                                                      n2++;
+                                                      Object crystal300 = pos;
+                                                      this.map.put(friend25, crystal300);
+                                                      this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+                                                      blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                                                      setting336++;
                                                    }
                                                    continue label796;
                                                 }
 
-                                                n3 = (Integer)this.numberSetting2.atx();
+                                                setting337 = (Integer)this.numberSetting2.getValue();
 
                                                 while (true) {
-                                                   if (n3 >= (Integer)this.numberSetting1.atx()) {
+                                                   if (setting337 >= (Integer)this.numberSetting1.getValue()) {
                                                       break label790;
                                                    }
 
-                                                   hitResult = projectileEntityVec3dProjectileEntity.ajv();
+                                                   hitResult = projectileEntityVec3dProjectileEntity.createSpeed3();
                                                    if (hitResult != null) {
-                                                      if (hitResult.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx()) {
+                                                      if (hitResult.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue()) {
                                                          continue label796;
                                                       }
                                                       break label790;
                                                    }
 
-                                                   Vec3d vec13 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                                                   Vec3d distance92 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
                                                    label612:
-                                                   if (!(vec13.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                                                      mutable = new Mutable(vec13.x, vec13.y, vec13.z);
+                                                   if (!(distance92.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                                                      mutable = new Mutable(distance92.x, distance92.y, distance92.z);
                                                       if (pos != null) {
-                                                         Vec3d vec14 = ((BlockPos)mutable).toCenterPos();
-                                                         double d2 = vec.distanceTo(vec14);
-                                                         Vec3d vec15 = pos.toCenterPos();
-                                                         if (!(d2 < vec.distanceTo(vec15))) {
+                                                         Vec3d crystal301 = ((BlockPos)mutable).toCenterPos();
+                                                         double crystal302 = vec.distanceTo(crystal301);
+                                                         Vec3d crystal303 = pos.toCenterPos();
+                                                         if (!(crystal302 < vec.distanceTo(crystal303))) {
                                                             break label612;
                                                          }
                                                       }
 
                                                       blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(
-                                                         mutable, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                                         mutable, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                                       );
-                                                      if (!blockPosBlockItemHelper2.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
-                                                         if (pos == null && blockPosBlockItemHelper2.m && blockPosBlockItemHelper2.n && (blockPosBlockItemHelper2.h || blockPosBlockItemHelper2.o) && blockPosBlockItemHelper2.stackSlotHelper.LL()) {
-                                                            list2 = PlacementUtils.Fs(mutable, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                                            if (!list2.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list2.getLast()).getPos())) {
+                                                      if (!blockPosBlockItemHelper2.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
+                                                         if (pos == null && blockPosBlockItemHelper2.lastIsSlot && blockPosBlockItemHelper2.currentIsSurroundBlock && (blockPosBlockItemHelper2.currentIsSlot || blockPosBlockItemHelper2.lastIsSurroundBlock) && blockPosBlockItemHelper2.stackSlotHelper.isSlotValid()) {
+                                                            setting338 = PlacementUtils.createPosition4(mutable, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                                            if (!setting338.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)setting338.getLast()).getPos())) {
                                                                pos = mutable;
                                                                blockPosBlockItemHelper = blockPosBlockItemHelper2;
-                                                               list = list2;
-                                                               n3++;
+                                                               list = setting338;
+                                                               setting337++;
                                                                break label787;
                                                             }
                                                          }
@@ -441,7 +441,7 @@ public class PearlBlocker extends Multitask {
                                                       }
                                                    }
 
-                                                   n3++;
+                                                   setting337++;
                                                 }
                                              }
                                           }
@@ -451,94 +451,94 @@ public class PearlBlocker extends Multitask {
                                                 break;
                                              }
 
-                                             Object obj5 = pos;
-                                             this.map.put(obj, obj5);
-                                             this.stopwatch.afr(29432, 5265492, (byte)40);
+                                             Object crystal304 = pos;
+                                             this.map.put(friend25, crystal304);
+                                             this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                                              if (list == null) {
-                                                blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                                                n2++;
+                                                blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                                                setting336++;
                                                 break;
                                              }
 
-                                             if (!(Boolean)this.multi.atx()) {
+                                             if (!(Boolean)this.multi.getValue()) {
                                                 new BlockPosBlockItemHelper(
                                                       ((PosNeedPlaceSide)list.getFirst()).getPos(),
                                                       Items.OBSIDIAN,
-                                                      (Boolean)this.airPlace.atx(),
-                                                      (SwapMode)this.swapAction.atx()
+                                                      (Boolean)this.airPlace.getValue(),
+                                                      (SwapMode)this.swapAction.getValue()
                                                    )
-                                                   .avM(
-                                                      (Double)this.placeRange.atx(),
-                                                      (Boolean)this.rotate.atx(),
-                                                      (Boolean)this.breakCrystal.atx(),
-                                                      (Double)this.breakRange.atx()
+                                                   .isSlot15(
+                                                      (Double)this.placeRange.getValue(),
+                                                      (Boolean)this.rotate.getValue(),
+                                                      (Boolean)this.breakCrystal.getValue(),
+                                                      (Double)this.breakRange.getValue()
                                                    );
-                                                if (++n2 > (Integer)this.bpt.atx()) {
+                                                if (++setting336 > (Integer)this.crystal31.getValue()) {
                                                    return;
                                                 }
                                              } else {
-                                                Iterator iterator4 = list.iterator();
+                                                Iterator crystal305 = list.iterator();
 
-                                                while (iterator4.hasNext()) {
-                                                   Object obj6 = iterator4.next();
+                                                while (crystal305.hasNext()) {
+                                                   Object crystal306 = crystal305.next();
                                                    new BlockPosBlockItemHelper(
-                                                         ((PosNeedPlaceSide)obj6).getPos(),
+                                                         ((PosNeedPlaceSide)crystal306).getPos(),
                                                          Items.OBSIDIAN,
-                                                         (Boolean)this.airPlace.atx(),
-                                                         (SwapMode)this.swapAction.atx()
+                                                         (Boolean)this.airPlace.getValue(),
+                                                         (SwapMode)this.swapAction.getValue()
                                                       )
-                                                      .avM(
-                                                         (Double)this.placeRange.atx(),
-                                                         (Boolean)this.rotate.atx(),
-                                                         (Boolean)this.breakCrystal.atx(),
-                                                         (Double)this.breakRange.atx()
+                                                      .isSlot15(
+                                                         (Double)this.placeRange.getValue(),
+                                                         (Boolean)this.rotate.getValue(),
+                                                         (Boolean)this.breakCrystal.getValue(),
+                                                         (Double)this.breakRange.getValue()
                                                       );
-                                                   if (++n2 > (Integer)this.bpt.atx()) {
+                                                   if (++setting336 > (Integer)this.crystal31.getValue()) {
                                                       return;
                                                    }
                                                 }
                                              }
 
-                                             blockPosBlockItemHelper.avM(
-                                                (Double)this.placeRange.atx(),
-                                                (Boolean)this.rotate.atx(),
-                                                (Boolean)this.breakCrystal.atx(),
-                                                (Double)this.breakRange.atx()
+                                             blockPosBlockItemHelper.isSlot15(
+                                                (Double)this.placeRange.getValue(),
+                                                (Boolean)this.rotate.getValue(),
+                                                (Boolean)this.breakCrystal.getValue(),
+                                                (Double)this.breakRange.getValue()
                                              );
-                                             if (++n2 <= (Integer)this.bpt.atx()) {
+                                             if (++setting336 <= (Integer)this.crystal31.getValue()) {
                                                 break;
                                              }
 
                                              return;
                                           }
 
-                                          n3 = (Integer)this.numberSetting2.atx();
+                                          setting337 = (Integer)this.numberSetting2.getValue();
                                           break label787;
                                        }
                                     }
                                  }
 
-                                 for (n3 = (Integer)this.numberSetting2.atx(); n3 < (Integer)this.numberSetting1.atx(); n3++) {
-                                    HitResult hitResult2 = projectileEntityVec3dProjectileEntity.ajv();
+                                 for (setting337 = (Integer)this.numberSetting2.getValue(); setting337 < (Integer)this.numberSetting1.getValue(); setting337++) {
+                                    HitResult hitResult2 = projectileEntityVec3dProjectileEntity.createSpeed3();
                                     if (hitResult2 != null) {
-                                       if (!(hitResult2.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx())) {
+                                       if (!(hitResult2.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue())) {
                                        }
                                        continue label796;
                                     }
 
-                                    Vec3d vec16 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                    if (!(vec16.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                                       mutable = new Mutable(vec16.x, vec16.y, vec16.z);
+                                    Vec3d crystal307 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                                    if (!(crystal307.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                                       mutable = new Mutable(crystal307.x, crystal307.y, crystal307.z);
                                        blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(
-                                          mutable, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                          mutable, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                        );
-                                       if (blockPosBlockItemHelper2.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                                       if (blockPosBlockItemHelper2.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                           break label806;
                                        }
 
-                                       if (blockPosBlockItemHelper2.m && blockPosBlockItemHelper2.n && (blockPosBlockItemHelper2.h || blockPosBlockItemHelper2.o) && blockPosBlockItemHelper2.stackSlotHelper.LL()) {
-                                          list2 = PlacementUtils.Fs(mutable, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                          if (!list2.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list2.getLast()).getPos())) {
+                                       if (blockPosBlockItemHelper2.lastIsSlot && blockPosBlockItemHelper2.currentIsSurroundBlock && (blockPosBlockItemHelper2.currentIsSlot || blockPosBlockItemHelper2.lastIsSurroundBlock) && blockPosBlockItemHelper2.stackSlotHelper.isSlotValid()) {
+                                          setting338 = PlacementUtils.createPosition4(mutable, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                          if (!setting338.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)setting338.getLast()).getPos())) {
                                              break label805;
                                           }
                                        }
@@ -549,43 +549,43 @@ public class PearlBlocker extends Multitask {
 
                               pos = mutable;
                               blockPosBlockItemHelper = blockPosBlockItemHelper2;
-                              n3++;
+                              setting337++;
 
                               while (true) {
-                                 if (n3 >= (Integer)this.numberSetting1.atx()) {
+                                 if (setting337 >= (Integer)this.numberSetting1.getValue()) {
                                     break label851;
                                  }
 
-                                 HitResult hitResult3 = projectileEntityVec3dProjectileEntity.ajv();
+                                 HitResult hitResult3 = projectileEntityVec3dProjectileEntity.createSpeed3();
                                  if (hitResult3 != null) {
-                                    if (hitResult3.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx()) {
+                                    if (hitResult3.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue()) {
                                        continue label796;
                                     }
                                     break label851;
                                  }
 
-                                 Vec3d vec17 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                                 Vec3d distance93 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
                                  label681:
-                                 if (!(vec17.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                                    mutable = new Mutable(vec17.x, vec17.y, vec17.z);
+                                 if (!(distance93.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                                    mutable = new Mutable(distance93.x, distance93.y, distance93.z);
                                     if (pos != null) {
-                                       Vec3d vec18 = ((BlockPos)mutable).toCenterPos();
-                                       double d3 = vec.distanceTo(vec18);
-                                       Vec3d vec19 = pos.toCenterPos();
-                                       if (!(d3 < vec.distanceTo(vec19))) {
+                                       Vec3d crystal308 = ((BlockPos)mutable).toCenterPos();
+                                       double crystal309 = vec.distanceTo(crystal308);
+                                       Vec3d crystal310 = pos.toCenterPos();
+                                       if (!(crystal309 < vec.distanceTo(crystal310))) {
                                           break label681;
                                        }
                                     }
 
-                                    blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(mutable, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx());
-                                    if (!blockPosBlockItemHelper2.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
-                                       if (pos == null && blockPosBlockItemHelper2.m && blockPosBlockItemHelper2.n && (blockPosBlockItemHelper2.h || blockPosBlockItemHelper2.o) && blockPosBlockItemHelper2.stackSlotHelper.LL()) {
-                                          list2 = PlacementUtils.Fs(mutable, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                          if (!list2.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list2.getLast()).getPos())) {
+                                    blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(mutable, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue());
+                                    if (!blockPosBlockItemHelper2.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
+                                       if (pos == null && blockPosBlockItemHelper2.lastIsSlot && blockPosBlockItemHelper2.currentIsSurroundBlock && (blockPosBlockItemHelper2.currentIsSlot || blockPosBlockItemHelper2.lastIsSurroundBlock) && blockPosBlockItemHelper2.stackSlotHelper.isSlotValid()) {
+                                          setting338 = PlacementUtils.createPosition4(mutable, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                          if (!setting338.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)setting338.getLast()).getPos())) {
                                              pos = mutable;
                                              blockPosBlockItemHelper = blockPosBlockItemHelper2;
-                                             list = list2;
-                                             n3++;
+                                             list = setting338;
+                                             setting337++;
                                              break label787;
                                           }
                                        }
@@ -595,79 +595,79 @@ public class PearlBlocker extends Multitask {
                                     }
                                  }
 
-                                 n3++;
+                                 setting337++;
                               }
                            }
 
                            pos = mutable;
                            blockPosBlockItemHelper = blockPosBlockItemHelper2;
-                           list = list2;
-                           n3++;
+                           list = setting338;
+                           setting337++;
                         }
 
                         label576:
-                        while (n3 < (Integer)this.numberSetting1.atx()) {
-                           HitResult hitResult4 = projectileEntityVec3dProjectileEntity.ajv();
+                        while (setting337 < (Integer)this.numberSetting1.getValue()) {
+                           HitResult hitResult4 = projectileEntityVec3dProjectileEntity.createSpeed3();
                            if (hitResult4 != null) {
-                              if (hitResult4.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx()) {
+                              if (hitResult4.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue()) {
                                  continue label796;
                               }
                               break;
                            }
 
-                           Vec3d vec20 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                           Vec3d setting341 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
                            label570:
-                           if (!(vec20.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                              Mutable mutable3 = new Mutable(vec20.x, vec20.y, vec20.z);
+                           if (!(setting341.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                              Mutable mutable3 = new Mutable(setting341.x, setting341.y, setting341.z);
                               if (pos != null) {
-                                 Vec3d vec21 = ((BlockPos)mutable3).toCenterPos();
-                                 double d4 = vec.distanceTo(vec21);
-                                 Vec3d vec22 = pos.toCenterPos();
-                                 if (!(d4 < vec.distanceTo(vec22))) {
+                                 Vec3d crystal311 = ((BlockPos)mutable3).toCenterPos();
+                                 double crystal312 = vec.distanceTo(crystal311);
+                                 Vec3d crystal313 = pos.toCenterPos();
+                                 if (!(crystal312 < vec.distanceTo(crystal313))) {
                                     break label570;
                                  }
                               }
 
                               BlockPosBlockItemHelper blockPosBlockItemHelper4 = new BlockPosBlockItemHelper(
-                                 mutable3, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                 mutable3, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                               );
-                              if (blockPosBlockItemHelper4.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
+                              if (blockPosBlockItemHelper4.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
                                  Mutable mutable4 = mutable3;
                                  blockPosBlockItemHelper = blockPosBlockItemHelper4;
-                                 n3++;
+                                 setting337++;
 
-                                 for (; n3 < (Integer)this.numberSetting1.atx(); n3++) {
-                                    hitResult4 = projectileEntityVec3dProjectileEntity.ajv();
+                                 for (; setting337 < (Integer)this.numberSetting1.getValue(); setting337++) {
+                                    hitResult4 = projectileEntityVec3dProjectileEntity.createSpeed3();
                                     if (hitResult4 != null) {
-                                       if (hitResult4.getPos().distanceTo(vec) <= (Double)this.ignoreRange.atx()) {
+                                       if (hitResult4.getPos().distanceTo(vec) <= (Double)this.ignoreRange.getValue()) {
                                           continue label796;
                                        }
                                        break;
                                     }
 
-                                    vec20 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
-                                    if (!(vec20.distanceTo(vec) > (Double)this.pearlRange.atx())) {
-                                       mutable3 = new Mutable(vec20.x, vec20.y, vec20.z);
+                                    setting341 = new Vec3d(projectileEntityVec3dProjectileEntity.prevX, projectileEntityVec3dProjectileEntity.prevY, projectileEntityVec3dProjectileEntity.prevZ);
+                                    if (!(setting341.distanceTo(vec) > (Double)this.pearlRange.getValue())) {
+                                       mutable3 = new Mutable(setting341.x, setting341.y, setting341.z);
                                        if (mutable4 != null) {
-                                          Vec3d vec23 = ((BlockPos)mutable3).toCenterPos();
-                                          double d5 = vec.distanceTo(vec23);
-                                          Vec3d vec24 = ((BlockPos)mutable4).toCenterPos();
-                                          if (!(d5 < vec.distanceTo(vec24))) {
+                                          Vec3d crystal314 = ((BlockPos)mutable3).toCenterPos();
+                                          double crystal315 = vec.distanceTo(crystal314);
+                                          Vec3d crystal316 = ((BlockPos)mutable4).toCenterPos();
+                                          if (!(crystal315 < vec.distanceTo(crystal316))) {
                                              continue;
                                           }
                                        }
 
                                        blockPosBlockItemHelper4 = new BlockPosBlockItemHelper(
-                                          mutable3, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                          mutable3, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                        );
-                                       if (!blockPosBlockItemHelper4.avK((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx())) {
-                                          if (mutable4 == null && blockPosBlockItemHelper4.m && blockPosBlockItemHelper4.n && (blockPosBlockItemHelper4.h || blockPosBlockItemHelper4.o) && blockPosBlockItemHelper4.stackSlotHelper.LL()) {
-                                             List list5 = PlacementUtils.Fs(mutable3, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                             if (!list5.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list5.getLast()).getPos())) {
+                                       if (!blockPosBlockItemHelper4.isSurroundBlock8((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue())) {
+                                          if (mutable4 == null && blockPosBlockItemHelper4.lastIsSlot && blockPosBlockItemHelper4.currentIsSurroundBlock && (blockPosBlockItemHelper4.currentIsSlot || blockPosBlockItemHelper4.lastIsSurroundBlock) && blockPosBlockItemHelper4.stackSlotHelper.isSlotValid()) {
+                                             List crystal317 = PlacementUtils.createPosition4(mutable3, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                             if (!crystal317.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal317.getLast()).getPos())) {
                                                 pos = mutable3;
                                                 blockPosBlockItemHelper = blockPosBlockItemHelper4;
-                                                list = list5;
-                                                n3++;
+                                                list = crystal317;
+                                                setting337++;
                                                 continue label576;
                                              }
                                           }
@@ -680,67 +680,67 @@ public class PearlBlocker extends Multitask {
 
                                  if (mutable4 != null && blockPosBlockItemHelper != null) {
                                     Mutable mutable5 = mutable4;
-                                    this.map.put(obj, mutable5);
-                                    this.stopwatch.afr(29432, 5265492, (byte)40);
-                                    blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                                    n2++;
+                                    this.map.put(friend25, mutable5);
+                                    this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+                                    blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                                    setting336++;
                                  }
                                  continue label796;
                               }
 
-                              if ((pos == null || list != null) && blockPosBlockItemHelper4.m && blockPosBlockItemHelper4.n && (blockPosBlockItemHelper4.h || blockPosBlockItemHelper4.o) && blockPosBlockItemHelper4.stackSlotHelper.LL()) {
-                                 List list6 = PlacementUtils.Fs(mutable3, (Double)this.placeRange.atx(), (Integer)this.support.atx());
-                                 if (!list6.isEmpty() && CollisionUtils.aiD(((PosNeedPlaceSide)list6.getLast()).getPos())) {
+                              if ((pos == null || list != null) && blockPosBlockItemHelper4.lastIsSlot && blockPosBlockItemHelper4.currentIsSurroundBlock && (blockPosBlockItemHelper4.currentIsSlot || blockPosBlockItemHelper4.lastIsSurroundBlock) && blockPosBlockItemHelper4.stackSlotHelper.isSlotValid()) {
+                                 List crystal318 = PlacementUtils.createPosition4(mutable3, (Double)this.placeRange.getValue(), (Integer)this.support.getValue());
+                                 if (!crystal318.isEmpty() && CollisionUtils.isSurroundBlock5(((PosNeedPlaceSide)crystal318.getLast()).getPos())) {
                                     pos = mutable3;
                                     blockPosBlockItemHelper = blockPosBlockItemHelper4;
-                                    list = list6;
+                                    list = crystal318;
                                  }
                               }
                            }
 
-                           n3++;
+                           setting337++;
                         }
 
                         if (pos == null || blockPosBlockItemHelper == null) {
                            continue;
                         }
 
-                        Object obj7 = pos;
-                        this.map.put(obj, obj7);
-                        this.stopwatch.afr(29432, 5265492, (byte)40);
+                        Object crystal319 = pos;
+                        this.map.put(friend25, crystal319);
+                        this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                         if (list == null) {
-                           blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                           n2++;
+                           blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                           setting336++;
                            continue;
                         }
 
-                        if (!(Boolean)this.multi.atx()) {
+                        if (!(Boolean)this.multi.getValue()) {
                            new BlockPosBlockItemHelper(
-                                 ((PosNeedPlaceSide)list.getFirst()).getPos(), Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                 ((PosNeedPlaceSide)list.getFirst()).getPos(), Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                               )
-                              .avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                           if (++n2 > (Integer)this.bpt.atx()) {
+                              .isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                           if (++setting336 > (Integer)this.crystal31.getValue()) {
                               return;
                            }
                         } else {
-                           Iterator iterator5 = list.iterator();
+                           Iterator crystal320 = list.iterator();
 
-                           while (iterator5.hasNext()) {
-                              Object obj8 = iterator5.next();
+                           while (crystal320.hasNext()) {
+                              Object crystal321 = crystal320.next();
                               new BlockPosBlockItemHelper(
-                                    ((PosNeedPlaceSide)obj8).getPos(), Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                    ((PosNeedPlaceSide)crystal321).getPos(), Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                  )
-                                 .avM(
-                                    (Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx()
+                                 .isSlot15(
+                                    (Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue()
                                  );
-                              if (++n2 > (Integer)this.bpt.atx()) {
+                              if (++setting336 > (Integer)this.crystal31.getValue()) {
                                  return;
                               }
                            }
                         }
 
-                        blockPosBlockItemHelper.avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                        if (++n2 <= (Integer)this.bpt.atx()) {
+                        blockPosBlockItemHelper.isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                        if (++setting336 <= (Integer)this.crystal31.getValue()) {
                            continue;
                         }
 
@@ -749,10 +749,10 @@ public class PearlBlocker extends Multitask {
 
                      if (pos != null && blockPosBlockItemHelper != null) {
                         Mutable mutable6 = (Mutable)pos;
-                        this.map.put(obj, mutable6);
-                        this.stopwatch.afr(29432, 5265492, (byte)40);
-                        blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                        n2++;
+                        this.map.put(friend25, mutable6);
+                        this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+                        blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                        setting336++;
                      }
                      continue;
                   }
@@ -763,11 +763,11 @@ public class PearlBlocker extends Multitask {
                }
 
                if (pos != null && blockPosBlockItemHelper != null) {
-                  Object obj9 = pos;
-                  this.map.put(obj, obj9);
-                  this.stopwatch.afr(29432, 5265492, (byte)40);
-                  blockPosBlockItemHelper.avN((Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx());
-                  n2++;
+                  Object crystal322 = pos;
+                  this.map.put(friend25, crystal322);
+                  this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+                  blockPosBlockItemHelper.computeSlot22((Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue());
+                  setting336++;
                }
                continue;
             }
@@ -778,25 +778,25 @@ public class PearlBlocker extends Multitask {
       }
    }
 
-   static boolean avt(Entry entry) {
-      boolean flag;
+   static boolean isEntity11(Entry entry) {
+      boolean currentIsEntity;
       if (!((EnderPearlEntity)entry.getKey()).isAlive()) {
-         flag = true;
+         currentIsEntity = true;
       } else {
-         flag = false;
+         currentIsEntity = false;
       }
 
-      return flag;
+      return currentIsEntity;
    }
 
    private Boolean isMultiVisible() {
-      boolean flag;
-      if ((Integer)this.support.atx() > 0) {
-         flag = true;
+      boolean lastIsEntity;
+      if ((Integer)this.support.getValue() > 0) {
+         lastIsEntity = true;
       } else {
-         flag = false;
+         lastIsEntity = false;
       }
 
-      return flag;
+      return lastIsEntity;
    }
 }

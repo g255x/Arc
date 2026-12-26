@@ -40,14 +40,14 @@ public class AntiPortal extends ClientModule {
    Setting swingMode = this.registerSetting(new EnumSetting("Swing", "Swing side for block interaction", SwingMode.Normal, SwingMode.values()));
 
    public AntiPortal() {
-      super("AntiPortal", "Say go fuck your self to portals", ModuleCategory.MISC);
+      super("AntiPortal", "Say go fuck your self to portals", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
-   public void apL(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (this.stopwatch.afq((Number)this.numberSetting1.atx())) {
+   public void createSetting78(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (this.stopwatch.hasElapsed((Number)this.numberSetting1.getValue())) {
          if (client.player.isOnGround()) {
-            switch ((AntiPortalNetherOverworldMode)this.netherOverworldMode.atx()) {
+            switch ((AntiPortalNetherOverworldMode)this.netherOverworldMode.getValue()) {
                case NETHER:
                   if (client.world.getRegistryKey() != World.NETHER) {
                      return;
@@ -59,51 +59,51 @@ public class AntiPortal extends ClientModule {
                   }
             }
 
-            StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.WATER_BUCKET, (SwapMode)this.swapMode.atx()).LK();
-            if (stackSlotHelper.LL()) {
-               Iterator iterator2 = BoxUtils.jE(client.player.getBoundingBox()).iterator();
+            StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.WATER_BUCKET, (SwapMode)this.swapMode.getValue()).findTargetSlot();
+            if (stackSlotHelper.isSlotValid()) {
+               Iterator surroundBlock102 = BoxUtils.createPosition45(client.player.getBoundingBox()).iterator();
 
-               while (iterator2.hasNext()) {
-                  BlockPos pos = (BlockPos)iterator2.next();
-                  BlockState temp = client.world.getBlockState(pos);
+               while (surroundBlock102.hasNext()) {
+                  BlockPos pos = (BlockPos)surroundBlock102.next();
+                  BlockState surroundBlock103 = client.world.getBlockState(pos);
                   Block block2 = Blocks.NETHER_PORTAL;
-                  if (temp.isOf(block2)) {
+                  if (surroundBlock103.isOf(block2)) {
                      ClientWorld world2 = client.world;
-                     BlockPos pos2 = pos.down();
-                     temp = world2.getBlockState(pos2);
+                     BlockPos surroundBlock104 = pos.down();
+                     surroundBlock103 = world2.getBlockState(surroundBlock104);
                      Block block3 = Blocks.OBSIDIAN;
-                     if (temp.isOf(block3)) {
-                        int n = Managers.inventoryTracker.JS();
-                        stackSlotHelper.LO(n);
-                        float[] fs = RotationUtils.nM(pos.toBottomCenterPos());
-                        Managers.movementTracker.Mi(fs[0], fs[1]);
-                        if ((Boolean)this.booleanSetting1_1.atx()) {
-                           final float[] fs2 = fs;
-                           Managers.serverManager.iQ(new SequencedPacketCreator() {
+                     if (surroundBlock103.isOf(block3)) {
+                        int surroundBlock105 = Managers.inventoryTracker.getSelectedSlot();
+                        stackSlotHelper.swapToSlot(surroundBlock105);
+                        float[] surroundBlock106 = RotationUtils.createVector24(pos.toBottomCenterPos());
+                        Managers.movementTracker.setMouse(surroundBlock106[0], surroundBlock106[1]);
+                        if ((Boolean)this.booleanSetting1_1.getValue()) {
+                           final float[] surroundBlock107 = surroundBlock106;
+                           Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                               public Packet predict(int tickEntitiesPreEvent) {
-                                 return AntiPortal.apN(fs2, tickEntitiesPreEvent);
+                                 return AntiPortal.createPacket41(surroundBlock107, tickEntitiesPreEvent);
                               }
                            });
                         } else {
-                           if ((Boolean)this.booleanSetting2_1.atx()) {
-                              RotationUtils.nH(fs[0], fs[1]);
+                           if ((Boolean)this.booleanSetting2_1.getValue()) {
+                              RotationUtils.getModule9(surroundBlock106[0], surroundBlock106[1]);
                            }
 
-                           final float[] fs3 = fs;
-                           Managers.serverManager.iQ(new SequencedPacketCreator() {
+                           final float[] setting473 = surroundBlock106;
+                           Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                               public Packet predict(int tickEntitiesPreEvent) {
-                                 return AntiPortal.apM(fs3, tickEntitiesPreEvent);
+                                 return AntiPortal.createPacket40(setting473, tickEntitiesPreEvent);
                               }
                            });
-                           if ((Boolean)this.booleanSetting2_1.atx()) {
-                              RotationUtils.nK();
+                           if ((Boolean)this.booleanSetting2_1.getValue()) {
+                              RotationUtils.getMovement6();
                            }
                         }
 
-                        ((SwingMode)this.swingMode.atx()).avX(Hand.MAIN_HAND);
+                        ((SwingMode)this.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
                         client.itemUseCooldown = 4;
-                        stackSlotHelper.LP(n);
-                        this.stopwatch.afr(29432, 5265492, (byte)40);
+                        stackSlotHelper.swapToSlotWithMode(surroundBlock105);
+                        this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                         return;
                      }
                   }
@@ -113,11 +113,11 @@ public class AntiPortal extends ClientModule {
       }
    }
 
-   static Packet apM(float[] fs, int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, fs[0], fs[1]);
+   static Packet createPacket40(float[] packet195, int packet196) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet196, packet195[0], packet195[1]);
    }
 
-   static Packet apN(float[] fs, int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, fs[0], fs[1]);
+   static Packet createPacket41(float[] packet197, int packet198) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet198, packet197[0], packet197[1]);
    }
 }

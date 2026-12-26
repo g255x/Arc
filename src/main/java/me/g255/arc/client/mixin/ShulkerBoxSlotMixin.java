@@ -14,8 +14,8 @@ public class ShulkerBoxSlotMixin {
    @Inject(method = "canInsert(Lnet/minecraft/item/ItemStack;)Z", at = @At("HEAD"), cancellable = true)
    private void hookCanInsert(ItemStack stack, CallbackInfoReturnable callbackInfoReturnable) {
       CanInsertEvent canInsertEvent = new CanInsertEvent();
-      EventBusImpl.INSTANCE.rC(canInsertEvent);
-      if (canInsertEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(canInsertEvent);
+      if (canInsertEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(true);
       }

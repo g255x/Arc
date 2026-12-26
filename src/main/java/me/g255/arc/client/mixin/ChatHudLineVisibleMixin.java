@@ -9,28 +9,28 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import me.g255.arc.client.Mc;
-import me.g255.arc.client.api.UnidentifiedInterface6;
+import me.g255.arc.client.api.VisibleMessageIdAccess;
 import me.g255.arc.client.event.InitEvent;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 @Mixin(Visible.class)
-public class ChatHudLineVisibleMixin implements UnidentifiedInterface6 {
+public class ChatHudLineVisibleMixin implements VisibleMessageIdAccess {
    @Unique
    private int t;
 
    @Inject(method = "<init>", at = @At("RETURN"))
-   private void hookInit(int n, OrderedText orderedText, MessageIndicator messageIndicator, boolean flag, CallbackInfo callbackInfo) {
+   private void hookInit(int event430, OrderedText orderedText, MessageIndicator messageIndicator, boolean isEvent175, CallbackInfo callbackInfo) {
       InitEvent initEvent = new InitEvent((Visible)(Object)this, -Mc.client.textRenderer.getWidth(orderedText));
-      EventBusImpl.INSTANCE.rC(initEvent);
+      EventBusImpl.INSTANCE.computeEvent2(initEvent);
    }
 
    @Override
-   public int Dh() {
+   public int createEvent() {
       return this.t;
    }
 
    @Override
-   public void Di(int n) {
-      this.t = n;
+   public void createEvent2(int event431) {
+      this.t = event431;
    }
 }

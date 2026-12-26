@@ -46,8 +46,8 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class AutoMine extends Multitask {
    private static AutoMine INSTANCE;
    private final List list = new ArrayList();
-   private final List list2 = new ArrayList();
-   Setting selection = this.registerSetting(new EnumSetting("Selection", "How to use the blocks setting", AutoMineWhitelistBlacklistMode.All, AutoMineWhitelistBlacklistMode.values()));
+   private final List anchor11 = new ArrayList();
+   Setting selection = this.registerSetting(new EnumSetting("Selection", "How to use the blocks setting", AutoMineWhitelistBlacklistMode.AUTOMINEWHITELISTBLACKLISTMODE, AutoMineWhitelistBlacklistMode.values()));
    Setting whitelist = this.registerSetting(
       new BlockListSetting("Whitelist", "Valid block whitelist", 
          Blocks.OBSIDIAN,
@@ -67,7 +67,7 @@ public class AutoMine extends Multitask {
    Setting sort = this.registerSetting(new EnumSetting("Sort", "How to filter targets within range", TargetPriority.ClosestAngle, TargetPriority.values()));
    Setting wait = this.registerSetting(new BooleanSetting("Wait", "Waiting for mining to finish", false));
    Setting burrow = this.registerSetting(new BooleanSetting("Burrow", "Auto mine enemy's burrow", true));
-   Setting face = this.registerSetting(new BooleanSetting("Face", "Auto mine enemy's face", false));
+   Setting prevSurroundBlock = this.registerSetting(new BooleanSetting("Face", "Auto mine enemy's face", false));
    Setting surround = this.registerSetting(new BooleanSetting("Surround", "Auto mine enemy's surround", true));
    Setting checkSelf = this.registerSetting(new BooleanSetting("CheckSelf", "Skip your surround block", false, this::isCheckSelfVisible));
    Setting friendSync = this.registerSetting(new BooleanSetting("FriendSync", "Skip the target block when friends mine", false, AutoMine::isFriendSyncVisible));
@@ -80,40 +80,40 @@ public class AutoMine extends Multitask {
       INSTANCE = this;
    }
 
-   public static AutoMine ars() {
+   public static AutoMine createMineTarget3() {
       return INSTANCE;
    }
 
-   private static List art(Vec3d vec) {
-      Mutable temp = new Mutable(vec.getX() + 0.25, vec.getY(), vec.getZ() + 0.25);
+   private static List createMineTarget4(Vec3d vec) {
+      Mutable mineTarget34 = new Mutable(vec.getX() + 0.25, vec.getY(), vec.getZ() + 0.25);
       Mutable mutable = new Mutable(vec.getX() - 0.25, vec.getY(), vec.getZ() - 0.25);
-      temp = temp;
-      Mutable temp2 = mutable;
+      mineTarget34 = mineTarget34;
+      Mutable mineTarget35 = mutable;
       mutable = new Mutable(vec.getX() + 0.25, vec.getY(), vec.getZ() - 0.25);
-      Mutable mutable2 = temp2;
-      temp = temp;
-      temp2 = mutable2;
-      Mutable temp3 = mutable;
+      Mutable mutable2 = mineTarget35;
+      mineTarget34 = mineTarget34;
+      mineTarget35 = mutable2;
+      Mutable position127 = mutable;
       Mutable mutable3 = new Mutable(vec.getX() - 0.25, vec.getY(), vec.getZ() + 0.25);
-      mutable = temp3;
-      mutable2 = temp2;
-      return List.of(temp, mutable2, mutable, mutable3);
+      mutable = position127;
+      mutable2 = mineTarget35;
+      return List.of(mineTarget34, mutable2, mutable, mutable3);
    }
 
-   private static List aru(Vec3d vec) {
-      return BoxUtils.jF(new Box(vec.getX() - 0.25, vec.getY() + 1.5, vec.getZ() - 0.25, vec.getX() + 0.25, vec.getY() + 1.5, vec.getZ() + 0.25));
+   private static List createDistance6(Vec3d vec) {
+      return BoxUtils.createPosition46(new Box(vec.getX() - 0.25, vec.getY() + 1.5, vec.getZ() - 0.25, vec.getX() + 0.25, vec.getY() + 1.5, vec.getZ() + 0.25));
    }
 
-   double arv(BlockPos pos2) {
+   double createDistance7(BlockPos distance81) {
       Vec3d vec = client.player.getPos();
-      return pos2.getSquaredDistance((Position)vec);
+      return distance81.getSquaredDistance((Position)vec);
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.entity = null;
       this.list.clear();
-      this.list2.clear();
+      this.anchor11.clear();
    }
 
    public Entity getEntity() {
@@ -121,120 +121,120 @@ public class AutoMine extends Multitask {
    }
 
    @EventListener
-   public void arx(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (!Blink.bm()) {
-         BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.alv();
+   public void createMineTarget5(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (!Blink.isSetting41()) {
+         BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.createSetting74();
          final AutoMine autoMine = this;
-         TargetUtils.WY(this.list2, new Predicate() {
+         TargetUtils.createTarget7(this.anchor11, new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return autoMine.arB((Entity)tickEntitiesPreEvent);
+               return autoMine.isMineTarget3((Entity)tickEntitiesPreEvent);
             }
-         }, (TargetPriority)this.sort.atx(), 1);
-         if (!this.list2.isEmpty()) {
-            this.entity = (Entity)this.list2.getFirst();
-            if ((Boolean)this.wait.atx() && blockPosBoxMultitask.blockPosPlayerHelper2 != null && blockPosBoxMultitask.blockPosPlayerHelper != null) {
-               BlockPos pos2 = blockPosBoxMultitask.blockPosPlayerHelper.pos;
-               if (!blockPosBoxMultitask.blockPosPlayerHelper2.pos.equals(pos2)) {
-                  BlockPos pos3 = blockPosBoxMultitask.blockPosPlayerHelper.pos;
-                  if (!client.world.isAir(pos3)) {
+         }, (TargetPriority)this.sort.getValue(), 1);
+         if (!this.anchor11.isEmpty()) {
+            this.entity = (Entity)this.anchor11.getFirst();
+            if ((Boolean)this.wait.getValue() && blockPosBoxMultitask.blockPosPlayerHelper2 != null && blockPosBoxMultitask.blockPosPlayerHelper != null) {
+               BlockPos mineTarget36 = blockPosBoxMultitask.blockPosPlayerHelper.pos;
+               if (!blockPosBoxMultitask.blockPosPlayerHelper2.pos.equals(mineTarget36)) {
+                  BlockPos mineTarget37 = blockPosBoxMultitask.blockPosPlayerHelper.pos;
+                  if (!client.world.isAir(mineTarget37)) {
                      return;
                   }
                }
             }
 
-            if ((Boolean)this.breakSetting.atx() || !client.player.isUsingItem()) {
-               if ((Boolean)this.burrow.atx()) {
-                  Iterator iterator2 = art(this.entity.getPos()).iterator();
+            if ((Boolean)this.breakSetting.getValue() || !client.player.isUsingItem()) {
+               if ((Boolean)this.burrow.getValue()) {
+                  Iterator setting299 = createMineTarget4(this.entity.getPos()).iterator();
 
-                  while (iterator2.hasNext()) {
-                     Object obj = iterator2.next();
-                     if (this.arC((BlockPos)obj)) {
-                        int n = (Integer)this.priority.atx();
-                        if (blockPosBoxMultitask.alH((BlockPos)obj, n)) {
+                  while (setting299.hasNext()) {
+                     Object setting300 = setting299.next();
+                     if (this.isPosition48((BlockPos)setting300)) {
+                        int setting301 = (Integer)this.priority.getValue();
+                        if (blockPosBoxMultitask.isSetting25((BlockPos)setting300, setting301)) {
                            return;
                         }
                      }
                   }
                }
 
-               if ((Boolean)this.face.atx()) {
-                  Iterator iterator3 = aru(this.entity.getPos()).iterator();
+               if ((Boolean)this.prevSurroundBlock.getValue()) {
+                  Iterator position128 = createDistance6(this.entity.getPos()).iterator();
 
-                  while (iterator3.hasNext()) {
-                     Object obj2 = iterator3.next();
-                     if (this.arC((BlockPos)obj2)) {
-                        int n2 = (Integer)this.priority.atx();
-                        if (blockPosBoxMultitask.alH((BlockPos)obj2, n2)) {
+                  while (position128.hasNext()) {
+                     Object surroundBlock39 = position128.next();
+                     if (this.isPosition48((BlockPos)surroundBlock39)) {
+                        int surroundBlock40 = (Integer)this.priority.getValue();
+                        if (blockPosBoxMultitask.isSetting25((BlockPos)surroundBlock39, surroundBlock40)) {
                            return;
                         }
                      }
                   }
                }
 
-               if ((Boolean)this.surround.atx()
+               if ((Boolean)this.surround.getValue()
                   && (this.entity.isOnGround() || this.entity.prevY == this.entity.getY())
-                  && BlockUtils.TM(this.entity.getBlockPos())) {
+                  && BlockUtils.isAnchor2(this.entity.getBlockPos())) {
                   this.list.clear();
-                  List list3 = WorldUtils.MZ(this.entity.getPos());
-                  Iterator iterator4 = list3.iterator();
+                  List surroundBlock41 = WorldUtils.createPosition10(this.entity.getPos());
+                  Iterator surroundBlock42 = surroundBlock41.iterator();
 
-                  while (iterator4.hasNext()) {
-                     Object obj3 = iterator4.next();
-                     Direction[] directions = BoxUtils.b;
-                     int temp = directions.length;
-                     int n3 = 0;
+                  while (surroundBlock42.hasNext()) {
+                     Object surroundBlock43 = surroundBlock42.next();
+                     Direction[] directions = BoxUtils.position9;
+                     int surroundBlock44 = directions.length;
+                     int position129 = 0;
 
                      do {
-                        Direction direction = directions[n3];
-                        BlockPos pos4 = ((BlockPos)obj3).offset(direction);
-                        if (!(Boolean)this.checkSelf.atx()) {
-                           if (!list3.contains(pos4) && this.ary(pos4, false)) {
-                              this.list.add(pos4);
+                        Direction direction = directions[position129];
+                        BlockPos position130 = ((BlockPos)surroundBlock43).offset(direction);
+                        if (!(Boolean)this.checkSelf.getValue()) {
+                           if (!surroundBlock41.contains(position130) && this.isSurroundBlock7(position130, false)) {
+                              this.list.add(position130);
                            }
-                        } else if (!list3.contains(pos4) && this.ary(pos4, true)) {
-                           this.list.add(pos4);
-                        } else if (this.list.isEmpty() && !list3.contains(pos4) && this.ary(pos4, false)) {
-                           this.list.add(pos4);
+                        } else if (!surroundBlock41.contains(position130) && this.isSurroundBlock7(position130, true)) {
+                           this.list.add(position130);
+                        } else if (this.list.isEmpty() && !surroundBlock41.contains(position130) && this.isSurroundBlock7(position130, false)) {
+                           this.list.add(position130);
                         }
-                     } while (++n3 < 4);
+                     } while (++position129 < 4);
                   }
 
                   if (!this.list.isEmpty()) {
                      if (this.pos != null) {
-                        BlockPos pos5 = this.pos;
-                        if (this.list.contains(pos5)) {
-                           blockPosBoxMultitask.alI(this.pos, (Integer)this.priority.atx());
+                        BlockPos position131 = this.pos;
+                        if (this.list.contains(position131)) {
+                           blockPosBoxMultitask.isSetting26(this.pos, (Integer)this.priority.getValue());
                            this.pos = null;
                            return;
                         }
                      }
 
                      if (blockPosBoxMultitask.blockPosPlayerHelper2 != null) {
-                        BlockPos pos6 = blockPosBoxMultitask.blockPosPlayerHelper2.pos;
-                        if (this.list.contains(pos6)) {
+                        BlockPos mineTarget38 = blockPosBoxMultitask.blockPosPlayerHelper2.pos;
+                        if (this.list.contains(mineTarget38)) {
                            return;
                         }
                      }
 
-                     List list4 = this.list;
+                     List mineTarget39 = this.list;
                      final AutoMine autoMine2 = this;
                      Comparator comparator = Comparator.comparingDouble(new ToDoubleFunction() {
                         @Override
                         public double applyAsDouble(Object tickEntitiesPreEvent) {
-                           return autoMine2.arv((BlockPos)tickEntitiesPreEvent);
+                           return autoMine2.createDistance7((BlockPos)tickEntitiesPreEvent);
                         }
                      });
-                     list4.sort(comparator);
-                     Object obj4 = this.list.getFirst();
+                     mineTarget39.sort(comparator);
+                     Object mineTarget40 = this.list.getFirst();
                      if (this.list.size() >= 2 && blockPosBoxMultitask.blockPosPlayerHelper == null) {
-                        Object temp2 = this.list.get(1);
-                        int n4 = (Integer)this.priority.atx();
-                        blockPosBoxMultitask.alI((BlockPos)temp2, n4);
-                        this.pos = (BlockPos)obj4;
+                        Object mineTarget41 = this.list.get(1);
+                        int event765 = (Integer)this.priority.getValue();
+                        blockPosBoxMultitask.isSetting26((BlockPos)mineTarget41, event765);
+                        this.pos = (BlockPos)mineTarget40;
                      } else {
-                        int n5 = (Integer)this.priority.atx();
-                        blockPosBoxMultitask.alI((BlockPos)obj4, n5);
+                        int position132 = (Integer)this.priority.getValue();
+                        blockPosBoxMultitask.isSetting26((BlockPos)mineTarget40, position132);
                      }
                   }
                }
@@ -247,22 +247,22 @@ public class AutoMine extends Multitask {
    }
 
    @Override
-   public String hy() {
-      return this.entity != null ? this.entity.getName().getString() : super.hy();
+   public String getModuleInfo() {
+      return this.entity != null ? this.entity.getName().getString() : super.getModuleInfo();
    }
 
-   private boolean ary(BlockPos pos2, boolean flag) {
-      ClientWorld temp = client.world;
-      BlockPos pos3 = pos2.down();
-      Block block2 = temp.getBlockState(pos3).getBlock();
-      Block block3 = client.world.getBlockState(pos2).getBlock();
+   private boolean isSurroundBlock7(BlockPos surroundBlock45, boolean isSurroundBlock22) {
+      ClientWorld surroundBlock46 = client.world;
+      BlockPos surroundBlock47 = surroundBlock45.down();
+      Block block2 = surroundBlock46.getBlockState(surroundBlock47).getBlock();
+      Block block3 = client.world.getBlockState(surroundBlock45).getBlock();
       if (block2 == Blocks.BEDROCK || block2 == Blocks.OBSIDIAN) {
          Vec3d vec = client.player.getEyePos();
-         Vec3d vec2 = pos2.toCenterPos();
-         if (vec.distanceTo(vec2) <= (Double)this.mineRange.atx()
-            && (block3 instanceof AirBlock || block3 instanceof FireBlock || this.arC(pos2))
-            && !this.arA(new Box(pos2.getX(), pos2.getY(), pos2.getZ(), pos2.getX() + 1, pos2.getY() + 2, pos2.getZ() + 1))
-            && (!flag || !WorldUtils.Nb(client.player, pos2, true, true) || this.arz())) {
+         Vec3d surroundBlock48 = surroundBlock45.toCenterPos();
+         if (vec.distanceTo(surroundBlock48) <= (Double)this.mineRange.getValue()
+            && (block3 instanceof AirBlock || block3 instanceof FireBlock || this.isPosition48(surroundBlock45))
+            && !this.isMineTarget2(new Box(surroundBlock45.getX(), surroundBlock45.getY(), surroundBlock45.getZ(), surroundBlock45.getX() + 1, surroundBlock45.getY() + 2, surroundBlock45.getZ() + 1))
+            && (!isSurroundBlock22 || !WorldUtils.isPosition18(client.player, surroundBlock45, true, true) || this.isPosition49())) {
             return true;
          }
       }
@@ -270,54 +270,54 @@ public class AutoMine extends Multitask {
       return false;
    }
 
-   private boolean arz() {
-      BlockPos pos2 = WorldUtils.MX(client.player, false);
-      if (BlockUtils.TP(pos2)) {
+   private boolean isPosition49() {
+      BlockPos position133 = WorldUtils.createPosition8(client.player, false);
+      if (BlockUtils.isPosition24(position133)) {
          return true;
       }
 
-      boolean flag;
-      if (BlockUtils.TR(pos2) && !Managers.breakManager.Ru(pos2)) {
-         flag = true;
+      boolean isPosition76;
+      if (BlockUtils.isPosition26(position133) && !Managers.breakManager.isDistance9(position133)) {
+         isPosition76 = true;
       } else {
-         flag = false;
+         isPosition76 = false;
       }
 
-      return flag;
+      return isPosition76;
    }
 
-   private boolean arA(Box box) {
-      return BoxEntityUtils.kK(box, new Predicate() {
+   private boolean isMineTarget2(Box box) {
+      return BoxEntityUtils.isBox8(box, new Predicate() {
          @Override
          public boolean test(Object box) {
-            return AutoMine.arD((Entity)box);
+            return AutoMine.isCrystal17((Entity)box);
          }
       });
    }
 
-   boolean arB(Entity entity2) {
-      if (entity2 instanceof PlayerEntity) {
-         ClientPlayerEntity player2 = client.player;
-         if (!entity2.equals(player2)) {
-            Entity entity3 = client.cameraEntity;
-            if (!entity2.equals(entity3)) {
-               if (!((PlayerEntity)entity2).isDead() && entity2.isAlive()) {
-                  if (client.player.distanceTo(entity2) > (Double)this.targetRange.atx()) {
+   boolean isMineTarget3(Entity mineTarget42) {
+      if (mineTarget42 instanceof PlayerEntity) {
+         ClientPlayerEntity mineTarget43 = client.player;
+         if (!mineTarget42.equals(mineTarget43)) {
+            Entity mineTarget44 = client.cameraEntity;
+            if (!mineTarget42.equals(mineTarget44)) {
+               if (!((PlayerEntity)mineTarget42).isDead() && mineTarget42.isAlive()) {
+                  if (client.player.distanceTo(mineTarget42) > (Double)this.targetRange.getValue()) {
                      return false;
                   }
 
-                  if (((PlayerEntity)entity2).isCreative()) {
+                  if (((PlayerEntity)mineTarget42).isCreative()) {
                      return false;
                   }
 
-                  boolean flag;
-                  if (!Managers.friendManager.awr((PlayerEntity)entity2)) {
-                     flag = true;
+                  boolean prevIsFriend;
+                  if (!Managers.friendManager.isColor21((PlayerEntity)mineTarget42)) {
+                     prevIsFriend = true;
                   } else {
-                     flag = false;
+                     prevIsFriend = false;
                   }
 
-                  return flag;
+                  return prevIsFriend;
                }
 
                return false;
@@ -330,8 +330,8 @@ public class AutoMine extends Multitask {
       }
    }
 
-   public boolean arC(BlockPos pos2) {
-      Block block2 = client.world.getBlockState(pos2).getBlock();
+   public boolean isPosition48(BlockPos friend16) {
+      Block block2 = client.world.getBlockState(friend16).getBlock();
       if (block2 instanceof AirBlock) {
          return false;
       }
@@ -340,27 +340,27 @@ public class AutoMine extends Multitask {
          return false;
       }
 
-      if (this.selection.atx() == AutoMineWhitelistBlacklistMode.Blacklist) {
-         boolean flag;
-         if (!((List)this.blacklist.atx()).contains(block2)) {
-            flag = true;
+      if (this.selection.getValue() == AutoMineWhitelistBlacklistMode.Blacklist) {
+         boolean otherIsBlock;
+         if (!((List)this.blacklist.getValue()).contains(block2)) {
+            otherIsBlock = true;
          } else {
-            flag = false;
+            otherIsBlock = false;
          }
 
-         return flag;
+         return otherIsBlock;
       } else {
-         if (this.selection.atx() == AutoMineWhitelistBlacklistMode.Whitelist) {
-            return ((List)this.whitelist.atx()).contains(block2);
+         if (this.selection.getValue() == AutoMineWhitelistBlacklistMode.Whitelist) {
+            return ((List)this.whitelist.getValue()).contains(block2);
          }
 
-         if ((Boolean)this.friendSync.atx()) {
-            Iterator iterator2 = Managers.breakManager.concurrentHashMap.values().iterator();
+         if ((Boolean)this.friendSync.getValue()) {
+            Iterator friend17 = Managers.breakManager.concurrentHashMap.values().iterator();
 
-            while (iterator2.hasNext()) {
-               PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)iterator2.next();
-               PlayerEntity player2 = playerBlockPosHelper.MT();
-               if (player2 != null && playerBlockPosHelper.pos.equals(pos2) && Managers.friendManager.awr(player2)) {
+            while (friend17.hasNext()) {
+               PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)friend17.next();
+               PlayerEntity friend18 = playerBlockPosHelper.createPosition7();
+               if (friend18 != null && playerBlockPosHelper.pos.equals(friend16) && Managers.friendManager.isColor21(friend18)) {
                   return false;
                }
             }
@@ -370,15 +370,15 @@ public class AutoMine extends Multitask {
       }
    }
 
-   static boolean arD(Entity entity2) {
-      boolean flag;
-      if (!entity2.isSpectator() && !(entity2 instanceof ItemEntity) && !(entity2 instanceof EndCrystalEntity)) {
-         flag = true;
+   static boolean isCrystal17(Entity crystal273) {
+      boolean isCrystal98;
+      if (!crystal273.isSpectator() && !(crystal273 instanceof ItemEntity) && !(crystal273 instanceof EndCrystalEntity)) {
+         isCrystal98 = true;
       } else {
-         flag = false;
+         isCrystal98 = false;
       }
 
-      return flag;
+      return isCrystal98;
    }
 
    private static Boolean isFriendSyncVisible() {
@@ -386,6 +386,6 @@ public class AutoMine extends Multitask {
    }
 
    private Boolean isCheckSelfVisible() {
-      return (Boolean)this.surround.atx();
+      return (Boolean)this.surround.getValue();
    }
 }

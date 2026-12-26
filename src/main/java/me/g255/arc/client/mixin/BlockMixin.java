@@ -13,10 +13,10 @@ public class BlockMixin {
    @Inject(method = "getSlipperiness()F", at = @At("RETURN"), cancellable = true)
    private void hookGetSlipperiness(CallbackInfoReturnable callbackInfoReturnable) {
       GetSlipperinessEvent getSlipperinessEvent = new GetSlipperinessEvent((Block)(Object)this, callbackInfoReturnable.getReturnValueF());
-      EventBusImpl.INSTANCE.rC(getSlipperinessEvent);
-      if (getSlipperinessEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getSlipperinessEvent);
+      if (getSlipperinessEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getSlipperinessEvent.lU());
+         callbackInfoReturnable.setReturnValue(getSlipperinessEvent.computeEvent80());
       }
    }
 }

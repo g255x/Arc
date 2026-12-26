@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ClickableWidget.class)
 public interface ClickableWidgetMixin {
    @Accessor("message")
-   void setMessage(Text var1);
+   void setMessage(Text widget132);
 }

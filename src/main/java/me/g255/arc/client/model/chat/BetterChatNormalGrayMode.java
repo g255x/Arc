@@ -2,13 +2,13 @@ package me.g255.arc.client.model.chat;
 
 public enum BetterChatNormalGrayMode {
    NORMAL,
-   GRAY,
+   otherCOLOR,
    COLOR,
-   OFF;
+   nextCOLOR;
 
-   private static final BetterChatNormalGrayMode[] e = RY();
+   private static final BetterChatNormalGrayMode[] currentColor = createColor13();
 
-   private static BetterChatNormalGrayMode[] RY() {
-      return new BetterChatNormalGrayMode[]{NORMAL, GRAY, COLOR, OFF};
+   private static BetterChatNormalGrayMode[] createColor13() {
+      return new BetterChatNormalGrayMode[]{NORMAL, otherCOLOR, COLOR, nextCOLOR};
    }
 }

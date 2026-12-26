@@ -7,10 +7,10 @@ import me.g255.arc.client.event.Event;
 public class RemoveEntityEvent extends Event {
    private final Entity entity;
    private final RemovalReason removalReason;
-   public static boolean gf;
+   public static boolean isEvent148;
 
-   public RemoveEntityEvent(Entity entity2, RemovalReason removalReason2) {
-      this.entity = entity2;
+   public RemoveEntityEvent(Entity event295, RemovalReason removalReason2) {
+      this.entity = event295;
       this.removalReason = removalReason2;
    }
 

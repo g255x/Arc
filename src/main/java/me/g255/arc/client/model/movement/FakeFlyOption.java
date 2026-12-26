@@ -1,12 +1,12 @@
 package me.g255.arc.client.model.movement;
 
 public enum FakeFlyOption {
-   a_;
+   prevMOVEMENT;
 
-   private static final FakeFlyOption[] b = new FakeFlyOption[]{a_};
-   private static final long a = 0L;
+   private static final FakeFlyOption[] currentMovement = new FakeFlyOption[]{prevMOVEMENT};
+   private static final long prevMovement = 0L;
 
-   private static FakeFlyOption[] vb() {
-      return new FakeFlyOption[]{a_};
+   private static FakeFlyOption[] createMovement29() {
+      return new FakeFlyOption[]{prevMOVEMENT};
    }
 }

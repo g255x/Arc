@@ -26,27 +26,27 @@ public abstract class ScreenMixin {
    protected MinecraftClient client;
 
    @Shadow
-   protected abstract Element addDrawableChild(Element var1);
+   protected abstract Element addDrawableChild(Element color72);
 
    @Inject(method = "renderBackground(Lnet/minecraft/client/gui/DrawContext;IIF)V", at = @At("HEAD"))
-   public void hookBackground(DrawContext context, int n, int n2, float f, CallbackInfo callbackInfo) {
-      TextDrawScreen.ey(n, n2, this.width, this.height);
+   public void hookBackground(DrawContext context, int color73, int color74, float color75, CallbackInfo callbackInfo) {
+      TextDrawScreen.getColor21(color73, color74, this.width, this.height);
    }
 
    @WrapOperation(method = "renderBackground(Lnet/minecraft/client/gui/DrawContext;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;renderPanoramaBackground(Lnet/minecraft/client/gui/DrawContext;F)V"))
-   public void renderPanoramaBackgroundHook(Screen screen2, DrawContext context, float f, Operation operation) {
-      if (ColorHelper3.auO().auQ()) {
-         TextDrawScreen.ez(context, this.width, this.height);
+   public void renderPanoramaBackgroundHook(Screen screen2, DrawContext context, float color76, Operation operation) {
+      if (ColorHelper3.getInstance().isEvent23()) {
+         TextDrawScreen.getValue73(context, this.width, this.height);
       } else {
-         operation.call(new Object[]{screen2, context, f});
+         operation.call(new Object[]{screen2, context, color76});
       }
    }
 
    @Inject(method = "renderPanoramaBackground(Lnet/minecraft/client/gui/DrawContext;F)V", at = @At("HEAD"), cancellable = true)
-   public void hookBackground(DrawContext context, float f, CallbackInfo callbackInfo) {
-      if (ColorHelper3.auO().auQ()) {
+   public void hookBackground(DrawContext context, float color77, CallbackInfo callbackInfo) {
+      if (ColorHelper3.getInstance().isEvent23()) {
          callbackInfo.cancel();
-         TextDrawScreen.ez(context, this.width, this.height);
+         TextDrawScreen.getValue73(context, this.width, this.height);
       }
    }
 }

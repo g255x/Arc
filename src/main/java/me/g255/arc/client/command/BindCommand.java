@@ -9,66 +9,66 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.g255.arc.client.module.ClientModule;
 import me.g255.arc.client.module.ModuleBase;
-import me.g255.arc.client.utils.UnidentifiedUtils5;
+import me.g255.arc.client.utils.KeyCodeUtils;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class BindCommand extends ClientCommand {
    public BindCommand() {
-      super("Bind", "Keybinds a module", aep("bind"));
+      super("Bind", "Keybinds a module", literal("bind"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = aer("module", CommandSourceHelper.Sc());
-      RequiredArgumentBuilder temp2 = aer("key", StringArgumentType.string());
-      Command command2 = BindCommand::aeX;
-      RequiredArgumentBuilder requiredArgumentBuilder = temp2;
-      RequiredArgumentBuilder requiredArgumentBuilder2 = temp;
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder module180 = argument("module", CommandSourceHelper.createModule4());
+      RequiredArgumentBuilder module181 = argument("key", StringArgumentType.string());
+      Command command2 = BindCommand::executeModule15;
+      RequiredArgumentBuilder requiredArgumentBuilder = module181;
+      RequiredArgumentBuilder requiredArgumentBuilder2 = module180;
       ArgumentBuilder argumentBuilder = requiredArgumentBuilder.executes(command2);
-      temp = (RequiredArgumentBuilder)requiredArgumentBuilder2.then(argumentBuilder);
-      command2 = BindCommand::aeW;
-      ArgumentBuilder argumentBuilder2 = temp.executes(command2);
+      module180 = (RequiredArgumentBuilder)requiredArgumentBuilder2.then(argumentBuilder);
+      command2 = BindCommand::executeModule14;
+      ArgumentBuilder argumentBuilder2 = module180.executes(command2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder2);
-      command2 = this::aeV;
+      command2 = this::executeModule13;
       literalArgumentBuilder2.executes(command2);
    }
 
-   private int aeV(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Invalid usage! Usage: " + this.aex());
+   private int executeModule13(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Invalid usage! Usage: " + this.createCommand5());
       return 1;
    }
 
-   private static int aeW(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide a module to keybind!");
+   private static int executeModule14(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide a module to keybind!");
       return 1;
    }
 
-   private static int aeX(CommandContext commandContext) throws CommandSyntaxException {
-      ModuleBase moduleBase = CommandSourceHelper.Sd(commandContext);
+   private static int executeModule15(CommandContext commandContext) throws CommandSyntaxException {
+      ModuleBase moduleBase = CommandSourceHelper.executeModule7(commandContext);
       if (moduleBase instanceof ClientModule) {
          String str = StringArgumentType.getString(commandContext, "key");
          if (str == null) {
-            ChatUtils.UL("Invalid key!");
+            ChatUtils.sendError("Invalid key!");
             return 0;
          } else if (str.equalsIgnoreCase("none")) {
-            ((ClientModule)moduleBase).awf(-1);
-            Object[] objs = new Object[]{moduleBase.OO(), "NONE"};
-            ChatUtils.UD("§7%s§f is now bound to §s%s", objs);
+            ((ClientModule)moduleBase).setKeybind(-1);
+            Object[] module182 = new Object[]{moduleBase.getLocalizedModuleName(), "NONE"};
+            ChatUtils.createChat5("§7%s§f is now bound to §s%s", module182);
             return 1;
          } else {
-            int n = UnidentifiedUtils5.Xf(str);
-            if (n == -1) {
-               ChatUtils.UL("Failed to parse key!");
+            int module183 = KeyCodeUtils.computeKey(str);
+            if (module183 == -1) {
+               ChatUtils.sendError("Failed to parse key!");
                return 0;
             } else {
-               ((ClientModule)moduleBase).awf(n);
-               Object[] objs2 = new Object[]{moduleBase.OO(), str.toUpperCase()};
-               ChatUtils.UD("§7%s§f is now bound to §s%s", objs2);
+               ((ClientModule)moduleBase).setKeybind(module183);
+               Object[] module184 = new Object[]{moduleBase.getLocalizedModuleName(), str.toUpperCase()};
+               ChatUtils.createChat5("§7%s§f is now bound to §s%s", module184);
                return 1;
             }
          }
       } else {
-         ChatUtils.UL("Module must be a toggleable module!");
+         ChatUtils.sendError("Module must be a toggleable module!");
          return 0;
       }
    }

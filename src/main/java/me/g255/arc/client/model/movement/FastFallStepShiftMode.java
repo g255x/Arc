@@ -1,12 +1,12 @@
 package me.g255.arc.client.model.movement;
 
 public enum FastFallStepShiftMode {
-   STEP,
+   lastMOVEMENT,
    SHIFT;
 
-   private static final FastFallStepShiftMode[] c = hq();
+   private static final FastFallStepShiftMode[] firstMovement = createMovement23();
 
-   private static FastFallStepShiftMode[] hq() {
-      return new FastFallStepShiftMode[]{STEP, SHIFT};
+   private static FastFallStepShiftMode[] createMovement23() {
+      return new FastFallStepShiftMode[]{lastMOVEMENT, SHIFT};
    }
 }

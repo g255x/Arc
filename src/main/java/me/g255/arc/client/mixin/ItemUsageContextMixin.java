@@ -15,8 +15,8 @@ public final class ItemUsageContextMixin {
    @Inject(method = "getStack()Lnet/minecraft/item/ItemStack;", at = @At("RETURN"), cancellable = true)
    public void hookGetStack(CallbackInfoReturnable callbackInfoReturnable) {
       UseEvent useEvent = new UseEvent();
-      EventBusImpl.INSTANCE.rC(useEvent);
-      if (Mc.client.player != null && ((ItemStack)callbackInfoReturnable.getReturnValue()).equals(Mc.client.player.getMainHandStack()) && useEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(useEvent);
+      if (Mc.client.player != null && ((ItemStack)callbackInfoReturnable.getReturnValue()).equals(Mc.client.player.getMainHandStack()) && useEvent.isCancelled()) {
          callbackInfoReturnable.setReturnValue(useEvent.getStack());
       }
    }

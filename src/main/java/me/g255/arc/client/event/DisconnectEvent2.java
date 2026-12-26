@@ -1,8 +1,8 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class DisconnectEvent2 extends Event {
-   public static boolean cw;
+   public static boolean lastIsEvent;
 }

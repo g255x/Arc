@@ -14,8 +14,8 @@ public class ToastManagerMixin {
    @Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;)V", at = @At("HEAD"), cancellable = true)
    private void hookDraw(DrawContext context, CallbackInfo callbackInfo) {
       DrawEvent drawEvent = new DrawEvent();
-      EventBusImpl.INSTANCE.rC(drawEvent);
-      if (drawEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(drawEvent);
+      if (drawEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

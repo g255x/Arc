@@ -1,17 +1,17 @@
 package me.g255.arc.client.event.player;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class ApplyEatOrDrinkTransformationEvent extends Event {
-   private float a;
+   private float event32;
 
-   public float Fx() {
-      return this.a;
+   public float getEvent12() {
+      return this.event32;
    }
 
-   public void Fy(float f) {
-      this.a = f;
+   public void getEvent13(float event192) {
+      this.event32 = event192;
    }
 }

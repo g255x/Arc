@@ -1,19 +1,19 @@
 package me.g255.arc.client.setting;
 
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 
 public class ValueSetting extends KeybindSetting {
-   public ValueSetting(String str, String str2, UnidentifiedHelper17 unidentifiedHelper17) {
-      super(str, str2, unidentifiedHelper17);
+   public ValueSetting(String str, String setting919, KeybindAction unidentifiedHelper17) {
+      super(str, setting919, unidentifiedHelper17);
    }
 
    @Override
-   public String atu() {
+   public String getLocalizedName() {
       return this.getText();
    }
 
    @Override
-   public String atw() {
+   public String getLocalizedDescription() {
       return "";
    }
 }

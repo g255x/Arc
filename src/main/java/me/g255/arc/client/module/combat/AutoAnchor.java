@@ -54,8 +54,8 @@ public class AutoAnchor extends Multitask {
    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
    private final AtomicBoolean anchorCalcRunning = new AtomicBoolean(false);
    public BlockPos pos;
-   public double e;
-   public double f;
+   public double anchor9;
+   public double anchor10;
    Setting enemyRange = this.registerSetting(new NumberSetting("EnemyRange", "Range to search for potential enemies", 1.0F, 10.0F, 13.0F));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Rotate before exploding", false));
    Setting airPlace = this.registerSetting(new BooleanSetting("AirPlace", "Replace block exploit allow you place block at air", false));
@@ -83,9 +83,9 @@ public class AutoAnchor extends Multitask {
    Setting extrapolationTicks = this.registerSetting(new NumberSetting("ExtrapolationTicks", "Accounts for motion when calculating enemy positions, not fully accurate.", 0, 0, 10));
    Setting ignoreNakeds = this.registerSetting(new BooleanSetting("IgnoreNakeds", "Ignore players with no items", false));
    public Setting render = this.registerSetting(new BooleanSetting("Render", "Renders where anchors will be placed", true));
-   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.Both, ShapeMode.values(), this::isBoxModeVisible));
-   public Setting line = this.registerSetting(new ColorSetting("Line", "The box color", m(100), this::isLineVisible));
-   public Setting side = this.registerSetting(new ColorSetting("Side", "The fill color", m(70), this::isSideVisible));
+   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.SIDE, ShapeMode.values(), this::isBoxModeVisible));
+   public Setting line = this.registerSetting(new ColorSetting("Line", "The box color", createColor53(100), this::isLineVisible));
+   public Setting side = this.registerSetting(new ColorSetting("Side", "The fill color", createColor53(70), this::isSideVisible));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the highlight", 0.1F, 1.0F, 5.0F, this::isWidthVisible));
    public Setting shrink = this.registerSetting(new BooleanSetting("Shrink", "Shrink", false, this::isShrinkVisible));
    public Setting sliderSpeed = this.registerSetting(new NumberSetting("SliderSpeed", "Slider speed", 0.1, 0.5, 1.0, this::isSliderSpeedVisible));
@@ -99,52 +99,52 @@ public class AutoAnchor extends Multitask {
    private AttackTargetPos attackTargetPos;
    /** 塞锚（Penetrate）放好的重生锚：AutoAnchor 直接接管这一格连炸 */
    private BlockPos insertedAnchorPos;
-   public static boolean dd;
+   public static boolean nextIsAnchor;
 
    public AutoAnchor() {
       super("AutoAnchor", "Automatically places and explodes respawn anchors", ModuleCategory.COMBAT, 740);
-      EventBusImpl.INSTANCE.rD(new AutoAnchorVec3dBoxHelper());
+      EventBusImpl.INSTANCE.computeEvent3(new AutoAnchorVec3dBoxHelper());
       INSTANCE = this;
    }
 
-   public static AutoAnchor aaj() {
+   public static AutoAnchor createAnchor() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return this.attackTargetPos != null ? this.attackTargetPos.attackTarget().getName().getString() : super.hy();
+   public String getModuleInfo() {
+      return this.attackTargetPos != null ? this.attackTargetPos.attackTarget().getName().getString() : super.getModuleInfo();
    }
 
-   public Entity aak() {
+   public Entity computeAnchor() {
       return this.attackTargetPos != null ? this.attackTargetPos.attackTarget() : null;
    }
 
    @Override
-   public void awe() {
-      this.stopwatch2.afr(29432, 5265492, (byte)40);
+   public void enable() {
+      this.stopwatch2.resetStopwatch(29432, 5265492, (byte)40);
       this.attackTargetPos = null;
       this.insertedAnchorPos = null;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (client.player != null && client.world != null && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.POST) {
-         if (Blink.bm()) {
+      if (client.player != null && client.world != null && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
+         if (Blink.isSetting41()) {
             this.attackTargetPos = null;
-         } else if (!(Boolean)this.breakSetting.atx() && this.RG()) {
+         } else if (!(Boolean)this.breakSetting.getValue() && this.isDistance6()) {
             this.attackTargetPos = null;
          } else if (client.player.isSneaking()) {
             this.attackTargetPos = null;
          } else {
-            if ((Boolean)this.asynchronous.atx()) {
+            if ((Boolean)this.asynchronous.getValue()) {
                // 目标搜索如果比一个 tick 还慢，单线程 executor 会把过期任务排成长队，
                // attackTargetPos 就会一直用的是很多 tick 之前算出来的旧目标；这里用 CAS 去重，
                // 同一时刻最多挂一个计算，目标永远是最新那一次完成的结果。
                if (this.anchorCalcRunning.compareAndSet(false, true)) {
                   this.executorService.submit(() -> {
                      try {
-                        this.aaz();
+                        this.computeDamage6();
                      } finally {
                         this.anchorCalcRunning.set(false);
                      }
@@ -156,56 +156,56 @@ public class AutoAnchor extends Multitask {
    }
 
    @EventListener
-   public void aam(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void setAnchor(TickEntitiesPreEvent tickEntitiesPreEvent) {
       if (client.player != null && client.world != null) {
-         StackSlotHelper stackSlotHelper3 = new StackSlotHelper(Items.RESPAWN_ANCHOR, (SwapMode)this.placeSwitch.atx()).LK();
-         this.stackSlotHelper = new StackSlotHelper(Items.GLOWSTONE, (SwapMode)this.placeSwitch.atx()).LK();
+         StackSlotHelper stackSlotHelper3 = new StackSlotHelper(Items.RESPAWN_ANCHOR, (SwapMode)this.placeSwitch.getValue()).findTargetSlot();
+         this.stackSlotHelper = new StackSlotHelper(Items.GLOWSTONE, (SwapMode)this.placeSwitch.getValue()).findTargetSlot();
          this.stackSlotHelper2 = new StackSlotHelper(new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return AutoAnchor.aay((ItemStack)tickEntitiesPreEvent);
+               return AutoAnchor.isAnchor3((ItemStack)tickEntitiesPreEvent);
             }
-         }, (SwapMode)this.explodeSwitch.atx()).LK();
-         if (!stackSlotHelper3.LL() || !this.stackSlotHelper.LL() || !this.stackSlotHelper2.LL()) {
+         }, (SwapMode)this.explodeSwitch.getValue()).findTargetSlot();
+         if (!stackSlotHelper3.isSlotValid() || !this.stackSlotHelper.isSlotValid() || !this.stackSlotHelper2.isSlotValid()) {
             this.attackTargetPos = null;
-         } else if (Blink.bm()) {
+         } else if (Blink.isSetting41()) {
             this.attackTargetPos = null;
-         } else if (!(Boolean)this.breakSetting.atx() && this.RG()) {
+         } else if (!(Boolean)this.breakSetting.getValue() && this.isDistance6()) {
             this.attackTargetPos = null;
          } else if (client.player.isSneaking()) {
             this.attackTargetPos = null;
          } else {
-            if (!(Boolean)this.asynchronous.atx()) {
-               this.attackTargetPos = this.aaq();
+            if (!(Boolean)this.asynchronous.getValue()) {
+               this.attackTargetPos = this.computeAnchor2();
             }
 
-            if (this.stopwatch2.afq((Number)this.placeDelay.atx())) {
-               this.stopwatch2.afr(29432, 5265492, (byte)40);
+            if (this.stopwatch2.hasElapsed((Number)this.placeDelay.getValue())) {
+               this.stopwatch2.resetStopwatch(29432, 5265492, (byte)40);
                if (this.attackTargetPos != null) {
-                  BlockPos pos2 = this.attackTargetPos.getPos();
-                  BlockState state2 = client.world.getBlockState(pos2);
+                  BlockPos anchor19 = this.attackTargetPos.getPos();
+                  BlockState state2 = client.world.getBlockState(anchor19);
                   BlockPosBlockItemHelper blockPosBlockItemHelper = this.attackTargetPos.anchorPlacement();
-                  blockPosBlockItemHelper.p = true;
-                  Direction direction = PlacementUtils.Fi(pos2, (Double)this.placeRange.atx());
+                  blockPosBlockItemHelper.firstIsSlot = true;
+                  Direction direction = PlacementUtils.computeDistance(anchor19, (Double)this.placeRange.getValue());
                   if (direction == null) {
                      return;
                   }
 
-                  int n = Managers.inventoryTracker.JS();
+                  int anchor20 = Managers.inventoryTracker.getSelectedSlot();
                   boolean isAnchor = state2.getBlock() instanceof RespawnAnchorBlock;
 
                   // 还没锚 → 先放一个（aan 内部按“假想 air”算支撑面，锚/空气都能放）
-                  if (!isAnchor && !this.aan(blockPosBlockItemHelper)) {
+                  if (!isAnchor && !this.isCrystal13(blockPosBlockItemHelper)) {
                      return;
                   }
 
                   // 连炸：充能 → 引爆 → 立刻补锚。
                   // 原版只在 antiSurround+SpamPlace 分支补锚，普通光环引爆后不补，下一 tick 才重放，
                   // 中间留一个“空气间隙”把连炸打断；这里改成每次引爆都补（Alien 的 Spam 手法）。
-                  this.aao(pos2, direction, this.stackSlotHelper, n);
-                  this.aao(pos2, direction, this.stackSlotHelper2, n);
-                  if ((Boolean)this.spamPlace.atx() && !this.aap(pos2)) {
-                     this.aan(blockPosBlockItemHelper);
+                  this.computeSlot18(anchor19, direction, this.stackSlotHelper, anchor20);
+                  this.computeSlot18(anchor19, direction, this.stackSlotHelper2, anchor20);
+                  if ((Boolean)this.spamPlace.getValue() && !this.isMineTarget(anchor19)) {
+                     this.isCrystal13(blockPosBlockItemHelper);
                   }
                }
             }
@@ -213,47 +213,47 @@ public class AutoAnchor extends Multitask {
       }
    }
 
-   private boolean aan(BlockPosBlockItemHelper blockPosBlockItemHelper) {
+   private boolean isCrystal13(BlockPosBlockItemHelper blockPosBlockItemHelper) {
       AttackTargetPos attackTargetPos2 = this.attackTargetPos;
-      if (blockPosBlockItemHelper.avO((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx()) && attackTargetPos2 != null) {
+      if (blockPosBlockItemHelper.isSlot16((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue()) && attackTargetPos2 != null) {
          this.pos = blockPosBlockItemHelper.pos;
-         this.e = attackTargetPos2.damage();
-         this.f = attackTargetPos2.selfDamage();
-         this.stopwatch.afr(29432, 5265492, (byte)40);
+         this.anchor9 = attackTargetPos2.damage();
+         this.anchor10 = attackTargetPos2.selfDamage();
+         this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          return true;
       } else {
          return false;
       }
    }
 
-   private void aao(BlockPos pos2, Direction direction, StackSlotHelper stackSlotHelper3, int n) {
+   private void computeSlot18(BlockPos slot280, Direction direction, StackSlotHelper stackSlotHelper3, int slot281) {
       if (this.attackTargetPos != null) {
-         this.pos = pos2;
-         this.e = this.attackTargetPos.damage();
-         this.f = this.attackTargetPos.selfDamage();
-         this.stopwatch.afr(29432, 5265492, (byte)40);
-         stackSlotHelper3.LO(n);
-         this.aar(pos2, direction);
-         stackSlotHelper3.LP(n);
+         this.pos = slot280;
+         this.anchor9 = this.attackTargetPos.damage();
+         this.anchor10 = this.attackTargetPos.selfDamage();
+         this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+         stackSlotHelper3.swapToSlot(slot281);
+         this.createDamage2(slot280, direction);
+         stackSlotHelper3.swapToSlotWithMode(slot281);
       }
    }
 
-   private boolean aap(BlockPos pos2) {
-      if (!(Boolean)this.detectMining.atx()) {
+   private boolean isMineTarget(BlockPos mineTarget28) {
+      if (!(Boolean)this.detectMining.getValue()) {
          return false;
       }
 
-      boolean flag;
-      if (Managers.breakManager.Rv(pos2) && Managers.breakManager.Rs(pos2)) {
-         flag = true;
+      boolean newIsMineTarget;
+      if (Managers.breakManager.isDistance10(mineTarget28) && Managers.breakManager.isPacket11(mineTarget28)) {
+         newIsMineTarget = true;
       } else {
-         flag = false;
+         newIsMineTarget = false;
       }
 
-      return flag;
+      return newIsMineTarget;
    }
 
-   private AttackTargetPos aaq() {
+   private AttackTargetPos computeAnchor2() {
       // 塞锚位置只作为普通候选参与正常的目标选择（按伤害/自伤等原有逻辑），不再强制优先；
       // 这里只清理已经不再是重生锚的记录
       if (this.insertedAnchorPos != null
@@ -261,142 +261,142 @@ public class AutoAnchor extends Multitask {
          this.insertedAnchorPos = null;
       }
 
-      Entity entity2 = null;
-      BlockPos pos2 = null;
-      double d = 0.0;
-      double d2 = 0.0;
-      boolean flag = false;
-      boolean flag2 = false;
+      Entity anchor21 = null;
+      BlockPos anchor22 = null;
+      double anchor23 = 0.0;
+      double anchor24 = 0.0;
+      boolean targetIsAnchor = false;
+      boolean prevIsAnchor = false;
       BlockPosBlockItemHelper blockPosBlockItemHelper = null;
 
       // 实体只过滤一次，候选格循环复用（原版每个候选格都重新遍历 getEntities + 过滤）
       List<Entity> targetEntities = new ArrayList<>();
-      for (Entity entity4 : client.world.getEntities()) {
-         if (!entity4.isAlive() || entity4 == client.player || !this.aaw(entity4)) {
+      for (Entity friend7 : client.world.getEntities()) {
+         if (!friend7.isAlive() || friend7 == client.player || !this.isPosition39(friend7)) {
             continue;
          }
 
-         if (Managers.friendManager.awt(entity4.getName())) {
+         if (Managers.friendManager.isColor23(friend7.getName())) {
             continue;
          }
 
-         if (entity4 instanceof PlayerEntity player3 && (Boolean)this.ignoreNakeds.atx() && WorldUtils.NO(player3)) {
+         if (friend7 instanceof PlayerEntity friend8 && (Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2(friend8)) {
             continue;
          }
 
-         targetEntities.add(entity4);
+         targetEntities.add(friend7);
       }
 
-      Iterator iterator2 = this.aau(client.player.getPos()).iterator();
-      while (iterator2.hasNext()) {
-         BlockPos pos3 = (BlockPos)iterator2.next();
-         BlockState blockState = client.world.getBlockState(pos3);
-         double d3 = client.player.getEyePos().distanceTo(pos3.toCenterPos());
-         if (d3 > (Double)this.placeRange.atx() + 0.5) {
+      Iterator anchor25 = this.createRange(client.player.getPos()).iterator();
+      while (anchor25.hasNext()) {
+         BlockPos anchor26 = (BlockPos)anchor25.next();
+         BlockState blockState = client.world.getBlockState(anchor26);
+         double anchor27 = client.player.getEyePos().distanceTo(anchor26.toCenterPos());
+         if (anchor27 > (Double)this.placeRange.getValue() + 0.5) {
             continue;
          }
 
-         boolean flag3 = blockState.getBlock() instanceof RespawnAnchorBlock;
-         if (!blockState.isReplaceable() && !flag3) {
+         boolean currentIsAnchor = blockState.getBlock() instanceof RespawnAnchorBlock;
+         if (!blockState.isReplaceable() && !currentIsAnchor) {
             continue;
          }
 
-         BlockPosBlockItemHelper blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(pos3, Items.RESPAWN_ANCHOR, (Boolean)this.airPlace.atx(), (SwapMode)this.placeSwitch.atx());
-         if (!blockPosBlockItemHelper2.avL((Double)this.placeRange.atx(), (Boolean)this.breakCrystal.atx()) && !flag3) {
+         BlockPosBlockItemHelper blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(anchor26, Items.RESPAWN_ANCHOR, (Boolean)this.airPlace.getValue(), (SwapMode)this.placeSwitch.getValue());
+         if (!blockPosBlockItemHelper2.isSlot14((Double)this.placeRange.getValue(), (Boolean)this.breakCrystal.getValue()) && !currentIsAnchor) {
             continue;
          }
 
-         double d4 = Vec3dEntityUtils.vT(
-            client.player, pos3.toCenterPos(), (Boolean)this.blockDestruction.atx(), 10.0F, Set.of(pos3), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false
+         double anchor28 = Vec3dEntityUtils.createDistance15(
+            client.player, anchor26.toCenterPos(), (Boolean)this.blockDestruction.getValue(), 10.0F, Set.of(anchor26), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false
          );
-         if (this.aas(d4)) {
+         if (this.isDamage6(anchor28)) {
             continue;
          }
 
-         for (Entity entity3 : targetEntities) {
-            if (entity3 instanceof PlayerEntity player2) {
-               flag = WorldUtils.Nb(player2, pos3, true, true);
+         for (Entity distance69 : targetEntities) {
+            if (distance69 instanceof PlayerEntity distance70) {
+               targetIsAnchor = WorldUtils.isPosition18(distance70, anchor26, true, true);
             }
 
-            if (pos3.getSquaredDistance(entity3.getPos()) > 144.0) {
+            if (anchor26.getSquaredDistance(distance69.getPos()) > 144.0) {
                continue;
             }
 
-            if (client.player.squaredDistanceTo(entity3) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+            if (client.player.squaredDistanceTo(distance69) > (double)((Float)this.enemyRange.getValue() * (Float)this.enemyRange.getValue())) {
                continue;
             }
 
-            double d5 = Vec3dEntityUtils.vT(
-               entity3, pos3.toCenterPos(), (Boolean)this.blockDestruction.atx(), 10.0F, Set.of(pos3), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx()
+            double distance71 = Vec3dEntityUtils.createDistance15(
+               distance69, anchor26.toCenterPos(), (Boolean)this.blockDestruction.getValue(), 10.0F, Set.of(anchor26), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue()
             );
-            if (this.aat(d5, d4) || d5 <= d) {
+            if (this.isDamage7(distance71, anchor28) || distance71 <= anchor23) {
                continue;
             }
 
-            entity2 = entity3;
-            pos2 = pos3;
-            d = d5;
-            d2 = d4;
-            flag2 = flag;
+            anchor21 = distance69;
+            anchor22 = anchor26;
+            anchor23 = distance71;
+            anchor24 = anchor28;
+            prevIsAnchor = targetIsAnchor;
             blockPosBlockItemHelper = blockPosBlockItemHelper2;
          }
       }
 
-      if (pos2 == null || d < (double)((Float)this.minDamage.atx()).floatValue()) {
+      if (anchor22 == null || anchor23 < (double)((Float)this.minDamage.getValue()).floatValue()) {
          return null;
       }
 
-      return new AttackTargetPos(entity2, pos2, blockPosBlockItemHelper, flag2, d, d2);
+      return new AttackTargetPos(anchor21, anchor22, blockPosBlockItemHelper, prevIsAnchor, anchor23, anchor24);
    }
 
-   private void aar(BlockPos pos2, Direction direction) {
-      PlacementUtils.Fg(pos2, direction, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+   private void createDamage2(BlockPos damage5, Direction direction) {
+      PlacementUtils.placeBlock(damage5, direction, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
    }
 
-   private boolean aas(double d) {
+   private boolean isDamage6(double damage6) {
       if (!client.player.isCreative()) {
-         float f2 = client.player.getHealth() + client.player.getAbsorptionAmount();
-         if ((Boolean)this.safety.atx() && d >= f2 + 0.5F) {
+         float damage7 = client.player.getHealth() + client.player.getAbsorptionAmount();
+         if ((Boolean)this.safety.getValue() && damage6 >= damage7 + 0.5F) {
             return true;
          }
 
-         boolean flag;
-         if (d > ((Float)this.maxLocalDamage.atx()).floatValue()) {
-            flag = true;
+         boolean currentIsDamage;
+         if (damage6 > ((Float)this.maxLocalDamage.getValue()).floatValue()) {
+            currentIsDamage = true;
          } else {
-            flag = false;
+            currentIsDamage = false;
          }
 
-         return flag;
+         return currentIsDamage;
       } else {
          return false;
       }
    }
 
-   private boolean aat(double d, double d2) {
-      boolean flag;
-      if (d / d2 < ((Float)this.damageRatio.atx()).floatValue()) {
-         flag = true;
+   private boolean isDamage7(double damage8, double damage9) {
+      boolean targetIsRange;
+      if (damage8 / damage9 < ((Float)this.damageRatio.getValue()).floatValue()) {
+         targetIsRange = true;
       } else {
-         flag = false;
+         targetIsRange = false;
       }
 
-      return flag;
+      return targetIsRange;
    }
 
-   private List aau(Vec3d vec) {
-      double d = Math.ceil((Double)this.placeRange.atx() + 1.0);
-      return this.aav(d, vec);
+   private List createRange(Vec3d vec) {
+      double newRange = Math.ceil((Double)this.placeRange.getValue() + 1.0);
+      return this.createRange2(newRange, vec);
    }
 
-   private List aav(double d, Vec3d vec) {
+   private List createRange2(double oldRange, Vec3d vec) {
       ArrayList arrayList = new ArrayList();
 
-      for (double d2 = -d; d2 <= d; d2++) {
-         for (double d3 = -d; d3 <= d; d3++) {
-            for (double d4 = -d; d4 <= d; d4++) {
-               BlockPos pos2 = new BlockPos(new Vec3i((int)(vec.getX() + d2), (int)(vec.getY() + d3), (int)(vec.getZ() + d4)));
-               arrayList.add(pos2);
+      for (double range2 = -oldRange; range2 <= oldRange; range2++) {
+         for (double range3 = -oldRange; range3 <= oldRange; range3++) {
+            for (double range4 = -oldRange; range4 <= oldRange; range4++) {
+               BlockPos range5 = new BlockPos(new Vec3i((int)(vec.getX() + range2), (int)(vec.getY() + range3), (int)(vec.getZ() + range4)));
+               arrayList.add(range5);
             }
          }
       }
@@ -404,21 +404,21 @@ public class AutoAnchor extends Multitask {
       return arrayList;
    }
 
-   private boolean aaw(Entity entity2) {
-      boolean flag;
-      if ((!(entity2 instanceof PlayerEntity) || !(Boolean)this.players.atx())
-         && (!BoxEntityUtils.kF(entity2) || !(Boolean)this.monsters.atx())
-         && (!BoxEntityUtils.kH(entity2) || !(Boolean)this.neutrals.atx())
-         && (!BoxEntityUtils.kI(entity2) || !(Boolean)this.animals.atx())) {
-         flag = false;
+   private boolean isPosition39(Entity position123) {
+      boolean isPosition74;
+      if ((!(position123 instanceof PlayerEntity) || !(Boolean)this.players.getValue())
+         && (!BoxEntityUtils.isDamage8(position123) || !(Boolean)this.monsters.getValue())
+         && (!BoxEntityUtils.isTarget7(position123) || !(Boolean)this.neutrals.getValue())
+         && (!BoxEntityUtils.isEntity18(position123) || !(Boolean)this.animals.getValue())) {
+         isPosition74 = false;
       } else {
-         flag = true;
+         isPosition74 = true;
       }
 
-      return flag;
+      return isPosition74;
    }
 
-   public BlockPos aax() {
+   public BlockPos computeAnchor3() {
       return this.attackTargetPos == null ? null : this.attackTargetPos.getPos();
    }
 
@@ -430,20 +430,20 @@ public class AutoAnchor extends Multitask {
       return this.insertedAnchorPos;
    }
 
-   static boolean aay(ItemStack stack) {
-      boolean flag;
+   static boolean isAnchor3(ItemStack stack) {
+      boolean lastIsAnchor;
       if (stack.getItem() != Items.GLOWSTONE) {
-         flag = true;
+         lastIsAnchor = true;
       } else {
-         flag = false;
+         lastIsAnchor = false;
       }
 
-      return flag;
+      return lastIsAnchor;
    }
 
-   private void aaz() {
+   private void computeDamage6() {
       try {
-         this.attackTargetPos = this.aaq();
+         this.attackTargetPos = this.computeAnchor2();
       } catch (RuntimeException ignored) {
          // 异步线程读实体属性时可能碰上主线程并发修改（日志里出现过 Object2ObjectOpenHashMap NPE），
          // 这一 tick 的搜索放弃，不要打断后续 tick 的正常目标选择
@@ -451,54 +451,54 @@ public class AutoAnchor extends Multitask {
    }
 
    private Boolean isSelfDamageVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isTargetDamageVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isRenderDamageVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isFadeSpeedVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isStartFadeVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isSliderSpeedVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isShrinkVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isWidthVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isSideVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isLineVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isBoxModeVisible() {
-      return (Boolean)this.render.atx();
+      return (Boolean)this.render.getValue();
    }
 
    private Boolean isPlaceDelayVisible() {
-      return (Boolean)this.place.atx();
+      return (Boolean)this.place.getValue();
    }
 
-   private static Color m(int n) {
-      return new Color(255, 255, 255, n);
+   private static Color createColor53(int color109) {
+      return new Color(255, 255, 255, color109);
    }
 }

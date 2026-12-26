@@ -23,61 +23,61 @@ public class BiomeMixin {
    @Inject(method = "getFogColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetFogColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetFogColorOverrideEvent getFogColorOverrideEvent = new GetFogColorOverrideEvent(0.0F);
-      EventBusImpl.INSTANCE.rC(getFogColorOverrideEvent);
-      if (getFogColorOverrideEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getFogColorOverrideEvent);
+      if (getFogColorOverrideEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getFogColorOverrideEvent.arN());
+         callbackInfoReturnable.setReturnValue(getFogColorOverrideEvent.createColor31());
       }
    }
 
    @Inject(method = "getWaterColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetWaterColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetWaterColorEvent getWaterColorEvent = new GetWaterColorEvent();
-      EventBusImpl.INSTANCE.rC(getWaterColorEvent);
-      if (getWaterColorEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getWaterColorEvent);
+      if (getWaterColorEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getWaterColorEvent.MQ());
+         callbackInfoReturnable.setReturnValue(getWaterColorEvent.computeEvent27());
       }
    }
 
    @Inject(method = "getWaterFogColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetWaterFogColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetWaterColorEvent getWaterColorEvent = new GetWaterColorEvent();
-      EventBusImpl.INSTANCE.rC(getWaterColorEvent);
-      if (getWaterColorEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getWaterColorEvent);
+      if (getWaterColorEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getWaterColorEvent.MQ());
+         callbackInfoReturnable.setReturnValue(getWaterColorEvent.computeEvent27());
       }
    }
 
    @Inject(method = "getGrassColorAt(DD)I", at = @At("HEAD"), cancellable = true)
-   private void hookGetGrassColorAt(double d, double d2, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookGetGrassColorAt(double event415, double event416, CallbackInfoReturnable callbackInfoReturnable) {
       GetGrassColorAtEvent getGrassColorAtEvent = new GetGrassColorAtEvent();
-      EventBusImpl.INSTANCE.rC(getGrassColorAtEvent);
-      if (getGrassColorAtEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getGrassColorAtEvent);
+      if (getGrassColorAtEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         int n = this.effects.getGrassColorModifier().getModifiedGrassColor(d, d2, getGrassColorAtEvent.MQ());
-         callbackInfoReturnable.setReturnValue(n);
+         int event417 = this.effects.getGrassColorModifier().getModifiedGrassColor(event415, event416, getGrassColorAtEvent.computeEvent27());
+         callbackInfoReturnable.setReturnValue(event417);
       }
    }
 
    @Inject(method = "getDefaultGrassColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetDefaultGrassColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetGrassColorAtEvent getGrassColorAtEvent = new GetGrassColorAtEvent();
-      EventBusImpl.INSTANCE.rC(getGrassColorAtEvent);
-      if (getGrassColorAtEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getGrassColorAtEvent);
+      if (getGrassColorAtEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getGrassColorAtEvent.MQ());
+         callbackInfoReturnable.setReturnValue(getGrassColorAtEvent.computeEvent27());
       }
    }
 
    @Inject(method = "getFoliageColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetFoliageColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetDefaultColorEvent getDefaultColorEvent = new GetDefaultColorEvent();
-      EventBusImpl.INSTANCE.rC(getDefaultColorEvent);
-      if (getDefaultColorEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getDefaultColorEvent);
+      if (getDefaultColorEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getDefaultColorEvent.MQ());
+         callbackInfoReturnable.setReturnValue(getDefaultColorEvent.computeEvent27());
       }
    }
 }

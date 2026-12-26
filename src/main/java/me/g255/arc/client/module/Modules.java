@@ -23,33 +23,33 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.ModulesUtils;
 import me.g255.arc.client.utils.render.ColorUtils;
-import me.g255.arc.client.utils.render.UnidentifiedHelper9;
+import me.g255.arc.client.utils.render.SmoothedValue;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Modules extends RenderModule {
    Setting optionMode = this.registerSetting(new EnumSetting("Ordering", "The ordering of the arraylist", ModulesOption.LENGTH, ModulesOption.values()));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("BoundOnly", "Hide unbind modules", false));
    Setting easingMode = this.registerSetting(new EnumSetting("Easing", "", Easing.QUART_OUT, Easing.values()));
-   Setting leftRightMode = this.registerSetting(new EnumSetting("X-Location", "", LeftRightMode.Auto, LeftRightMode.values()));
-   Setting topBottomMode = this.registerSetting(new EnumSetting("Y-Location", "", ModulesTopBottomMode.Auto, ModulesTopBottomMode.values()));
+   Setting leftRightMode = this.registerSetting(new EnumSetting("X-Location", "", LeftRightMode.otherLEFTRIGHTMODE, LeftRightMode.values()));
+   Setting topBottomMode = this.registerSetting(new EnumSetting("Y-Location", "", ModulesTopBottomMode.otherMODULESTOPBOTTOMMODE, ModulesTopBottomMode.values()));
    private List list;
-   private float g;
-   private float h;
-   private boolean i;
-   private boolean j;
+   private float setting11;
+   private float setting12;
+   private boolean isModule18;
+   private boolean prevIsSetting;
 
    public Modules() {
       super("Modules", "");
-      this.awb();
-      this.numberSetting1.aty(2.0F);
-      this.numberSetting2.aty(1.0F);
-      this.leftMiddleMode.aty(LeftMiddleMode.RIGHT);
+      this.computeSetting();
+      this.numberSetting1.setValue(2.0F);
+      this.numberSetting2.setValue(1.0F);
+      this.leftMiddleMode.setValue(LeftMiddleMode.RIGHT);
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         Stream temp = Managers.moduleManager.XM().stream();
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         Stream module312 = Managers.moduleManager.createModule11().stream();
          final Class<ClientModule> classValue = ClientModule.class;
          Predicate predicate = new Predicate() {
             @Override
@@ -57,7 +57,7 @@ public class Modules extends RenderModule {
                return classValue.isInstance(tickPreEvent);
             }
          };
-         temp = temp.filter(predicate);
+         module312 = module312.filter(predicate);
          final Class<ClientModule> classValue2 = ClientModule.class;
          Function function2 = new Function() {
             @Override
@@ -65,179 +65,179 @@ public class Modules extends RenderModule {
                return classValue2.cast(tickPreEvent);
             }
          };
-         temp = temp.map(function2);
+         module312 = module312.map(function2);
          Predicate predicate2 = new Predicate() {
             @Override
             public boolean test(Object tickPreEvent) {
-               return Modules.Sk((ClientModule)tickPreEvent);
+               return Modules.isModule6((ClientModule)tickPreEvent);
             }
          };
-         List list2 = temp.filter(predicate2).toList();
-         Iterator iterator2 = list2.iterator();
+         List module313 = module312.filter(predicate2).toList();
+         Iterator module314 = module313.iterator();
 
-         while (iterator2.hasNext()) {
-            ClientModule clientModule = (ClientModule)iterator2.next();
-            if (clientModule.awg() && (!(Boolean)this.booleanSetting1_1.atx() || clientModule.awi().agt() != -1)) {
-               clientModule.text2_2 = this.Sg(clientModule);
+         while (module314.hasNext()) {
+            ClientModule clientModule = (ClientModule)module314.next();
+            if (clientModule.isEnabled() && (!(Boolean)this.booleanSetting1_1.getValue() || clientModule.computeSetting2().createValue35() != -1)) {
+               clientModule.module9 = this.getModule2(clientModule);
             }
          }
-         this.list = switch ((ModulesOption)this.optionMode.atx()) {
-            case LENGTH -> ModulesUtils.NP(list2.stream(), new Function() {
+         this.list = switch ((ModulesOption)this.optionMode.getValue()) {
+            case LENGTH -> ModulesUtils.createConfig(module313.stream(), new Function() {
                @Override
                public Object apply(Object tickPreEvent) {
-                  return Modules.Si((ClientModule)tickPreEvent);
+                  return Modules.getModule4((ClientModule)tickPreEvent);
                }
             }).toList();
-            case ALPHABETICAL -> ModulesUtils.NP(list2.stream(), new Function() {
+            case ALPHABETICAL -> ModulesUtils.createConfig(module313.stream(), new Function() {
                @Override
                public Object apply(Object tickPreEvent) {
-                  return Modules.Sj((ClientModule)tickPreEvent);
+                  return Modules.getModule5((ClientModule)tickPreEvent);
                }
             }).toList();
          };
-         LeftRightMode leftRightMode2 = (LeftRightMode)this.leftRightMode.atx();
-         this.i = leftRightMode2 == LeftRightMode.Right
-            || leftRightMode2 == LeftRightMode.Auto
+         LeftRightMode leftRightMode2 = (LeftRightMode)this.leftRightMode.getValue();
+         this.isModule18 = leftRightMode2 == LeftRightMode.Right
+            || leftRightMode2 == LeftRightMode.otherLEFTRIGHTMODE
                && (
-                  this.ads() == LeftMiddleMode.RIGHT
-                     || this.ads() == LeftMiddleMode.RIGHT_OFFSET
-                     || this.adi().isEmpty() && this.add() > client.getWindow().getScaledWidth() / 2.0
+                  this.getValue51() == LeftMiddleMode.RIGHT
+                     || this.getValue51() == LeftMiddleMode.RIGHT_OFFSET
+                     || this.getSetting27().isEmpty() && this.add() > client.getWindow().getScaledWidth() / 2.0
                );
-         ModulesTopBottomMode modulesTopBottomMode = (ModulesTopBottomMode)this.topBottomMode.atx();
-         this.j = modulesTopBottomMode == ModulesTopBottomMode.Bottom
-            || modulesTopBottomMode == ModulesTopBottomMode.Auto && this.adi().isEmpty() && this.ade() > client.getWindow().getScaledHeight() / 2.0;
+         ModulesTopBottomMode modulesTopBottomMode = (ModulesTopBottomMode)this.topBottomMode.getValue();
+         this.prevIsSetting = modulesTopBottomMode == ModulesTopBottomMode.Bottom
+            || modulesTopBottomMode == ModulesTopBottomMode.otherMODULESTOPBOTTOMMODE && this.getSetting27().isEmpty() && this.computeSetting21() > client.getWindow().getScaledHeight() / 2.0;
       }
    }
 
    @Override
-   public void adc(DrawContext context) {
+   public void render(DrawContext context) {
       if (this.list != null) {
-         Easing easing = (Easing)this.easingMode.atx();
-         double d = this.add();
-         double d2 = this.ade();
-         if (this.j) {
-            d2 += this.h - RenderUtils.acG();
+         Easing easing = (Easing)this.easingMode.getValue();
+         double module315 = this.add();
+         double module316 = this.computeSetting21();
+         if (this.prevIsSetting) {
+            module316 += this.setting12 - RenderUtils.getTextHeight();
          }
 
-         Iterator iterator2 = this.list.iterator();
+         Iterator module317 = this.list.iterator();
 
-         while (iterator2.hasNext()) {
-            ClientModule clientModule = (ClientModule)iterator2.next();
-            double d3;
+         while (module317.hasNext()) {
+            ClientModule clientModule = (ClientModule)module317.next();
+            double module318;
             String str;
-            float f2;
-            UnidentifiedHelper9 temp;
-            float temp2;
-            byte temp3;
-            if (clientModule.awg() && (!(Boolean)this.booleanSetting1_1.atx() || clientModule.awi().agt() != -1)) {
-               d3 = clientModule.unidentifiedHelper92.MH(1.0, 300L, easing);
-               if (d3 <= 0.0) {
+            float module319;
+            SmoothedValue module320;
+            float module321;
+            byte module322;
+            if (clientModule.isEnabled() && (!(Boolean)this.booleanSetting1_1.getValue() || clientModule.computeSetting2().createValue35() != -1)) {
+               module318 = clientModule.unidentifiedHelper92.createAmount(1.0, 300L, easing);
+               if (module318 <= 0.0) {
                   continue;
                }
 
-               str = clientModule.text2_2;
-               f2 = RenderUtils.acF(str);
-               temp = clientModule.unidentifiedHelper9;
-               temp2 = f2;
-               temp3 = 1;
+               str = clientModule.module9;
+               module319 = RenderUtils.getTextWidth(str);
+               module320 = clientModule.unidentifiedHelper9;
+               module321 = module319;
+               module322 = 1;
             } else {
-               d3 = clientModule.unidentifiedHelper92.MH(0.0, 300L, easing);
-               if (d3 <= 0.0) {
+               module318 = clientModule.unidentifiedHelper92.createAmount(0.0, 300L, easing);
+               if (module318 <= 0.0) {
                   continue;
                }
 
-               str = clientModule.text2_2;
-               f2 = RenderUtils.acF(str);
-               temp = clientModule.unidentifiedHelper9;
-               temp2 = f2;
-               temp3 = 0;
+               str = clientModule.module9;
+               module319 = RenderUtils.getTextWidth(str);
+               module320 = clientModule.unidentifiedHelper9;
+               module321 = module319;
+               module322 = 0;
             }
 
-            double d4 = temp.MH(temp2 * temp3, 300L, easing);
-            int n = ColorUtils.iF(HUD.zg().zo(d2), (float)Math.clamp(d3, 0.0, 1.0));
-            float f3;
-            if (this.i) {
-               f3 = (float)(d + this.g - d4);
+            double module323 = module320.createAmount(module321 * module322, 300L, easing);
+            int module324 = ColorUtils.createColor42(HUD.createSetting137().computeEvent100(module316), (float)Math.clamp(module318, 0.0, 1.0));
+            float module325;
+            if (this.isModule18) {
+               module325 = (float)(module315 + this.setting11 - module323);
             } else {
-               f3 = (float)(d - f2 + d4);
+               module325 = (float)(module315 - module319 + module323);
             }
 
-            this.adr(context, str, f3, (float)d2 + 1.0F, n);
-            d2 += d3 * RenderUtils.acG() * (this.j ? -1 : 1);
+            this.getColor16(context, str, module325, (float)module316 + 1.0F, module324);
+            module316 += module318 * RenderUtils.getTextHeight() * (this.prevIsSetting ? -1 : 1);
          }
       }
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
       if (this.list != null) {
-         Easing easing = (Easing)this.easingMode.atx();
-         float f2 = 0.0F;
-         float f3 = 0.0F;
-         Iterator iterator2 = this.list.iterator();
+         Easing easing = (Easing)this.easingMode.getValue();
+         float module326 = 0.0F;
+         float module327 = 0.0F;
+         Iterator module328 = this.list.iterator();
 
-         while (iterator2.hasNext()) {
-            ClientModule clientModule = (ClientModule)iterator2.next();
-            UnidentifiedHelper9 temp;
-            double temp2;
-            if (!clientModule.awg() || (Boolean)this.booleanSetting1_1.atx() && clientModule.awi().agt() == -1) {
-               temp = clientModule.unidentifiedHelper92;
-               temp2 = 0.0;
+         while (module328.hasNext()) {
+            ClientModule clientModule = (ClientModule)module328.next();
+            SmoothedValue module329;
+            double module330;
+            if (!clientModule.isEnabled() || (Boolean)this.booleanSetting1_1.getValue() && clientModule.computeSetting2().createValue35() == -1) {
+               module329 = clientModule.unidentifiedHelper92;
+               module330 = 0.0;
             } else {
-               temp = clientModule.unidentifiedHelper92;
-               temp2 = 1.0;
+               module329 = clientModule.unidentifiedHelper92;
+               module330 = 1.0;
             }
 
-            double d = temp.MH(temp2, 300L, easing);
-            if (!(d <= 0.0)) {
-               f3 += (float)d * RenderUtils.acG();
-               float f4 = RenderUtils.acF(clientModule.text2_2);
-               f2 = Math.max(f2, f4);
+            double module331 = module329.createAmount(module330, 300L, easing);
+            if (!(module331 <= 0.0)) {
+               module327 += (float)module331 * RenderUtils.getTextHeight();
+               float module332 = RenderUtils.getTextWidth(clientModule.module9);
+               module326 = Math.max(module326, module332);
             }
          }
 
-         this.g = f2;
-         this.h = f3;
+         this.setting11 = module326;
+         this.setting12 = module327;
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list = null;
    }
 
-   private String Sg(ModuleBase moduleBase) {
-      String str = this.Sh(TextManager.bip(moduleBase.hy()));
+   private String getModule2(ModuleBase moduleBase) {
+      String str = this.getModule3(TextManager.computeText2(moduleBase.getModuleInfo()));
       if (str.isEmpty()) {
-         return moduleBase.OO();
+         return moduleBase.getLocalizedModuleName();
       } else {
-         return this.i ? moduleBase.OO() + " " + str : str + " §r" + moduleBase.OO();
+         return this.isModule18 ? moduleBase.getLocalizedModuleName() + " " + str : str + " §r" + moduleBase.getLocalizedModuleName();
       }
    }
 
-   private String Sh(String str) {
+   private String getModule3(String str) {
       return !str.isEmpty() ? "§7[§f" + str + "§7]" : "";
    }
 
    @Override
-   public float adl() {
-      return this.g + super.adl();
+   public float getCornerOffsetX() {
+      return this.setting11 + super.getCornerOffsetX();
    }
 
    @Override
-   public float adm() {
-      return this.h + super.adm();
+   public float getCornerOffsetY() {
+      return this.setting12 + super.getCornerOffsetY();
    }
 
-   static Integer Si(ClientModule clientModule) {
-      return -RenderUtils.acF(clientModule.text2_2);
+   static Integer getModule4(ClientModule clientModule) {
+      return -RenderUtils.getTextWidth(clientModule.module9);
    }
 
-   static String Sj(ClientModule clientModule) {
-      return clientModule.text2_2;
+   static String getModule5(ClientModule clientModule) {
+      return clientModule.module9;
    }
 
-   static boolean Sk(ClientModule clientModule) {
-      return !clientModule.WS();
+   static boolean isModule6(ClientModule clientModule) {
+      return !clientModule.isHidden();
    }
 }

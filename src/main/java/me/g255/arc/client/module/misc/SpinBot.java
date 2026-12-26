@@ -11,124 +11,124 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class SpinBot extends Module5 {
-   Setting yaw = this.registerSetting(new EnumSetting("Yaw", "The mode for the rotation yaw spin ", SpinBotOffStaticMode2.SPIN, SpinBotOffStaticMode2.values()));
-   Setting pitch = this.registerSetting(new EnumSetting("Pitch", "The mode for the rotation pitch spin", SpinBotOffStaticMode.DOWN, SpinBotOffStaticMode.values()));
+   Setting module64 = this.registerSetting(new EnumSetting("Yaw", "The mode for the rotation yaw spin ", SpinBotOffStaticMode2.MOVEMENT15, SpinBotOffStaticMode2.values()));
+   Setting pitch = this.registerSetting(new EnumSetting("Pitch", "The mode for the rotation pitch spin", SpinBotOffStaticMode.MOVEMENT12, SpinBotOffStaticMode.values()));
    Setting yawAdd = this.registerSetting(new NumberSetting("YawAdd", "The yaw to add during each rotation", -180.0F, 20.0F, 180.0F));
    Setting customPitch = this.registerSetting(new NumberSetting("CustomPitch", "The pitch to add during each rotation", -90.0F, 20.0F, 90.0F));
    Setting spinSpeed = this.registerSetting(new NumberSetting("SpinSpeed", "The yaw speed to rotate", 1.0F, 16.0F, 40.0F));
    Setting flipTicks = this.registerSetting(new NumberSetting("FlipTicks", "The number of ticks to wait between jitter", 2, 2, 20));
-   private float g;
-   private float h;
-   private float i;
-   private float j;
-   public static boolean ct;
+   private float setting60;
+   private float setting61;
+   private float setting62;
+   private float setting63;
+   public static boolean isSetting56;
 
    public SpinBot() {
-      super("SpinBot", "Makes it harder to accurately aim at the player", ModuleCategory.MISC, 50);
+      super("SpinBot", "Makes it harder to accurately aim at the player", ModuleCategory.MOVEMENT25, 50);
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null) {
-         this.i = client.player.getYaw();
-         this.j = client.player.getPitch();
+         this.setting62 = client.player.getYaw();
+         this.setting63 = client.player.getPitch();
       }
    }
 
    @EventListener
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void kS(TickEntitiesPreEvent tickEntitiesPreEvent) {
-       float f;
-       float f2;
+   public void computeEvent78(TickEntitiesPreEvent tickEntitiesPreEvent) {
+       float event1042;
+       float event1043;
        if (SpinBot.client.options.attackKey.isPressed() || SpinBot.client.options.useKey.isPressed()) {
            return;
        }
-       switch (((SpinBotOffStaticMode2)((Object)this.yaw.atx())).ordinal()) {
+       switch (((SpinBotOffStaticMode2)((Object)this.module64.getValue())).ordinal()) {
            default: {
                SpinBot spinBot = this;
-               throw SpinBot.i();
+               throw SpinBot.getDecimalFormat();
            }
            case 4: {
-               float f3;
-               int n = SpinBot.client.player.age % (Integer)this.flipTicks.atx();
-               f2 = SpinBot.client.player.getYaw();
-               if (n == 0) {
-                   float f4 = f2;
-                   f2 = ((Float)this.yawAdd.atx()).floatValue();
-                   f3 = f4;
+               float yaw66;
+               int yaw67 = SpinBot.client.player.age % (Integer)this.flipTicks.getValue();
+               event1043 = SpinBot.client.player.getYaw();
+               if (yaw67 == 0) {
+                   float yaw68 = event1043;
+                   event1043 = ((Float)this.yawAdd.getValue()).floatValue();
+                   yaw66 = yaw68;
                } else {
-                   float f5 = f2;
-                   f2 = -((Float)this.yawAdd.atx()).floatValue();
-                   f3 = f5;
+                   float oldSpeed = event1043;
+                   event1043 = -((Float)this.yawAdd.getValue()).floatValue();
+                   yaw66 = oldSpeed;
                }
-               f2 = f3 + f2;
+               event1043 = yaw66 + event1043;
                break;
            }
            case 3: {
-               f = this.g + ((Float)this.spinSpeed.atx()).floatValue();
-               if (f > 360.0f) {
-                   f2 = f - 360.0f;
+               event1042 = this.setting60 + ((Float)this.spinSpeed.getValue()).floatValue();
+               if (event1042 > 360.0f) {
+                   event1043 = event1042 - 360.0f;
                    break;
                }
-               f2 = f;
+               event1043 = event1042;
                break;
            }
            case 2: {
-               f2 = this.i;
+               event1043 = this.setting62;
                break;
            }
            case 1: {
-               f2 = SpinBot.client.player.getYaw() + ((Float)this.yawAdd.atx()).floatValue();
+               event1043 = SpinBot.client.player.getYaw() + ((Float)this.yawAdd.getValue()).floatValue();
                break;
            }
            case 0: {
-               f2 = SpinBot.client.player.getYaw();
+               event1043 = SpinBot.client.player.getYaw();
            }
        }
-       this.g = f2;
-       switch (((SpinBotOffStaticMode)((Object)this.pitch.atx())).ordinal()) {
+       this.setting60 = event1043;
+       switch (((SpinBotOffStaticMode)((Object)this.pitch.getValue())).ordinal()) {
            default: {
                SpinBot spinBot = this;
-               throw SpinBot.i();
+               throw SpinBot.getDecimalFormat();
            }
            case 5: {
-               f = this.h + 30.0f;
-               if (f > 90.0f) {
-                   f2 = -90.0f;
+               event1042 = this.setting61 + 30.0f;
+               if (event1042 > 90.0f) {
+                   event1043 = -90.0f;
                    break;
                }
-               if (f < -90.0f) {
-                   f2 = 90.0f;
+               if (event1042 < -90.0f) {
+                   event1043 = 90.0f;
                    break;
                }
-               f2 = f;
+               event1043 = event1042;
                break;
            }
            case 4: {
-               f2 = 90.0f;
+               event1043 = 90.0f;
                break;
            }
            case 3: {
-               f2 = -90.0f;
+               event1043 = -90.0f;
                break;
            }
            case 2: {
-               f2 = this.j;
+               event1043 = this.setting63;
                break;
            }
            case 1: {
-               f2 = ((Float)this.customPitch.atx()).floatValue();
+               event1043 = ((Float)this.customPitch.getValue()).floatValue();
                break;
            }
            case 0: {
-               f2 = SpinBot.client.player.getPitch();
+               event1043 = SpinBot.client.player.getPitch();
            }
        }
-       this.h = f2;
-       this.ajM(this.g, this.h);
+       this.setting61 = event1043;
+       this.getMovement2(this.setting60, this.setting61);
    }
 
-   private static MatchException i() {
+   private static MatchException getDecimalFormat() {
       return new MatchException(null, null);
    }
 }

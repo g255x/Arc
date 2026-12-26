@@ -27,21 +27,21 @@ public class ParticleManagerMixin {
 
    @Inject(method = "addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)Lnet/minecraft/client/particle/Particle;", at = @At("HEAD"), cancellable = true)
    private void hookAddParticle(
-      ParticleEffect particleEffect, double d, double d2, double d3, double d4, double d5, double d6, CallbackInfoReturnable callbackInfoReturnable
+      ParticleEffect particleEffect, double event664, double event665, double event666, double event667, double event668, double event669, CallbackInfoReturnable callbackInfoReturnable
    ) {
       AddParticleEvent addParticleEvent = new AddParticleEvent(particleEffect);
-      EventBusImpl.INSTANCE.rC(addParticleEvent);
-      if (addParticleEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(addParticleEvent);
+      if (addParticleEvent.isCancelled()) {
          callbackInfoReturnable.setReturnValue(null);
          callbackInfoReturnable.cancel();
       }
    }
 
    @Inject(method = "addEmitter(Lnet/minecraft/entity/Entity;Lnet/minecraft/particle/ParticleEffect;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookAddEmitter(Entity entity2, ParticleEffect particleEffect, int n, CallbackInfo callbackInfo) {
+   private void hookAddEmitter(Entity event670, ParticleEffect particleEffect, int event671, CallbackInfo callbackInfo) {
       AddEmitterEvent addEmitterEvent = new AddEmitterEvent(particleEffect);
-      EventBusImpl.INSTANCE.rC(addEmitterEvent);
-      if (addEmitterEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(addEmitterEvent);
+      if (addEmitterEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -49,8 +49,8 @@ public class ParticleManagerMixin {
    @Inject(method = "addBlockBreakParticles(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)V", at = @At("HEAD"), cancellable = true)
    private void onAddBlockBreakParticles(BlockPos pos, BlockState state, CallbackInfo callbackInfo) {
       AddBlockBreakParticlesEvent addBlockBreakParticlesEvent = new AddBlockBreakParticlesEvent();
-      EventBusImpl.INSTANCE.rC(addBlockBreakParticlesEvent);
-      if (addBlockBreakParticlesEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(addBlockBreakParticlesEvent);
+      if (addBlockBreakParticlesEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -58,8 +58,8 @@ public class ParticleManagerMixin {
    @Inject(method = "addBlockBreakingParticles(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;)V", at = @At("HEAD"), cancellable = true)
    private void onAddBlockBreakingParticles(BlockPos pos, Direction direction, CallbackInfo callbackInfo) {
       AddBlockBreakParticlesEvent addBlockBreakParticlesEvent = new AddBlockBreakParticlesEvent();
-      EventBusImpl.INSTANCE.rC(addBlockBreakParticlesEvent);
-      if (addBlockBreakParticlesEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(addBlockBreakParticlesEvent);
+      if (addBlockBreakParticlesEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

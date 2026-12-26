@@ -2,13 +2,13 @@ package me.g255.arc.client.model.world;
 
 public enum PMSoundTwitterIosMode {
    TWITTER,
-   IOS,
+   targetWORLD,
    DISCORD,
    STEAM;
 
-   private static final PMSoundTwitterIosMode[] e = mp();
+   private static final PMSoundTwitterIosMode[] targetWorld = createWorld4();
 
-   private static PMSoundTwitterIosMode[] mp() {
-      return new PMSoundTwitterIosMode[]{TWITTER, IOS, DISCORD, STEAM};
+   private static PMSoundTwitterIosMode[] createWorld4() {
+      return new PMSoundTwitterIosMode[]{TWITTER, targetWORLD, DISCORD, STEAM};
    }
 }

@@ -10,17 +10,17 @@ import java.util.concurrent.CompletableFuture;
 import me.g255.arc.client.manager.Managers;
 
 public class HelpCommandHelper implements ArgumentType {
-   public static HelpCommandHelper avw() {
+   public static HelpCommandHelper createCommand10() {
       return new HelpCommandHelper();
    }
 
-   public static ClientCommand avx(CommandContext commandContext) {
+   public static ClientCommand executeCommand27(CommandContext commandContext) {
       return (ClientCommand)commandContext.getArgument("command", ClientCommand.class);
    }
 
-   public ClientCommand avy(StringReader stringReader, long l) throws CommandSyntaxException {
+   public ClientCommand createCommand11(StringReader stringReader, long command29) throws CommandSyntaxException {
       String str = stringReader.readString();
-      ClientCommand clientCommand = Managers.commandSourceChatScreenHelper.adH(str.toLowerCase());
+      ClientCommand clientCommand = Managers.commandSourceChatScreenHelper.computeValue3(str.toLowerCase());
       if (clientCommand == null) {
          throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherParseException().createWithContext(stringReader, null);
       } else {
@@ -29,10 +29,10 @@ public class HelpCommandHelper implements ArgumentType {
    }
 
    public CompletableFuture listSuggestions(CommandContext commandContext, SuggestionsBuilder suggestionsBuilder) {
-      Iterator iterator2 = Managers.commandSourceChatScreenHelper.getList().iterator();
+      Iterator command30 = Managers.commandSourceChatScreenHelper.getList().iterator();
 
-      while (iterator2.hasNext()) {
-         ClientCommand clientCommand = (ClientCommand)iterator2.next();
+      while (command30.hasNext()) {
+         ClientCommand clientCommand = (ClientCommand)command30.next();
          suggestionsBuilder.suggest(clientCommand.getText().toLowerCase());
       }
 
@@ -40,6 +40,6 @@ public class HelpCommandHelper implements ArgumentType {
    }
 
    public Object parse(StringReader stringReader) throws CommandSyntaxException {
-      return this.avy(stringReader, 41277685980762L);
+      return this.createCommand11(stringReader, 41277685980762L);
    }
 }

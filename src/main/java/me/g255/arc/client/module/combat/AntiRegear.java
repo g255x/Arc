@@ -49,71 +49,71 @@ public class AntiRegear extends Multitask {
    Setting breakRange = this.registerSetting(new NumberSetting("BreakRange", "The distance of your entity reach", 0.0, 3.0, 6.0, this::isBreakRangeVisible));
    Setting airPlace = this.registerSetting(new BooleanSetting("AirPlace", "Replace block exploit allow you place block at air", false, this::isAirPlaceVisible));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values(), this::isSwapActionVisible));
-   public static boolean ah;
+   public static boolean currentIsCrystal;
 
    public AntiRegear() {
       super("AntiRegear", "Lets go to fuck enemy shulkers", ModuleCategory.COMBAT);
       INSTANCE = this;
    }
 
-   public static AntiRegear yz() {
+   public static AntiRegear createSetting136() {
       return INSTANCE;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   public void yA(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (!Blink.bm() && ((Boolean)this.breakSetting.atx() || !client.player.isUsingItem())) {
-         List temp = this.list;
+   public void createSetting134(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (!Blink.isSetting41() && ((Boolean)this.breakSetting.getValue() || !client.player.isUsingItem())) {
+         List setting269 = this.list;
          Predicate predicate = new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return AntiRegear.yH((PosTime3)tickEntitiesPreEvent);
+               return AntiRegear.isPosition60((PosTime3)tickEntitiesPreEvent);
             }
          };
-         temp.removeIf(predicate);
-         int n;
-         if ((n = ((AntiRegearBlockBreakMode)this.mode.atx()).ordinal()) != 0) {
-            if (n != 1) {
-               if (n == 2) {
-                  this.yD();
-                  this.yB();
+         setting269.removeIf(predicate);
+         int setting270;
+         if ((setting270 = ((AntiRegearBlockBreakMode)this.mode.getValue()).ordinal()) != 0) {
+            if (setting270 != 1) {
+               if (setting270 == 2) {
+                  this.computeDistance9();
+                  this.computeDistance8();
                }
             } else {
-               this.yB();
+               this.computeDistance8();
             }
          } else {
-            this.yD();
+            this.computeDistance9();
          }
       }
    }
 
-   private void yB() {
-      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.alv();
-      Iterator iterator2 = yG().iterator();
+   private void computeDistance8() {
+      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.createSetting74();
+      Iterator distance59 = createEvent76().iterator();
 
-      while (iterator2.hasNext()) {
-         BlockEntity blockEntity = (BlockEntity)iterator2.next();
-         if (blockEntity instanceof ShulkerBoxBlockEntity && !this.yC(((ShulkerBoxBlockEntity)blockEntity).getPos())) {
-            ClientPlayerEntity temp = client.player;
+      while (distance59.hasNext()) {
+         BlockEntity blockEntity = (BlockEntity)distance59.next();
+         if (blockEntity instanceof ShulkerBoxBlockEntity && !this.isDistance17(((ShulkerBoxBlockEntity)blockEntity).getPos())) {
+            ClientPlayerEntity distance60 = client.player;
             Vec3d vec = ((ShulkerBoxBlockEntity)blockEntity).getPos().toCenterPos();
-            if (MathHelper.sqrt((float)temp.squaredDistanceTo(vec)) <= (Double)this.shulkerRange.atx()
-               && blockPosBoxMultitask.alH(((ShulkerBoxBlockEntity)blockEntity).getPos(), (Integer)this.minePriority.atx())) {
+            if (MathHelper.sqrt((float)distance60.squaredDistanceTo(vec)) <= (Double)this.shulkerRange.getValue()
+               && blockPosBoxMultitask.isSetting25(((ShulkerBoxBlockEntity)blockEntity).getPos(), (Integer)this.minePriority.getValue())) {
                return;
             }
          }
       }
    }
 
-   private boolean yC(BlockPos pos2) {
-      Iterator iterator2 = this.list.iterator();
+   private boolean isDistance17(BlockPos distance61) {
+      Iterator distance62 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         if (((PosTime3)iterator2.next()).getPos().equals(pos2)) {
+      while (distance62.hasNext()) {
+         if (((PosTime3)distance62.next()).getPos().equals(distance61)) {
             return true;
          }
       }
@@ -121,21 +121,21 @@ public class AntiRegear extends Multitask {
       return false;
    }
 
-   private void yD() {
-      Iterator iterator2 = yG().iterator();
+   private void computeDistance9() {
+      Iterator distance63 = createEvent76().iterator();
 
-      while (iterator2.hasNext()) {
-         BlockEntity blockEntity = (BlockEntity)iterator2.next();
-         if (blockEntity instanceof ShulkerBoxBlockEntity && !this.yC(((ShulkerBoxBlockEntity)blockEntity).getPos())) {
-            ClientPlayerEntity temp = client.player;
+      while (distance63.hasNext()) {
+         BlockEntity blockEntity = (BlockEntity)distance63.next();
+         if (blockEntity instanceof ShulkerBoxBlockEntity && !this.isDistance17(((ShulkerBoxBlockEntity)blockEntity).getPos())) {
+            ClientPlayerEntity crystal148 = client.player;
             Vec3d vec = ((ShulkerBoxBlockEntity)blockEntity).getPos().toCenterPos();
-            if (MathHelper.sqrt((float)temp.squaredDistanceTo(vec)) <= (Double)this.shulkerRange.atx()) {
-               BlockPos temp2 = ((ShulkerBoxBlockEntity)blockEntity).getPos();
-               BlockState temp3 = ((ShulkerBoxBlockEntity)blockEntity).getCachedState();
+            if (MathHelper.sqrt((float)crystal148.squaredDistanceTo(vec)) <= (Double)this.shulkerRange.getValue()) {
+               BlockPos crystal149 = ((ShulkerBoxBlockEntity)blockEntity).getPos();
+               BlockState crystal150 = ((ShulkerBoxBlockEntity)blockEntity).getCachedState();
                DirectionProperty directionProperty = FacingBlock.FACING;
-               Direction direction = (Direction)temp3.get((Property)directionProperty);
-               if ((new BlockPosBlockItemHelper(temp2.offset(direction), Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()))
-                  .avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), (Boolean)this.breakCrystal.atx(), (Double)this.breakRange.atx())) {
+               Direction direction = (Direction)crystal150.get((Property)directionProperty);
+               if ((new BlockPosBlockItemHelper(crystal149.offset(direction), Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()))
+                  .isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), (Boolean)this.breakCrystal.getValue(), (Double)this.breakRange.getValue())) {
                   return;
                }
             }
@@ -143,35 +143,35 @@ public class AntiRegear extends Multitask {
       }
    }
 
-   public void yE(BlockPos pos2) {
-      List temp = this.list;
-      PosTime3 posTime3 = new PosTime3(pos2, System.currentTimeMillis());
-      temp.add(posTime3);
+   public void createCrystal36(BlockPos crystal151) {
+      List crystal152 = this.list;
+      PosTime3 posTime3 = new PosTime3(crystal151, System.currentTimeMillis());
+      crystal152.add(posTime3);
    }
 
    @EventListener
-   public void yF(BlockPosBlockUtils blockPosBlockUtils) {
+   public void createEvent75(BlockPosBlockUtils blockPosBlockUtils) {
       if (blockPosBlockUtils.block instanceof ShulkerBoxBlock) {
-         this.yE(blockPosBlockUtils.pos);
+         this.createCrystal36(blockPosBlockUtils.pos);
       }
    }
 
-   public static List yG() {
+   public static List createEvent76() {
       ArrayList arrayList = new ArrayList();
 
-      for (int n = -2; n < 2; n++) {
-         for (int n2 = -2; n2 < 2; n2++) {
-            ClientChunkManager temp = client.world.getChunkManager();
-            ClientPlayerEntity player2 = client.player;
-            ClientChunkManager clientChunkManager = temp;
-            int n3 = (int)player2.getX() / 16 + n;
-            int n4 = (int)client.player.getZ() / 16 + n2;
-            int n5 = n3;
-            WorldChunk worldChunk = clientChunkManager.getWorldChunk(n5, n4);
+      for (int event751 = -2; event751 < 2; event751++) {
+         for (int position120 = -2; position120 < 2; position120++) {
+            ClientChunkManager position121 = client.world.getChunkManager();
+            ClientPlayerEntity position122 = client.player;
+            ClientChunkManager clientChunkManager = position121;
+            int entity26 = (int)position122.getX() / 16 + event751;
+            int entity27 = (int)client.player.getZ() / 16 + position120;
+            int entity28 = entity26;
+            WorldChunk worldChunk = clientChunkManager.getWorldChunk(entity28, entity27);
             if (worldChunk != null) {
-               ArrayList arrayList2 = arrayList;
+               ArrayList timestamp18 = arrayList;
                Collection collection = worldChunk.getBlockEntities().values();
-               arrayList2.addAll(collection);
+               timestamp18.addAll(collection);
             }
          }
       }
@@ -179,11 +179,11 @@ public class AntiRegear extends Multitask {
       return arrayList;
    }
 
-   static boolean yH(PosTime3 posTime3) {
+   static boolean isPosition60(PosTime3 posTime3) {
       if (System.currentTimeMillis() - posTime3.getTime() > 200L) {
-         ClientWorld temp = client.world;
-         BlockPos pos2 = posTime3.getPos();
-         if (!(temp.getBlockState(pos2).getBlock() instanceof ShulkerBoxBlock)) {
+         ClientWorld slot272 = client.world;
+         BlockPos slot273 = posTime3.getPos();
+         if (!(slot272.getBlockState(slot273).getBlock() instanceof ShulkerBoxBlock)) {
             return true;
          }
       }
@@ -192,68 +192,68 @@ public class AntiRegear extends Multitask {
    }
 
    private Boolean isSwapActionVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean oldIsSlot;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         oldIsSlot = true;
       } else {
-         flag = false;
+         oldIsSlot = false;
       }
 
-      return flag;
+      return oldIsSlot;
    }
 
    private Boolean isAirPlaceVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean otherIsRange;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         otherIsRange = true;
       } else {
-         flag = false;
+         otherIsRange = false;
       }
 
-      return flag;
+      return otherIsRange;
    }
 
    private Boolean isBreakRangeVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean isCrystal50;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         isCrystal50 = true;
       } else {
-         flag = false;
+         isCrystal50 = false;
       }
 
-      return flag;
+      return isCrystal50;
    }
 
    private Boolean isBreakCrystalVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean isCrystal51;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         isCrystal51 = true;
       } else {
-         flag = false;
+         isCrystal51 = false;
       }
 
-      return flag;
+      return isCrystal51;
    }
 
    private Boolean isPlaceRangeVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean nextIsRange;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         nextIsRange = true;
       } else {
-         flag = false;
+         nextIsRange = false;
       }
 
-      return flag;
+      return nextIsRange;
    }
 
    private Boolean isRotateVisible() {
-      boolean flag;
-      if (this.mode.atx() == AntiRegearBlockBreakMode.Block) {
-         flag = true;
+      boolean isBlock;
+      if (this.mode.getValue() == AntiRegearBlockBreakMode.Block) {
+         isBlock = true;
       } else {
-         flag = false;
+         isBlock = false;
       }
 
-      return flag;
+      return isBlock;
    }
 }

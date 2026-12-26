@@ -10,45 +10,45 @@ import org.lwjgl.opengl.GL30;
 import java.util.HashMap;
 
 public class FramebufferFramebuffer extends Framebuffer {
-   public static final int a_ = GL30.glGetInteger(36183);
+   public static final int prevFramebuffer = GL30.glGetInteger(36183);
    private static final Map INSTANCES = new HashMap();
-   private final int b;
-   private int c;
-   private int d;
-   public static int e;
-   private static final long a = 0L;
+   private final int currentFramebuffer;
+   private int lastFramebuffer;
+   private int firstFramebuffer;
+   public static int tempFramebuffer;
+   private static final long targetFramebuffer = 0L;
 
-   public FramebufferFramebuffer(int n) {
+   public FramebufferFramebuffer(int framebuffer46) {
       super(true);
-      this.b = n;
+      this.currentFramebuffer = framebuffer46;
       this.setClearColor(1.0F, 1.0F, 1.0F, 0.0F);
    }
 
-   public static FramebufferFramebuffer adO(int n) {
-      Map temp = INSTANCES;
-      Integer temp2 = n;
-      final int n2 = n;
+   public static FramebufferFramebuffer createFramebuffer6(int framebuffer47) {
+      Map framebuffer48 = INSTANCES;
+      Integer framebuffer49 = framebuffer47;
+      final int framebuffer50 = framebuffer47;
       Function function2 = new Function() {
          @Override
-         public Object apply(Object obj) {
-            return FramebufferFramebuffer.adR(n2, (Integer)obj);
+         public Object apply(Object framebuffer51) {
+            return FramebufferFramebuffer.createFramebuffer8(framebuffer50, (Integer)framebuffer51);
          }
       };
-      Integer integer = temp2;
-      return (FramebufferFramebuffer)temp.computeIfAbsent(integer, function2);
+      Integer integer = framebuffer49;
+      return (FramebufferFramebuffer)framebuffer48.computeIfAbsent(integer, function2);
    }
 
-   public static void adP(int n, Runnable runnable) {
-      adQ(Math.min(16, a_), MinecraftClient.getInstance().getFramebuffer(), runnable);
+   public static void createFramebuffer7(int framebuffer52, Runnable runnable) {
+      computeFramebuffer7(Math.min(16, prevFramebuffer), MinecraftClient.getInstance().getFramebuffer(), runnable);
    }
 
-   public static void adQ(int n, Framebuffer framebuffer, Runnable runnable) {
+   public static void computeFramebuffer7(int framebuffer53, Framebuffer framebuffer, Runnable runnable) {
       RenderSystem.assertOnRenderThreadOrInit();
-      FramebufferFramebuffer framebufferFramebuffer = adO(n);
+      FramebufferFramebuffer framebufferFramebuffer = createFramebuffer6(framebuffer53);
       framebufferFramebuffer.resize(framebuffer.textureWidth, framebuffer.textureHeight, false);
       GlStateManager._glBindFramebuffer(36008, framebuffer.fbo);
       GlStateManager._glBindFramebuffer(36009, framebufferFramebuffer.fbo);
-      e = framebufferFramebuffer.fbo;
+      tempFramebuffer = framebufferFramebuffer.fbo;
       GlStateManager._glBlitFrameBuffer(0, 0, framebufferFramebuffer.textureWidth, framebufferFramebuffer.textureHeight, 0, 0, framebufferFramebuffer.textureWidth, framebufferFramebuffer.textureHeight, 16384, 9729);
       framebufferFramebuffer.beginWrite(true);
       runnable.run();
@@ -72,23 +72,23 @@ public class FramebufferFramebuffer extends Framebuffer {
       this.viewportHeight = height;
       this.textureWidth = width;
       this.textureHeight = height;
-      int n = GlStateManager.glGenFramebuffers();
-      this.fbo = n;
+      int framebuffer54 = GlStateManager.glGenFramebuffers();
+      this.fbo = framebuffer54;
       GlStateManager._glBindFramebuffer(36160, this.fbo);
-      this.c = GlStateManager.glGenRenderbuffers();
-      GlStateManager._glBindRenderbuffer(36161, this.c);
-      GL30.glRenderbufferStorageMultisample(36161, this.b, 32856, width, height);
+      this.lastFramebuffer = GlStateManager.glGenRenderbuffers();
+      GlStateManager._glBindRenderbuffer(36161, this.lastFramebuffer);
+      GL30.glRenderbufferStorageMultisample(36161, this.currentFramebuffer, 32856, width, height);
       GlStateManager._glBindRenderbuffer(36161, 0);
-      this.d = GlStateManager.glGenRenderbuffers();
-      GlStateManager._glBindRenderbuffer(36161, this.d);
-      GL30.glRenderbufferStorageMultisample(36161, this.b, 6402, width, height);
+      this.firstFramebuffer = GlStateManager.glGenRenderbuffers();
+      GlStateManager._glBindRenderbuffer(36161, this.firstFramebuffer);
+      GL30.glRenderbufferStorageMultisample(36161, this.currentFramebuffer, 6402, width, height);
       GlStateManager._glBindRenderbuffer(36161, 0);
-      GL30.glFramebufferRenderbuffer(36160, 36064, 36161, this.c);
-      GL30.glFramebufferRenderbuffer(36160, 36096, 36161, this.d);
-      int n2 = MinecraftClient.getInstance().getFramebuffer().getColorAttachment();
-      this.colorAttachment = n2;
-      int n3 = MinecraftClient.getInstance().getFramebuffer().getDepthAttachment();
-      this.depthAttachment = n3;
+      GL30.glFramebufferRenderbuffer(36160, 36064, 36161, this.lastFramebuffer);
+      GL30.glFramebufferRenderbuffer(36160, 36096, 36161, this.firstFramebuffer);
+      int framebuffer55 = MinecraftClient.getInstance().getFramebuffer().getColorAttachment();
+      this.colorAttachment = framebuffer55;
+      int framebuffer56 = MinecraftClient.getInstance().getFramebuffer().getDepthAttachment();
+      this.depthAttachment = framebuffer56;
       this.checkFramebufferStatus();
       this.clear(getError);
       this.endRead();
@@ -104,14 +104,14 @@ public class FramebufferFramebuffer extends Framebuffer {
          this.fbo = -1;
       }
 
-      if (this.c > -1) {
-         GlStateManager._glDeleteRenderbuffers(this.c);
-         this.c = -1;
+      if (this.lastFramebuffer > -1) {
+         GlStateManager._glDeleteRenderbuffers(this.lastFramebuffer);
+         this.lastFramebuffer = -1;
       }
 
-      if (this.d > -1) {
-         GlStateManager._glDeleteRenderbuffers(this.d);
-         this.d = -1;
+      if (this.firstFramebuffer > -1) {
+         GlStateManager._glDeleteRenderbuffers(this.firstFramebuffer);
+         this.firstFramebuffer = -1;
       }
 
       this.colorAttachment = -1;
@@ -120,7 +120,7 @@ public class FramebufferFramebuffer extends Framebuffer {
       this.textureHeight = -1;
    }
 
-   static FramebufferFramebuffer adR(int n, Integer integer) {
-      return new FramebufferFramebuffer(n);
+   static FramebufferFramebuffer createFramebuffer8(int framebuffer57, Integer integer) {
+      return new FramebufferFramebuffer(framebuffer57);
    }
 }

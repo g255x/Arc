@@ -7,17 +7,17 @@ import me.g255.arc.client.mixin.ChunkMixin;
 
 public class BlockEntityManager implements Iterator {
    private final Iterator iterator = new ChunkWorldManager();
-   private Iterator iterator2;
+   private Iterator tempEntity;
 
    public BlockEntityManager() {
-      this.ZD();
+      this.createEntity3();
    }
 
-   private void ZD() {
+   private void createEntity3() {
       while (this.iterator.hasNext()) {
          Map map = ((ChunkMixin)this.iterator.next()).getBlockEntities();
          if (!map.isEmpty()) {
-            this.iterator2 = map.values().iterator();
+            this.tempEntity = map.values().iterator();
             break;
          }
       }
@@ -25,24 +25,24 @@ public class BlockEntityManager implements Iterator {
 
    @Override
    public boolean hasNext() {
-      if (this.iterator2 == null) {
+      if (this.tempEntity == null) {
          return false;
       }
 
-      if (this.iterator2.hasNext()) {
+      if (this.tempEntity.hasNext()) {
          return true;
       }
 
-      this.ZD();
-      return this.iterator2.hasNext();
+      this.createEntity3();
+      return this.tempEntity.hasNext();
    }
 
-   public BlockEntity ZE() {
-      return (BlockEntity)this.iterator2.next();
+   public BlockEntity getEntity3() {
+      return (BlockEntity)this.tempEntity.next();
    }
 
    @Override
    public Object next() {
-      return this.ZE();
+      return this.getEntity3();
    }
 }

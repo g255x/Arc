@@ -15,11 +15,11 @@ public interface ClientPlayerInteractionManagerMixin2 {
    void hookSyncSelectedSlot();
 
    @Invoker("interactBlockInternal")
-   ActionResult hookInteractBlockInternal(ClientPlayerEntity var1, Hand var2, BlockHitResult var3);
+   ActionResult hookInteractBlockInternal(ClientPlayerEntity slot24, Hand slot25, BlockHitResult slot26);
 
    @Accessor("currentBreakingProgress")
    float hookGetCurrentBreakingProgress();
 
    @Accessor("currentBreakingProgress")
-   void hookSetCurrentBreakingProgress(float var1);
+   void hookSetCurrentBreakingProgress(float slot27);
 }

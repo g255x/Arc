@@ -2,11 +2,11 @@ package me.g255.arc.client.model.movement;
 
 public enum VelocityNormalGrimMode {
    NORMAL,
-   GRIM;
+   VELOCITY;
 
-   private static final VelocityNormalGrimMode[] c = Lg();
+   private static final VelocityNormalGrimMode[] otherVelocity = createVelocity2();
 
-   private static VelocityNormalGrimMode[] Lg() {
-      return new VelocityNormalGrimMode[]{NORMAL, GRIM};
+   private static VelocityNormalGrimMode[] createVelocity2() {
+      return new VelocityNormalGrimMode[]{NORMAL, VELOCITY};
    }
 }

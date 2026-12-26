@@ -1,17 +1,17 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class FillEvent extends Event {
-   private float a;
-   public static boolean ga;
+   private float lastEvent;
+   public static boolean newIsEvent;
 
    public float x() {
-      return this.a;
+      return this.lastEvent;
    }
 
-   public void y(float f) {
-      this.a = f;
+   public void y(float event159) {
+      this.lastEvent = event159;
    }
 }

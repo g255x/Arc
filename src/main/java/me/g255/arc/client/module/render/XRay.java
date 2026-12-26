@@ -13,7 +13,7 @@ public class XRay extends ClientModule {
    Setting numberSetting1 = this.registerSetting(new NumberSetting("Opacity", "The opacity of the blocks in wallhack", 0, 120, 255));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("SoftReload", "Reloads world renders without causing game interruption", true));
    Setting blockListSetting1;
-   public static boolean az;
+   public static boolean isModule81;
 
    public XRay() {
       super("XRay", "Allows you to see through solid blocks", ModuleCategory.RENDER);

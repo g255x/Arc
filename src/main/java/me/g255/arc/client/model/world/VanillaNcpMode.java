@@ -2,12 +2,12 @@ package me.g255.arc.client.model.world;
 
 public enum VanillaNcpMode {
    Vanilla,
-   NCP,
-   Grim;
+   prevWORLD,
+   currentWORLD;
 
-   private static final VanillaNcpMode[] d = AG();
+   private static final VanillaNcpMode[] currentWorld = createWorld();
 
-   private static VanillaNcpMode[] AG() {
-      return new VanillaNcpMode[]{Vanilla, NCP, Grim};
+   private static VanillaNcpMode[] createWorld() {
+      return new VanillaNcpMode[]{Vanilla, prevWORLD, currentWORLD};
    }
 }

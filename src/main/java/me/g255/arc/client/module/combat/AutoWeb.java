@@ -41,21 +41,21 @@ import me.g255.arc.client.utils.world.EntityVec3dUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoWeb extends Multitask {
-   private static final Set a = new HashSet();
-   private static final Set b = new HashSet();
-   private static final Set c = new HashSet();
+   private static final Set setting42 = new HashSet();
+   private static final Set setting43 = new HashSet();
+   private static final Set setting44 = new HashSet();
    private final List list = new ArrayList();
-   private final Vec3d[] vecs = new Vec3d[]{h(0.3, 0.3), h(0.3, -0.3), h(-0.3, 0.3), h(-0.3, -0.3)};
-   Setting target = this.registerSetting(new EnumSetting("Target", "Target selector", AutoWebAllOnGroundMode.All, AutoWebAllOnGroundMode.values()));
+   private final Vec3d[] setting45 = new Vec3d[]{createVector18(0.3, 0.3), createVector18(0.3, -0.3), createVector18(-0.3, 0.3), createVector18(-0.3, -0.3)};
+   Setting target = this.registerSetting(new EnumSetting("Target", "Target selector", AutoWebAllOnGroundMode.AUTOWEBALLONGROUNDMODE, AutoWebAllOnGroundMode.values()));
    Setting targetRange = this.registerSetting(new NumberSetting("TargetRange", "The maximum range the entity can be to attack it", 0.0, 5.0, 8.0));
    Setting sort = this.registerSetting(new EnumSetting("Sort", "How to filter targets within range", TargetPriority.ClosestAngle, TargetPriority.values()));
-   Setting feet = this.registerSetting(new BooleanSetting("Feet", "Trap the enemy's feet", true));
-   Setting face = this.registerSetting(new BooleanSetting("Face", "Trap the enemy's face", true));
+   Setting newSurroundBlock = this.registerSetting(new BooleanSetting("Feet", "Trap the enemy's feet", true));
+   Setting tempSurroundBlock = this.registerSetting(new BooleanSetting("Face", "Trap the enemy's face", true));
    Setting head = this.registerSetting(new BooleanSetting("Head", "Trap the enemy's head", true));
    Setting headGroundOnly = this.registerSetting(new BooleanSetting("HeadGroundOnly", "Only players on the ground", true));
    Setting down = this.registerSetting(new BooleanSetting("Down", "Place webs beneath the enemy", false));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "Delay, in ticks, between placements", 0, 2, 20));
-   Setting bpt = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
+   Setting firstSurroundBlock = this.registerSetting(new NumberSetting("BPT", "in places, number of blocks", 1, 1, 8));
    Setting maxPlacements = this.registerSetting(new NumberSetting("MaxPlacements", "Maximum placement of webs", 1, 1, 8));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Automatically faces towards the obsidian being placed", true));
@@ -73,166 +73,166 @@ public class AutoWeb extends Multitask {
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       this.z = 0;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   private void La(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      a.clear();
-      b.clear();
-      c.clear();
+   private void computeEvent23(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      setting42.clear();
+      setting43.clear();
+      setting44.clear();
       this.list.clear();
       if (this.z > 0) {
          this.z--;
       } else {
-         this.z = (Integer)this.delay.atx();
-         if ((Boolean)this.groundOnly.atx() && !client.player.isOnGround()) {
-            ClientWorld temp = client.world;
+         this.z = (Integer)this.delay.getValue();
+         if ((Boolean)this.groundOnly.getValue() && !client.player.isOnGround()) {
+            ClientWorld setting313 = client.world;
             BlockPos pos = client.player.getBlockPos();
-            if (!(temp.getBlockState(pos).getBlock() instanceof LadderBlock)) {
+            if (!(setting313.getBlockState(pos).getBlock() instanceof LadderBlock)) {
                return;
             }
          }
 
-         if (!(Boolean)this.pauseOnFlying.atx() || !client.player.isFallFlying()) {
-            if (!(Boolean)this.pauseInFluid.atx() || !client.player.isInFluid()) {
-               if ((Boolean)this.breakSetting.atx() || !client.player.isUsingItem()) {
-                  if (!Blink.bm()) {
+         if (!(Boolean)this.pauseOnFlying.getValue() || !client.player.isFallFlying()) {
+            if (!(Boolean)this.pauseInFluid.getValue() || !client.player.isInFluid()) {
+               if ((Boolean)this.breakSetting.getValue() || !client.player.isUsingItem()) {
+                  if (!Blink.isSetting41()) {
                      final AutoWeb autoWeb = this;
-                     TargetUtils.WY(this.list, new Predicate() {
+                     TargetUtils.createTarget7(this.list, new Predicate() {
                         @Override
                         public boolean test(Object tickEntitiesPreEvent) {
-                           return autoWeb.Lc((Entity)tickEntitiesPreEvent);
+                           return autoWeb.isPacket8((Entity)tickEntitiesPreEvent);
                         }
-                     }, (TargetPriority)this.sort.atx(), 1);
+                     }, (TargetPriority)this.sort.getValue(), 1);
                      if (!this.list.isEmpty()) {
-                        Entity entity2 = (Entity)this.list.getFirst();
-                        int n = 0;
-                        Vec3d[] vecs2 = this.vecs;
-                        int n2 = vecs2.length;
+                        Entity setting314 = (Entity)this.list.getFirst();
+                        int event775 = 0;
+                        Vec3d[] event776 = this.setting45;
+                        int event777 = event776.length;
 
-                        for (int n3 = 0; n3 < n2; n3++) {
-                           Vec3d vec = vecs2[n3];
-                           Vec3d vec2 = entity2.getPos().add(vec);
-                           Vec3d vec3 = EntityVec3dUtils.nT(entity2, (Integer)this.extrapolationTicks.atx());
-                           Vec3d vec4 = vec2.add(vec3);
-                           Mutable mutable = new Mutable(vec4.x, vec4.y, vec4.z);
-                           if ((Boolean)this.down.atx()
-                              && !CollisionUtils.aiy(entity2, new Box(entity2.getPos().add(-0.3, 0.0, -0.3), entity2.getPos().add(0.3, -0.5, 0.3)))) {
-                              Set set = b;
-                              BlockPos pos2 = mutable.down();
-                              set.add(pos2);
+                        for (int index107 = 0; index107 < event777; index107++) {
+                           Vec3d vec = event776[index107];
+                           Vec3d target15 = setting314.getPos().add(vec);
+                           Vec3d target16 = EntityVec3dUtils.createRange4(setting314, (Integer)this.extrapolationTicks.getValue());
+                           Vec3d position139 = target15.add(target16);
+                           Mutable mutable = new Mutable(position139.x, position139.y, position139.z);
+                           if ((Boolean)this.down.getValue()
+                              && !CollisionUtils.isBox4(setting314, new Box(setting314.getPos().add(-0.3, 0.0, -0.3), setting314.getPos().add(0.3, -0.5, 0.3)))) {
+                              Set set = setting43;
+                              BlockPos position140 = mutable.down();
+                              set.add(position140);
                            }
 
-                           if ((Boolean)this.feet.atx()) {
-                              a.add(mutable);
+                           if ((Boolean)this.newSurroundBlock.getValue()) {
+                              setting42.add(mutable);
                            }
 
-                           if ((Boolean)this.face.atx()) {
-                              Set set2 = a;
-                              BlockPos pos3 = mutable.up();
-                              set2.add(pos3);
+                           if ((Boolean)this.tempSurroundBlock.getValue()) {
+                              Set position141 = setting42;
+                              BlockPos position142 = mutable.up();
+                              position141.add(position142);
                            }
 
-                           if ((Boolean)this.head.atx() && (!(Boolean)this.headGroundOnly.atx() || entity2.isOnGround())) {
-                              Set set3 = c;
-                              BlockPos pos4 = mutable.up(2);
-                              set3.add(pos4);
+                           if ((Boolean)this.head.getValue() && (!(Boolean)this.headGroundOnly.getValue() || setting314.isOnGround())) {
+                              Set position143 = setting44;
+                              BlockPos position144 = mutable.up(2);
+                              position143.add(position144);
                            }
                         }
 
-                        if (!c.isEmpty()) {
-                           boolean flag = true;
-                           Iterator iterator2 = c.iterator();
+                        if (!setting44.isEmpty()) {
+                           boolean isPosition78 = true;
+                           Iterator slot287 = setting44.iterator();
 
-                           while (iterator2.hasNext()) {
-                              BlockPos pos5 = (BlockPos)iterator2.next();
-                              BlockState state = client.world.getBlockState(pos5);
+                           while (slot287.hasNext()) {
+                              BlockPos position145 = (BlockPos)slot287.next();
+                              BlockState state = client.world.getBlockState(position145);
                               Block block2 = Blocks.COBWEB;
                               if (state.isOf(block2)) {
-                                 flag = false;
+                                 isPosition78 = false;
                                  break;
                               }
                            }
 
-                           if (flag) {
-                              iterator2 = c.iterator();
+                           if (isPosition78) {
+                              slot287 = setting44.iterator();
 
-                              while (iterator2.hasNext()) {
+                              while (slot287.hasNext()) {
                                  BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(
-                                    (BlockPos)iterator2.next(), Items.COBWEB, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                    (BlockPos)slot287.next(), Items.COBWEB, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                  );
-                                 Setting setting2 = this.placeRange;
-                                 if (blockPosBlockItemHelper.avM((Double)setting2.atx(), (Boolean)this.rotate.atx(), false, 3.0)) {
-                                    n++;
+                                 Setting setting315 = this.placeRange;
+                                 if (blockPosBlockItemHelper.isSlot15((Double)setting315.getValue(), (Boolean)this.rotate.getValue(), false, 3.0)) {
+                                    event775++;
                                     break;
                                  }
                               }
                            }
                         }
 
-                        if (!b.isEmpty()) {
-                           boolean flag2 = true;
-                           Iterator iterator3 = b.iterator();
+                        if (!setting43.isEmpty()) {
+                           boolean isSetting119 = true;
+                           Iterator setting316 = setting43.iterator();
 
-                           while (iterator3.hasNext()) {
-                              BlockPos pos6 = (BlockPos)iterator3.next();
-                              BlockState state2 = client.world.getBlockState(pos6);
+                           while (setting316.hasNext()) {
+                              BlockPos position146 = (BlockPos)setting316.next();
+                              BlockState state2 = client.world.getBlockState(position146);
                               Block block3 = Blocks.COBWEB;
                               if (state2.isOf(block3)) {
-                                 flag2 = false;
+                                 isSetting119 = false;
                                  break;
                               }
                            }
 
-                           if (flag2) {
-                              iterator3 = b.iterator();
+                           if (isSetting119) {
+                              setting316 = setting43.iterator();
 
-                              while (iterator3.hasNext()) {
+                              while (setting316.hasNext()) {
                                  BlockPosBlockItemHelper blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(
-                                    (BlockPos)iterator3.next(), Items.COBWEB, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                    (BlockPos)setting316.next(), Items.COBWEB, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                                  );
-                                 Setting setting3 = this.placeRange;
-                                 if (blockPosBlockItemHelper2.avM((Double)setting3.atx(), (Boolean)this.rotate.atx(), false, 3.0)) {
-                                    n++;
+                                 Setting setting317 = this.placeRange;
+                                 if (blockPosBlockItemHelper2.isSlot15((Double)setting317.getValue(), (Boolean)this.rotate.getValue(), false, 3.0)) {
+                                    event775++;
                                     break;
                                  }
                               }
                            }
                         }
 
-                        if (!a.isEmpty()) {
-                           int n4 = 0;
-                           Iterator iterator4 = a.iterator();
+                        if (!setting42.isEmpty()) {
+                           int setting318 = 0;
+                           Iterator setting319 = setting42.iterator();
 
-                           while (iterator4.hasNext()) {
-                              BlockPos pos7 = (BlockPos)iterator4.next();
-                              BlockState state3 = client.world.getBlockState(pos7);
+                           while (setting319.hasNext()) {
+                              BlockPos position147 = (BlockPos)setting319.next();
+                              BlockState state3 = client.world.getBlockState(position147);
                               Block block4 = Blocks.COBWEB;
                               if (state3.isOf(block4)) {
-                                 n4++;
+                                 setting318++;
                               }
                            }
 
-                           if (n4 >= (Integer)this.maxPlacements.atx()) {
+                           if (setting318 >= (Integer)this.maxPlacements.getValue()) {
                               return;
                            }
 
-                           iterator4 = a.iterator();
+                           setting319 = setting42.iterator();
 
-                           while (iterator4.hasNext()) {
+                           while (setting319.hasNext()) {
                               BlockPosBlockItemHelper blockPosBlockItemHelper3 = new BlockPosBlockItemHelper(
-                                 (BlockPos)iterator4.next(), Items.COBWEB, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                 (BlockPos)setting319.next(), Items.COBWEB, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                               );
-                              Setting setting4 = this.placeRange;
-                              if (blockPosBlockItemHelper3.avM((Double)setting4.atx(), (Boolean)this.rotate.atx(), false, 3.0)) {
-                                 if (++n >= (Integer)this.bpt.atx()) {
+                              Setting setting320 = this.placeRange;
+                              if (blockPosBlockItemHelper3.isSlot15((Double)setting320.getValue(), (Boolean)this.rotate.getValue(), false, 3.0)) {
+                                 if (++event775 >= (Integer)this.firstSurroundBlock.getValue()) {
                                     return;
                                  }
                               }
@@ -249,48 +249,48 @@ public class AutoWeb extends Multitask {
    @EventListener
    private void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof DeathMessageS2CPacket) {
-            ClientWorld temp = client.world;
-            int n = ((DeathMessageS2CPacket)packet2).playerId();
-            if (temp.getEntityById(n) == client.player && (Boolean)this.disableOnDeath.atx()) {
-               this.awc();
+         Packet event778 = channelRead0Event.getPacket();
+         if (event778 instanceof DeathMessageS2CPacket) {
+            ClientWorld event779 = client.world;
+            int event780 = ((DeathMessageS2CPacket)event778).playerId();
+            if (event779.getEntityById(event780) == client.player && (Boolean)this.disableOnDeath.getValue()) {
+               this.disable();
             }
          }
       }
    }
 
-   boolean Lc(Entity entity2) {
-      if (entity2 instanceof PlayerEntity) {
-         ClientPlayerEntity player2 = client.player;
-         if (!entity2.equals(player2)) {
-            Entity entity3 = client.cameraEntity;
-            if (!entity2.equals(entity3)) {
-               if (!((PlayerEntity)entity2).isDead() && entity2.isAlive()) {
-                  if (this.target.atx() == AutoWebAllOnGroundMode.OnGround && !entity2.isOnGround()) {
+   boolean isPacket8(Entity friend23) {
+      if (friend23 instanceof PlayerEntity) {
+         ClientPlayerEntity packet110 = client.player;
+         if (!friend23.equals(packet110)) {
+            Entity distance82 = client.cameraEntity;
+            if (!friend23.equals(distance82)) {
+               if (!((PlayerEntity)friend23).isDead() && friend23.isAlive()) {
+                  if (this.target.getValue() == AutoWebAllOnGroundMode.OnGround && !friend23.isOnGround()) {
                      return false;
                   }
 
-                  if (this.target.atx() == AutoWebAllOnGroundMode.InAir && entity2.isOnGround()) {
+                  if (this.target.getValue() == AutoWebAllOnGroundMode.InAir && friend23.isOnGround()) {
                      return false;
                   }
 
-                  if (client.player.distanceTo(entity2) > (Double)this.targetRange.atx()) {
+                  if (client.player.distanceTo(friend23) > (Double)this.targetRange.getValue()) {
                      return false;
                   }
 
-                  if (((PlayerEntity)entity2).isCreative()) {
+                  if (((PlayerEntity)friend23).isCreative()) {
                      return false;
                   }
 
-                  boolean flag;
-                  if (!Managers.friendManager.awr((PlayerEntity)entity2)) {
-                     flag = true;
+                  boolean lastIsFriend;
+                  if (!Managers.friendManager.isColor21((PlayerEntity)friend23)) {
+                     lastIsFriend = true;
                   } else {
-                     flag = false;
+                     lastIsFriend = false;
                   }
 
-                  return flag;
+                  return lastIsFriend;
                }
 
                return false;
@@ -303,7 +303,7 @@ public class AutoWeb extends Multitask {
       }
    }
 
-   private static Vec3d h(double d, double d2) {
-      return new Vec3d(d, 0.3, d2);
+   private static Vec3d createVector18(double vector63, double vector64) {
+      return new Vec3d(vector63, 0.3, vector64);
    }
 }

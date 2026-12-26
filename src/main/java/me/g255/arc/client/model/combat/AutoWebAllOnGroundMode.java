@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum AutoWebAllOnGroundMode {
-   All,
+   AUTOWEBALLONGROUNDMODE,
    OnGround,
    InAir;
 
-   private static final AutoWebAllOnGroundMode[] d = abz();
+   private static final AutoWebAllOnGroundMode[] value13 = createValue32();
 
-   private static AutoWebAllOnGroundMode[] abz() {
-      return new AutoWebAllOnGroundMode[]{All, OnGround, InAir};
+   private static AutoWebAllOnGroundMode[] createValue32() {
+      return new AutoWebAllOnGroundMode[]{AUTOWEBALLONGROUNDMODE, OnGround, InAir};
    }
 }

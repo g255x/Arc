@@ -4,9 +4,9 @@ public enum GhostHandIgnoreTargetMode {
    IGNORE,
    TARGET;
 
-   private static final GhostHandIgnoreTargetMode[] c = afZ();
+   private static final GhostHandIgnoreTargetMode[] prevTarget = createTarget10();
 
-   private static GhostHandIgnoreTargetMode[] afZ() {
+   private static GhostHandIgnoreTargetMode[] createTarget10() {
       return new GhostHandIgnoreTargetMode[]{IGNORE, TARGET};
    }
 }

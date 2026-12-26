@@ -5,9 +5,9 @@ public enum EntityInteractType {
    ATTACK,
    INTERACT_AT;
 
-   private static final EntityInteractType[] d = apE();
+   private static final EntityInteractType[] lastTarget = createTarget11();
 
-   private static EntityInteractType[] apE() {
+   private static EntityInteractType[] createTarget11() {
       return new EntityInteractType[]{INTERACT, ATTACK, INTERACT_AT};
    }
 }

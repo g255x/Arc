@@ -33,168 +33,168 @@ import me.g255.arc.client.manager.RenderUtils;
 import me.g255.arc.client.manager.ServerManager;
 import me.g255.arc.client.manager.SoundManager;
 import me.g255.arc.client.manager.TextManager;
-import me.g255.arc.client.manager.UnidentifiedHelper19;
-import me.g255.arc.client.manager.UnidentifiedHelper3;
+import me.g255.arc.client.manager.WaypointManager;
+import me.g255.arc.client.manager.FontLoaderInitListener;
 import me.g255.arc.client.manager.Vec3dPlayerHelper;
 import me.g255.arc.client.module.client.PlayerModule;
 import me.g255.arc.client.render.BufferVertexBase;
 import me.g255.arc.client.utils.render.DrawTextLayerTypeHelper;
 import me.g255.arc.client.utils.render.MatrixUtils;
-import me.g255.arc.client.utils.render.UnidentifiedUtils10;
+import me.g255.arc.client.utils.render.ColorManagerHolder;
 
 public class Bootstrap {
-   public static final String a = "Arc";
-   public static final String b = "1.1.1";
-   private static final Logger c = LogManager.getLogger("Arc");
+   public static final String otherModule = "Arc";
+   public static final String nextModule = "1.1.1";
+   private static final Logger targetModule = LogManager.getLogger("Arc");
    public static ClientPaths clientPaths;
    public static Thread thread;
    public static ExecutorService executorService;
-   public static boolean g;
+   public static boolean isThread;
 
-   public static void NT() {
-      NZ("Initializing Renderer ...");
-      MatrixUtils.Tn();
-      UnidentifiedUtils10.atH();
-      DrawTextLayerTypeHelper.wV();
+   public static void computeConfig2() {
+      logInfo("Initializing Renderer ...");
+      MatrixUtils.createMatrix();
+      ColorManagerHolder.createColor36();
+      DrawTextLayerTypeHelper.createColor57();
    }
 
-   public static void NU() {
+   public static void createConfig2() {
       MinecraftClient client2 = MinecraftClient.getInstance();
       Mc.client = client2;
       ClientCommand.client = client2;
       ConfigContainer.client = client2;
       BufferVertexBase.client = client2;
-      NZ("Starting preInit ...");
+      logInfo("Starting preInit ...");
       executorService = Executors.newFixedThreadPool(2);
-      NZ("Initializing NetworkManager ...");
+      logInfo("Initializing NetworkManager ...");
       Managers.serverManager = new ServerManager();
-      NZ("Initializing MacroManager ...");
+      logInfo("Initializing MacroManager ...");
       Managers.playerScreenManager = new PlayerScreenManager();
-      NZ("Initializing HUDManager ...");
+      logInfo("Initializing HUDManager ...");
       Managers.drawMatrixManager = new DrawMatrixManager();
-      NZ("Initializing ModuleManager ...");
+      logInfo("Initializing ModuleManager ...");
       Managers.moduleManager = new ModuleManager();
-      NZ("Initializing ReloadManager ...");
-      Managers.unidentifiedHelper3 = new UnidentifiedHelper3();
-      NZ("Initializing SocialManager ...");
+      logInfo("Initializing ReloadManager ...");
+      Managers.unidentifiedHelper3 = new FontLoaderInitListener();
+      logInfo("Initializing SocialManager ...");
       Managers.friendManager = new FriendManager();
-      NZ("Initializing WaypointManager ...");
-      Managers.unidentifiedHelper19 = new UnidentifiedHelper19();
-      NZ("Initializing TickManager ...");
+      logInfo("Initializing WaypointManager ...");
+      Managers.unidentifiedHelper19 = new WaypointManager();
+      logInfo("Initializing TickManager ...");
       Managers.entityManager = new EntityManager();
-      NZ("Initializing InventoryManager ...");
+      logInfo("Initializing InventoryManager ...");
       Managers.inventoryTracker = new InventoryTracker();
-      NZ("Initializing PositionManager ...");
+      logInfo("Initializing PositionManager ...");
       Managers.vec3dPlayerHelper = new Vec3dPlayerHelper();
-      NZ("Initializing RotationManager ...");
+      logInfo("Initializing RotationManager ...");
       Managers.movementTracker = new MovementTracker();
       Managers.movementTracker.text = null;
-      NZ("Initializing HitboxManager ...");
+      logInfo("Initializing HitboxManager ...");
       Managers.entityEntityTrackerUpdateS2CPacketHelper = new EntityEntityTrackerUpdateS2CPacketHelper();
-      NZ("Initializing BreakManager ...");
+      logInfo("Initializing BreakManager ...");
       Managers.breakManager = new BreakManager();
-      NZ("Initializing AntiCheatManager ...");
+      logInfo("Initializing AntiCheatManager ...");
       Managers.antiCheatManager = new AntiCheatManager();
-      NZ("Initializing MovementManager ...");
+      logInfo("Initializing MovementManager ...");
       Managers.playerStateManager = new PlayerStateManager();
-      NZ("Initializing HoleManager ...");
+      logInfo("Initializing HoleManager ...");
       Managers.blockPosWorldManager = new BlockPosWorldManager();
-      NZ("Initializing TotemManager ...");
+      logInfo("Initializing TotemManager ...");
       Managers.entityEntityStatusS2CPacketManager = new EntityEntityStatusS2CPacketManager();
-      NZ("Initializing I18NManager ...");
+      logInfo("Initializing I18NManager ...");
       Managers.textManager = new TextManager();
-      NZ("Initializing CommandManager ...");
+      logInfo("Initializing CommandManager ...");
       Managers.commandSourceChatScreenHelper = new CommandSourceChatScreenHelper();
-      NZ("Initializing SoundManager ...");
+      logInfo("Initializing SoundManager ...");
       Managers.soundManager = new SoundManager();
-      NZ("Initializing ShaderManager ...");
+      logInfo("Initializing ShaderManager ...");
       Managers.framebufferBuilderHelper = new FramebufferBuilderHelper();
-      NZ("Initializing LookupManager ...");
+      logInfo("Initializing LookupManager ...");
       Managers.fileManager = new FileManager();
-      NZ("Initializing RenderManager ...");
+      logInfo("Initializing RenderManager ...");
       Managers.renderUtils = new RenderUtils();
-      NZ("Starting postInit ...");
+      logInfo("Starting postInit ...");
       clientPaths = new ClientPaths();
-      NZ("Loading Scripts ...");
-      PlayerModule.dc();
-      NZ("Loading Config ...");
-      ExecutorService temp = executorService;
+      logInfo("Loading Scripts ...");
+      PlayerModule.computeIndex7();
+      logInfo("Loading Config ...");
+      ExecutorService config12 = executorService;
       final MinecraftClient client3 = client2;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            Bootstrap.Oe(client3);
+            Bootstrap.createFile4(client3);
          }
       };
-      temp.submit(runnable);
-      NZ("Initializing shutdown hook ...");
+      config12.submit(runnable);
+      logInfo("Initializing shutdown hook ...");
       thread = new Thread();
       Runtime runtime = Runtime.getRuntime();
       Thread thread2 = thread;
       runtime.addShutdownHook(thread2);
    }
 
-   public static boolean NV() {
+   public static boolean isMouse() {
       return FabricLoader.getInstance().getModContainer("baritone").isPresent() || FabricLoader.getInstance().getModContainer("baritone-meteor").isPresent();
    }
 
-   public static boolean NW() {
+   public static boolean isMouse2() {
       return FabricLoader.getInstance().getModContainer("mousetweaks").isPresent();
    }
 
-   public static boolean NX() {
+   public static boolean isMouse3() {
       return FabricLoader.getInstance().getModContainer("immediatelyfast").isPresent();
    }
 
-   public static boolean NY() {
+   public static boolean isMouse4() {
       return FabricLoader.getInstance().getModContainer("ias").isPresent();
    }
 
-   public static void NZ(String str) {
-      c.info("[{}] {}", "Arc", str);
+   public static void logInfo(String str) {
+      targetModule.info("[{}] {}", "Arc", str);
    }
 
-   public static void Oa(String str, Object... value) {
-      Logger temp = c;
-      Object[] objs = new Object[]{str};
-      temp.info(String.format("[{}] %s", objs), "Arc", value);
+   public static void createValue15(String str, Object... value) {
+      Logger logger = targetModule;
+      Object[] value63 = new Object[]{str};
+      logger.info(String.format("[{}] %s", value63), "Arc", value);
    }
 
-   public static void Ob(String str) {
-      c.error("[{}] {}", "Arc", str);
+   public static void logError(String str) {
+      targetModule.error("[{}] {}", "Arc", str);
    }
 
-   public static void Oc(String str, Object... value) {
-      Logger temp = c;
-      Object[] objs = new Object[]{str};
-      temp.error(String.format("[{}] %s", objs), "Arc", value);
+   public static void createFile2(String str, Object... value) {
+      Logger prevFile = targetModule;
+      Object[] currentFile = new Object[]{str};
+      prevFile.error(String.format("[{}] %s", currentFile), "Arc", value);
    }
 
-   public static InputStream Od(String str) {
+   public static InputStream createFile3(String str) {
       return Bootstrap.class.getClassLoader().getResourceAsStream(str);
    }
 
-   static void Oe(MinecraftClient client2) {
-      Iterator iterator2 = clientPaths.getSet().iterator();
+   static void createFile4(MinecraftClient client2) {
+      Iterator lastFile = clientPaths.getSet().iterator();
 
-      while (iterator2.hasNext()) {
-         FileBase fileBase = (FileBase)iterator2.next();
-         FileBase temp = fileBase;
+      while (lastFile.hasNext()) {
+         FileBase fileBase = (FileBase)lastFile.next();
+         FileBase firstFile = fileBase;
 
          try {
-            temp.aoQ();
+            firstFile.save();
          } catch (Exception exception) {
             exception.printStackTrace();
-            Ob("An error occurred while loading the file " + fileBase.getText());
+            logError("An error occurred while loading the file " + fileBase.getText());
          }
       }
 
-      Runnable runnable = Bootstrap::Of;
+      Runnable runnable = Bootstrap::computeConfig3;
       client2.executeSync(runnable);
    }
 
-   private static void Of() {
-      g = true;
-      NZ("Config loaded");
+   private static void computeConfig3() {
+      isThread = true;
+      logInfo("Config loaded");
    }
 }

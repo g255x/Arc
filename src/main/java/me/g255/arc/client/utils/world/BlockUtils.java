@@ -10,7 +10,7 @@ import net.minecraft.util.math.BlockPos;
 import me.g255.arc.client.Mc;
 
 public class BlockUtils {
-   private static final Set a_ = new ReferenceOpenHashSet(
+   private static final Set anchor17 = new ReferenceOpenHashSet(
       Set.of(
          Blocks.OBSIDIAN,
          Blocks.CRYING_OBSIDIAN,
@@ -23,52 +23,52 @@ public class BlockUtils {
          Blocks.BEACON
       )
    );
-   private static final Set b = new ReferenceOpenHashSet(Set.of(Blocks.BEDROCK, Blocks.COMMAND_BLOCK, Blocks.CHAIN_COMMAND_BLOCK, Blocks.END_PORTAL_FRAME, Blocks.BARRIER));
-   private static final long a = 0L;
+   private static final Set anchor18 = new ReferenceOpenHashSet(Set.of(Blocks.BEDROCK, Blocks.COMMAND_BLOCK, Blocks.CHAIN_COMMAND_BLOCK, Blocks.END_PORTAL_FRAME, Blocks.BARRIER));
+   private static final long anchor16 = 0L;
 
-   public static boolean TM(BlockPos pos) {
-      return Mc.client.world == null ? false : TN(Mc.client.world.getBlockState(pos).getBlock());
+   public static boolean isAnchor2(BlockPos pos) {
+      return Mc.client.world == null ? false : isSurroundBlock2(Mc.client.world.getBlockState(pos).getBlock());
    }
 
-   public static boolean TN(Block block2) {
-      boolean flag;
-      if (!b.contains(block2)) {
-         flag = true;
+   public static boolean isSurroundBlock2(Block block2) {
+      boolean isSurroundBlock32;
+      if (!anchor18.contains(block2)) {
+         isSurroundBlock32 = true;
       } else {
-         flag = false;
+         isSurroundBlock32 = false;
       }
 
-      return flag;
+      return isSurroundBlock32;
    }
 
-   public static boolean TO(Block block2) {
-      boolean flag;
+   public static boolean isPosition23(Block block2) {
+      boolean isPosition113;
       if (block2 instanceof AirBlock || block2.getHardness() != -1.0F && block2.getHardness() != 100.0F) {
-         flag = false;
+         isPosition113 = false;
       } else {
-         flag = true;
+         isPosition113 = true;
       }
 
-      return flag;
+      return isPosition113;
    }
 
-   public static boolean TP(BlockPos pos) {
-      return TO(Mc.client.world.getBlockState(pos).getBlock());
+   public static boolean isPosition24(BlockPos pos) {
+      return isPosition23(Mc.client.world.getBlockState(pos).getBlock());
    }
 
-   public static boolean TQ(BlockState state) {
-      return TO(state.getBlock());
+   public static boolean isPosition25(BlockState state) {
+      return isPosition23(state.getBlock());
    }
 
-   public static boolean TR(BlockPos pos) {
-      return Mc.client.world == null ? false : TT(Mc.client.world.getBlockState(pos).getBlock());
+   public static boolean isPosition26(BlockPos pos) {
+      return Mc.client.world == null ? false : isPosition28(Mc.client.world.getBlockState(pos).getBlock());
    }
 
-   public static boolean TS(BlockState state) {
-      return TT(state.getBlock());
+   public static boolean isPosition27(BlockState state) {
+      return isPosition28(state.getBlock());
    }
 
-   public static boolean TT(Block block2) {
-      return a_.contains(block2);
+   public static boolean isPosition28(Block block2) {
+      return anchor17.contains(block2);
    }
 }

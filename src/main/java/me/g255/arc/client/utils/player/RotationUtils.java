@@ -11,79 +11,79 @@ import me.g255.arc.client.module.HitResultWorldHelper;
 import me.g255.arc.client.utils.world.PlacementUtils;
 
 public class RotationUtils {
-   public static void nH(float f, float f2) {
-      Managers.movementTracker.Mj(f, f2);
+   public static void getModule9(float module367, float module368) {
+      Managers.movementTracker.setEntity3(module367, module368);
    }
 
-   public static void nI(Vec3d vec) {
-      float[] fs = nM(vec);
-      nH(fs[0], fs[1]);
+   public static void getModule10(Vec3d vec) {
+      float[] module369 = createVector24(vec);
+      getModule9(module369[0], module369[1]);
    }
 
-   public static void nJ(BlockPos pos, Direction direction) {
-      nI(PlacementUtils.Fn(pos, direction));
+   public static void getYaw2(BlockPos pos, Direction direction) {
+      getModule10(PlacementUtils.computePosition4(pos, direction));
    }
 
-   public static void nK() {
-      if (HitResultWorldHelper.Sq().SL() == DisableLimitMode.Force) {
-         Managers.movementTracker.Mk();
+   public static void getMovement6() {
+      if (HitResultWorldHelper.getInstance().getSetting14() == DisableLimitMode.Force) {
+         Managers.movementTracker.setPlayer();
       }
    }
 
-   public static float[] nL(Vec3d vec, Vec3d vec2) {
-      double d = vec2.x - vec.x;
-      double d2 = vec2.y - vec.y;
-      double d3 = vec2.z - vec.z;
-      double d4 = Math.sqrt(d * d + d3 * d3);
-      float f = (float)Math.toDegrees(Math.atan2(d3, d)) - 90.0F;
-      float f2 = (float)(-Math.toDegrees(Math.atan2(d2, d4)));
-      float f3 = MathHelper.wrapDegrees(f - Mc.client.player.getYaw()) + Mc.client.player.getYaw();
-      return new float[]{f3, MathHelper.wrapDegrees(f2)};
+   public static float[] createMovement27(Vec3d vec, Vec3d movement114) {
+      double movement115 = movement114.x - vec.x;
+      double movement116 = movement114.y - vec.y;
+      double movement117 = movement114.z - vec.z;
+      double movement118 = Math.sqrt(movement115 * movement115 + movement117 * movement117);
+      float movement119 = (float)Math.toDegrees(Math.atan2(movement117, movement115)) - 90.0F;
+      float movement120 = (float)(-Math.toDegrees(Math.atan2(movement116, movement118)));
+      float vector206 = MathHelper.wrapDegrees(movement119 - Mc.client.player.getYaw()) + Mc.client.player.getYaw();
+      return new float[]{vector206, MathHelper.wrapDegrees(movement120)};
    }
 
-   public static float[] nM(Vec3d vec) {
-      return nL(Mc.client.player.getEyePos(), vec);
+   public static float[] createVector24(Vec3d vec) {
+      return createMovement27(Mc.client.player.getEyePos(), vec);
    }
 
-   public static float nN(Vec3d vec) {
-      Vec3d vec2 = Mc.client.player.getEyePos();
-      double d = vec.x - vec2.x;
-      return MathHelper.wrapDegrees((float)Math.toDegrees(Math.atan2(vec.z - vec2.z, d)) - 90.0F);
+   public static float createVector25(Vec3d vec) {
+      Vec3d vector207 = Mc.client.player.getEyePos();
+      double vector208 = vec.x - vector207.x;
+      return MathHelper.wrapDegrees((float)Math.toDegrees(Math.atan2(vec.z - vector207.z, vector208)) - 90.0F);
    }
 
-   public static float nO(Vec3d vec) {
-      Vec3d vec2 = Mc.client.player.getEyePos();
-      double d = vec.x - vec2.x;
-      double d2 = vec.y - vec2.y;
-      double d3 = vec.z - vec2.z;
-      double d4 = Math.sqrt(d * d + d3 * d3);
-      return MathHelper.wrapDegrees((float)(-Math.toDegrees(Math.atan2(d2, d4))));
+   public static float createVector26(Vec3d vec) {
+      Vec3d vector209 = Mc.client.player.getEyePos();
+      double vector210 = vec.x - vector209.x;
+      double vector211 = vec.y - vector209.y;
+      double vector212 = vec.z - vector209.z;
+      double vector213 = Math.sqrt(vector210 * vector210 + vector212 * vector212);
+      return MathHelper.wrapDegrees((float)(-Math.toDegrees(Math.atan2(vector211, vector213))));
    }
 
-   public static float[] nP(float[] fs, float[] fs2, float f) {
-      float f2 = (1.0F - MathHelper.clamp(f / 100.0F, 0.1F, 0.9F)) * 10.0F;
-      float[] fs3 = new float[2];
-      fs3[0] = fs2[0] + (float)(-nQ(fs2[0], fs[0]) / f2);
-      fs3[1] = fs2[1] + -(fs2[1] - fs[1]) / f2;
-      fs3[1] = MathHelper.clamp(fs3[1], -90.0F, 90.0F);
-      return fs3;
+   public static float[] createVector27(float[] vector214, float[] vector215, float vector216) {
+      float vector217 = (1.0F - MathHelper.clamp(vector216 / 100.0F, 0.1F, 0.9F)) * 10.0F;
+      float[] vector218 = new float[2];
+      vector218[0] = vector215[0] + (float)(-createVector28(vector215[0], vector214[0]) / vector217);
+      vector218[1] = vector215[1] + -(vector215[1] - vector214[1]) / vector217;
+      vector218[1] = MathHelper.clamp(vector218[1], -90.0F, 90.0F);
+      return vector218;
    }
 
-   public static double nQ(float f, float f2) {
-      return ((f - f2) % 360.0 + 540.0) % 360.0 - 180.0;
+   public static double createVector28(float vector219, float vector220) {
+      return ((vector219 - vector220) % 360.0 + 540.0) % 360.0 - 180.0;
    }
 
-   public static double nR(float f, float f2) {
-      return ((f - f2) % 180.0 + 270.0) % 180.0 - 90.0;
+   public static double createVector29(float vector221, float vector222) {
+      return ((vector221 - vector222) % 180.0 + 270.0) % 180.0 - 90.0;
    }
 
-   public static Vec3d nS(float f, float f2) {
-      float f3 = f * (float) (Math.PI / 180.0);
-      float f4 = -f2 * (float) (Math.PI / 180.0);
-      float f5 = MathHelper.cos(f4);
-      float f6 = MathHelper.sin(f4);
-      float f7 = MathHelper.cos(f3);
-      float f8 = MathHelper.sin(f3);
-      return new Vec3d(f6 * f7, -f8, f5 * f7);
+   public static Vec3d createVector30(float vector223, float vector224) {
+      float vector225 = vector223 * (float) (Math.PI / 180.0);
+      float vector226 = -vector224 * (float) (Math.PI / 180.0);
+      float vector227 = MathHelper.cos(vector226);
+      float vector228 = MathHelper.sin(vector226);
+      float vector229 = MathHelper.cos(vector225);
+      float vector230 = MathHelper.sin(vector225);
+      return new Vec3d(vector228 * vector229, -vector230, vector227 * vector229);
    }
 }

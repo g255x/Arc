@@ -45,18 +45,18 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    private int jumpingCooldown;
 
    @Shadow
-   public abstract float getYaw(float var1);
+   public abstract float getYaw(float event630);
 
    @Shadow
-   public abstract boolean hasStatusEffect(RegistryEntry var1);
+   public abstract boolean hasStatusEffect(RegistryEntry event631);
 
    @Inject(method = "isFallFlying()Z", at = @At("RETURN"), cancellable = true)
    public void recastOnLand(CallbackInfoReturnable callbackInfoReturnable) {
       if (LivingEntity.class.cast(this) == Mc.client.player) {
          RecastOnLandEvent recastOnLandEvent = new RecastOnLandEvent((Boolean)callbackInfoReturnable.getReturnValue());
-         EventBusImpl.INSTANCE.rC(recastOnLandEvent);
-         if (recastOnLandEvent.aik()) {
-            callbackInfoReturnable.setReturnValue(recastOnLandEvent.yh());
+         EventBusImpl.INSTANCE.computeEvent2(recastOnLandEvent);
+         if (recastOnLandEvent.isCancelled()) {
+            callbackInfoReturnable.setReturnValue(recastOnLandEvent.isEvent36());
          }
       }
    }
@@ -68,8 +68,8 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    public void onElytraVelocity(LivingEntity living, Vec3d vec, Operation operation) {
       if (living == Mc.client.player) {
          ElytraVelocityEvent elytraVelocityEvent = new ElytraVelocityEvent(vec);
-         EventBusImpl.INSTANCE.rC(elytraVelocityEvent);
-         if (elytraVelocityEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(elytraVelocityEvent);
+         if (elytraVelocityEvent.isCancelled()) {
             return;
          }
       }
@@ -81,9 +81,9 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    public Vec3d onTravelRotation(Vec3d vec) {
       if ((Object)this == Mc.client.player) {
          TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.KW();
+         EventBusImpl.INSTANCE.computeEvent2(travelRotationEvent);
+         if (travelRotationEvent.isCancelled()) {
+            return travelRotationEvent.createEvent24();
          }
       }
 
@@ -92,65 +92,65 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
 
    @ModifyExpressionValue(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getPitch()F"))
    @Override
-   public float onTravelRotation(float f) {
+   public float onTravelRotation(float event632) {
       if ((Object)this == Mc.client.player) {
          TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.b;
+         EventBusImpl.INSTANCE.computeEvent2(travelRotationEvent);
+         if (travelRotationEvent.isCancelled()) {
+            return travelRotationEvent.event28;
          }
       }
 
-      return f;
+      return event632;
    }
 
    @Inject(method = "getHandSwingDuration()I", at = @At("HEAD"), cancellable = true)
    private void hookGetHandSwingDuration(CallbackInfoReturnable callbackInfoReturnable) {
       GetHandSwingDurationEvent getHandSwingDurationEvent = new GetHandSwingDurationEvent();
-      EventBusImpl.INSTANCE.rC(getHandSwingDurationEvent);
-      if (getHandSwingDurationEvent.aik()) {
-         if (getHandSwingDurationEvent.Mx() && (Object)this != Mc.client.player) {
+      EventBusImpl.INSTANCE.computeEvent2(getHandSwingDurationEvent);
+      if (getHandSwingDurationEvent.isCancelled()) {
+         if (getHandSwingDurationEvent.isFlag21() && (Object)this != Mc.client.player) {
             return;
          }
 
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getHandSwingDurationEvent.Mv());
+         callbackInfoReturnable.setReturnValue(getHandSwingDurationEvent.getEvent22());
       }
    }
 
    @ModifyExpressionValue(method = "jump()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;isSprinting()Z"))
-   private boolean hookJump$isSprinting(boolean flag) {
+   private boolean hookJump$isSprinting(boolean isEvent193) {
       if ((Object)this != Mc.client.player) {
-         return flag;
+         return isEvent193;
       }
 
-      Jump_isSprintingEvent jumpisSprintingEvent = new Jump_isSprintingEvent(flag);
-      EventBusImpl.INSTANCE.rC(jumpisSprintingEvent);
-      return jumpisSprintingEvent.aik() ? jumpisSprintingEvent.Ca() : flag;
+      Jump_isSprintingEvent jumpisSprintingEvent = new Jump_isSprintingEvent(isEvent193);
+      EventBusImpl.INSTANCE.computeEvent2(jumpisSprintingEvent);
+      return jumpisSprintingEvent.isCancelled() ? jumpisSprintingEvent.isEvent4() : isEvent193;
    }
 
    @WrapOperation(method = "tickFallFlying()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;setFlag(IZ)V"))
-   private void tickFallFlying$setFallflying(LivingEntity living, int n, boolean flag, Operation operation) {
-      UnknownEvent7.abC(living, n, flag, operation);
+   private void tickFallFlying$setFallflying(LivingEntity living, int event633, boolean isEvent194, Operation operation) {
+      UnknownEvent7.createEvent35(living, event633, isEvent194, operation);
    }
 
    @ModifyExpressionValue(method = "jump()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getYaw()F"))
-   private float hookJump$getYaw(float f) {
+   private float hookJump$getYaw(float event634) {
       if ((Object)this != Mc.client.player) {
-         return f;
+         return event634;
       }
 
-      Jump_getYawEvent jumpgetYawEvent = new Jump_getYawEvent(f);
-      EventBusImpl.INSTANCE.rC(jumpgetYawEvent);
-      return jumpgetYawEvent.aik() ? jumpgetYawEvent.On() : f;
+      Jump_getYawEvent jumpgetYawEvent = new Jump_getYawEvent(event634);
+      EventBusImpl.INSTANCE.computeEvent2(jumpgetYawEvent);
+      return jumpgetYawEvent.isCancelled() ? jumpgetYawEvent.computeEvent34() : event634;
    }
 
    @WrapOperation(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;hasStatusEffect(Lnet/minecraft/registry/entry/RegistryEntry;)Z"))
    private boolean hookHasStatusEffect(LivingEntity living, RegistryEntry registryEntry, Operation operation) {
       if (living.equals(Mc.client.player) && registryEntry == StatusEffects.LEVITATION) {
          HasStatusEffectEvent hasStatusEffectEvent = new HasStatusEffectEvent();
-         EventBusImpl.INSTANCE.rC(hasStatusEffectEvent);
-         return !hasStatusEffectEvent.aik() && (Boolean)operation.call(new Object[]{living, registryEntry});
+         EventBusImpl.INSTANCE.computeEvent2(hasStatusEffectEvent);
+         return !hasStatusEffectEvent.isCancelled() && (Boolean)operation.call(new Object[]{living, registryEntry});
       } else {
          return (Boolean)operation.call(new Object[]{living, registryEntry});
       }
@@ -167,7 +167,7 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    private void hookConsumeItem(CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          ConsumeItemEvent consumeItemEvent = new ConsumeItemEvent(this.activeItemStack);
-         EventBusImpl.INSTANCE.rC(consumeItemEvent);
+         EventBusImpl.INSTANCE.computeEvent2(consumeItemEvent);
       }
    }
 
@@ -175,26 +175,26 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    private void hookTickMovement(CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          TickMovementEvent tickMovementEvent = new TickMovementEvent();
-         EventBusImpl.INSTANCE.rC(tickMovementEvent);
-         if (tickMovementEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(tickMovementEvent);
+         if (tickMovementEvent.isCancelled()) {
             this.jumpingCooldown = 0;
          }
       }
    }
 
    @Inject(method = "addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)Z", at = @At("HEAD"))
-   private void hookAddStatusEffect(StatusEffectInstance statusEffectInstance, Entity entity2, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookAddStatusEffect(StatusEffectInstance statusEffectInstance, Entity event635, CallbackInfoReturnable callbackInfoReturnable) {
       if ((Object)this == Mc.client.player) {
          AddStatusEffectEvent addStatusEffectEvent = new AddStatusEffectEvent(statusEffectInstance);
-         EventBusImpl.INSTANCE.rC(addStatusEffectEvent);
+         EventBusImpl.INSTANCE.computeEvent2(addStatusEffectEvent);
       }
    }
 
    @Inject(method = "setStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)V", at = @At("HEAD"))
-   private void hookAddStatusEffect$1(StatusEffectInstance statusEffectInstance, Entity entity2, CallbackInfo callbackInfo) {
+   private void hookAddStatusEffect$1(StatusEffectInstance statusEffectInstance, Entity event636, CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          AddStatusEffectEvent addStatusEffectEvent = new AddStatusEffectEvent(statusEffectInstance);
-         EventBusImpl.INSTANCE.rC(addStatusEffectEvent);
+         EventBusImpl.INSTANCE.computeEvent2(addStatusEffectEvent);
       }
    }
 
@@ -202,21 +202,21 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    private void hookRemoveStatusEffect(RegistryEntry registryEntry, CallbackInfoReturnable callbackInfoReturnable) {
       if ((Object)this == Mc.client.player) {
          RemoveStatusEffectEvent removeStatusEffectEvent = new RemoveStatusEffectEvent(registryEntry);
-         EventBusImpl.INSTANCE.rC(removeStatusEffectEvent);
+         EventBusImpl.INSTANCE.computeEvent2(removeStatusEffectEvent);
       }
    }
 
    @Inject(method = "updateTrackedPositionAndAngles(DDDFFI)V", at = @At("HEAD"))
-   private void hookUpdateTrackedPositionAndAngles(double d, double d2, double d3, float f, float f2, int n, CallbackInfo callbackInfo) {
-      UpdateTrackedPositionAndAnglesEvent updateTrackedPositionAndAnglesEvent = new UpdateTrackedPositionAndAnglesEvent((LivingEntity)(Object)this, d, d2, d3, f, f2);
-      EventBusImpl.INSTANCE.rC(updateTrackedPositionAndAnglesEvent);
+   private void hookUpdateTrackedPositionAndAngles(double event637, double event638, double event639, float event640, float event641, int event642, CallbackInfo callbackInfo) {
+      UpdateTrackedPositionAndAnglesEvent updateTrackedPositionAndAnglesEvent = new UpdateTrackedPositionAndAnglesEvent((LivingEntity)(Object)this, event637, event638, event639, event640, event641);
+      EventBusImpl.INSTANCE.computeEvent2(updateTrackedPositionAndAnglesEvent);
    }
 
    @Inject(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At("HEAD"), cancellable = true)
    private void hookTravelPre(Vec3d vec, CallbackInfo callbackInfo) {
       TravelPreEvent travelPreEvent = new TravelPreEvent((LivingEntity)(Object)this, true);
-      EventBusImpl.INSTANCE.rC(travelPreEvent);
-      if (travelPreEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(travelPreEvent);
+      if (travelPreEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -224,15 +224,15 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    @Inject(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At("RETURN"))
    private void hookTravelPost(Vec3d vec, CallbackInfo callbackInfo) {
       TravelPreEvent travelPreEvent = new TravelPreEvent((LivingEntity)(Object)this, false);
-      EventBusImpl.INSTANCE.rC(travelPreEvent);
+      EventBusImpl.INSTANCE.computeEvent2(travelPreEvent);
    }
 
    @WrapOperation(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;isFallFlying()Z"))
    private boolean hookTick(LivingEntity living, Operation operation) {
       if (living == Mc.client.player) {
          TickEvent4 tickEvent4 = new TickEvent4();
-         EventBusImpl.INSTANCE.rC(tickEvent4);
-         if (tickEvent4.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(tickEvent4);
+         if (tickEvent4.isCancelled()) {
             return false;
          }
       }
@@ -243,23 +243,23 @@ public abstract class LivingEntityMixin extends EntityMixin2 {
    @Inject(method = "getStepHeight()F", at = @At("HEAD"), cancellable = true)
    private void hookGetStepHeight(CallbackInfoReturnable callbackInfoReturnable) {
       GetStepHeightEvent getStepHeightEvent = new GetStepHeightEvent((LivingEntity)(Object)this, callbackInfoReturnable.getReturnValueF());
-      EventBusImpl.INSTANCE.rC(getStepHeightEvent);
-      if (getStepHeightEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getStepHeightEvent);
+      if (getStepHeightEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getStepHeightEvent.Df());
+         callbackInfoReturnable.setReturnValue(getStepHeightEvent.computeEvent13());
       }
    }
 
    @ModifyExpressionValue(method = "applyMovementInput(Lnet/minecraft/util/math/Vec3d;F)Lnet/minecraft/util/math/Vec3d;", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;isClimbing()Z"))
-   public boolean climbingHook(boolean flag) {
+   public boolean climbingHook(boolean isEvent195) {
       if ((Object)this == Mc.client.player) {
          ClimbingHookEvent climbingHookEvent = new ClimbingHookEvent();
-         EventBusImpl.INSTANCE.rC(climbingHookEvent);
-         if (climbingHookEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(climbingHookEvent);
+         if (climbingHookEvent.isCancelled()) {
             return false;
          }
       }
 
-      return flag;
+      return isEvent195;
    }
 }

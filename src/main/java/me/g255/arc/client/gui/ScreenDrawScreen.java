@@ -16,7 +16,7 @@ public class ScreenDrawScreen extends Screen {
    public static BufferVertexHelper bufferVertexHelper;
    public static BufferVertexHelper bufferVertexHelper2;
    private final List list;
-   private static final String b = "CustomWindows";
+   private static final String currentModule = "CustomWindows";
 
    public ScreenDrawScreen(BufferVertexHelper... value) {
       super(Text.of("CustomWindows"));
@@ -24,8 +24,8 @@ public class ScreenDrawScreen extends Screen {
       this.list = Arrays.stream(value).toList();
    }
 
-   public static boolean RQ(double d, double d2, double d3, double d4, double d5, double d6) {
-      return d >= d3 && d - d5 <= d3 && d2 >= d4 && d2 - d6 <= d4;
+   public static boolean isWidget3(double widget50, double widget51, double widget52, double widget53, double widget54, double widget55) {
+      return widget50 >= widget52 && widget50 - widget54 <= widget52 && widget51 >= widget53 && widget51 - widget55 <= widget53;
    }
 
    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
@@ -33,68 +33,68 @@ public class ScreenDrawScreen extends Screen {
          this.renderBackground(context, mouseX, mouseY, delta);
       }
 
-      Stream temp = this.list.stream();
+      Stream targetMouse = this.list.stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ((BufferVertexHelper)obj).Ym();
+         public boolean test(Object widget56) {
+            return ((BufferVertexHelper)widget56).isFlag29();
          }
       };
-      temp = temp.filter(predicate);
-      final int n = mouseY;
-      final int n2 = mouseX;
+      targetMouse = targetMouse.filter(predicate);
+      final int widget57 = mouseY;
+      final int widget58 = mouseX;
       final DrawContext context2 = context;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RW(context2, n2, n, (BufferVertexHelper)obj);
+         public void accept(Object widget59) {
+            ScreenDrawScreen.getWidget7(context2, widget58, widget57, (BufferVertexHelper)widget59);
          }
       };
-      temp.forEach(consumer);
+      targetMouse.forEach(consumer);
    }
 
    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-      List temp = this.list;
+      List widget60 = this.list;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RV((BufferVertexHelper)obj);
+         public void accept(Object widget61) {
+            ScreenDrawScreen.getWidget6((BufferVertexHelper)widget61);
          }
       };
-      temp.forEach(consumer);
+      widget60.forEach(consumer);
       return super.mouseReleased(mouseX, mouseY, button);
    }
 
    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-      Stream temp = this.list.stream();
+      Stream widget62 = this.list.stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ((BufferVertexHelper)obj).Ym();
+         public boolean test(Object widget63) {
+            return ((BufferVertexHelper)widget63).isFlag29();
          }
       };
-      temp = temp.filter(predicate);
-      final double d = mouseY;
-      final double d2 = mouseX;
+      widget62 = widget62.filter(predicate);
+      final double widget64 = mouseY;
+      final double widget65 = mouseX;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RU(d2, d, (BufferVertexHelper)obj);
+         public void accept(Object widget66) {
+            ScreenDrawScreen.getWidget5(widget65, widget64, (BufferVertexHelper)widget66);
          }
       };
-      temp.forEach(consumer);
-      int n = this.client.getWindow().getScaledWidth() / 2;
-      float f = this.list.size() * 20.0F / -2.0F - 23.0F;
-      if (RQ(mouseX, mouseY, n + f + 1.0F, this.client.getWindow().getScaledHeight() - 23, 15.0, 15.0)) {
-         UI.atK().awb();
+      widget62.forEach(consumer);
+      int widget67 = this.client.getWindow().getScaledWidth() / 2;
+      float widget68 = this.list.size() * 20.0F / -2.0F - 23.0F;
+      if (isWidget3(mouseX, mouseY, widget67 + widget68 + 1.0F, this.client.getWindow().getScaledHeight() - 23, 15.0, 15.0)) {
+         UI.createSetting81().computeSetting();
       }
 
-      f += 23.0F;
+      widget68 += 23.0F;
 
-      for (Iterator iterator2 = this.list.iterator(); iterator2.hasNext(); f += 20.0F) {
-         BufferVertexHelper bufferVertexHelper3 = (BufferVertexHelper)iterator2.next();
-         if (RQ(mouseX, mouseY, n + f, this.client.getWindow().getScaledHeight() - 24, 17.0, 17.0)) {
-            bufferVertexHelper3.Yn(!bufferVertexHelper3.Ym());
+      for (Iterator currentKey = this.list.iterator(); currentKey.hasNext(); widget68 += 20.0F) {
+         BufferVertexHelper bufferVertexHelper3 = (BufferVertexHelper)currentKey.next();
+         if (isWidget3(mouseX, mouseY, widget67 + widget68, this.client.getWindow().getScaledHeight() - 24, 17.0, 17.0)) {
+            bufferVertexHelper3.getValue49(!bufferVertexHelper3.isFlag29());
          }
       }
 
@@ -102,88 +102,88 @@ public class ScreenDrawScreen extends Screen {
    }
 
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-      Stream temp = this.list.stream();
+      Stream lastKey = this.list.stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ((BufferVertexHelper)obj).Ym();
+         public boolean test(Object widget69) {
+            return ((BufferVertexHelper)widget69).isFlag29();
          }
       };
-      temp = temp.filter(predicate);
-      final int n = keyCode;
+      lastKey = lastKey.filter(predicate);
+      final int widget70 = keyCode;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RT(n, (BufferVertexHelper)obj);
+         public void accept(Object widget71) {
+            ScreenDrawScreen.getWidget4(widget70, (BufferVertexHelper)widget71);
          }
       };
-      temp.forEach(consumer);
+      lastKey.forEach(consumer);
       return super.keyPressed(keyCode, scanCode, modifiers);
    }
 
-   public boolean charTyped(char chr, int modifiers) {
-      Stream temp = this.list.stream();
+   public boolean charTyped(char widget72, int modifiers) {
+      Stream widget73 = this.list.stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ((BufferVertexHelper)obj).Ym();
+         public boolean test(Object widget74) {
+            return ((BufferVertexHelper)widget74).isFlag29();
          }
       };
-      temp = temp.filter(predicate);
-      final char c = chr;
+      widget73 = widget73.filter(predicate);
+      final char widget75 = widget72;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RS(c, (BufferVertexHelper)obj);
+         public void accept(Object widget76) {
+            ScreenDrawScreen.getMouse(widget75, (BufferVertexHelper)widget76);
          }
       };
-      temp.forEach(consumer);
-      return super.charTyped(chr, modifiers);
+      widget73.forEach(consumer);
+      return super.charTyped(widget72, modifiers);
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-      Stream temp = this.list.stream();
+      Stream widget77 = this.list.stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ((BufferVertexHelper)obj).Ym();
+         public boolean test(Object widget78) {
+            return ((BufferVertexHelper)widget78).isFlag29();
          }
       };
-      temp = temp.filter(predicate);
-      final double d = verticalAmount;
+      widget77 = widget77.filter(predicate);
+      final double widget79 = verticalAmount;
       Consumer consumer = new Consumer() {
          @Override
-         public void accept(Object obj) {
-            ScreenDrawScreen.RR(d, (BufferVertexHelper)obj);
+         public void accept(Object widget80) {
+            ScreenDrawScreen.createWidget7(widget79, (BufferVertexHelper)widget80);
          }
       };
-      temp.forEach(consumer);
+      widget77.forEach(consumer);
       return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
    }
 
-   static void RR(double d, BufferVertexHelper bufferVertexHelper3) {
-      bufferVertexHelper3.XZ((int)(d * 5.0));
+   static void createWidget7(double widget81, BufferVertexHelper bufferVertexHelper3) {
+      bufferVertexHelper3.getWidget8((int)(widget81 * 5.0));
    }
 
-   static void RS(char c, BufferVertexHelper bufferVertexHelper3) {
-      bufferVertexHelper3.XY(c);
+   static void getMouse(char prevMouse, BufferVertexHelper bufferVertexHelper3) {
+      bufferVertexHelper3.findItemStack(prevMouse);
    }
 
-   static void RT(int n, BufferVertexHelper bufferVertexHelper3) {
-      bufferVertexHelper3.XX(n);
+   static void getWidget4(int value74, BufferVertexHelper bufferVertexHelper3) {
+      bufferVertexHelper3.setWidget(value74);
    }
 
-   static void RU(double d, double d2, BufferVertexHelper bufferVertexHelper3) {
-      bufferVertexHelper3.XW(d, d2);
+   static void getWidget5(double amount11, double amount12, BufferVertexHelper bufferVertexHelper3) {
+      bufferVertexHelper3.computeEvent(amount11, amount12);
    }
 
-   static void RV(BufferVertexHelper bufferVertexHelper3) {
-      bufferVertexHelper3.Ya();
+   static void getWidget6(BufferVertexHelper bufferVertexHelper3) {
+      bufferVertexHelper3.getWidget9();
    }
 
-   static void RW(DrawContext context2, int n, int n2, BufferVertexHelper bufferVertexHelper3) {
+   static void getWidget7(DrawContext context2, int value75, int value76, BufferVertexHelper bufferVertexHelper3) {
       if (bufferVertexHelper3 != bufferVertexHelper) {
-         bufferVertexHelper3.XV(context2, n, n2);
+         bufferVertexHelper3.setGlyph(context2, value75, value76);
       }
    }
 }

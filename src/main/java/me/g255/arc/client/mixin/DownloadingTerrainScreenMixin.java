@@ -13,8 +13,8 @@ import me.g255.arc.client.gui.TextDrawScreen;
 
 @Mixin(DownloadingTerrainScreen.class)
 public abstract class DownloadingTerrainScreenMixin extends Screen {
-   protected DownloadingTerrainScreenMixin(Text text2) {
-      super(text2);
+   protected DownloadingTerrainScreenMixin(Text widget133) {
+      super(widget133);
    }
 
    @Inject(method = "shouldCloseOnEsc()Z", at = @At("HEAD"), cancellable = true)
@@ -23,7 +23,7 @@ public abstract class DownloadingTerrainScreenMixin extends Screen {
    }
 
    @Inject(method = "renderBackground(Lnet/minecraft/client/gui/DrawContext;IIF)V", at = @At("HEAD"))
-   public void hookBackground(DrawContext context, int n, int n2, float f, CallbackInfo callbackInfo) {
-      TextDrawScreen.ey(n, n2, this.width, this.height);
+   public void hookBackground(DrawContext context, int widget134, int widget135, float widget136, CallbackInfo callbackInfo) {
+      TextDrawScreen.getColor21(widget134, widget135, this.width, this.height);
    }
 }

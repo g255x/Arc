@@ -20,5 +20,5 @@ public interface ItemRendererMixin {
    ItemColors hookGetItemColors();
 
    @Invoker("renderBakedItemModel")
-   void hookRenderBakedItemModel(BakedModel var1, ItemStack var2, int var3, int var4, MatrixStack var5, VertexConsumer var6);
+   void hookRenderBakedItemModel(BakedModel matrix168, ItemStack matrix169, int matrix170, int matrix171, MatrixStack matrix172, VertexConsumer matrix173);
 }

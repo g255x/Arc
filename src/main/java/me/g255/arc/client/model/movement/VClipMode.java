@@ -4,5 +4,5 @@ package me.g255.arc.client.model.movement;
 public enum VClipMode {
    Glitch,
    Teleport,
-   Jump;
+   JUMP;
 }

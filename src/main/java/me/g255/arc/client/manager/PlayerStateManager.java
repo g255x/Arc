@@ -11,59 +11,59 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class PlayerStateManager {
-   private boolean a;
+   private boolean isEvent159;
 
    public PlayerStateManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
-   public void rJ(double d) {
-      ClientPlayerEntity temp = Mc.client.player;
-      double d2 = Mc.client.player.getVelocity().getZ();
-      double d3 = Mc.client.player.getVelocity().getX();
-      temp.setVelocity(d3, d, d2);
+   public void setEvent22(double event376) {
+      ClientPlayerEntity event377 = Mc.client.player;
+      double event378 = Mc.client.player.getVelocity().getZ();
+      double event379 = Mc.client.player.getVelocity().getX();
+      event377.setVelocity(event379, event376, event378);
    }
 
-   public void rK(double d, double d2) {
-      ClientPlayerEntity temp = Mc.client.player;
-      double d3 = Mc.client.player.getVelocity().y;
-      temp.setVelocity(d, d3, d2);
+   public void setEvent23(double event380, double event381) {
+      ClientPlayerEntity nextVelocity = Mc.client.player;
+      double targetVelocity = Mc.client.player.getVelocity().y;
+      nextVelocity.setVelocity(event380, targetVelocity, event381);
    }
 
-   public void rL(double d, double d2, double d3) {
-      Mc.client.player.setVelocity(d, d2, d3);
+   public void setVelocity2(double prevVelocity, double currentVelocity, double lastVelocity) {
+      Mc.client.player.setVelocity(prevVelocity, currentVelocity, lastVelocity);
    }
 
-   public void rM(double d) {
-      ClientPlayerEntity temp = Mc.client.player;
-      double temp2 = Mc.client.player.getVelocity().y;
-      double d2 = Mc.client.player.getVelocity().z;
-      double d3 = temp2;
-      temp.setVelocity(d, d3, d2);
+   public void setVelocity3(double firstVelocity) {
+      ClientPlayerEntity tempVelocity = Mc.client.player;
+      double newVelocity = Mc.client.player.getVelocity().y;
+      double oldVelocity = Mc.client.player.getVelocity().z;
+      double velocity2 = newVelocity;
+      tempVelocity.setVelocity(firstVelocity, velocity2, oldVelocity);
    }
 
-   public void rN(double d) {
-      ClientPlayerEntity temp = Mc.client.player;
-      double temp2 = Mc.client.player.getVelocity().x;
-      double d2 = Mc.client.player.getVelocity().y;
-      double d3 = temp2;
-      temp.setVelocity(d3, d2, d);
+   public void setPacket6(double packet38) {
+      ClientPlayerEntity packet39 = Mc.client.player;
+      double packet40 = Mc.client.player.getVelocity().x;
+      double event382 = Mc.client.player.getVelocity().y;
+      double event383 = packet40;
+      packet39.setVelocity(event383, event382, packet38);
    }
 
-   public void rO(boolean flag) {
-      this.a = flag;
-      ClientCommandC2SPacket.Mode mode = flag ? ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY : ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY;
-      Managers.serverManager.iO((char)49212, new ClientCommandC2SPacket(Mc.client.player, mode));
+   public void setEvent24(boolean isEvent172) {
+      this.isEvent159 = isEvent172;
+      ClientCommandC2SPacket.Mode mode = isEvent172 ? ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY : ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY;
+      Managers.serverManager.sendPacket((char)49212, new ClientCommandC2SPacket(Mc.client.player, mode));
    }
 
    @EventListener
    public void onRedirectInteractBlockInternal_shouldCancelInteraction(RedirectInteractBlockInternal_shouldCancelInteractionEvent redirectInteractBlockInternalshouldCancelInteractionEvent) {
-      redirectInteractBlockInternalshouldCancelInteractionEvent.ail(this.a);
+      redirectInteractBlockInternalshouldCancelInteractionEvent.setCancelled(this.isEvent159);
    }
 
    @EventListener(priority = 1000)
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
          EntityVec3dUtils.list.clear();
       }
    }

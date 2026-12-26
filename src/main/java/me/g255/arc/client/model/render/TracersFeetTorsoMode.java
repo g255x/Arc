@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.render;
 
 public enum TracersFeetTorsoMode {
-   FEET,
+   TRACERSFEETTORSOMODE,
    TORSO,
-   HEAD;
+   otherTRACERSFEETTORSOMODE;
 
-   private static final TracersFeetTorsoMode[] d = yy();
+   private static final TracersFeetTorsoMode[] value46 = createValue79();
 
-   private static TracersFeetTorsoMode[] yy() {
-      return new TracersFeetTorsoMode[]{FEET, TORSO, HEAD};
+   private static TracersFeetTorsoMode[] createValue79() {
+      return new TracersFeetTorsoMode[]{TRACERSFEETTORSOMODE, TORSO, otherTRACERSFEETTORSOMODE};
    }
 }

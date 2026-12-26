@@ -1,16 +1,16 @@
 package me.g255.arc.client.event.player;
 
 import net.minecraft.util.Hand;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class SwingHandEvent extends Event {
    private final Hand hand;
-   public static boolean gb;
+   public static boolean isEvent92;
 
-   public SwingHandEvent(Hand hand2) {
-      this.hand = hand2;
+   public SwingHandEvent(Hand event215) {
+      this.hand = event215;
    }
 
    public Hand getHand() {

@@ -3,11 +3,11 @@ package me.g255.arc.client.model.world;
 public enum SetPositionVanillaMode {
    SetPosition,
    Vanilla,
-   Path;
+   POSITION;
 
-   private static final SetPositionVanillaMode[] d = ahS();
+   private static final SetPositionVanillaMode[] otherPosition = createPosition17();
 
-   private static SetPositionVanillaMode[] ahS() {
-      return new SetPositionVanillaMode[]{SetPosition, Vanilla, Path};
+   private static SetPositionVanillaMode[] createPosition17() {
+      return new SetPositionVanillaMode[]{SetPosition, Vanilla, POSITION};
    }
 }

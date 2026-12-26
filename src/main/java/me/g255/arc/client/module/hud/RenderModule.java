@@ -31,227 +31,227 @@ import me.g255.arc.client.utils.render.RenderModuleHelper;
 public abstract class RenderModule extends ClientModule {
    public Setting numberSetting1 = this.registerSetting(new NumberSetting("X-Position", "", 0.0F, 100.0F, 9999.0F, RenderModule::isNumberSetting1Visible));
    public Setting numberSetting2 = this.registerSetting(new NumberSetting("Y-Position", "", 0.0F, 100.0F, 9999.0F, RenderModule::isNumberSetting2Visible));
-   public Setting leftMiddleMode = this.registerSetting(new EnumSetting("X-Anchor", "", LeftMiddleMode.LEFT, LeftMiddleMode.values(), RenderModule::isLeftMiddleModeVisible));
-   public Setting topMiddleMode = this.registerSetting(new EnumSetting("Y-Anchor", "", TopMiddleMode.TOP, TopMiddleMode.values(), RenderModule::isTopMiddleModeVisible));
+   public Setting leftMiddleMode = this.registerSetting(new EnumSetting("X-Anchor", "", LeftMiddleMode.OFFSET, LeftMiddleMode.values(), RenderModule::isLeftMiddleModeVisible));
+   public Setting topMiddleMode = this.registerSetting(new EnumSetting("Y-Anchor", "", TopMiddleMode.otherOFFSET, TopMiddleMode.values(), RenderModule::isTopMiddleModeVisible));
    protected Setting textSetting1 = this.registerSetting(new StringSetting("SnapAt", "", "", RenderModule::isTextSetting1Visible));
    protected Setting booleanSetting1_2 = this.registerSetting(new BooleanSetting("BackGround", "", false));
    public Setting numberSetting3 = this.registerSetting(new NumberSetting("Round", "", 0.0F, 4.0F, 10.0F, this::isNumberSetting3Visible));
    public Setting colorSetting1 = this.registerSetting(new ColorSetting("BGColor", "", new Color(0, 0, 0, 100), true, false, this::isColorSetting1Visible));
    protected Setting booleanSetting2_2 = this.registerSetting(new BooleanSetting("PostEffect", "", true, this::isBooleanSetting2Visible));
 
-   public RenderModule(String str, String str2) {
-      super(str, str2, ModuleCategory.HUD);
-      this.OK(this.getBooleanSetting1());
+   public RenderModule(String str, String anchor44) {
+      super(str, anchor44, ModuleCategory.otherMOVEMENT);
+      this.getSetting5(this.getBooleanSetting1());
    }
 
-   public void acY(DrawContext context) {
-      float f = this.add();
-      float f2 = this.ade();
-      float f3 = this.adl();
-      float f4 = this.adm();
-      ado(context, f, f2, f3, f4, Color.WHITE);
-      adp(f + f3 / 2.0F, f2 + f4 / 2.0F - 2.0F, f + f3 / 2.0F, f2 + f4 / 2.0F + 2.0F, Color.WHITE);
-      adp(f + f3 / 2.0F - 2.0F, f2 + f4 / 2.0F, f + f3 / 2.0F + 2.0F, f2 + f4 / 2.0F, Color.WHITE);
+   public void createSetting5(DrawContext context) {
+      float setting436 = this.add();
+      float setting437 = this.computeSetting21();
+      float setting438 = this.getCornerOffsetX();
+      float setting439 = this.getCornerOffsetY();
+      setSetting4(context, setting436, setting437, setting438, setting439, Color.WHITE);
+      createMatrix9(setting436 + setting438 / 2.0F, setting437 + setting439 / 2.0F - 2.0F, setting436 + setting438 / 2.0F, setting437 + setting439 / 2.0F + 2.0F, Color.WHITE);
+      createMatrix9(setting436 + setting438 / 2.0F - 2.0F, setting437 + setting439 / 2.0F, setting436 + setting438 / 2.0F + 2.0F, setting437 + setting439 / 2.0F, Color.WHITE);
    }
 
-   public boolean acZ(double d, double d2) {
-      return ada(d, d2, this.add(), this.ade(), this.adl(), this.adm());
+   public boolean isColor14(double color134, double color135) {
+      return isSetting22(color134, color135, this.add(), this.computeSetting21(), this.getCornerOffsetX(), this.getCornerOffsetY());
    }
 
-   public static boolean ada(double d, double d2, double d3, double d4, double d5, double d6) {
-      return d >= d3 && d <= d3 + d5 && d2 >= d4 && d2 <= d4 + d6;
+   public static boolean isSetting22(double setting440, double setting441, double setting442, double setting443, double setting444, double setting445) {
+      return setting440 >= setting442 && setting440 <= setting442 + setting444 && setting441 >= setting443 && setting441 <= setting443 + setting445;
    }
 
-   public abstract void adb();
+   public abstract void onPreRender();
 
-   public abstract void adc(DrawContext var1);
+   public abstract void render(DrawContext setting446);
 
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    public float add() {
-      if (!((String)this.textSetting1.atx()).isEmpty()) {
-         RenderModule renderModule = Managers.drawMatrixManager.Hy((String)this.textSetting1.atx());
+      if (!((String)this.textSetting1.getValue()).isEmpty()) {
+         RenderModule renderModule = Managers.drawMatrixManager.createValue12((String)this.textSetting1.getValue());
          if (renderModule != null) {
-            switch (RenderModuleHelper.a[((LeftMiddleMode)this.leftMiddleMode.atx()).ordinal()]) {
+            switch (RenderModuleHelper.targetOffset[((LeftMiddleMode)this.leftMiddleMode.getValue()).ordinal()]) {
                case 1:
-                  return renderModule.add() - this.adl();
+                  return renderModule.add() - this.getCornerOffsetX();
                case 2:
-                  return renderModule.add() + renderModule.adl();
+                  return renderModule.add() + renderModule.getCornerOffsetX();
                case 3:
-                  return renderModule.add() + (Float)this.numberSetting1.atx();
+                  return renderModule.add() + (Float)this.numberSetting1.getValue();
                case 4:
-                  return renderModule.add() + renderModule.adl() - this.adl() - (Float)this.numberSetting1.atx();
+                  return renderModule.add() + renderModule.getCornerOffsetX() - this.getCornerOffsetX() - (Float)this.numberSetting1.getValue();
                case 5:
-                  return renderModule.add() + renderModule.adl() / 2.0F - this.adl() / 2.0F;
+                  return renderModule.add() + renderModule.getCornerOffsetX() / 2.0F - this.getCornerOffsetX() / 2.0F;
             }
          }
       }
 
-      switch (RenderModuleHelper.a[((LeftMiddleMode)this.leftMiddleMode.atx()).ordinal()]) {
+      switch (RenderModuleHelper.targetOffset[((LeftMiddleMode)this.leftMiddleMode.getValue()).ordinal()]) {
          case 1:
-            return (Float)this.numberSetting1.atx();
+            return (Float)this.numberSetting1.getValue();
          case 2:
-            return client.getWindow().getScaledWidth() - this.adl() + (Float)this.numberSetting1.atx();
+            return client.getWindow().getScaledWidth() - this.getCornerOffsetX() + (Float)this.numberSetting1.getValue();
          case 3:
          case 4:
          default:
-            return (Float)this.numberSetting1.atx();
+            return (Float)this.numberSetting1.getValue();
          case 5:
-            return client.getWindow().getScaledWidth() / 2.0F - this.adl() / 2.0F + (Float)this.numberSetting1.atx();
+            return client.getWindow().getScaledWidth() / 2.0F - this.getCornerOffsetX() / 2.0F + (Float)this.numberSetting1.getValue();
       }
    }
 
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-   public float ade() {
-      if (!((String)this.textSetting1.atx()).isEmpty()) {
-         RenderModule renderModule = Managers.drawMatrixManager.Hy((String)this.textSetting1.atx());
+   public float computeSetting21() {
+      if (!((String)this.textSetting1.getValue()).isEmpty()) {
+         RenderModule renderModule = Managers.drawMatrixManager.createValue12((String)this.textSetting1.getValue());
          if (renderModule != null) {
-            switch (RenderModuleHelper.b[((TopMiddleMode)this.topMiddleMode.atx()).ordinal()]) {
+            switch (RenderModuleHelper.prevOffset[((TopMiddleMode)this.topMiddleMode.getValue()).ordinal()]) {
                case 1:
-                  return renderModule.ade() - this.adm();
+                  return renderModule.computeSetting21() - this.getCornerOffsetY();
                case 2:
-                  return renderModule.ade() + renderModule.adm();
+                  return renderModule.computeSetting21() + renderModule.getCornerOffsetY();
                case 3:
-                  return renderModule.ade() + (Float)this.numberSetting2.atx();
+                  return renderModule.computeSetting21() + (Float)this.numberSetting2.getValue();
                case 4:
-                  return renderModule.ade() + renderModule.adm() - this.adm() - (Float)this.numberSetting2.atx();
+                  return renderModule.computeSetting21() + renderModule.getCornerOffsetY() - this.getCornerOffsetY() - (Float)this.numberSetting2.getValue();
                case 5:
-                  return renderModule.ade() + renderModule.adm() / 2.0F - this.adm() / 2.0F;
+                  return renderModule.computeSetting21() + renderModule.getCornerOffsetY() / 2.0F - this.getCornerOffsetY() / 2.0F;
             }
          }
       }
 
-      switch (RenderModuleHelper.b[((TopMiddleMode)this.topMiddleMode.atx()).ordinal()]) {
+      switch (RenderModuleHelper.prevOffset[((TopMiddleMode)this.topMiddleMode.getValue()).ordinal()]) {
          case 1:
-            return (Float)this.numberSetting2.atx();
+            return (Float)this.numberSetting2.getValue();
          case 2:
             return (float)(
-               client.getWindow().getScaledHeight() - this.adm() + (Float)this.numberSetting2.atx()
-                  - ((Float)this.numberSetting2.atx() >= -14.0F ? HUD.zg().zj() : 0.0)
+               client.getWindow().getScaledHeight() - this.getCornerOffsetY() + (Float)this.numberSetting2.getValue()
+                  - ((Float)this.numberSetting2.getValue() >= -14.0F ? HUD.createSetting137().createEvent77() : 0.0)
             );
          case 3:
          case 4:
          default:
-            return (Float)this.numberSetting2.atx();
+            return (Float)this.numberSetting2.getValue();
          case 5:
-            return client.getWindow().getScaledHeight() / 2.0F - this.adm() / 2.0F + (Float)this.numberSetting2.atx();
+            return client.getWindow().getScaledHeight() / 2.0F - this.getCornerOffsetY() / 2.0F + (Float)this.numberSetting2.getValue();
       }
    }
 
-   public void adf(float f, float f2, LeftMiddleMode leftMiddleMode2, TopMiddleMode topMiddleMode2) {
-      this.numberSetting1.aty(f);
-      this.numberSetting2.aty(f2);
-      this.leftMiddleMode.aty(leftMiddleMode2);
-      this.topMiddleMode.aty(topMiddleMode2);
-      this.textSetting1.aty("");
+   public void computeSetting22(float setting447, float setting448, LeftMiddleMode leftMiddleMode2, TopMiddleMode topMiddleMode2) {
+      this.numberSetting1.setValue(setting447);
+      this.numberSetting2.setValue(setting448);
+      this.leftMiddleMode.setValue(leftMiddleMode2);
+      this.topMiddleMode.setValue(topMiddleMode2);
+      this.textSetting1.setValue("");
    }
 
-   public void adg(float f, TopMiddleMode topMiddleMode2, String str) {
-      this.numberSetting2.aty(f);
-      this.topMiddleMode.aty(topMiddleMode2);
-      this.textSetting1.aty(str);
+   public void getSetting25(float setting449, TopMiddleMode topMiddleMode2, String str) {
+      this.numberSetting2.setValue(setting449);
+      this.topMiddleMode.setValue(topMiddleMode2);
+      this.textSetting1.setValue(str);
    }
 
-   public void adh(float f, LeftMiddleMode leftMiddleMode2, String str) {
-      this.numberSetting1.aty(f);
-      this.leftMiddleMode.aty(leftMiddleMode2);
-      this.textSetting1.aty(str);
+   public void getSetting26(float setting450, LeftMiddleMode leftMiddleMode2, String str) {
+      this.numberSetting1.setValue(setting450);
+      this.leftMiddleMode.setValue(leftMiddleMode2);
+      this.textSetting1.setValue(str);
    }
 
-   public String adi() {
-      return (String)this.textSetting1.atx();
+   public String getSetting27() {
+      return (String)this.textSetting1.getValue();
    }
 
-   public boolean adj() {
-      return (Boolean)this.booleanSetting2_2.atx();
+   public boolean isSetting23() {
+      return (Boolean)this.booleanSetting2_2.getValue();
    }
 
-   public boolean adk() {
-      return (Boolean)this.booleanSetting1_2.atx();
+   public boolean isSetting24() {
+      return (Boolean)this.booleanSetting1_2.getValue();
    }
 
-   public float adl() {
-      return (Boolean)this.booleanSetting1_2.atx() ? 4.0F : 0.0F;
+   public float getCornerOffsetX() {
+      return (Boolean)this.booleanSetting1_2.getValue() ? 4.0F : 0.0F;
    }
 
-   public float adm() {
-      return (Boolean)this.booleanSetting1_2.atx() ? 4.0F : 0.0F;
+   public float getCornerOffsetY() {
+      return (Boolean)this.booleanSetting1_2.getValue() ? 4.0F : 0.0F;
    }
 
-   public void adn(DrawContext context) {
-      RenderUtils.acH(context.getMatrices(), this.add(), this.ade(), this.adl(), this.adm(), (Float)this.numberSetting3.atx(), (Color)this.colorSetting1.atx());
+   public void renderWithRoundedCorners(DrawContext context) {
+      RenderUtils.renderGlyph3(context.getMatrices(), this.add(), this.computeSetting21(), this.getCornerOffsetX(), this.getCornerOffsetY(), (Float)this.numberSetting3.getValue(), (Color)this.colorSetting1.getValue());
    }
 
-   public static void ado(DrawContext context, float f, float f2, float f3, float f4, Color color2) {
+   public static void setSetting4(DrawContext context, float setting451, float setting452, float setting453, float setting454, Color setting455) {
       Matrix4f matrix4f = context.getMatrices().peek().getPositionMatrix();
       RenderSystem.enableBlend();
       RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      Tessellator temp = Tessellator.getInstance();
+      Tessellator setting456 = Tessellator.getInstance();
       VertexFormat vertexFormat = VertexFormats.POSITION_COLOR;
       DrawMode drawMode = DrawMode.DEBUG_LINE_STRIP;
-      BufferBuilder bufferBuilder = temp.begin(drawMode, vertexFormat);
-      float f5 = f2 + f4;
-      VertexConsumer vertexConsumer = bufferBuilder.vertex(matrix4f, f, f5, 0.0F);
-      int n = color2.getRGB();
-      vertexConsumer.color(n);
-      float temp2 = f + f3;
-      float f6 = f2 + f4;
-      float f7 = temp2;
-      VertexConsumer vertexConsumer2 = bufferBuilder.vertex(matrix4f, f7, f6, 0.0F);
-      int n2 = color2.getRGB();
-      vertexConsumer2.color(n2);
-      float f8 = f + f3;
-      VertexConsumer vertexConsumer3 = bufferBuilder.vertex(matrix4f, f8, f2, 0.0F);
-      int n3 = color2.getRGB();
-      vertexConsumer3.color(n3);
-      VertexConsumer vertexConsumer4 = bufferBuilder.vertex(matrix4f, f, f2, 0.0F);
-      int n4 = color2.getRGB();
-      vertexConsumer4.color(n4);
-      float f9 = f2 + f4;
-      VertexConsumer vertexConsumer5 = bufferBuilder.vertex(matrix4f, f, f9, 0.0F);
-      int n5 = color2.getRGB();
-      vertexConsumer5.color(n5);
+      BufferBuilder bufferBuilder = setting456.begin(drawMode, vertexFormat);
+      float matrix200 = setting452 + setting454;
+      VertexConsumer vertexConsumer = bufferBuilder.vertex(matrix4f, setting451, matrix200, 0.0F);
+      int matrix201 = setting455.getRGB();
+      vertexConsumer.color(matrix201);
+      float matrix202 = setting451 + setting453;
+      float matrix203 = setting452 + setting454;
+      float matrix204 = matrix202;
+      VertexConsumer vertexConsumer2 = bufferBuilder.vertex(matrix4f, matrix204, matrix203, 0.0F);
+      int matrix205 = setting455.getRGB();
+      vertexConsumer2.color(matrix205);
+      float matrix206 = setting451 + setting453;
+      VertexConsumer vertexConsumer3 = bufferBuilder.vertex(matrix4f, matrix206, setting452, 0.0F);
+      int matrix207 = setting455.getRGB();
+      vertexConsumer3.color(matrix207);
+      VertexConsumer vertexConsumer4 = bufferBuilder.vertex(matrix4f, setting451, setting452, 0.0F);
+      int matrix208 = setting455.getRGB();
+      vertexConsumer4.color(matrix208);
+      float matrix209 = setting452 + setting454;
+      VertexConsumer vertexConsumer5 = bufferBuilder.vertex(matrix4f, setting451, matrix209, 0.0F);
+      int matrix210 = setting455.getRGB();
+      vertexConsumer5.color(matrix210);
       BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
       RenderSystem.disableBlend();
    }
 
-   public static void adp(float f, float f2, float f3, float f4, Color color2) {
-      DrawMatrixManager.drawTextLayerTypeHelper.xb(f, f2, f3, f4, color2);
+   public static void createMatrix9(float matrix211, float matrix212, float matrix213, float matrix214, Color matrix215) {
+      DrawMatrixManager.drawTextLayerTypeHelper.getColor27(matrix211, matrix212, matrix213, matrix214, matrix215);
    }
 
-   public void adq(DrawContext context, String str, float f, float f2) {
-      int n = HUD.zg().zo(f2);
-      this.adr(context, str, f, f2 + 1.0F, n);
+   public void createColor25(DrawContext context, String str, float color136, float color137) {
+      int color138 = HUD.createSetting137().computeEvent100(color137);
+      this.getColor16(context, str, color136, color137 + 1.0F, color138);
    }
 
-   public void adr(DrawContext context, String str, float f, float f2, int n) {
-      DrawMatrixManager.drawTextLayerTypeHelper.wZ(context, str, f, f2 + 1.0F, n);
+   public void getColor16(DrawContext context, String str, float color139, float color140, int color141) {
+      DrawMatrixManager.drawTextLayerTypeHelper.computeGlyph7(context, str, color139, color140 + 1.0F, color141);
    }
 
-   public LeftMiddleMode ads() {
-      return (LeftMiddleMode)this.leftMiddleMode.atx();
+   public LeftMiddleMode getValue51() {
+      return (LeftMiddleMode)this.leftMiddleMode.getValue();
    }
 
-   public TopMiddleMode adt() {
-      return (TopMiddleMode)this.topMiddleMode.atx();
+   public TopMiddleMode getSetting28() {
+      return (TopMiddleMode)this.topMiddleMode.getValue();
    }
 
    @Override
-   public boolean WS() {
+   public boolean isHidden() {
       return true;
    }
 
    private Boolean isBooleanSetting2Visible() {
-      return (Boolean)this.booleanSetting1_2.atx();
+      return (Boolean)this.booleanSetting1_2.getValue();
    }
 
    private Boolean isColorSetting1Visible() {
-      return (Boolean)this.booleanSetting1_2.atx();
+      return (Boolean)this.booleanSetting1_2.getValue();
    }
 
    private Boolean isNumberSetting3Visible() {
-      return (Boolean)this.booleanSetting1_2.atx();
+      return (Boolean)this.booleanSetting1_2.getValue();
    }
 
    private static Boolean isTextSetting1Visible() {

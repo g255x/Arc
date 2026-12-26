@@ -1,9 +1,9 @@
 package me.g255.arc.client.handler;
 
 import net.minecraft.network.packet.Packet;
-import me.g255.arc.client.api.UnidentifiedInterface9;
+import me.g255.arc.client.api.MixinAccessorMarker;
 
-@UnidentifiedInterface9
+@MixinAccessorMarker
 public interface PacketHandler {
-   void jG(Packet var1);
+   void createEvent4(Packet packet5);
 }

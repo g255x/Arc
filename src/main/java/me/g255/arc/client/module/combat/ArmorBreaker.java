@@ -70,8 +70,8 @@ public class ArmorBreaker extends ClientModule {
    Setting booleanSetting7;
    Setting booleanSetting8;
    Setting booleanSetting9;
-   boolean q;
-   int r;
+   boolean lastIsSetting;
+   int setting30;
    public static boolean y;
 
    public ArmorBreaker() {
@@ -95,214 +95,214 @@ public class ArmorBreaker extends ClientModule {
       this.booleanSetting7 = this.registerSetting(new BooleanSetting("Animals", "Entities to attack", false));
       this.booleanSetting8 = this.registerSetting(new BooleanSetting("Villagers", "Entities to attack", false));
       this.booleanSetting9 = this.registerSetting(new BooleanSetting("Slimes", "Entities to attack", false));
-      this.q = false;
-      this.r = -1;
+      this.lastIsSetting = false;
+      this.setting30 = -1;
       armorBreaker = this;
    }
 
-   public static ArmorBreaker WN() {
+   public static ArmorBreaker createSetting49() {
       return armorBreaker;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @Override
-   protected void awd() {
-      this.r = -1;
-      this.q = false;
+   protected void onDisable() {
+      this.setting30 = -1;
+      this.lastIsSetting = false;
    }
 
    @EventListener
-   public void WO(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (TargetUtils.Xa(client.player) != GameMode.SPECTATOR && !Blink.bm()) {
+   public void createEvent31(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (TargetUtils.computeTarget(client.player) != GameMode.SPECTATOR && !Blink.isSetting41()) {
          this.list.clear();
          final ArmorBreaker armorBreaker2 = this;
-         TargetUtils.WY(this.list, new Predicate() {
+         TargetUtils.createTarget7(this.list, new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return armorBreaker2.WP((Entity)tickEntitiesPreEvent);
+               return armorBreaker2.isSetting16((Entity)tickEntitiesPreEvent);
             }
-         }, (TargetPriority)this.targetPriorityMode.atx(), 1);
+         }, (TargetPriority)this.targetPriorityMode.getValue(), 1);
          if (!this.list.isEmpty()) {
-            Object obj = this.list.getFirst();
-            Vec3d vec = BoxUtils.jz(((Entity)obj).getBoundingBox());
-            if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting2.atx())) {
-               int n = -1;
-               int n2 = 0;
+            Object setting274 = this.list.getFirst();
+            Vec3d vec = BoxUtils.createVector23(((Entity)setting274).getBoundingBox());
+            if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting2.getValue())) {
+               int setting275 = -1;
+               int setting276 = 0;
 
                do {
-                  PlayerInventory temp = client.player.getInventory();
-                  int n3 = n2;
-                  ComponentMap componentMap = temp.getStack(n3).getComponents();
+                  PlayerInventory setting277 = client.player.getInventory();
+                  int setting278 = setting276;
+                  ComponentMap componentMap = setting277.getStack(setting278).getComponents();
                   ComponentType componentType = DataComponentTypes.ENCHANTMENTS;
-                  Object obj2 = componentMap.get(componentType);
-                  if (obj2 != null) {
-                     Iterator iterator2 = ((ItemEnchantmentsComponent)obj2).getEnchantments().iterator();
+                  Object setting279 = componentMap.get(componentType);
+                  if (setting279 != null) {
+                     Iterator slot275 = ((ItemEnchantmentsComponent)setting279).getEnchantments().iterator();
 
-                     while (iterator2.hasNext()) {
-                        Object obj3 = iterator2.next();
-                        if (((RegistryEntry)obj3).getKey().isPresent() && ((RegistryEntry)obj3).getKey().get().equals(Enchantments.BREACH)) {
-                           n = n2;
+                     while (slot275.hasNext()) {
+                        Object chat41 = slot275.next();
+                        if (((RegistryEntry)chat41).getKey().isPresent() && ((RegistryEntry)chat41).getKey().get().equals(Enchantments.BREACH)) {
+                           setting275 = setting276;
                            break;
                         }
                      }
                   }
-               } while (++n2 < 9);
+               } while (++setting276 < 9);
 
-               if (obj instanceof LivingEntity && ((LivingEntity)obj).hurtTime <= 2) {
-                  ChatUtils.UE("Reset");
-                  this.q = false;
-                  this.r = -1;
+               if (setting274 instanceof LivingEntity && ((LivingEntity)setting274).hurtTime <= 2) {
+                  ChatUtils.createChat6("Reset");
+                  this.lastIsSetting = false;
+                  this.setting30 = -1;
                }
 
-               if ((Boolean)this.booleanSetting1_1.atx()) {
-                  float[] fs = RotationUtils.nM(vec);
-                  RotationUtils.nH(fs[0], fs[1]);
+               if ((Boolean)this.booleanSetting1_1.getValue()) {
+                  float[] setting280 = RotationUtils.createVector24(vec);
+                  RotationUtils.getModule9(setting280[0], setting280[1]);
                }
 
-               for (int n4 = 0; n4 < (Integer)this.numberSetting1.atx(); n4++) {
-                  Item item2;
-                  if (this.r != -1) {
+               for (int index82 = 0; index82 < (Integer)this.numberSetting1.getValue(); index82++) {
+                  Item setting281;
+                  if (this.setting30 != -1) {
                      PlayerInventory playerInventory = client.player.getInventory();
-                     int n5 = this.r;
-                     item2 = playerInventory.getStack(n5).getItem();
-                     if (!(item2 instanceof MaceItem) && !(item2 instanceof ToolItem)) {
-                        ChatUtils.UE("Empty stack");
-                        this.r = -1;
+                     int setting282 = this.setting30;
+                     setting281 = playerInventory.getStack(setting282).getItem();
+                     if (!(setting281 instanceof MaceItem) && !(setting281 instanceof ToolItem)) {
+                        ChatUtils.createChat6("Empty stack");
+                        this.setting30 = -1;
                      }
 
-                     this.r++;
-                     if (this.r == n) {
-                        this.r++;
+                     this.setting30++;
+                     if (this.setting30 == setting275) {
+                        this.setting30++;
                      }
 
-                     if (this.r > 8) {
-                        if (this.q) {
-                           Managers.inventoryTracker.JU(n - 1);
+                     if (this.setting30 > 8) {
+                        if (this.lastIsSetting) {
+                           Managers.inventoryTracker.computeSlot10(setting275 - 1);
                            break;
                         }
 
-                        this.r = 0;
-                        this.q = true;
+                        this.setting30 = 0;
+                        this.lastIsSetting = true;
                      }
 
                      do {
                         playerInventory = client.player.getInventory();
-                        int n6 = this.r;
-                        Item item3 = playerInventory.getStack(n6).getItem();
-                        if (item3 instanceof MaceItem || item3 instanceof ToolItem) {
+                        int slot276 = this.setting30;
+                        Item slot277 = playerInventory.getStack(slot276).getItem();
+                        if (slot277 instanceof MaceItem || slot277 instanceof ToolItem) {
                            break;
                         }
 
-                        this.r++;
-                     } while (this.r < 9);
+                        this.setting30++;
+                     } while (this.setting30 < 9);
                   } else {
                      do {
-                        this.r++;
+                        this.setting30++;
                         PlayerInventory playerInventory2 = client.player.getInventory();
-                        int n7 = this.r;
-                        item2 = playerInventory2.getStack(n7).getItem();
-                     } while ((item2 instanceof MaceItem || item2 instanceof ToolItem) && this.r < 9);
+                        int chat42 = this.setting30;
+                        setting281 = playerInventory2.getStack(chat42).getItem();
+                     } while ((setting281 instanceof MaceItem || setting281 instanceof ToolItem) && this.setting30 < 9);
                   }
 
-                  if (this.r >= 9) {
+                  if (this.setting30 >= 9) {
                      break;
                   }
 
-                  ChatUtils.UE("Current:" + this.r + " Sharp:" + this.q);
-                  if (this.q) {
-                     Managers.inventoryTracker.JF(n);
+                  ChatUtils.createChat6("Current:" + this.setting30 + " Sharp:" + this.lastIsSetting);
+                  if (this.lastIsSetting) {
+                     Managers.inventoryTracker.createEvent22(setting275);
                   }
 
                   ClientPlayNetworkHandler network2 = client.player.networkHandler;
-                  boolean flag = client.player.isSneaking();
-                  PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack((Entity)obj, flag);
+                  boolean isPacket36 = client.player.isSneaking();
+                  PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack((Entity)setting274, isPacket36);
                   network2.sendPacket((Packet)playerInteractEntityC2SPacket);
                   Hand hand = Hand.MAIN_HAND;
                   client.player.swingHand(hand);
-                  Managers.inventoryTracker.JU(this.r);
-                  if (this.q) {
+                  Managers.inventoryTracker.computeSlot10(this.setting30);
+                  if (this.lastIsSetting) {
                      break;
                   }
                }
 
                client.player.resetLastAttackedTicks();
-               Sprint.a = true;
-               if ((Boolean)this.booleanSetting1_1.atx()) {
-                  Managers.movementTracker.Mk();
+               Sprint.isSetting75 = true;
+               if ((Boolean)this.booleanSetting1_1.getValue()) {
+                  Managers.movementTracker.setPlayer();
                }
             }
          }
       }
    }
 
-   boolean WP(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if ((!(entity2 instanceof LivingEntity) || !((LivingEntity)entity2).isDead()) && entity2.isAlive()) {
-               Vec3d vec = BoxUtils.jy(client.player.getEyePos(), entity2.getBoundingBox());
-               if (client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting2.atx()) {
+   boolean isSetting16(Entity setting283) {
+      ClientPlayerEntity setting284 = client.player;
+      if (!setting283.equals(setting284)) {
+         Entity setting285 = client.cameraEntity;
+         if (!setting283.equals(setting285)) {
+            if ((!(setting283 instanceof LivingEntity) || !((LivingEntity)setting283).isDead()) && setting283.isAlive()) {
+               Vec3d vec = BoxUtils.createVector22(client.player.getEyePos(), setting283.getBoundingBox());
+               if (client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting2.getValue()) {
                   return false;
                }
 
-               if (!this.WR(entity2)) {
+               if (!this.isSetting17(setting283)) {
                   return false;
                }
 
-               if ((Boolean)this.booleanSetting2_1.atx() && entity2.hasCustomName()) {
+               if ((Boolean)this.booleanSetting2_1.getValue() && setting283.hasCustomName()) {
                   return false;
                }
 
-               if (!WorldUtils.Nk(entity2) && client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting3.atx()) {
+               if (!WorldUtils.isVector3(setting283) && client.player.getEyePos().distanceTo(vec) > (Double)this.numberSetting3.getValue()) {
                   return false;
                }
 
-               if ((Boolean)this.booleanSetting4.atx() && entity2 instanceof Tameable && ((Tameable)entity2).getOwnerUuid() != null) {
-                  UUID temp = ((Tameable)entity2).getOwnerUuid();
-                  UUID uuid = client.player.getUuid();
-                  if (temp.equals(uuid)) {
+               if ((Boolean)this.booleanSetting4.getValue() && setting283 instanceof Tameable && ((Tameable)setting283).getOwnerUuid() != null) {
+                  UUID setting286 = ((Tameable)setting283).getOwnerUuid();
+                  UUID setting287 = client.player.getUuid();
+                  if (setting286.equals(setting287)) {
                      return false;
                   }
                }
 
-               if ((Boolean)this.booleanSetting3.atx()) {
-                  byte b = 0;
+               if ((Boolean)this.booleanSetting3.getValue()) {
+                  byte setting288 = 0;
 
                   label105:
                   while (true) {
-                     byte b2 = b;
-                     switch (entity2 == null
+                     byte setting289 = setting288;
+                     switch (setting283 == null
                         ? -1
                         : (
-                           b2 <= 0 && entity2 instanceof EndermanEntity
+                           setting289 <= 0 && setting283 instanceof EndermanEntity
                               ? 0
-                              : (b2 <= 1 && entity2 instanceof ZombifiedPiglinEntity ? 1 : (b2 <= 2 && entity2 instanceof WolfEntity ? 2 : 3))
+                              : (setting289 <= 1 && setting283 instanceof ZombifiedPiglinEntity ? 1 : (setting289 <= 2 && setting283 instanceof WolfEntity ? 2 : 3))
                         )) {
                         case 0:
-                           if (!((EndermanEntity)entity2).isAngry()) {
+                           if (!((EndermanEntity)setting283).isAngry()) {
                               return false;
                            }
 
-                           b = 1;
+                           setting288 = 1;
                            break;
                         case 1:
-                           if (!((ZombifiedPiglinEntity)entity2).isAttacking()) {
+                           if (!((ZombifiedPiglinEntity)setting283).isAttacking()) {
                               return false;
                            }
 
-                           b = 2;
+                           setting288 = 2;
                            break;
                         case 2:
-                           if (!((WolfEntity)entity2).isAttacking()) {
+                           if (!((WolfEntity)setting283).isAttacking()) {
                               return false;
                            }
 
-                           b = 3;
+                           setting288 = 3;
                            break;
                         default:
                            break label105;
@@ -310,27 +310,27 @@ public class ArmorBreaker extends ClientModule {
                   }
                }
 
-               if (entity2 instanceof PlayerEntity) {
-                  if (((PlayerEntity)entity2).isCreative()) {
+               if (setting283 instanceof PlayerEntity) {
+                  if (((PlayerEntity)setting283).isCreative()) {
                      return false;
                   }
 
-                  if (Managers.friendManager.awr((PlayerEntity)entity2)) {
+                  if (Managers.friendManager.isColor21((PlayerEntity)setting283)) {
                      return false;
                   }
                }
 
-               if (entity2 instanceof AnimalEntity) {
-                  return switch ((ArmorBreakerBabyAdultMode)this.babyAdultMode.atx()) {
-                     case Baby -> ((AnimalEntity)entity2).isBaby();
+               if (setting283 instanceof AnimalEntity) {
+                  return switch ((ArmorBreakerBabyAdultMode)this.babyAdultMode.getValue()) {
+                     case ARMORBREAKERBABYADULTMODE -> ((AnimalEntity)setting283).isBaby();
                      case Adult -> {
-                        if (!((AnimalEntity)entity2).isBaby()) {
+                        if (!((AnimalEntity)setting283).isBaby()) {
                            yield true;
                         } else {
                            yield false;
                         }
                      }
-                     case Both -> true;
+                     case otherARMORBREAKERBABYADULTMODE -> true;
                   };
                }
 
@@ -344,30 +344,30 @@ public class ArmorBreaker extends ClientModule {
       return false;
    }
 
-   public Entity WQ() {
+   public Entity computeSetting17() {
       return !this.list.isEmpty() ? (Entity)this.list.getFirst() : null;
    }
 
    @Override
-   public String hy() {
-      return !this.list.isEmpty() ? this.WQ().getName().getString() : super.hy();
+   public String getModuleInfo() {
+      return !this.list.isEmpty() ? this.computeSetting17().getName().getString() : super.getModuleInfo();
    }
 
-   private boolean WR(Entity entity2) {
-      if (entity2 instanceof SlimeEntity) {
-         return (Boolean)this.booleanSetting9.atx();
-      } else if (entity2 instanceof PlayerEntity) {
-         return (Boolean)this.booleanSetting5.atx();
-      } else if (entity2 instanceof VillagerEntity || entity2 instanceof WanderingTraderEntity) {
-         return (Boolean)this.booleanSetting8.atx();
-      } else if (entity2 instanceof AnimalEntity) {
-         return (Boolean)this.booleanSetting7.atx();
+   private boolean isSetting17(Entity setting290) {
+      if (setting290 instanceof SlimeEntity) {
+         return (Boolean)this.booleanSetting9.getValue();
+      } else if (setting290 instanceof PlayerEntity) {
+         return (Boolean)this.booleanSetting5.getValue();
+      } else if (setting290 instanceof VillagerEntity || setting290 instanceof WanderingTraderEntity) {
+         return (Boolean)this.booleanSetting8.getValue();
+      } else if (setting290 instanceof AnimalEntity) {
+         return (Boolean)this.booleanSetting7.getValue();
       } else {
-         return entity2 instanceof MobEntity ? (Boolean)this.booleanSetting6.atx() : false;
+         return setting290 instanceof MobEntity ? (Boolean)this.booleanSetting6.getValue() : false;
       }
    }
 
-   private static MatchException c() {
+   private static MatchException getColor() {
       return new MatchException(null, null);
    }
 }

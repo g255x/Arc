@@ -7,19 +7,19 @@ import net.minecraft.item.ItemStack;
 import me.g255.arc.client.gui.StackComponentTypeShulkerBoxScreen;
 
 public class PeekCommand extends ClientCommand {
-   private static final ItemStack[] a = new ItemStack[27];
+   private static final ItemStack[] nextCommand = new ItemStack[27];
 
    public PeekCommand() {
-      super("Peek", "Shows the contents of held shulkers", aep("peek"));
+      super("Peek", "Shows the contents of held shulkers", literal("peek"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(PeekCommand::eM);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(PeekCommand::executeCommand29);
    }
 
-   private static int eM(CommandContext commandContext) throws CommandSyntaxException {
-      StackComponentTypeShulkerBoxScreen.YC(client.player.getMainHandStack(), a);
+   private static int executeCommand29(CommandContext commandContext) throws CommandSyntaxException {
+      StackComponentTypeShulkerBoxScreen.isColor10(client.player.getMainHandStack(), nextCommand);
       return 1;
    }
 }

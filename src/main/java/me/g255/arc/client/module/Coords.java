@@ -12,43 +12,43 @@ public class Coords extends DrawRenderModule {
    Setting postEffect = this.registerSetting(new BooleanSetting("NetherCoords", "Displays nether coordinates", true));
 
    @Override
-   public void adb() {
-      double d = client.player.getX();
-      double d2 = client.player.getY();
-      double d3 = client.player.getZ();
-      Coords temp;
-      String temp2;
-      Object[] temp3;
-      Object[] temp4;
-      byte temp5;
-      String temp6;
+   public void onPreRender() {
+      double setting365 = client.player.getX();
+      double setting366 = client.player.getY();
+      double setting367 = client.player.getZ();
+      Coords setting368;
+      String setting369;
+      Object[] setting370;
+      Object[] setting371;
+      byte player10;
+      String player11;
       if (client.world.getRegistryKey() == World.NETHER) {
-         temp = this;
-         String str = (Boolean)this.postEffect.atx() ? "§7[§f%s, %s§7]" : "";
-         temp2 = "XYZ §f%s, %s, %s " + str;
-         temp3 = new Object[]{bo.format(d), bo.format(d2), bo.format(d3), null, null};
-         double d4 = d * 8.0;
-         temp3[3] = bo.format(d4);
-         temp4 = temp3;
-         temp5 = 4;
-         double d5 = d3 * 8.0;
-         temp6 = bo.format(d5);
+         setting368 = this;
+         String str = (Boolean)this.postEffect.getValue() ? "§7[§f%s, %s§7]" : "";
+         setting369 = "XYZ §f%s, %s, %s " + str;
+         setting370 = new Object[]{module12.format(setting365), module12.format(setting366), module12.format(setting367), null, null};
+         double tempWorld = setting365 * 8.0;
+         setting370[3] = module12.format(tempWorld);
+         setting371 = setting370;
+         player10 = 4;
+         double newWorld = setting367 * 8.0;
+         player11 = module12.format(newWorld);
       } else {
-         temp = this;
-         String str2 = (Boolean)this.postEffect.atx() ? "§7[§f%s, %s§7]" : "";
-         temp2 = "XYZ §f%s, %s, %s " + str2;
-         temp3 = new Object[]{bo.format(d), bo.format(d2), bo.format(d3), null, null};
-         double d6 = d / 8.0;
-         temp3[3] = bo.format(d6);
-         temp4 = temp3;
-         temp5 = 4;
-         double d7 = d3 / 8.0;
-         temp6 = bo.format(d7);
+         setting368 = this;
+         String firstText = (Boolean)this.postEffect.getValue() ? "§7[§f%s, %s§7]" : "";
+         setting369 = "XYZ §f%s, %s, %s " + firstText;
+         setting370 = new Object[]{module12.format(setting365), module12.format(setting366), module12.format(setting367), null, null};
+         double amount76 = setting365 / 8.0;
+         setting370[3] = module12.format(amount76);
+         setting371 = setting370;
+         player10 = 4;
+         double amount77 = setting367 / 8.0;
+         player11 = module12.format(amount77);
       }
 
-      temp4[temp5] = temp6;
-      Object[] objs = temp3;
-      temp.text = String.format(temp2, objs);
-      super.adb();
+      setting371[player10] = player11;
+      Object[] value91 = setting370;
+      setting368.text = String.format(setting369, value91);
+      super.onPreRender();
    }
 }

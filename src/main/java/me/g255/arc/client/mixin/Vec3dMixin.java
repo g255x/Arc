@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface Vec3dMixin {
    @Mutable
    @Accessor("x")
-   void setX(double var1);
+   void setX(double vector42);
 
    @Mutable
    @Accessor("y")
-   void setY(double var1);
+   void setY(double vector43);
 
    @Mutable
    @Accessor("z")
-   void setZ(double var1);
+   void setZ(double amount34);
 }

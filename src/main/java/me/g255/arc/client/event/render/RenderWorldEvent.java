@@ -1,25 +1,25 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.client.util.math.MatrixStack;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderWorldEvent extends Event {
    private final MatrixStack matrices;
-   private final float b;
-   public static boolean hb;
+   private final float event78;
+   public static boolean isEvent131;
 
-   public RenderWorldEvent(MatrixStack matrices2, float f) {
+   public RenderWorldEvent(MatrixStack matrices2, float event261) {
       this.matrices = matrices2;
-      this.b = f;
+      this.event78 = event261;
    }
 
    public MatrixStack getMatrices() {
       return this.matrices;
    }
 
-   public float ll() {
-      return this.b;
+   public float computeEvent81() {
+      return this.event78;
    }
 }

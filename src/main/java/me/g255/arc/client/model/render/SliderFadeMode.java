@@ -2,45 +2,45 @@ package me.g255.arc.client.model.render;
 
 public enum SliderFadeMode {
    SLIDER,
-   FADE,
-   OFF;
+   SLIDERFADEMODE,
+   otherSLIDERFADEMODE;
 
-   private static final SliderFadeMode[] d = VJ();
+   private static final SliderFadeMode[] value45 = createValue19();
 
-   public boolean VG() {
-      boolean flag;
-      if (this != OFF) {
-         flag = true;
+   public boolean isFlag24() {
+      boolean isFlag96;
+      if (this != otherSLIDERFADEMODE) {
+         isFlag96 = true;
       } else {
-         flag = false;
+         isFlag96 = false;
       }
 
-      return flag;
+      return isFlag96;
    }
 
-   public boolean VH() {
-      boolean flag;
+   public boolean isFlag25() {
+      boolean isFlag97;
       if (this == SLIDER) {
-         flag = true;
+         isFlag97 = true;
       } else {
-         flag = false;
+         isFlag97 = false;
       }
 
-      return flag;
+      return isFlag97;
    }
 
-   public boolean VI() {
-      boolean flag;
-      if (this == FADE) {
-         flag = true;
+   public boolean isFlag26() {
+      boolean isFlag98;
+      if (this == SLIDERFADEMODE) {
+         isFlag98 = true;
       } else {
-         flag = false;
+         isFlag98 = false;
       }
 
-      return flag;
+      return isFlag98;
    }
 
-   private static SliderFadeMode[] VJ() {
-      return new SliderFadeMode[]{SLIDER, FADE, OFF};
+   private static SliderFadeMode[] createValue19() {
+      return new SliderFadeMode[]{SLIDER, SLIDERFADEMODE, otherSLIDERFADEMODE};
    }
 }

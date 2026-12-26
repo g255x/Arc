@@ -1,35 +1,35 @@
 package me.g255.arc.client.model;
 
 public enum NoneNormalMode {
-   None,
+   NONENORMALMODE,
    Normal,
    SetAir;
 
-   private static final NoneNormalMode[] d = cW();
+   private static final NoneNormalMode[] lastValue = createValue54();
 
-   public boolean cU() {
-      boolean flag;
+   public boolean isFlag47() {
+      boolean isFlag94;
       if (this == Normal) {
-         flag = true;
+         isFlag94 = true;
       } else {
-         flag = false;
+         isFlag94 = false;
       }
 
-      return flag;
+      return isFlag94;
    }
 
-   public boolean cV() {
-      boolean flag;
+   public boolean isFlag48() {
+      boolean isFlag95;
       if (this == SetAir) {
-         flag = true;
+         isFlag95 = true;
       } else {
-         flag = false;
+         isFlag95 = false;
       }
 
-      return flag;
+      return isFlag95;
    }
 
-   private static NoneNormalMode[] cW() {
-      return new NoneNormalMode[]{None, Normal, SetAir};
+   private static NoneNormalMode[] createValue54() {
+      return new NoneNormalMode[]{NONENORMALMODE, Normal, SetAir};
    }
 }

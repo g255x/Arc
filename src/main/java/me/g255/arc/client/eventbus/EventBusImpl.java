@@ -10,53 +10,53 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import me.g255.arc.client.api.UnidentifiedInterface10;
-import me.g255.arc.client.api.UnidentifiedInterface4;
+import me.g255.arc.client.api.PrivateLookupFactory;
+import me.g255.arc.client.api.EventSubscriber;
 import me.g255.arc.client.event.Event;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class EventBusImpl implements EventBus {
    public static final EventBus INSTANCE = new EventBusImpl();
-   private static final UnidentifiedInterface10 a_ = EventBusImpl::EM;
-   private static final UnidentifiedInterface4[] b = new UnidentifiedInterface4[0];
+   private static final PrivateLookupFactory event96 = EventBusImpl::createTarget5;
+   private static final EventSubscriber[] event97 = new EventSubscriber[0];
    private final IdentityHashMap identityHashMap = new IdentityHashMap();
    private final Map map = new ConcurrentHashMap();
    private final ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
-   private static final long a = 0L;
+   private static final long event95 = 0L;
 
    @Override
-   public boolean rA(Class classValue) {
-      UnidentifiedInterface4[] unidentifiedInterface4s = (UnidentifiedInterface4[])this.concurrentHashMap.get(classValue);
+   public boolean isEvent(Class classValue) {
+      EventSubscriber[] unidentifiedInterface4s = (EventSubscriber[])this.concurrentHashMap.get(classValue);
       return unidentifiedInterface4s != null && unidentifiedInterface4s.length > 0;
    }
 
    @Override
-   public Object rB(Object obj) {
-      ConcurrentHashMap temp = this.concurrentHashMap;
-      Class classValue = obj.getClass();
-      UnidentifiedInterface4[] unidentifiedInterface4s = (UnidentifiedInterface4[])temp.get(classValue);
+   public Object createEvent5(Object index30) {
+      ConcurrentHashMap index31 = this.concurrentHashMap;
+      Class classValue = index30.getClass();
+      EventSubscriber[] unidentifiedInterface4s = (EventSubscriber[])index31.get(classValue);
       if (unidentifiedInterface4s != null) {
-         int n = unidentifiedInterface4s.length;
+         int event143 = unidentifiedInterface4s.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            unidentifiedInterface4s[n2].cv(obj);
+         for (int index32 = 0; index32 < event143; index32++) {
+            unidentifiedInterface4s[index32].createTarget(index30);
          }
       }
 
-      return obj;
+      return index30;
    }
 
    @Override
-   public Event rC(Event event2) {
-      ConcurrentHashMap temp = this.concurrentHashMap;
+   public Event computeEvent2(Event event2) {
+      ConcurrentHashMap event144 = this.concurrentHashMap;
       Class classValue = event2.getClass();
-      UnidentifiedInterface4[] unidentifiedInterface4s = (UnidentifiedInterface4[])temp.get(classValue);
+      EventSubscriber[] unidentifiedInterface4s = (EventSubscriber[])event144.get(classValue);
       if (unidentifiedInterface4s != null) {
-         int n = unidentifiedInterface4s.length;
+         int event145 = unidentifiedInterface4s.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            unidentifiedInterface4s[n2].cv(event2);
-            if (event2.aik()) {
+         for (int index33 = 0; index33 < event145; index33++) {
+            unidentifiedInterface4s[index33].createTarget(event2);
+            if (event2.isCancelled()) {
                break;
             }
          }
@@ -66,149 +66,149 @@ public class EventBusImpl implements EventBus {
    }
 
    @Override
-   public void rD(Object obj) {
-      Iterator iterator2 = this.EI(obj.getClass(), obj).iterator();
+   public void computeEvent3(Object event146) {
+      Iterator event147 = this.createIndex4(event146.getClass(), event146).iterator();
 
-      while (iterator2.hasNext()) {
-         UnidentifiedInterface4 unidentifiedInterface4 = (UnidentifiedInterface4)iterator2.next();
-         this.EG(unidentifiedInterface4, false);
+      while (event147.hasNext()) {
+         EventSubscriber unidentifiedInterface4 = (EventSubscriber)event147.next();
+         this.computeIndex(unidentifiedInterface4, false);
       }
    }
 
    @Override
-   public void rE(Class classValue) {
-      Iterator iterator2 = this.EI(classValue, null).iterator();
+   public void computeEvent4(Class classValue) {
+      Iterator nextIterator = this.createIndex4(classValue, null).iterator();
 
-      while (iterator2.hasNext()) {
-         UnidentifiedInterface4 unidentifiedInterface4 = (UnidentifiedInterface4)iterator2.next();
-         this.EG(unidentifiedInterface4, true);
+      while (nextIterator.hasNext()) {
+         EventSubscriber unidentifiedInterface4 = (EventSubscriber)nextIterator.next();
+         this.computeIndex(unidentifiedInterface4, true);
       }
    }
 
    @Override
-   public void rF(UnidentifiedInterface4 unidentifiedInterface4) {
-      this.EG(unidentifiedInterface4, false);
+   public void computeEvent5(EventSubscriber unidentifiedInterface4) {
+      this.computeIndex(unidentifiedInterface4, false);
    }
 
    @Override
-   public void rG(Object obj) {
-      Iterator iterator2 = this.EI(obj.getClass(), obj).iterator();
+   public void computeEvent6(Object value68) {
+      Iterator targetIterator = this.createIndex4(value68.getClass(), value68).iterator();
 
-      while (iterator2.hasNext()) {
-         UnidentifiedInterface4 unidentifiedInterface4 = (UnidentifiedInterface4)iterator2.next();
-         this.EH(506, (short)2895, unidentifiedInterface4, false);
+      while (targetIterator.hasNext()) {
+         EventSubscriber unidentifiedInterface4 = (EventSubscriber)targetIterator.next();
+         this.createIndex3(506, (short)2895, unidentifiedInterface4, false);
       }
    }
 
    @Override
-   public void rH(Class classValue) {
-      Iterator iterator2 = this.EI(classValue, null).iterator();
+   public void computeEvent7(Class classValue) {
+      Iterator prevIterator = this.createIndex4(classValue, null).iterator();
 
-      while (iterator2.hasNext()) {
-         UnidentifiedInterface4 unidentifiedInterface4 = (UnidentifiedInterface4)iterator2.next();
-         this.EH(506, (short)2895, unidentifiedInterface4, true);
+      while (prevIterator.hasNext()) {
+         EventSubscriber unidentifiedInterface4 = (EventSubscriber)prevIterator.next();
+         this.createIndex3(506, (short)2895, unidentifiedInterface4, true);
       }
    }
 
    @Override
-   public void rI(UnidentifiedInterface4 unidentifiedInterface4, char c, char c2, int n) {
-      long temp = ((long)c << 48 | (long)c2 << 48 >>> 16 | (long)n << 32 >>> 32) ^ 14992928370484L;
-      int n2 = (int)((((long)c << 48 | (long)c2 << 48 >>> 16 | (long)n << 32 >>> 32) ^ 14992928370484L) >>> 32);
-      int n3 = (int)((((long)c << 48 | (long)c2 << 48 >>> 16 | (long)n << 32 >>> 32) ^ 14992928370484L) << 32 >>> 48);
-      int temp2 = (int)(temp << 48 >>> 48);
-      this.EH(n2, (short)n3, unidentifiedInterface4, false);
+   public void getValue3(EventSubscriber unidentifiedInterface4, char targetCharacter, char prevCharacter, int index34) {
+      long timestamp9 = ((long)targetCharacter << 48 | (long)prevCharacter << 48 >>> 16 | (long)index34 << 32 >>> 32) ^ 14992928370484L;
+      int index35 = (int)((((long)targetCharacter << 48 | (long)prevCharacter << 48 >>> 16 | (long)index34 << 32 >>> 32) ^ 14992928370484L) >>> 32);
+      int index36 = (int)((((long)targetCharacter << 48 | (long)prevCharacter << 48 >>> 16 | (long)index34 << 32 >>> 32) ^ 14992928370484L) << 32 >>> 48);
+      int index37 = (int)(timestamp9 << 48 >>> 48);
+      this.createIndex3(index35, (short)index36, unidentifiedInterface4, false);
    }
 
-   private void EG(UnidentifiedInterface4 unidentifiedInterface4, boolean flag) {
-      if (flag && !unidentifiedInterface4.cy()) {
+   private void computeIndex(EventSubscriber unidentifiedInterface4, boolean nextIsIndex) {
+      if (nextIsIndex && !unidentifiedInterface4.isFlag()) {
          return;
       }
 
-      Class classValue = unidentifiedInterface4.cw();
+      Class classValue = unidentifiedInterface4.createType();
       synchronized (this) {
-         UnidentifiedInterface4[] unidentifiedInterface4s = (UnidentifiedInterface4[])this.concurrentHashMap.getOrDefault(classValue, b);
+         EventSubscriber[] unidentifiedInterface4s = (EventSubscriber[])this.concurrentHashMap.getOrDefault(classValue, event97);
 
-         int n = 0;
-         while (n < unidentifiedInterface4s.length && unidentifiedInterface4.cx() <= unidentifiedInterface4s[n].cx()) {
-            n++;
+         int index38 = 0;
+         while (index38 < unidentifiedInterface4s.length && unidentifiedInterface4.getValue2() <= unidentifiedInterface4s[index38].getValue2()) {
+            index38++;
          }
 
-         UnidentifiedInterface4[] unidentifiedInterface4s2 = new UnidentifiedInterface4[unidentifiedInterface4s.length + 1];
-         System.arraycopy(unidentifiedInterface4s, 0, unidentifiedInterface4s2, 0, n);
-         unidentifiedInterface4s2[n] = unidentifiedInterface4;
-         System.arraycopy(unidentifiedInterface4s, n, unidentifiedInterface4s2, n + 1, unidentifiedInterface4s.length - n);
+         EventSubscriber[] unidentifiedInterface4s2 = new EventSubscriber[unidentifiedInterface4s.length + 1];
+         System.arraycopy(unidentifiedInterface4s, 0, unidentifiedInterface4s2, 0, index38);
+         unidentifiedInterface4s2[index38] = unidentifiedInterface4;
+         System.arraycopy(unidentifiedInterface4s, index38, unidentifiedInterface4s2, index38 + 1, unidentifiedInterface4s.length - index38);
          this.concurrentHashMap.put(classValue, unidentifiedInterface4s2);
       }
    }
 
-   private void EH(int n, short s, UnidentifiedInterface4 unidentifiedInterface4, boolean flag) {
-      if (flag && !unidentifiedInterface4.cy()) {
+   private void createIndex3(int index39, short index40, EventSubscriber unidentifiedInterface4, boolean targetIsIndex) {
+      if (targetIsIndex && !unidentifiedInterface4.isFlag()) {
          return;
       }
 
-      Class classValue = unidentifiedInterface4.cw();
+      Class classValue = unidentifiedInterface4.createType();
       synchronized (this) {
-         UnidentifiedInterface4[] unidentifiedInterface4s = (UnidentifiedInterface4[])this.concurrentHashMap.get(classValue);
+         EventSubscriber[] unidentifiedInterface4s = (EventSubscriber[])this.concurrentHashMap.get(classValue);
          if (unidentifiedInterface4s == null) {
             return;
          }
 
-         int n2 = -1;
-         for (int n3 = 0; n3 < unidentifiedInterface4s.length; n3++) {
-            if (unidentifiedInterface4s[n3] == unidentifiedInterface4) {
-               n2 = n3;
+         int index41 = -1;
+         for (int index42 = 0; index42 < unidentifiedInterface4s.length; index42++) {
+            if (unidentifiedInterface4s[index42] == unidentifiedInterface4) {
+               index41 = index42;
                break;
             }
          }
 
-         if (n2 < 0) {
+         if (index41 < 0) {
             return;
          }
 
          if (unidentifiedInterface4s.length == 1) {
-            this.concurrentHashMap.put(classValue, b);
+            this.concurrentHashMap.put(classValue, event97);
             return;
          }
 
-         UnidentifiedInterface4[] unidentifiedInterface4s2 = new UnidentifiedInterface4[unidentifiedInterface4s.length - 1];
-         System.arraycopy(unidentifiedInterface4s, 0, unidentifiedInterface4s2, 0, n2);
-         System.arraycopy(unidentifiedInterface4s, n2 + 1, unidentifiedInterface4s2, n2, unidentifiedInterface4s.length - n2 - 1);
+         EventSubscriber[] unidentifiedInterface4s2 = new EventSubscriber[unidentifiedInterface4s.length - 1];
+         System.arraycopy(unidentifiedInterface4s, 0, unidentifiedInterface4s2, 0, index41);
+         System.arraycopy(unidentifiedInterface4s, index41 + 1, unidentifiedInterface4s2, index41, unidentifiedInterface4s.length - index41 - 1);
          this.concurrentHashMap.put(classValue, unidentifiedInterface4s2);
       }
    }
 
-   private List EI(Class classValue, Object obj) {
-      if (obj == null) {
-         return (List)this.map.computeIfAbsent(classValue, key -> this.EL((Class)key));
+   private List createIndex4(Class classValue, Object index43) {
+      if (index43 == null) {
+         return (List)this.map.computeIfAbsent(classValue, key -> this.createEvent11((Class)key));
       }
 
       synchronized (this.identityHashMap) {
-         List list = (List)this.identityHashMap.get(obj);
+         List list = (List)this.identityHashMap.get(index43);
          if (list != null) {
             return list;
          }
 
          ArrayList arrayList = new ArrayList();
-         this.EJ(arrayList, classValue, obj);
-         this.identityHashMap.put(obj, arrayList);
+         this.createEvent10(arrayList, classValue, index43);
+         this.identityHashMap.put(index43, arrayList);
          return arrayList;
       }
    }
 
-   private void EJ(List list, Class classValue, Object obj) {
+   private void createEvent10(List list, Class classValue, Object event148) {
       for (Method method : classValue.getDeclaredMethods()) {
-         if (this.EK(method)) {
-            EventBusImplHelper eventBusImplHelper = new EventBusImplHelper(a_, classValue, obj, method);
+         if (this.isEvent6(method)) {
+            EventBusImplHelper eventBusImplHelper = new EventBusImplHelper(event96, classValue, event148, method);
             list.add(eventBusImplHelper);
          }
       }
 
       if (classValue.getSuperclass() != null) {
-         this.EJ(list, classValue.getSuperclass(), obj);
+         this.createEvent10(list, classValue.getSuperclass(), event148);
       }
    }
 
-   private boolean EK(Method method) {
+   private boolean isEvent6(Method method) {
       Class<EventListener> classValue = EventListener.class;
       if (!method.isAnnotationPresent(classValue)) {
          return false;
@@ -219,13 +219,13 @@ public class EventBusImpl implements EventBus {
       }
    }
 
-   List EL(Class classValue) {
+   List createEvent11(Class classValue) {
       ArrayList arrayList = new ArrayList();
-      this.EJ(arrayList, classValue, null);
+      this.createEvent10(arrayList, classValue, null);
       return arrayList;
    }
 
-   private static Lookup EM(Method method, Class classValue) throws InvocationTargetException, IllegalAccessException {
+   private static Lookup createTarget5(Method method, Class classValue) throws InvocationTargetException, IllegalAccessException {
       return (Lookup)method.invoke(null, classValue, MethodHandles.lookup());
    }
 }

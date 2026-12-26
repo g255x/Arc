@@ -16,13 +16,13 @@ import me.g255.arc.client.module.ClientModule;
 import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper21;
+import me.g255.arc.client.utils.movement.MovementRotation;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class NoRotate extends ClientModule {
    Setting applyRotate = this.registerSetting(new BooleanSetting("ApplyRotate", "Apply server rotate silent", false));
-   float[] b;
-   public static boolean cp;
+   float[] module106;
+   public static boolean isModule73;
 
    public NoRotate() {
       super("NoRotate", "Prevents server from forcing rotations", ModuleCategory.PLAYER);
@@ -30,163 +30,163 @@ public class NoRotate extends ClientModule {
 
    @EventListener
    public void onPlayerPositionLook(PlayerPositionLookEvent playerPositionLookEvent) {
-      playerPositionLookEvent.aim();
-      float f = Managers.movementTracker.Mo();
-      float f2 = Managers.movementTracker.Mt();
+      playerPositionLookEvent.cancel();
+      float event1372 = Managers.movementTracker.computePlayer2();
+      float event1373 = Managers.movementTracker.computeEvent33();
       PlayerPositionLookS2CPacket playerPositionLookS2CPacket = playerPositionLookEvent.getPlayerPositionLookS2CPacket();
       Vec3d vec = client.player.getVelocity();
-      Set temp = playerPositionLookS2CPacket.getFlags();
+      Set event1374 = playerPositionLookS2CPacket.getFlags();
       PositionFlag positionFlag = PositionFlag.X;
-      boolean flag = temp.contains(positionFlag);
-      temp = playerPositionLookS2CPacket.getFlags();
+      boolean isEvent238 = event1374.contains(positionFlag);
+      event1374 = playerPositionLookS2CPacket.getFlags();
       PositionFlag positionFlag2 = PositionFlag.Y;
-      boolean flag2 = temp.contains(positionFlag2);
-      temp = playerPositionLookS2CPacket.getFlags();
+      boolean isEvent239 = event1374.contains(positionFlag2);
+      event1374 = playerPositionLookS2CPacket.getFlags();
       PositionFlag positionFlag3 = PositionFlag.Z;
-      boolean flag3 = temp.contains(positionFlag3);
-      double d;
-      double d2;
-      if (flag) {
-         d2 = vec.getX();
-         d = client.player.getX() + playerPositionLookS2CPacket.getX();
-         ClientPlayerEntity player2 = client.player;
-         double d3 = client.player.lastRenderX + playerPositionLookS2CPacket.getX();
-         player2.lastRenderX = d3;
-         ClientPlayerEntity player3 = client.player;
-         double d4 = client.player.prevX + playerPositionLookS2CPacket.getX();
-         player3.prevX = d4;
+      boolean isEvent240 = event1374.contains(positionFlag3);
+      double packet318;
+      double packet319;
+      if (isEvent238) {
+         packet319 = vec.getX();
+         packet318 = client.player.getX() + playerPositionLookS2CPacket.getX();
+         ClientPlayerEntity packet320 = client.player;
+         double packet321 = client.player.lastRenderX + playerPositionLookS2CPacket.getX();
+         packet320.lastRenderX = packet321;
+         ClientPlayerEntity packet322 = client.player;
+         double packet323 = client.player.prevX + playerPositionLookS2CPacket.getX();
+         packet322.prevX = packet323;
       } else {
-         d2 = 0.0;
-         ClientPlayerEntity player4 = client.player;
-         double d5 = d = playerPositionLookS2CPacket.getX();
-         player4.lastRenderX = d5;
-         client.player.prevX = d;
+         packet319 = 0.0;
+         ClientPlayerEntity packet324 = client.player;
+         double packet325 = packet318 = playerPositionLookS2CPacket.getX();
+         packet324.lastRenderX = packet325;
+         client.player.prevX = packet318;
       }
 
-      double d6;
-      double d7;
-      if (flag2) {
-         d7 = vec.getY();
-         d6 = client.player.getY() + playerPositionLookS2CPacket.getY();
-         ClientPlayerEntity player5 = client.player;
-         double d8 = client.player.lastRenderY + playerPositionLookS2CPacket.getY();
-         player5.lastRenderY = d8;
-         ClientPlayerEntity player6 = client.player;
-         double d9 = client.player.prevY + playerPositionLookS2CPacket.getY();
-         player6.prevY = d9;
+      double packet326;
+      double packet327;
+      if (isEvent239) {
+         packet327 = vec.getY();
+         packet326 = client.player.getY() + playerPositionLookS2CPacket.getY();
+         ClientPlayerEntity packet328 = client.player;
+         double packet329 = client.player.lastRenderY + playerPositionLookS2CPacket.getY();
+         packet328.lastRenderY = packet329;
+         ClientPlayerEntity packet330 = client.player;
+         double packet331 = client.player.prevY + playerPositionLookS2CPacket.getY();
+         packet330.prevY = packet331;
       } else {
-         d7 = 0.0;
-         ClientPlayerEntity player7 = client.player;
-         double d10 = d6 = playerPositionLookS2CPacket.getY();
-         player7.lastRenderY = d10;
-         client.player.prevY = d6;
+         packet327 = 0.0;
+         ClientPlayerEntity packet332 = client.player;
+         double packet333 = packet326 = playerPositionLookS2CPacket.getY();
+         packet332.lastRenderY = packet333;
+         client.player.prevY = packet326;
       }
 
-      double d11;
-      double d12;
-      if (flag3) {
-         d12 = vec.getZ();
-         d11 = client.player.getZ() + playerPositionLookS2CPacket.getZ();
-         ClientPlayerEntity player8 = client.player;
-         double d13 = client.player.lastRenderZ + playerPositionLookS2CPacket.getZ();
-         player8.lastRenderZ = d13;
-         ClientPlayerEntity player9 = client.player;
-         double d14 = client.player.prevZ + playerPositionLookS2CPacket.getZ();
-         player9.prevZ = d14;
+      double packet334;
+      double packet335;
+      if (isEvent240) {
+         packet335 = vec.getZ();
+         packet334 = client.player.getZ() + playerPositionLookS2CPacket.getZ();
+         ClientPlayerEntity packet336 = client.player;
+         double packet337 = client.player.lastRenderZ + playerPositionLookS2CPacket.getZ();
+         packet336.lastRenderZ = packet337;
+         ClientPlayerEntity packet338 = client.player;
+         double packet339 = client.player.prevZ + playerPositionLookS2CPacket.getZ();
+         packet338.prevZ = packet339;
       } else {
-         d12 = 0.0;
-         ClientPlayerEntity player10 = client.player;
-         double d15 = d11 = playerPositionLookS2CPacket.getZ();
-         player10.lastRenderZ = d15;
-         client.player.prevZ = d11;
+         packet335 = 0.0;
+         ClientPlayerEntity packet340 = client.player;
+         double packet341 = packet334 = playerPositionLookS2CPacket.getZ();
+         packet340.lastRenderZ = packet341;
+         client.player.prevZ = packet334;
       }
 
-      float f3 = playerPositionLookS2CPacket.getYaw();
-      float f4 = playerPositionLookS2CPacket.getPitch();
-      temp = playerPositionLookS2CPacket.getFlags();
+      float packet342 = playerPositionLookS2CPacket.getYaw();
+      float packet343 = playerPositionLookS2CPacket.getPitch();
+      event1374 = playerPositionLookS2CPacket.getFlags();
       PositionFlag positionFlag4 = PositionFlag.X_ROT;
-      if (temp.contains(positionFlag4)) {
-         f2 += f4;
+      if (event1374.contains(positionFlag4)) {
+         event1373 += packet343;
       } else {
-         f2 = f4;
+         event1373 = packet343;
       }
 
-      temp = playerPositionLookS2CPacket.getFlags();
+      event1374 = playerPositionLookS2CPacket.getFlags();
       PositionFlag positionFlag5 = PositionFlag.Y_ROT;
-      if (temp.contains(positionFlag5)) {
-         f += f3;
+      if (event1374.contains(positionFlag5)) {
+         event1372 += packet342;
       } else {
-         f = f3;
+         event1372 = packet342;
       }
 
-      this.b = new float[]{f, f2};
-      client.player.setPosition(d, d6, d11);
-      double d16 = d12;
-      double d17 = d7;
-      double d18 = d2;
-      client.player.setVelocity(d18, d17, d16);
+      this.module106 = new float[]{event1372, event1373};
+      client.player.setPosition(packet318, packet326, packet334);
+      double packet344 = packet335;
+      double packet345 = packet327;
+      double packet346 = packet319;
+      client.player.setVelocity(packet346, packet345, packet344);
       ClientPlayNetworkHandler network2 = client.player.networkHandler;
       TeleportConfirmC2SPacket teleportConfirmC2SPacket = new TeleportConfirmC2SPacket(playerPositionLookS2CPacket.getTeleportId());
       network2.sendPacket((Packet)teleportConfirmC2SPacket);
       ClientPlayNetworkHandler network3 = client.player.networkHandler;
-      double temp2 = client.player.getX();
-      double temp3 = client.player.getY();
-      ClientPlayerEntity player11 = client.player;
-      double d19 = temp3;
-      double d20 = temp2;
+      double packet347 = client.player.getX();
+      double packet348 = client.player.getY();
+      ClientPlayerEntity packet349 = client.player;
+      double packet350 = packet348;
+      double packet351 = packet347;
       ClientPlayNetworkHandler network4 = network3;
-      temp3 = player11.getZ();
-      boolean flag4 = Float.isNaN(f);
-      double d21 = temp3;
-      double d22 = d19;
-      double d23 = d20;
-      float f5;
-      if (flag4) {
-         f5 = client.player.getYaw();
-         d19 = d21;
-         d20 = d22;
-         d23 = d23;
+      packet348 = packet349.getZ();
+      boolean isPacket61 = Float.isNaN(event1372);
+      double packet352 = packet348;
+      double entity87 = packet350;
+      double entity88 = packet351;
+      float entity89;
+      if (isPacket61) {
+         entity89 = client.player.getYaw();
+         packet350 = packet352;
+         packet351 = entity87;
+         entity88 = entity88;
       } else {
-         f5 = f;
-         d19 = d21;
-         d20 = d22;
-         d23 = d23;
+         entity89 = event1372;
+         packet350 = packet352;
+         packet351 = entity87;
+         entity88 = entity88;
       }
 
-      flag4 = Float.isNaN(f2);
-      f5 = f5;
-      d19 = d19;
-      d20 = d20;
-      d23 = d23;
-      float f6;
-      if (flag4) {
-         f5 = client.player.getPitch();
-         f6 = f5;
-         d19 = d19;
-         d20 = d20;
-         d23 = d23;
+      isPacket61 = Float.isNaN(event1373);
+      entity89 = entity89;
+      packet350 = packet350;
+      packet351 = packet351;
+      entity88 = entity88;
+      float player24;
+      if (isPacket61) {
+         entity89 = client.player.getPitch();
+         player24 = entity89;
+         packet350 = packet350;
+         packet351 = packet351;
+         entity88 = entity88;
       } else {
-         f5 = f2;
-         f6 = f5;
-         d19 = d19;
-         d20 = d20;
-         d23 = d23;
+         entity89 = event1373;
+         player24 = entity89;
+         packet350 = packet350;
+         packet351 = packet351;
+         entity88 = entity88;
       }
 
       ClientPlayNetworkHandler network5 = network4;
-      Full full = b(d23, d20, d19, f6, f5);
-      network5.sendPacket((Packet)full);
+      Full event1375 = createEvent54(entity88, packet351, packet350, player24, entity89);
+      network5.sendPacket((Packet)event1375);
    }
 
    @EventListener(priority = -99999)
-   public void FF(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.applyRotate.atx() && this.b != null) {
-         Managers.movementTracker.Mh(new UnidentifiedHelper21(114514, this.b[0], this.b[1]));
-         this.b = null;
+   public void createEvent13(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.applyRotate.getValue() && this.module106 != null) {
+         Managers.movementTracker.computeMouse(new MovementRotation(114514, this.module106[0], this.module106[1]));
+         this.module106 = null;
       }
    }
 
-   private static Full b(double d, double d2, double d3, float f, float f2) {
-      return new Full(d, d2, d3, f, f2, false);
+   private static Full createEvent54(double event1376, double event1377, double event1378, float event1379, float event1380) {
+      return new Full(event1376, event1377, event1378, event1379, event1380, false);
    }
 }

@@ -7,23 +7,23 @@ import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class OpenFolderCommand extends ClientCommand {
-   public static boolean b;
+   public static boolean tempIsCommand;
 
    public OpenFolderCommand() {
-      super("OpenFolder", "Opens the client configurations folder", aep("openfolder"));
+      super("OpenFolder", "Opens the client configurations folder", literal("openfolder"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(OpenFolderCommand::arl);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(OpenFolderCommand::executeCommand23);
    }
 
-   private static int arl(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand23(CommandContext commandContext) throws CommandSyntaxException {
       try {
-         OpenFolderCommandFileUtils.Do(Bootstrap.clientPaths.getPath().toFile());
+         OpenFolderCommandFileUtils.isFile3(Bootstrap.clientPaths.getPath().toFile());
       } catch (Exception exception) {
          exception.printStackTrace();
-         ChatUtils.UL("Failed to open client folder!");
+         ChatUtils.sendError("Failed to open client folder!");
       }
 
       return 1;

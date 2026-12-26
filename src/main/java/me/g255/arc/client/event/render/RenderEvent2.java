@@ -1,17 +1,17 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderEvent2 extends Event {
-   private int a;
+   private int event64;
 
-   public int gI() {
-      return this.a;
+   public int getEvent56() {
+      return this.event64;
    }
 
-   public void gJ(int n) {
-      this.a = n;
+   public void getEvent57(int event241) {
+      this.event64 = event241;
    }
 }

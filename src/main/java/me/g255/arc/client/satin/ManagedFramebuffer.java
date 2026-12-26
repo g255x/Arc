@@ -5,13 +5,13 @@ import net.minecraft.client.gl.Framebuffer;
 public interface ManagedFramebuffer {
    Framebuffer getFramebuffer();
 
-   void beginWrite(boolean var1);
+   void beginWrite(boolean targetIsFramebuffer);
 
    void draw();
 
-   void draw(int var1, int var2, boolean var3);
+   void draw(int framebuffer63, int framebuffer64, boolean prevIsFramebuffer);
 
    void clear();
 
-   void clear(boolean var1);
+   void clear(boolean currentIsFramebuffer);
 }

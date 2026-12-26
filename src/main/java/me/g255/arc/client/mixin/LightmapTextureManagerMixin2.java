@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(LightmapTextureManager.class)
 public interface LightmapTextureManagerMixin2 {
    @Accessor("dirty")
-   void setUpdateLightmap(boolean var1);
+   void setUpdateLightmap(boolean newIsTexture);
 }

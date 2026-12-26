@@ -5,9 +5,9 @@ public enum DisableNormalMode {
    NORMAL,
    OUTLINE;
 
-   private static final DisableNormalMode[] d = aql();
+   private static final DisableNormalMode[] value28 = createValue43();
 
-   private static DisableNormalMode[] aql() {
+   private static DisableNormalMode[] createValue43() {
       return new DisableNormalMode[]{DISABLE, NORMAL, OUTLINE};
    }
 }

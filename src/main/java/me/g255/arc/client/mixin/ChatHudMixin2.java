@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(ChatHud.class)
 public interface ChatHudMixin2 {
    @Invoker("addMessage")
-   void hookAddMessage(Text var1, MessageSignatureData var2, MessageIndicator var3);
+   void hookAddMessage(Text chat35, MessageSignatureData chat36, MessageIndicator chat37);
 }

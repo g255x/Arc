@@ -1,14 +1,14 @@
 package me.g255.arc.client.event.movement;
 
 import net.minecraft.block.BlockState;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class SlowMovementEvent extends Event {
    private final BlockState state;
-   private float b;
-   public static boolean gn;
+   private float event26;
+   public static boolean isEvent66;
 
    public SlowMovementEvent(BlockState state2) {
       this.state = state2;
@@ -18,11 +18,11 @@ public class SlowMovementEvent extends Event {
       return this.state;
    }
 
-   public float WV() {
-      return this.b;
+   public float computeEvent46() {
+      return this.event26;
    }
 
-   public void WW(float f) {
-      this.b = f;
+   public void computeBlock(float nextBlock) {
+      this.event26 = nextBlock;
    }
 }

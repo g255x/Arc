@@ -21,140 +21,140 @@ import me.g255.arc.client.utils.world.EntityVec3dUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class PredictPath extends ClientModule {
-   private static final HashMap a_ = new HashMap();
-   private static final HashMap b_ = new HashMap();
-   private static final HashMap c = new HashMap();
+   private static final HashMap module123 = new HashMap();
+   private static final HashMap module125 = new HashMap();
+   private static final HashMap module126 = new HashMap();
    Setting setting = this.registerSetting(new NumberSetting("v", "", 0, 4, 10));
-   private static final long a = 0L;
-   private static final String b = null;
+   private static final long module122 = 0L;
+   private static final String module124 = null;
 
    public PredictPath() {
       super("PredictPath", "", ModuleCategory.RENDER);
    }
 
    @Override
-   public void awe() {
-      a_.clear();
-      b_.clear();
-      c.clear();
+   public void enable() {
+      module123.clear();
+      module125.clear();
+      module126.clear();
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.POST) {
-         Iterator iterator2 = client.world.getPlayers().iterator();
+      if (tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
+         Iterator setting751 = client.world.getPlayers().iterator();
 
-         while (iterator2.hasNext()) {
-            PlayerEntity player2 = (PlayerEntity)iterator2.next();
-            HashMap temp = c;
+         while (setting751.hasNext()) {
+            PlayerEntity setting752 = (PlayerEntity)setting751.next();
+            HashMap setting753 = module126;
             ArrayList arrayList = new ArrayList();
-            List list = (List)temp.getOrDefault(player2, arrayList);
+            List list = (List)setting753.getOrDefault(setting752, arrayList);
             list.clear();
-            c.put(player2, list);
-            Vec3d vec = EntityVec3dUtils.nU(player2, (Integer)this.setting.atx(), list);
-            Vec3d vec2 = player2.getPos().add(vec);
-            Vec3d vec3 = (Vec3d)b_.getOrDefault(player2, vec2);
-            temp = b_;
-            Vec3d vec4 = player2.getPos().add(vec);
-            temp.put(player2, vec4);
-            a_.put(player2, vec3);
+            module126.put(setting752, list);
+            Vec3d vec = EntityVec3dUtils.createRange5(setting752, (Integer)this.setting.getValue(), list);
+            Vec3d setting754 = setting752.getPos().add(vec);
+            Vec3d setting755 = (Vec3d)module125.getOrDefault(setting752, setting754);
+            setting753 = module125;
+            Vec3d setting756 = setting752.getPos().add(vec);
+            setting753.put(setting752, setting756);
+            module123.put(setting752, setting755);
          }
       }
    }
 
    @EventListener
-   public void adN(Render3DContext render3DContext) {
-      Iterator iterator2 = client.world.getPlayers().iterator();
+   public void createEvent39(Render3DContext render3DContext) {
+      Iterator event1487 = client.world.getPlayers().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerEntity player2 = (PlayerEntity)iterator2.next();
-         Vec3d vec = (Vec3d)b_.get(player2);
-         Vec3d vec2 = (Vec3d)a_.get(player2);
-         if (vec != null && vec2 != null) {
-            float f2 = render3DContext.f;
-            Vec3d vec3 = new Vec3d(
-               player2.prevX + (player2.getX() - player2.prevX) * f2,
-               player2.prevY + (player2.getY() - player2.prevY) * f2,
-               player2.prevZ + (player2.getZ() - player2.prevZ) * f2
+      while (event1487.hasNext()) {
+         PlayerEntity event1488 = (PlayerEntity)event1487.next();
+         Vec3d vec = (Vec3d)module125.get(event1488);
+         Vec3d event1489 = (Vec3d)module123.get(event1488);
+         if (vec != null && event1489 != null) {
+            float event1490 = render3DContext.newMatrix;
+            Vec3d event1491 = new Vec3d(
+               event1488.prevX + (event1488.getX() - event1488.prevX) * event1490,
+               event1488.prevY + (event1488.getY() - event1488.prevY) * event1490,
+               event1488.prevZ + (event1488.getZ() - event1488.prevZ) * event1490
             );
-            Vec3d vec4 = new Vec3d(
-               vec2.getX() + (vec.getX() - vec2.getX()) * f2,
-               vec2.getY() + (vec.getY() - vec2.getY()) * f2,
-               vec2.getZ() + (vec.getZ() - vec2.getZ()) * f2
+            Vec3d vector194 = new Vec3d(
+               event1489.getX() + (vec.getX() - event1489.getX()) * event1490,
+               event1489.getY() + (vec.getY() - event1489.getY()) * event1490,
+               event1489.getZ() + (vec.getZ() - event1489.getZ()) * event1490
             );
-            BoxRenderer temp = render3DContext.boxRenderer;
-            double d = vec4.getX() - 0.1;
-            temp = temp;
-            double d2 = vec4.getY() + 0.2;
-            double d3 = d;
-            temp = temp;
-            d = vec4.getZ() - 0.1;
-            double d4 = d2;
-            double d5 = d3;
-            temp = temp;
-            double d6 = vec4.getX() + 0.1;
-            d3 = d;
-            double d7 = d4;
-            double d8 = d5;
-            temp = temp;
-            d = vec4.getY();
-            double d9 = d6;
-            d5 = d3;
-            double d10 = d7;
-            double d11 = d8;
-            BoxRenderer boxRenderer2 = temp;
-            double d12 = vec4.getZ() + 0.1;
-            d3 = d;
-            double d13 = d9;
-            d8 = d5;
-            double d14 = d10;
-            double d15 = d11;
-            temp = boxRenderer2;
-            Color color = ColorHelper3.auO().auW(100);
-            d = d12;
-            d3 = d3;
-            d5 = d13;
-            d8 = d8;
-            d11 = d14;
-            d15 = d15;
-            temp = temp;
-            Color temp2 = color;
-            Color temp3 = ColorHelper3.auO().auW(100);
-            ShapeMode shapeMode = ShapeMode.Both;
-            Color color2 = temp3;
-            Color color3 = temp2;
-            d = d;
-            d3 = d3;
-            d5 = d5;
-            d8 = d8;
-            d11 = d11;
-            d15 = d15;
-            temp.YY(d15, d11, d8, d5, d3, d, color3, color2, shapeMode, 0);
-            Vec3d vec5 = new Vec3d(
-               (player2.getX() - player2.prevX) * (f2 - 1.0F), (player2.getY() - player2.prevY) * (f2 - 1.0F), (player2.getZ() - player2.prevZ) * (f2 - 1.0F)
+            BoxRenderer color223 = render3DContext.boxRenderer;
+            double color224 = vector194.getX() - 0.1;
+            color223 = color223;
+            double vector195 = vector194.getY() + 0.2;
+            double color225 = color224;
+            color223 = color223;
+            color224 = vector194.getZ() - 0.1;
+            double amount103 = vector195;
+            double color226 = color225;
+            color223 = color223;
+            double amount104 = vector194.getX() + 0.1;
+            color225 = color224;
+            double amount105 = amount103;
+            double color227 = color226;
+            color223 = color223;
+            color224 = vector194.getY();
+            double amount106 = amount104;
+            color226 = color225;
+            double color228 = amount105;
+            double color229 = color227;
+            BoxRenderer boxRenderer2 = color223;
+            double color230 = vector194.getZ() + 0.1;
+            color225 = color224;
+            double color231 = amount106;
+            color227 = color226;
+            double color232 = color228;
+            double color233 = color229;
+            color223 = boxRenderer2;
+            Color color = ColorHelper3.getInstance().createSetting89(100);
+            color224 = color230;
+            color225 = color225;
+            color226 = color231;
+            color227 = color227;
+            color229 = color232;
+            color233 = color233;
+            color223 = color223;
+            Color color234 = color;
+            Color color235 = ColorHelper3.getInstance().createSetting89(100);
+            ShapeMode shapeMode = ShapeMode.SIDE;
+            Color color236 = color235;
+            Color color237 = color234;
+            color224 = color224;
+            color225 = color225;
+            color226 = color226;
+            color227 = color227;
+            color229 = color229;
+            color233 = color233;
+            color223.getColor13(color233, color229, color227, color226, color225, color224, color237, color236, shapeMode, 0);
+            Vec3d color238 = new Vec3d(
+               (event1488.getX() - event1488.prevX) * (event1490 - 1.0F), (event1488.getY() - event1488.prevY) * (event1490 - 1.0F), (event1488.getZ() - event1488.prevZ) * (event1490 - 1.0F)
             );
-            Vec3d vec6 = vec3;
-            Iterator iterator3 = ((List)c.get(player2)).iterator();
+            Vec3d color239 = event1491;
+            Iterator color240 = ((List)module126.get(event1488)).iterator();
 
-            while (iterator3.hasNext()) {
-               Vec3d vec7 = (Vec3d)iterator3.next();
-               d = vec7.x;
-               d3 = vec6.z;
-               d5 = vec6.y;
-               d8 = vec6.x;
-               temp = render3DContext.boxRenderer;
-               double d16 = d + vec5.getX();
-               double temp4 = vec7.y + vec5.getY();
-               double temp5 = vec7.z + vec5.getZ();
+            while (color240.hasNext()) {
+               Vec3d color241 = (Vec3d)color240.next();
+               color224 = color241.x;
+               color225 = color239.z;
+               color226 = color239.y;
+               color227 = color239.x;
+               color223 = render3DContext.boxRenderer;
+               double color242 = color224 + color238.getX();
+               double color243 = color241.y + color238.getY();
+               double color244 = color241.z + color238.getZ();
                color = Color.red;
-               double d17 = temp5;
-               double d18 = temp4;
-               double d19 = d16;
-               d11 = d3;
-               d15 = d5;
-               double d20 = d8;
-               temp.YL(d20, d15, d11, d19, d18, d17, color, 2.0);
-               vec6 = vec7.add(vec5);
+               double color245 = color244;
+               double color246 = color243;
+               double color247 = color242;
+               color229 = color225;
+               color233 = color226;
+               double color248 = color227;
+               color223.computeColor10(color248, color233, color229, color247, color246, color245, color, 2.0);
+               color239 = color241.add(color238);
             }
          }
       }

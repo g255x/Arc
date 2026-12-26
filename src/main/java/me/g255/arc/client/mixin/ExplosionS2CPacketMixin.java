@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface ExplosionS2CPacketMixin {
    @Accessor("playerVelocityX")
    @Mutable
-   void setPlayerVelocityX(float var1);
+   void setPlayerVelocityX(float packet60);
 
    @Accessor("playerVelocityY")
    @Mutable
-   void setPlayerVelocityY(float var1);
+   void setPlayerVelocityY(float packet61);
 
    @Accessor("playerVelocityZ")
    @Mutable
-   void setPlayerVelocityZ(float var1);
+   void setPlayerVelocityZ(float velocity6);
 }

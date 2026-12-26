@@ -4,9 +4,9 @@ public enum TeleportClickFreecamMode {
    Click,
    Freecam;
 
-   private static final TeleportClickFreecamMode[] c = PC();
+   private static final TeleportClickFreecamMode[] movement10 = createMovement3();
 
-   private static TeleportClickFreecamMode[] PC() {
+   private static TeleportClickFreecamMode[] createMovement3() {
       return new TeleportClickFreecamMode[]{Click, Freecam};
    }
 }

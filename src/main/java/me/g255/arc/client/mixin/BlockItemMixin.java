@@ -16,7 +16,7 @@ public class BlockItemMixin {
    @Inject(method = "place(Lnet/minecraft/item/ItemPlacementContext;Lnet/minecraft/block/BlockState;)Z", at = @At("RETURN"))
    private void onPlace(@NotNull ItemPlacementContext itemPlacementContext, BlockState state, CallbackInfoReturnable callbackInfoReturnable) {
       if (itemPlacementContext.getWorld().isClient) {
-         EventBusImpl.INSTANCE.rB(BlockPosBlockUtils.hm(itemPlacementContext.getBlockPos(), state.getBlock()));
+         EventBusImpl.INSTANCE.createEvent5(BlockPosBlockUtils.createPosition42(itemPlacementContext.getBlockPos(), state.getBlock()));
       }
    }
 }

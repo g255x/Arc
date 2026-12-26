@@ -17,7 +17,7 @@ public final class ReloadableShaderEffectManager implements ShaderEffectManager 
    private final Set managedShaders = new ReferenceOpenHashSet();
 
    public ReloadableShaderEffectManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
@@ -65,22 +65,22 @@ public final class ReloadableShaderEffectManager implements ShaderEffectManager 
    }
 
    public void reload(ResourceFactory resourceFactory) {
-      Iterator iterator2 = this.managedShaders.iterator();
+      Iterator shader131 = this.managedShaders.iterator();
 
-      while (iterator2.hasNext()) {
-         ((ResettableManagedShaderBase)iterator2.next()).initializeOrLog(resourceFactory);
+      while (shader131.hasNext()) {
+         ((ResettableManagedShaderBase)shader131.next()).initializeOrLog(resourceFactory);
       }
    }
 
-   public void onResolutionChanged(int n, int n2) {
-      this.runShaderSetup(n, n2);
+   public void onResolutionChanged(int shader132, int shader133) {
+      this.runShaderSetup(shader132, shader133);
    }
 
-   private void runShaderSetup(int n, int n2) {
+   private void runShaderSetup(int shader134, int shader135) {
       if (!this.managedShaders.isEmpty()) {
          for (ResettableManagedShaderBase resettableManagedShaderBase : (Iterable<ResettableManagedShaderBase>)this.managedShaders) {
             if (resettableManagedShaderBase.isInitialized()) {
-               resettableManagedShaderBase.setup(n, n2);
+               resettableManagedShaderBase.setup(shader134, shader135);
             }
          }
       }

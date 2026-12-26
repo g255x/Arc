@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.world;
 
 public enum AllBlastMode {
-   ALL,
+   otherWORLD,
    BLAST,
-   NONE;
+   nextWORLD;
 
-   private static final AllBlastMode[] d = jw();
+   private static final AllBlastMode[] nextWorld = createWorld3();
 
-   private static AllBlastMode[] jw() {
-      return new AllBlastMode[]{ALL, BLAST, NONE};
+   private static AllBlastMode[] createWorld3() {
+      return new AllBlastMode[]{otherWORLD, BLAST, nextWORLD};
    }
 }

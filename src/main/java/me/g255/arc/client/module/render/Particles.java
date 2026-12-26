@@ -22,8 +22,8 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Particles extends ClientModule {
-   Setting totem = this.registerSetting(new EnumSetting("Totem", "Modify totem particle rendering", ParticlesOffRemoveMode.OFF, ParticlesOffRemoveMode.values()));
-   Setting totemColor = this.registerSetting(createColorSetting("TotemColor", "Color of the totem particles", i(), this::isTotemColorVisible));
+   Setting totem = this.registerSetting(new EnumSetting("Totem", "Modify totem particle rendering", ParticlesOffRemoveMode.prevCOLOR, ParticlesOffRemoveMode.values()));
+   Setting totemColor = this.registerSetting(createColorSetting("TotemColor", "Color of the totem particles", getDecimalFormat(), this::isTotemColorVisible));
    Setting totemParticles = this.registerSetting(new NumberSetting("TotemParticles", "Max totem particles", 3, 16, 16, this::isTotemParticlesVisible));
    Setting totemParticleTicks = this.registerSetting(new NumberSetting("TotemParticleTicks", "Max totem particle ticks", 5, 30, 30, this::isTotemParticleTicksVisible));
    Setting explosions = this.registerSetting(new BooleanSetting("Explosions", "Prevents explosion particles from rendering", true));
@@ -42,122 +42,122 @@ public class Particles extends ClientModule {
    }
 
    @EventListener
-   public void Up(AddExplosionParticleEvent addExplosionParticleEvent) {
-      if ((Boolean)this.firework.atx()) {
-         addExplosionParticleEvent.aim();
+   public void createSurroundBlock2(AddExplosionParticleEvent addExplosionParticleEvent) {
+      if ((Boolean)this.firework.getValue()) {
+         addExplosionParticleEvent.cancel();
       }
    }
 
    @EventListener
    public void onAddParticle(AddParticleEvent addParticleEvent) {
-      if ((Boolean)this.effects.atx() && addParticleEvent.Le() == ParticleTypes.ENTITY_EFFECT
-         || (Boolean)this.explosions.atx() && (addParticleEvent.Le() == ParticleTypes.EXPLOSION || addParticleEvent.Le() == ParticleTypes.EXPLOSION_EMITTER)
-         || (Boolean)this.items.atx() && addParticleEvent.Le() == ParticleTypes.ITEM
-         || (Boolean)this.bottleSplash.atx() && (addParticleEvent.Le() == ParticleTypes.EFFECT || addParticleEvent.Le() == ParticleTypes.INSTANT_EFFECT)
-         || (Boolean)this.portal.atx() && addParticleEvent.Le() == ParticleTypes.PORTAL
-         || (Boolean)this.block.atx() && addParticleEvent.Le() == ParticleTypes.BLOCK
-         || (Boolean)this.campfires.atx() && addParticleEvent.Le() == ParticleTypes.CAMPFIRE_COSY_SMOKE
-         || (Boolean)this.cryingObsidian.atx()
+      if ((Boolean)this.effects.getValue() && addParticleEvent.computeEvent24() == ParticleTypes.ENTITY_EFFECT
+         || (Boolean)this.explosions.getValue() && (addParticleEvent.computeEvent24() == ParticleTypes.EXPLOSION || addParticleEvent.computeEvent24() == ParticleTypes.EXPLOSION_EMITTER)
+         || (Boolean)this.items.getValue() && addParticleEvent.computeEvent24() == ParticleTypes.ITEM
+         || (Boolean)this.bottleSplash.getValue() && (addParticleEvent.computeEvent24() == ParticleTypes.EFFECT || addParticleEvent.computeEvent24() == ParticleTypes.INSTANT_EFFECT)
+         || (Boolean)this.portal.getValue() && addParticleEvent.computeEvent24() == ParticleTypes.PORTAL
+         || (Boolean)this.block.getValue() && addParticleEvent.computeEvent24() == ParticleTypes.BLOCK
+         || (Boolean)this.campfires.getValue() && addParticleEvent.computeEvent24() == ParticleTypes.CAMPFIRE_COSY_SMOKE
+         || (Boolean)this.cryingObsidian.getValue()
             && (
-               addParticleEvent.Le() == ParticleTypes.FALLING_OBSIDIAN_TEAR
-                  || addParticleEvent.Le() == ParticleTypes.DRIPPING_OBSIDIAN_TEAR
-                  || addParticleEvent.Le() == ParticleTypes.LANDING_OBSIDIAN_TEAR
+               addParticleEvent.computeEvent24() == ParticleTypes.FALLING_OBSIDIAN_TEAR
+                  || addParticleEvent.computeEvent24() == ParticleTypes.DRIPPING_OBSIDIAN_TEAR
+                  || addParticleEvent.computeEvent24() == ParticleTypes.LANDING_OBSIDIAN_TEAR
             )) {
-         addParticleEvent.aim();
+         addParticleEvent.cancel();
       }
    }
 
    @EventListener
    public void onAddEmitter(AddEmitterEvent addEmitterEvent) {
-      if (this.totem.atx() == ParticlesOffRemoveMode.REMOVE && addEmitterEvent.Le() == ParticleTypes.TOTEM_OF_UNDYING) {
-         addEmitterEvent.aim();
+      if (this.totem.getValue() == ParticlesOffRemoveMode.REMOVE && addEmitterEvent.computeEvent24() == ParticleTypes.TOTEM_OF_UNDYING) {
+         addEmitterEvent.cancel();
       }
    }
 
    @EventListener
    public void onTickEvent2(TickEvent22 tickEvent22) {
-      if (this.totem.atx() != ParticlesOffRemoveMode.REMOVE && tickEvent22.getParticleEffect() == ParticleTypes.TOTEM_OF_UNDYING) {
-         tickEvent22.aim();
-         tickEvent22.e((Integer)this.totemParticles.atx());
-         tickEvent22.g((Integer)this.totemParticleTicks.atx());
+      if (this.totem.getValue() != ParticlesOffRemoveMode.REMOVE && tickEvent22.getParticleEffect() == ParticleTypes.TOTEM_OF_UNDYING) {
+         tickEvent22.cancel();
+         tickEvent22.computeValue9((Integer)this.totemParticles.getValue());
+         tickEvent22.getValue75((Integer)this.totemParticleTicks.getValue());
       }
    }
 
    @EventListener
    public void onInitEvent2(InitEvent2 initEvent2) {
-      if (this.totem.atx() == ParticlesOffRemoveMode.COLOR) {
-         initEvent2.aim();
-         Color color = (Color)this.totemColor.atx();
-         float f = color.getRed() / 255.0F;
-         float f2 = color.getGreen() / 255.0F;
-         float f3 = color.getBlue() / 255.0F;
+      if (this.totem.getValue() == ParticlesOffRemoveMode.COLOR) {
+         initEvent2.cancel();
+         Color color = (Color)this.totemColor.getValue();
+         float totem71 = color.getRed() / 255.0F;
+         float totem72 = color.getGreen() / 255.0F;
+         float totem73 = color.getBlue() / 255.0F;
          if (random2.nextInt(4) == 0) {
-            float f4 = color.getRed() * 0.7F / 255.0F;
-            float f5 = color.getGreen() * 0.7F / 255.0F;
-            float f6 = color.getBlue() * 0.7F / 255.0F;
-            float temp = MathHelper.clamp(f4, 0.0F, 1.0F);
-            float f7 = MathHelper.clamp(f5, 0.0F, 1.0F);
-            float f8 = temp;
-            Color color2 = new Color(f8, f7, MathHelper.clamp(f6, 0.0F, 1.0F));
-            initEvent2.setColor(color2);
+            float totem74 = color.getRed() * 0.7F / 255.0F;
+            float totem75 = color.getGreen() * 0.7F / 255.0F;
+            float totem76 = color.getBlue() * 0.7F / 255.0F;
+            float totem77 = MathHelper.clamp(totem74, 0.0F, 1.0F);
+            float totem78 = MathHelper.clamp(totem75, 0.0F, 1.0F);
+            float totem79 = totem77;
+            Color event1470 = new Color(totem79, totem78, MathHelper.clamp(totem76, 0.0F, 1.0F));
+            initEvent2.setColor(event1470);
          } else {
-            float f9 = MathHelper.clamp(f + random2.nextFloat() * 0.1F, 0.0F, 1.0F);
+            float event1471 = MathHelper.clamp(totem71 + random2.nextFloat() * 0.1F, 0.0F, 1.0F);
             Random random = random2;
-            float temp2 = MathHelper.clamp(f2 + random.nextFloat() * 0.1F, 0.0F, 1.0F);
+            float event1472 = MathHelper.clamp(totem72 + random.nextFloat() * 0.1F, 0.0F, 1.0F);
             random = random2;
-            float f10 = temp2;
-            float f11 = f9;
-            Color color3 = new Color(f11, f10, MathHelper.clamp(f3 + random.nextFloat() * 0.1F, 0.0F, 1.0F));
-            initEvent2.setColor(color3);
+            float event1473 = event1472;
+            float event1474 = event1471;
+            Color event1475 = new Color(event1474, event1473, MathHelper.clamp(totem73 + random.nextFloat() * 0.1F, 0.0F, 1.0F));
+            initEvent2.setColor(event1475);
          }
       }
    }
 
    @EventListener
    public void onAddBlockBreakParticles(AddBlockBreakParticlesEvent addBlockBreakParticlesEvent) {
-      if ((Boolean)this.blockBreak.atx()) {
-         addBlockBreakParticlesEvent.aim();
+      if ((Boolean)this.blockBreak.getValue()) {
+         addBlockBreakParticlesEvent.cancel();
       }
    }
 
    private Boolean isTotemParticleTicksVisible() {
-      boolean flag;
-      if (this.totem.atx() != ParticlesOffRemoveMode.REMOVE) {
-         flag = true;
+      boolean isTotem9;
+      if (this.totem.getValue() != ParticlesOffRemoveMode.REMOVE) {
+         isTotem9 = true;
       } else {
-         flag = false;
+         isTotem9 = false;
       }
 
-      return flag;
+      return isTotem9;
    }
 
    private Boolean isTotemParticlesVisible() {
-      boolean flag;
-      if (this.totem.atx() != ParticlesOffRemoveMode.REMOVE) {
-         flag = true;
+      boolean isTotem10;
+      if (this.totem.getValue() != ParticlesOffRemoveMode.REMOVE) {
+         isTotem10 = true;
       } else {
-         flag = false;
+         isTotem10 = false;
       }
 
-      return flag;
+      return isTotem10;
    }
 
    private Boolean isTotemColorVisible() {
-      boolean flag;
-      if (this.totem.atx() == ParticlesOffRemoveMode.COLOR) {
-         flag = true;
+      boolean isTotem11;
+      if (this.totem.getValue() == ParticlesOffRemoveMode.COLOR) {
+         isTotem11 = true;
       } else {
-         flag = false;
+         isTotem11 = false;
       }
 
-      return flag;
+      return isTotem11;
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, false, false, supplier);
+   private static ColorSetting createColorSetting(String str, String totem80, Color color, Supplier supplier) {
+      return new ColorSetting(str, totem80, color, false, false, supplier);
    }
 
-   private static Color i() {
+   private static Color getDecimalFormat() {
       return new Color(25, 120, 0);
    }
 }

@@ -1,18 +1,18 @@
 package me.g255.arc.client.event.movement;
 
 import net.minecraft.entity.Entity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class PushAwayFromEvent extends Event {
    private final Entity entity;
-   private final Entity entity2;
-   public static boolean ak;
+   private final Entity event25;
+   public static boolean isEvent65;
 
-   public PushAwayFromEvent(Entity entity3, Entity entity4) {
-      this.entity = entity3;
-      this.entity2 = entity4;
+   public PushAwayFromEvent(Entity event172, Entity event173) {
+      this.entity = event172;
+      this.event25 = event173;
    }
 
    public Entity getEntity() {
@@ -20,6 +20,6 @@ public class PushAwayFromEvent extends Event {
    }
 
    public Entity getEntity2() {
-      return this.entity2;
+      return this.event25;
    }
 }

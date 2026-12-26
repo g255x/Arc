@@ -15,12 +15,12 @@ public class JsonEffectShaderProgramMixin {
       method = "loadEffect(Lnet/minecraft/resource/ResourceFactory;Lnet/minecraft/client/gl/ShaderStage$Type;Ljava/lang/String;)Lnet/minecraft/client/gl/EffectShaderStage;",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Identifier;ofVanilla(Ljava/lang/String;)Lnet/minecraft/util/Identifier;")
    )
-   private static Identifier ofVanilla1(String str, Operation operation, ResourceFactory resourceFactory, Type type, String str2) {
-      if (!str2.contains(":")) {
+   private static Identifier ofVanilla1(String str, Operation operation, ResourceFactory resourceFactory, Type type, String shader37) {
+      if (!shader37.contains(":")) {
          return (Identifier)operation.call(new Object[]{str});
       }
 
-      Identifier id = Identifier.of(str2);
+      Identifier id = Identifier.of(shader37);
       return Identifier.of(id.getNamespace(), "shaders/program/" + id.getPath() + type.getFileExtension());
    }
 
@@ -28,12 +28,12 @@ public class JsonEffectShaderProgramMixin {
       method = "<init>",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Identifier;ofVanilla(Ljava/lang/String;)Lnet/minecraft/util/Identifier;")
    )
-   private Identifier ofVanilla0(String str, Operation operation, ResourceFactory resourceFactory, String str2) {
-      if (!str2.contains(":")) {
+   private Identifier ofVanilla0(String str, Operation operation, ResourceFactory resourceFactory, String shader38) {
+      if (!shader38.contains(":")) {
          return (Identifier)operation.call(new Object[]{str});
       }
 
-      Identifier id = Identifier.of(str2);
+      Identifier id = Identifier.of(shader38);
       return Identifier.of(id.getNamespace(), "shaders/program/" + id.getPath() + ".json");
    }
 }

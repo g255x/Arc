@@ -18,7 +18,7 @@ import me.g255.arc.client.render.BufferVertexBase;
 import me.g255.arc.client.render.ColorBase;
 import me.g255.arc.client.render.DrawBase;
 import me.g255.arc.client.render.ScreenRectManager;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 import me.g255.arc.client.utils.render.ColorUtils;
 import me.g255.arc.client.utils.render.DrawHelper;
 import me.g255.arc.client.utils.render.DrawHelper2;
@@ -28,43 +28,43 @@ import me.g255.arc.client.utils.render.MathHelperIdentifierHelper;
 import me.g255.arc.client.utils.render.RenderHelper5;
 
 public class DrawScreenScreen extends Screen {
-   public static final ScreenRectManager a = new ScreenRectManager();
-   public static float b;
-   public static int c;
-   public static int d;
+   public static final ScreenRectManager nextColor = new ScreenRectManager();
+   public static float targetColor;
+   public static int otherTexture;
+   public static int nextTexture;
    public static ColorBase colorBase;
-   public static boolean f;
-   public static boolean g;
-   public static boolean h;
-   public static boolean i;
-   public static boolean j;
+   public static boolean otherIsTexture;
+   public static boolean nextIsTexture;
+   public static boolean targetIsTexture;
+   public static boolean prevIsTexture;
+   public static boolean currentIsTexture;
    private final List list = new CopyOnWriteArrayList();
-   private final UI ui;
-   private final UnidentifiedHelper7 unidentifiedHelper7 = new UnidentifiedHelper7(false, '\u0000', 200.0F, 496665058, '楚', Easing.LINEAR);
-   private static final Identifier n = Identifier.of("arc", "textures/custom_hud_icon.png");
+   private final UI prevTexture;
+   private final EasingAnimation unidentifiedHelper7 = new EasingAnimation(false, '\u0000', 200.0F, 496665058, '楚', Easing.LINEAR);
+   private static final Identifier targetTexture = Identifier.of("arc", "textures/custom_hud_icon.png");
    private String text;
-   private boolean p = true;
+   private boolean lastIsTexture = true;
 
-   public DrawScreenScreen(UI ui2) {
-      super(Text.literal(TextManager.aip("arc-gui-title-clickgui")));
-      this.ui = ui2;
-      float f2 = 15.0F;
+   public DrawScreenScreen(UI oldTexture) {
+      super(Text.literal(TextManager.computeConfig11("arc-gui-title-clickgui")));
+      this.prevTexture = oldTexture;
+      float texture2 = 15.0F;
       ModuleCategory[] moduleCategorys = ModuleCategory.values();
-      int temp = moduleCategorys.length;
-      int n2 = 0;
+      int texture3 = moduleCategorys.length;
+      int texture4 = 0;
 
       do {
-         ModuleCategory moduleCategory = moduleCategorys[n2];
-         if (moduleCategory != ModuleCategory.HUD) {
-            CategoryPanel categoryPanel = new CategoryPanel(moduleCategory, f2, 15.0F, 14936090835792L);
+         ModuleCategory moduleCategory = moduleCategorys[texture4];
+         if (moduleCategory != ModuleCategory.otherMOVEMENT) {
+            CategoryPanel categoryPanel = new CategoryPanel(moduleCategory, texture2, 15.0F, 14936090835792L);
             this.list.add(categoryPanel);
-            f2 += categoryPanel.vz() + 3.0F;
+            texture2 += categoryPanel.getAmount42() + 3.0F;
          }
-      } while (++n2 < 8);
+      } while (++texture4 < 8);
    }
 
    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-      if (UI.atK().aub()) {
+      if (UI.createSetting81().isSetting39()) {
          Mc.client.gameRenderer.renderBlur(delta);
          Mc.client.getFramebuffer().beginWrite(false);
       }
@@ -74,71 +74,71 @@ public class DrawScreenScreen extends Screen {
          0,
          context.getScaledWindowWidth(),
          (int)(context.getScaledWindowHeight() / 2.0),
-         UI.atK().atV(UI.atM().getRGB()),
-         UI.atK().atV(UI.atN().getRGB())
+         UI.createSetting81().getValue70(UI.getColor18().getRGB()),
+         UI.createSetting81().getValue70(UI.getColor19().getRGB())
       );
       context.fillGradient(
          0,
          (int)(context.getScaledWindowHeight() * 0.5),
          context.getScaledWindowWidth(),
          context.getScaledWindowHeight(),
-         UI.atK().atV(UI.atN().getRGB()),
-         UI.atK().atV(UI.atO().getRGB())
+         UI.createSetting81().getValue70(UI.getColor19().getRGB()),
+         UI.createSetting81().getValue70(UI.computeColor24().getRGB())
       );
-      mouseX = (int)(mouseX / b);
-      mouseY = (int)(mouseY / b);
+      mouseX = (int)(mouseX / targetColor);
+      mouseY = (int)(mouseY / targetColor);
       context.getMatrices().push();
-      context.getMatrices().scale(b, b, 1.0F);
+      context.getMatrices().scale(targetColor, targetColor, 1.0F);
       context.getMatrices().push();
-      int n = UI.atK().atV(-1);
-      if (UI.atK().auh()) {
-         RenderUtils.acE(context, TextManager.aip("arc-gui-hint-reset-clickgui"), 1.0F, 1.0F, n);
-         RenderUtils.acE(context, TextManager.aip("arc-gui-hint-hscroll"), 1.0F, 1 + RenderUtils.acG(), n);
-         RenderUtils.acE(context, TextManager.aip("arc-gui-hint-bindmode"), 1.0F, 1 + RenderUtils.acG() * 2, n);
-         RenderUtils.acE(context, TextManager.aip("arc-gui-hint-hidemodule"), 1.0F, 1 + RenderUtils.acG() * 3, n);
+      int color26 = UI.createSetting81().getValue70(-1);
+      if (UI.createSetting81().isFlag43()) {
+         RenderUtils.computeGlyph3(context, TextManager.computeConfig11("arc-gui-hint-reset-clickgui"), 1.0F, 1.0F, color26);
+         RenderUtils.computeGlyph3(context, TextManager.computeConfig11("arc-gui-hint-hscroll"), 1.0F, 1 + RenderUtils.getTextHeight(), color26);
+         RenderUtils.computeGlyph3(context, TextManager.computeConfig11("arc-gui-hint-bindmode"), 1.0F, 1 + RenderUtils.getTextHeight() * 2, color26);
+         RenderUtils.computeGlyph3(context, TextManager.computeConfig11("arc-gui-hint-hidemodule"), 1.0F, 1 + RenderUtils.getTextHeight() * 3, color26);
       }
 
-      this.KE(context);
+      this.computeColor(context);
       boolean found = false;
-      Iterator iterator2 = this.list.iterator();
+      Iterator widget47 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
-         if (categoryPanel.vC((float)mouseX, (float)mouseY) && i && this.KF()) {
-            categoryPanel.bL(true);
+      while (widget47.hasNext()) {
+         CategoryPanel categoryPanel = (CategoryPanel)widget47.next();
+         if (categoryPanel.isFlag59((float)mouseX, (float)mouseY) && prevIsTexture && this.isScale()) {
+            categoryPanel.computeConfig14(true);
          }
 
-         categoryPanel.aeU(context, mouseX, mouseY);
-         if (!categoryPanel.bG()) {
+         categoryPanel.renderAt(context, mouseX, mouseY);
+         if (!categoryPanel.isFlag45()) {
             continue;
          }
 
-         Iterator iterator3 = categoryPanel.getList().iterator();
+         Iterator module265 = categoryPanel.getList().iterator();
 
-         while (iterator3.hasNext()) {
-            DrawMatrixHelper drawMatrixHelper = (DrawMatrixHelper)iterator3.next();
-            if (DrawHelper2.text != null && !drawMatrixHelper.getModuleBase().Kn().toLowerCase().contains(DrawHelper2.text.toLowerCase())) {
+         while (module265.hasNext()) {
+            DrawMatrixHelper drawMatrixHelper = (DrawMatrixHelper)module265.next();
+            if (DrawHelper2.text != null && !drawMatrixHelper.getModuleBase().getConfigKey().toLowerCase().contains(DrawHelper2.text.toLowerCase())) {
                continue;
             }
 
-            if (drawMatrixHelper.vC((float)mouseX, (float)mouseY) && !drawMatrixHelper.getModuleBase().hw().isEmpty()) {
-               this.text = drawMatrixHelper.getModuleBase().hw();
+            if (drawMatrixHelper.isFlag59((float)mouseX, (float)mouseY) && !drawMatrixHelper.getModuleBase().computeSetting3().isEmpty()) {
+               this.text = drawMatrixHelper.getModuleBase().computeSetting3();
                found = true;
                break;
             }
 
-            if (!drawMatrixHelper.anS()) {
+            if (!drawMatrixHelper.isModule7()) {
                continue;
             }
 
-            Iterator iterator4 = drawMatrixHelper.getList().iterator();
+            Iterator module266 = drawMatrixHelper.getList().iterator();
 
-            while (iterator4.hasNext()) {
-               DrawBase drawBase = (DrawBase)iterator4.next();
+            while (module266.hasNext()) {
+               DrawBase drawBase = (DrawBase)module266.next();
                if (drawBase.getSetting().isVisible()
-                  && !drawBase.getSetting().atw().isEmpty()
-                  && drawBase.vC((float)mouseX, (float)mouseY)) {
-                  this.text = drawBase.getSetting().atw();
+                  && !drawBase.getSetting().getLocalizedDescription().isEmpty()
+                  && drawBase.isFlag59((float)mouseX, (float)mouseY)) {
+                  this.text = drawBase.getSetting().getLocalizedDescription();
                   found = true;
                   break;
                }
@@ -147,74 +147,74 @@ public class DrawScreenScreen extends Screen {
       }
 
       context.getMatrices().pop();
-      if (UI.atK().aui()) {
-         this.unidentifiedHelper7.qV(found && !j && colorBase == null);
-         if (this.unidentifiedHelper7.qW() > 0.01F && this.text != null) {
-            int n2 = RenderUtils.acF(this.text);
-            int n3 = (int)(60.0 * this.unidentifiedHelper7.qW());
-            int n4 = UI.atK().atV(new Color(0, 0, 0, 50 + n3).getRGB());
-            BufferVertexBase.vi(context, (double)(mouseX + 10.0F), (double)(mouseY - 8.0F), (double)(n2 + 4.0F), (double)(RenderUtils.acG() + 2.0F), n4);
-            RenderUtils.acE(context, this.text, mouseX + 12.0F, mouseY - 6.0F, ColorUtils.iH(-1, (float)this.unidentifiedHelper7.qW()));
+      if (UI.createSetting81().isFlag44()) {
+         this.unidentifiedHelper7.setReverse(found && !currentIsTexture && colorBase == null);
+         if (this.unidentifiedHelper7.getEasedProgress() > 0.01F && this.text != null) {
+            int color27 = RenderUtils.getTextWidth(this.text);
+            int color28 = (int)(60.0 * this.unidentifiedHelper7.getEasedProgress());
+            int color29 = UI.createSetting81().getValue70(new Color(0, 0, 0, 50 + color28).getRGB());
+            BufferVertexBase.computeValue13(context, (double)(mouseX + 10.0F), (double)(mouseY - 8.0F), (double)(color27 + 4.0F), (double)(RenderUtils.getTextHeight() + 2.0F), color29);
+            RenderUtils.computeGlyph3(context, this.text, mouseX + 12.0F, mouseY - 6.0F, ColorUtils.getValue79(-1, (float)this.unidentifiedHelper7.getEasedProgress()));
          }
       }
 
-      h = false;
-      f = false;
-      c = mouseX;
-      d = mouseY;
+      targetIsTexture = false;
+      otherIsTexture = false;
+      otherTexture = mouseX;
+      nextTexture = mouseY;
       context.getMatrices().pop();
    }
 
    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-      mouseX /= b;
-      mouseY /= b;
+      mouseX /= targetColor;
+      mouseY /= targetColor;
       if (button == 0) {
-         h = true;
-         i = true;
+         targetIsTexture = true;
+         prevIsTexture = true;
       } else if (button == 1) {
-         f = true;
-         g = true;
+         otherIsTexture = true;
+         nextIsTexture = true;
       }
 
-      Iterator iterator2 = this.list.iterator();
+      Iterator otherMouse = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ((CategoryPanel)iterator2.next()).UU((int)mouseX, (int)mouseY, button);
+      while (otherMouse.hasNext()) {
+         ((CategoryPanel)otherMouse.next()).drawPanelHeader((int)mouseX, (int)mouseY, button);
       }
 
       return super.mouseClicked(mouseX, mouseY, button);
    }
 
    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-      mouseX /= b;
-      mouseY /= b;
+      mouseX /= targetColor;
+      mouseY /= targetColor;
       if (button == 0) {
-         i = false;
+         prevIsTexture = false;
          colorBase = null;
       } else if (button == 1) {
-         g = false;
+         nextIsTexture = false;
       }
 
-      Iterator iterator2 = this.list.iterator();
+      Iterator color30 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ((CategoryPanel)iterator2.next()).UV();
+      while (color30.hasNext()) {
+         ((CategoryPanel)color30.next()).drawPanelFooter();
       }
 
       return super.mouseReleased(mouseX, mouseY, button);
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-      Iterator iterator2 = this.list.iterator();
+      Iterator nextMouse = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
-         if (j) {
-            float f3 = (float)(categoryPanel.vv() + verticalAmount * UI.atK().aul());
-            categoryPanel.vE(f3, categoryPanel.vw());
+      while (nextMouse.hasNext()) {
+         CategoryPanel categoryPanel = (CategoryPanel)nextMouse.next();
+         if (currentIsTexture) {
+            float otherKey = (float)(categoryPanel.createMatrix15() + verticalAmount * UI.createSetting81().getWidget16());
+            categoryPanel.computeScale2(otherKey, categoryPanel.createMatrix16());
          } else {
-            float f2 = (float)(categoryPanel.vw() + verticalAmount * UI.atK().aul());
-            categoryPanel.vE(categoryPanel.vv(), f2);
+            float nextKey = (float)(categoryPanel.createMatrix16() + verticalAmount * UI.createSetting81().getWidget16());
+            categoryPanel.computeScale2(categoryPanel.createMatrix15(), nextKey);
          }
       }
 
@@ -223,35 +223,35 @@ public class DrawScreenScreen extends Screen {
 
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (keyCode == 340) {
-         j = true;
+         currentIsTexture = true;
       }
 
-      if (keyCode == 290 && j) {
-         UI.drawScreenScreen = new DrawScreenScreen(this.ui);
-         this.ui.awc();
-         this.ui.awb();
+      if (keyCode == 290 && currentIsTexture) {
+         UI.drawScreenScreen = new DrawScreenScreen(this.prevTexture);
+         this.prevTexture.disable();
+         this.prevTexture.computeSetting();
       }
 
-      this.p = true;
-      Iterator iterator2 = this.list.iterator();
+      this.lastIsTexture = true;
+      Iterator widget48 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
-         if (categoryPanel.getDrawHelper2() != null && categoryPanel.getDrawHelper2().afc()) {
-            this.p = false;
+      while (widget48.hasNext()) {
+         CategoryPanel categoryPanel = (CategoryPanel)widget48.next();
+         if (categoryPanel.getDrawHelper2() != null && categoryPanel.getDrawHelper2().isTimestamp5()) {
+            this.lastIsTexture = false;
          } else {
-            Iterator iterator3 = categoryPanel.getList().iterator();
+            Iterator tempIterator = categoryPanel.getList().iterator();
 
-            while (iterator3.hasNext()) {
-               Iterator iterator4 = ((DrawMatrixHelper)iterator3.next()).getList().iterator();
+            while (tempIterator.hasNext()) {
+               Iterator newIterator = ((DrawMatrixHelper)tempIterator.next()).getList().iterator();
 
-               while (iterator4.hasNext()) {
-                  DrawBase drawBase = (DrawBase)iterator4.next();
-                  if (drawBase instanceof DrawHelper && ((DrawHelper)drawBase).lW()
-                     || drawBase instanceof RenderHelper5 && ((RenderHelper5)drawBase).afG()
-                     || drawBase instanceof MathHelperIdentifierHelper && ((MathHelperIdentifierHelper)drawBase).aA()
-                     || drawBase instanceof MathHelperHelper && ((MathHelperHelper)drawBase).nX()) {
-                     this.p = false;
+               while (newIterator.hasNext()) {
+                  DrawBase drawBase = (DrawBase)newIterator.next();
+                  if (drawBase instanceof DrawHelper && ((DrawHelper)drawBase).isFlag56()
+                     || drawBase instanceof RenderHelper5 && ((RenderHelper5)drawBase).isTimestamp3()
+                     || drawBase instanceof MathHelperIdentifierHelper && ((MathHelperIdentifierHelper)drawBase).isTimestamp2()
+                     || drawBase instanceof MathHelperHelper && ((MathHelperHelper)drawBase).isTimestamp9()) {
+                     this.lastIsTexture = false;
                      break;
                   }
                }
@@ -259,10 +259,10 @@ public class DrawScreenScreen extends Screen {
          }
       }
 
-      iterator2 = this.list.iterator();
+      widget48 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ((CategoryPanel)iterator2.next()).UW(keyCode);
+      while (widget48.hasNext()) {
+         ((CategoryPanel)widget48.next()).drawPanelButton(keyCode);
       }
 
       return super.keyPressed(keyCode, scanCode, modifiers);
@@ -270,20 +270,20 @@ public class DrawScreenScreen extends Screen {
 
    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
       if (keyCode == 340) {
-         j = false;
+         currentIsTexture = false;
       }
 
       return super.keyReleased(keyCode, scanCode, modifiers);
    }
 
-   public boolean charTyped(char chr, int modifiers) {
-      Iterator iterator2 = this.list.iterator();
+   public boolean charTyped(char targetKey, int modifiers) {
+      Iterator prevKey = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ((CategoryPanel)iterator2.next()).UX(chr);
+      while (prevKey.hasNext()) {
+         ((CategoryPanel)prevKey.next()).drawPanelKey(targetKey);
       }
 
-      return super.charTyped(chr, modifiers);
+      return super.charTyped(targetKey, modifiers);
    }
 
    public boolean shouldPause() {
@@ -291,36 +291,36 @@ public class DrawScreenScreen extends Screen {
    }
 
    public void close() {
-      this.ui.awc();
+      this.prevTexture.disable();
       super.close();
    }
 
    public void onDisplayed() {
-      h = false;
-      i = false;
-      f = false;
-      g = false;
-      j = false;
+      targetIsTexture = false;
+      prevIsTexture = false;
+      otherIsTexture = false;
+      nextIsTexture = false;
+      currentIsTexture = false;
       colorBase = null;
    }
 
    public boolean shouldCloseOnEsc() {
-      return this.p;
+      return this.lastIsTexture;
    }
 
-   private void KE(DrawContext context2) {
-      float f2 = UI.atK().auk();
-      if (f2 != 1.0F) {
-         float f3 = context2.getScaledWindowHeight() / 8.0F * (f2 - 1.0F);
-         context2.getMatrices().translate(0.0F, f3, 0.0F);
+   private void computeColor(DrawContext context2) {
+      float color31 = UI.createSetting81().getMouse3();
+      if (color31 != 1.0F) {
+         float color32 = context2.getScaledWindowHeight() / 8.0F * (color31 - 1.0F);
+         context2.getMatrices().translate(0.0F, color32, 0.0F);
       }
    }
 
-   private boolean KF() {
-      Iterator iterator2 = this.list.iterator();
+   private boolean isScale() {
+      Iterator firstScale = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         if (((CategoryPanel)iterator2.next()).bK()) {
+      while (firstScale.hasNext()) {
+         if (((CategoryPanel)firstScale.next()).isFlag46()) {
             return false;
          }
       }

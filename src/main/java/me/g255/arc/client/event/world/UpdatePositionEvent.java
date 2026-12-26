@@ -4,53 +4,53 @@ import net.minecraft.util.math.Vec3d;
 import me.g255.arc.client.event.Event;
 
 public class UpdatePositionEvent extends Event {
-   private final float a;
-   private double b;
-   private double c;
-   private double d;
+   private final float event86;
+   private double event87;
+   private double event88;
+   private double event89;
 
-   public UpdatePositionEvent(double d2, double d3, double d4, float f) {
-      this.b = d2;
-      this.c = d3;
-      this.d = d4;
-      this.a = f;
+   public UpdatePositionEvent(double event301, double event302, double event303, float event304) {
+      this.event87 = event301;
+      this.event88 = event302;
+      this.event89 = event303;
+      this.event86 = event304;
    }
 
-   public double Dx() {
-      return this.b;
+   public double getEvent8() {
+      return this.event87;
    }
 
-   public void Dy(double d2) {
-      this.b = d2;
+   public void getValue6(double amount7) {
+      this.event87 = amount7;
    }
 
-   public double Dz() {
-      return this.c;
+   public double getAmount3() {
+      return this.event88;
    }
 
-   public void DA(double d2) {
-      this.c = d2;
+   public void getValue4(double amount8) {
+      this.event88 = amount8;
    }
 
-   public double DB() {
-      return this.d;
+   public double getAmount2() {
+      return this.event89;
    }
 
-   public void DC(double d2) {
-      this.d = d2;
+   public void createVector10(double vector11) {
+      this.event89 = vector11;
    }
 
-   public float DD() {
-      return this.a;
+   public float createVector11() {
+      return this.event86;
    }
 
-   public Vec3d DE() {
-      return new Vec3d(this.b, this.c, this.d);
+   public Vec3d createVector12() {
+      return new Vec3d(this.event87, this.event88, this.event89);
    }
 
-   public void DF(Vec3d vec) {
-      this.b = vec.getX();
-      this.c = vec.getY();
-      this.d = vec.getZ();
+   public void createVector13(Vec3d vec) {
+      this.event87 = vec.getX();
+      this.event88 = vec.getY();
+      this.event89 = vec.getZ();
    }
 }

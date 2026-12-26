@@ -10,21 +10,21 @@ public interface ManagedShaderEffect extends UniformFinder {
 
    void release();
 
-   void render(float var1);
+   void render(float shader79);
 
-   ManagedFramebuffer getTarget(String var1);
+   ManagedFramebuffer getTarget(String shader80);
 
-   void setUniformValue(String var1, int var2);
+   void setUniformValue(String shader81, int shader82);
 
-   void setUniformValue(String var1, float var2);
+   void setUniformValue(String shader83, float shader84);
 
-   void setUniformValue(String var1, float var2, float var3);
+   void setUniformValue(String shader85, float shader86, float shader87);
 
-   void setUniformValue(String var1, float var2, float var3, float var4);
+   void setUniformValue(String shader88, float shader89, float shader90, float shader91);
 
-   void setUniformValue(String var1, float var2, float var3, float var4, float var5);
+   void setUniformValue(String shader92, float shader93, float shader94, float shader95, float shader96);
 
-   SamplerUniformV2 findSampler(String var1);
+   SamplerUniformV2 findSampler(String shader97);
 
    default SamplerUniform findSampler_2(String str) {
       return this.findSampler(str);

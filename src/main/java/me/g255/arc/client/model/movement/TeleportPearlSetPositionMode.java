@@ -4,11 +4,11 @@ public enum TeleportPearlSetPositionMode {
    Pearl,
    SetPosition,
    Vanilla,
-   Path;
+   MOVEMENT16;
 
-   private static final TeleportPearlSetPositionMode[] e = aP();
+   private static final TeleportPearlSetPositionMode[] movement11 = createMovement9();
 
-   private static TeleportPearlSetPositionMode[] aP() {
-      return new TeleportPearlSetPositionMode[]{Pearl, SetPosition, Vanilla, Path};
+   private static TeleportPearlSetPositionMode[] createMovement9() {
+      return new TeleportPearlSetPositionMode[]{Pearl, SetPosition, Vanilla, MOVEMENT16};
    }
 }

@@ -13,13 +13,13 @@ import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.ColorSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 import me.g255.arc.client.utils.movement.MovementUtils;
 import me.g255.arc.client.utils.render.ColorUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Crosshair extends RenderModule {
-   private final UnidentifiedHelper7 unidentifiedHelper7 = new UnidentifiedHelper7(false, '\u0000', 100.0F, 496665058, '楚', Easing.LINEAR);
+   private final EasingAnimation unidentifiedHelper7 = new EasingAnimation(false, '\u0000', 100.0F, 496665058, '楚', Easing.LINEAR);
    Setting numberSetting1_1 = this.registerSetting(new NumberSetting("Length", "The crosshair length", 0.0F, 1.0F, 2.5F));
    Setting numberSetting2_1 = this.registerSetting(new NumberSetting("Thickness", "The crosshair thickness", 0.1F, 0.5F, 2.0F));
    Setting numberSetting3_1 = this.registerSetting(new NumberSetting("Gap", "The gap between the lines", 0, 2, 5));
@@ -31,121 +31,121 @@ public class Crosshair extends RenderModule {
 
    public Crosshair() {
       super("Crosshair", "Custom crosshairs");
-      this.numberSetting1_1.aty(0.0F);
-      this.numberSetting2_1.aty(0.0F);
-      this.leftMiddleMode.aty(LeftMiddleMode.MIDDLE);
-      this.topMiddleMode.aty(TopMiddleMode.MIDDLE);
+      this.numberSetting1_1.setValue(0.0F);
+      this.numberSetting2_1.setValue(0.0F);
+      this.leftMiddleMode.setValue(LeftMiddleMode.MIDDLE);
+      this.topMiddleMode.setValue(TopMiddleMode.MIDDLE);
    }
 
    @EventListener
    public void onRenderCrosshair(RenderCrosshairEvent renderCrosshairEvent) {
-      renderCrosshairEvent.aim();
+      renderCrosshairEvent.cancel();
    }
 
    @Override
-   public float adl() {
+   public float getCornerOffsetX() {
       return 6.0F;
    }
 
    @Override
-   public float adm() {
+   public float getCornerOffsetY() {
       return 6.0F;
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
+   public void render(DrawContext context) {
       if (client.options.getPerspective().isFirstPerson() && client.interactionManager.getCurrentGameMode() != GameMode.SPECTATOR) {
-         float f = this.add() + 3.0F;
-         float f2 = this.ade() + 3.0F;
-         float f3 = (Float)this.numberSetting1_1.atx() * 10.0F / 2.0F;
-         float f4 = (Float)this.numberSetting4.atx();
-         float f5 = f4 * 2.0F;
-         float f6 = f4 * 3.0F;
-         boolean flag = MovementUtils.awI() || client.player.isSneaking() || client.player.isClimbing() || !client.player.isOnGround();
-         double d = ((Integer)this.numberSetting3_1.atx()).intValue();
-         if ((Boolean)this.booleanSetting1_1.atx()) {
-            this.unidentifiedHelper7.qV(flag);
-            d += 2.0 * this.unidentifiedHelper7.qW();
+         float setting372 = this.add() + 3.0F;
+         float setting373 = this.computeSetting21() + 3.0F;
+         float setting374 = (Float)this.numberSetting1_1.getValue() * 10.0F / 2.0F;
+         float setting375 = (Float)this.numberSetting4.getValue();
+         float setting376 = setting375 * 2.0F;
+         float setting377 = setting375 * 3.0F;
+         boolean isSetting144 = MovementUtils.isMovement3() || client.player.isSneaking() || client.player.isClimbing() || !client.player.isOnGround();
+         double setting378 = ((Integer)this.numberSetting3_1.getValue()).intValue();
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
+            this.unidentifiedHelper7.setReverse(isSetting144);
+            setting378 += 2.0 * this.unidentifiedHelper7.getEasedProgress();
          }
 
-         if ((Boolean)this.booleanSetting2_1.atx()) {
-            RenderUtils.acz(
+         if ((Boolean)this.booleanSetting2_1.getValue()) {
+            RenderUtils.renderMatrix30(
                context.getMatrices(),
-               f - f3 - d - f5,
-               f2 - (Float)this.numberSetting2_1.atx() - f4,
-               f3 + f6,
-               (Float)this.numberSetting2_1.atx() * 2.0F + f5,
-               ColorUtils.iF(Color.BLACK.getRGB(), (Float)this.numberSetting5.atx())
+               setting372 - setting374 - setting378 - setting376,
+               setting373 - (Float)this.numberSetting2_1.getValue() - setting375,
+               setting374 + setting377,
+               (Float)this.numberSetting2_1.getValue() * 2.0F + setting376,
+               ColorUtils.createColor42(Color.BLACK.getRGB(), (Float)this.numberSetting5.getValue())
             );
-            RenderUtils.acz(
+            RenderUtils.renderMatrix30(
                context.getMatrices(),
-               f + d - f5,
-               f2 - (Float)this.numberSetting2_1.atx() - f4,
-               f3 + f6,
-               (Float)this.numberSetting2_1.atx() * 2.0F + f5,
-               ColorUtils.iF(Color.BLACK.getRGB(), (Float)this.numberSetting5.atx())
-            );
-         }
-
-         if ((Boolean)this.booleanSetting2_1.atx()) {
-            RenderUtils.acz(
-               context.getMatrices(),
-               f - (Float)this.numberSetting2_1.atx() - f4,
-               f2 - f3 - d - f4,
-               (Float)this.numberSetting2_1.atx() * 2.0F + f5,
-               f3 + f6,
-               ColorUtils.iF(Color.BLACK.getRGB(), (Float)this.numberSetting5.atx())
-            );
-            RenderUtils.acz(
-               context.getMatrices(),
-               f - (Float)this.numberSetting2_1.atx() - f4,
-               f2 + d - f4,
-               (Float)this.numberSetting2_1.atx() * 2.0F + f5,
-               f3 + f6,
-               ColorUtils.iF(Color.BLACK.getRGB(), (Float)this.numberSetting5.atx())
+               setting372 + setting378 - setting376,
+               setting373 - (Float)this.numberSetting2_1.getValue() - setting375,
+               setting374 + setting377,
+               (Float)this.numberSetting2_1.getValue() * 2.0F + setting376,
+               ColorUtils.createColor42(Color.BLACK.getRGB(), (Float)this.numberSetting5.getValue())
             );
          }
 
-         RenderUtils.acz(
+         if ((Boolean)this.booleanSetting2_1.getValue()) {
+            RenderUtils.renderMatrix30(
+               context.getMatrices(),
+               setting372 - (Float)this.numberSetting2_1.getValue() - setting375,
+               setting373 - setting374 - setting378 - setting375,
+               (Float)this.numberSetting2_1.getValue() * 2.0F + setting376,
+               setting374 + setting377,
+               ColorUtils.createColor42(Color.BLACK.getRGB(), (Float)this.numberSetting5.getValue())
+            );
+            RenderUtils.renderMatrix30(
+               context.getMatrices(),
+               setting372 - (Float)this.numberSetting2_1.getValue() - setting375,
+               setting373 + setting378 - setting375,
+               (Float)this.numberSetting2_1.getValue() * 2.0F + setting376,
+               setting374 + setting377,
+               ColorUtils.createColor42(Color.BLACK.getRGB(), (Float)this.numberSetting5.getValue())
+            );
+         }
+
+         RenderUtils.renderMatrix30(
             context.getMatrices(),
-            f - f3 - d,
-            f2 - (Float)this.numberSetting2_1.atx(),
-            f3,
-            (Float)this.numberSetting2_1.atx() * 2.0F,
-            ColorUtils.iF(((Color)this.color.atx()).getRGB(), (Float)this.numberSetting5.atx())
+            setting372 - setting374 - setting378,
+            setting373 - (Float)this.numberSetting2_1.getValue(),
+            setting374,
+            (Float)this.numberSetting2_1.getValue() * 2.0F,
+            ColorUtils.createColor42(((Color)this.color.getValue()).getRGB(), (Float)this.numberSetting5.getValue())
          );
-         RenderUtils.acz(
+         RenderUtils.renderMatrix30(
             context.getMatrices(),
-            f + d,
-            f2 - (Float)this.numberSetting2_1.atx(),
-            f3,
-            (Float)this.numberSetting2_1.atx() * 2.0F,
-            ColorUtils.iF(((Color)this.color.atx()).getRGB(), (Float)this.numberSetting5.atx())
+            setting372 + setting378,
+            setting373 - (Float)this.numberSetting2_1.getValue(),
+            setting374,
+            (Float)this.numberSetting2_1.getValue() * 2.0F,
+            ColorUtils.createColor42(((Color)this.color.getValue()).getRGB(), (Float)this.numberSetting5.getValue())
          );
-         RenderUtils.acz(
+         RenderUtils.renderMatrix30(
             context.getMatrices(),
-            f - (Float)this.numberSetting2_1.atx(),
-            f2 - f3 - d,
-            (Float)this.numberSetting2_1.atx() * 2.0F,
-            f3,
-            ColorUtils.iF(((Color)this.color.atx()).getRGB(), (Float)this.numberSetting5.atx())
+            setting372 - (Float)this.numberSetting2_1.getValue(),
+            setting373 - setting374 - setting378,
+            (Float)this.numberSetting2_1.getValue() * 2.0F,
+            setting374,
+            ColorUtils.createColor42(((Color)this.color.getValue()).getRGB(), (Float)this.numberSetting5.getValue())
          );
-         RenderUtils.acz(
+         RenderUtils.renderMatrix30(
             context.getMatrices(),
-            f - (Float)this.numberSetting2_1.atx(),
-            f2 + d,
-            (Float)this.numberSetting2_1.atx() * 2.0F,
-            f3,
-            ColorUtils.iF(((Color)this.color.atx()).getRGB(), (Float)this.numberSetting5.atx())
+            setting372 - (Float)this.numberSetting2_1.getValue(),
+            setting373 + setting378,
+            (Float)this.numberSetting2_1.getValue() * 2.0F,
+            setting374,
+            ColorUtils.createColor42(((Color)this.color.getValue()).getRGB(), (Float)this.numberSetting5.getValue())
          );
       }
    }
 
    private Boolean isNumberSetting4Visible() {
-      return (Boolean)this.booleanSetting2_1.atx();
+      return (Boolean)this.booleanSetting2_1.getValue();
    }
 }

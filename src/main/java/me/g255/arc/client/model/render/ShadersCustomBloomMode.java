@@ -5,190 +5,190 @@ import me.g255.arc.client.module.render.Shaders;
 public enum ShadersCustomBloomMode {
    Custom {
       @Override
-      public boolean gq() {
+      public boolean isModule() {
          return true;
       }
 
       @Override
-      public boolean gr() {
-         return (Boolean)Shaders.agJ().fastOutline.atx();
+      public boolean isModule2() {
+         return (Boolean)Shaders.createShader19().fastOutline.getValue();
       }
 
       @Override
-      public int gs() {
-         return (Integer)Shaders.agJ().quality.atx();
+      public int getShader2() {
+         return (Integer)Shaders.createShader19().quality.getValue();
       }
 
       @Override
-      public int gt() {
-         return (Integer)Shaders.agJ().steps.atx();
+      public int createShader2() {
+         return (Integer)Shaders.createShader19().steps.getValue();
       }
 
       @Override
-      public boolean gu() {
-         return (Boolean)Shaders.agJ().glow.atx();
+      public boolean isShader() {
+         return (Boolean)Shaders.createShader19().module127.getValue();
       }
 
       @Override
-      public boolean gv() {
-         return (Boolean)Shaders.agJ().inner.atx();
+      public boolean isShader2() {
+         return (Boolean)Shaders.createShader19().inner.getValue();
       }
 
       @Override
-      public float gw() {
-         return (Float)Shaders.agJ().glowFactor.atx();
+      public float createShader3() {
+         return (Float)Shaders.createShader19().glowFactor.getValue();
       }
 
       @Override
-      public float gx() {
-         return (Float)Shaders.agJ().width.atx();
+      public float createShader4() {
+         return (Float)Shaders.createShader19().width.getValue();
       }
    },
    Bloom {
       @Override
-      public boolean gq() {
+      public boolean isModule() {
          return true;
       }
 
       @Override
-      public boolean gr() {
+      public boolean isModule2() {
          return true;
       }
 
       @Override
-      public int gs() {
+      public int getShader2() {
          return 8;
       }
 
       @Override
-      public int gt() {
+      public int createShader2() {
          return 4;
       }
 
       @Override
-      public boolean gu() {
+      public boolean isShader() {
          return true;
       }
 
       @Override
-      public boolean gv() {
+      public boolean isShader2() {
          return true;
       }
 
       @Override
-      public float gw() {
+      public float createShader3() {
          return 0.35F;
       }
 
       @Override
-      public float gx() {
+      public float createShader4() {
          return 4.0F;
       }
    },
    Default {
       @Override
-      public boolean gq() {
+      public boolean isModule() {
          return true;
       }
 
       @Override
-      public boolean gr() {
+      public boolean isModule2() {
          return true;
       }
 
       @Override
-      public int gs() {
+      public int getShader2() {
          return 10;
       }
 
       @Override
-      public int gt() {
+      public int createShader2() {
          return 2;
       }
 
       @Override
-      public boolean gu() {
+      public boolean isShader() {
          return false;
       }
 
       @Override
-      public boolean gv() {
+      public boolean isShader2() {
          return false;
       }
 
       @Override
-      public float gw() {
+      public float createShader3() {
          return 0.0F;
       }
 
       @Override
-      public float gx() {
+      public float createShader4() {
          return 0.8F;
       }
    },
-   Off {
-      public static boolean bg;
+   SHADER {
+      public static boolean newIsFlag;
 
       @Override
-      public boolean gq() {
+      public boolean isModule() {
          return false;
       }
 
       @Override
-      public boolean gr() {
+      public boolean isModule2() {
          return false;
       }
 
       @Override
-      public int gs() {
+      public int getShader2() {
          return 0;
       }
 
       @Override
-      public int gt() {
+      public int createShader2() {
          return 0;
       }
 
       @Override
-      public boolean gu() {
+      public boolean isShader() {
          return false;
       }
 
       @Override
-      public boolean gv() {
+      public boolean isShader2() {
          return false;
       }
 
       @Override
-      public float gw() {
+      public float createShader3() {
          return 0.0F;
       }
 
       @Override
-      public float gx() {
+      public float createShader4() {
          return 0.0F;
       }
    };
 
-   private static final ShadersCustomBloomMode[] e = gy();
+   private static final ShadersCustomBloomMode[] currentShader = createShader24();
 
-   public abstract boolean gq();
+   public abstract boolean isModule();
 
-   public abstract boolean gr();
+   public abstract boolean isModule2();
 
-   public abstract int gs();
+   public abstract int getShader2();
 
-   public abstract int gt();
+   public abstract int createShader2();
 
-   public abstract boolean gu();
+   public abstract boolean isShader();
 
-   public abstract boolean gv();
+   public abstract boolean isShader2();
 
-   public abstract float gw();
+   public abstract float createShader3();
 
-   public abstract float gx();
+   public abstract float createShader4();
 
-   private static ShadersCustomBloomMode[] gy() {
-      return new ShadersCustomBloomMode[]{Custom, Bloom, Default, Off};
+   private static ShadersCustomBloomMode[] createShader24() {
+      return new ShadersCustomBloomMode[]{Custom, Bloom, Default, SHADER};
    }
 }

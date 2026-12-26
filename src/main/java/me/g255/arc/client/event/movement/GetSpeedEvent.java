@@ -1,17 +1,17 @@
 package me.g255.arc.client.event.movement;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public final class GetSpeedEvent extends Event {
-   float a;
+   float event19;
 
-   public float ar() {
-      return this.a;
+   public float getEvent43() {
+      return this.event19;
    }
 
    public void as() {
-      this.a = 0.0F;
+      this.event19 = 0.0F;
    }
 }

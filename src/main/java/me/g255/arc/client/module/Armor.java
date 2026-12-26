@@ -22,73 +22,73 @@ public class Armor extends RenderModule {
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
-      Entity entity2 = client.player.getVehicle();
-      int n;
-      int n2;
-      if ((Boolean)this.durability.atx()) {
-         n = client.getWindow().getScaledWidth() / 2 + 11;
-         n2 = client.getWindow().getScaledHeight();
-         int n3 = client.player.getMaxAir();
-         int n4 = Math.min(client.player.getAir(), n3);
+   public void render(DrawContext context) {
+      Entity tempDamage = client.player.getVehicle();
+      int slot35;
+      int slot36;
+      if ((Boolean)this.durability.getValue()) {
+         slot35 = client.getWindow().getScaledWidth() / 2 + 11;
+         slot36 = client.getWindow().getScaledHeight();
+         int newDamage = client.player.getMaxAir();
+         int oldDamage = Math.min(client.player.getAir(), newDamage);
          TagKey tagKey = FluidTags.WATER;
-         if (client.player.isSubmergedIn(tagKey) || n4 < n3) {
-            n2 -= 65;
-         } else if (entity2 instanceof LivingEntity) {
-            n2 -= 45 + (int)Math.ceil((((LivingEntity)entity2).getMaxHealth() - 1.0F) / 20.0F) * 10;
+         if (client.player.isSubmergedIn(tagKey) || oldDamage < newDamage) {
+            slot36 -= 65;
+         } else if (tempDamage instanceof LivingEntity) {
+            slot36 -= 45 + (int)Math.ceil((((LivingEntity)tempDamage).getMaxHealth() - 1.0F) / 20.0F) * 10;
          } else if (client.player.isCreative()) {
-            n2 -= 45;
+            slot36 -= 45;
          } else {
-            n2 -= 55;
+            slot36 -= 55;
          }
       } else {
-         n = (int)this.add();
-         n2 = (int)this.ade();
+         slot35 = (int)this.add();
+         slot36 = (int)this.computeSetting21();
       }
 
-      int n5 = 3;
+      int slot37 = 3;
 
       do {
-         int n6 = n5;
-         ItemStack stack = (ItemStack)client.player.getInventory().armor.get(n6);
-         int n7 = stack.getMaxDamage();
-         int n8 = stack.getDamage();
-         context.drawItem(stack, n, n2);
+         int slot38 = slot37;
+         ItemStack stack = (ItemStack)client.player.getInventory().armor.get(slot38);
+         int color100 = stack.getMaxDamage();
+         int color101 = stack.getDamage();
+         context.drawItem(stack, slot35, slot36);
          TextRenderer textRenderer2 = client.textRenderer;
-         context.drawItemInSlot(textRenderer2, stack, n, n2);
-         if ((Boolean)this.postEffect.atx() && !stack.isEmpty() && stack.isDamageable()) {
-            String str = String.valueOf((int)Math.floor((float)(n7 - n8) / n7 * 100.0F));
-            this.adr(
+         context.drawItemInSlot(textRenderer2, stack, slot35, slot36);
+         if ((Boolean)this.postEffect.getValue() && !stack.isEmpty() && stack.isDamageable()) {
+            String str = String.valueOf((int)Math.floor((float)(color100 - color101) / color100 * 100.0F));
+            this.getColor16(
                context,
                str,
-               n + 8.0F - RenderUtils.acF(str) / 2.0F,
-               n2 - 8.0F,
-               ColorUtils.iz((float)(n7 - n8) / n7 * 120.0F, 100.0F, 50.0F, 1.0F).getRGB()
+               slot35 + 8.0F - RenderUtils.getTextWidth(str) / 2.0F,
+               slot36 - 8.0F,
+               ColorUtils.createColor46((float)(color100 - color101) / color100 * 120.0F, 100.0F, 50.0F, 1.0F).getRGB()
             );
          }
 
-         n += 20;
-      } while (--n5 >= 0);
+         slot35 += 20;
+      } while (--slot37 >= 0);
    }
 
    @Override
-   public void acY(DrawContext context) {
-      if (!(Boolean)this.durability.atx()) {
-         super.acY(context);
+   public void createSetting5(DrawContext context) {
+      if (!(Boolean)this.durability.getValue()) {
+         super.createSetting5(context);
       }
    }
 
    @Override
-   public float adl() {
-      return 78.0F + super.adl();
+   public float getCornerOffsetX() {
+      return 78.0F + super.getCornerOffsetX();
    }
 
    @Override
-   public float adm() {
-      return 16.0F + super.adm();
+   public float getCornerOffsetY() {
+      return 16.0F + super.getCornerOffsetY();
    }
 }

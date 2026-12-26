@@ -8,42 +8,42 @@ import me.g255.arc.client.Mc;
 
 public enum SwingMode {
    Normal {
-      public static boolean p;
+      public static boolean targetIsPacket;
 
       @Override
-      public void avX(Hand var1) {
-         Mc.client.player.swingHand(var1);
+      public void swingHand(Hand packet73) {
+         Mc.client.player.swingHand(packet73);
       }
    },
    Packet {
-      public static boolean bj;
+      public static boolean nextIsPacket;
 
       @Override
-      public void avX(Hand var1) {
-         ClientPlayNetworkHandler var10000 = Mc.client.getNetworkHandler();
-         HandSwingC2SPacket var4 = new HandSwingC2SPacket(var1);
-         var10000.sendPacket((Packet)var4);
+      public void swingHand(Hand packet74) {
+         ClientPlayNetworkHandler packet75 = Mc.client.getNetworkHandler();
+         HandSwingC2SPacket packet76 = new HandSwingC2SPacket(packet74);
+         packet75.sendPacket((Packet)packet76);
       }
    },
    Render {
       @Override
-      public void avX(Hand var1) {
-         Mc.client.player.swingHand(var1, false);
+      public void swingHand(Hand packet77) {
+         Mc.client.player.swingHand(packet77, false);
       }
    },
-   None {
-      public static boolean a;
+   PACKET5 {
+      public static boolean otherIsPacket;
 
       @Override
-      public void avX(Hand var1) {
+      public void swingHand(Hand packet78) {
       }
    };
 
-   private static final SwingMode[] e = avY();
+   private static final SwingMode[] packet3 = createPacket44();
 
-   public abstract void avX(Hand var1);
+   public abstract void swingHand(Hand packet79);
 
-   private static SwingMode[] avY() {
-      return new SwingMode[]{Normal, Packet, Render, None};
+   private static SwingMode[] createPacket44() {
+      return new SwingMode[]{Normal, Packet, Render, PACKET5};
    }
 }

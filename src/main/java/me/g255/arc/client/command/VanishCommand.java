@@ -17,52 +17,52 @@ public class VanishCommand extends ClientCommand {
    private Entity entity;
 
    public VanishCommand() {
-      super("Vanish", "Desyncs the riding entity", aep("vanish"));
+      super("Vanish", "Desyncs the riding entity", literal("vanish"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = aer("mount", StringArgumentType.string());
-      String[] strs = new String[]{"mount", "remount"};
-      ArgumentBuilder argumentBuilder = temp.suggests(aes(strs)).executes(this::CT);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder command54 = argument("mount", StringArgumentType.string());
+      String[] command55 = new String[]{"mount", "remount"};
+      ArgumentBuilder argumentBuilder = command54.suggests(createCommand4(command55)).executes(this::executeCommand2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder);
-      Command command2 = this::CS;
+      Command command2 = this::executeCommand;
       literalArgumentBuilder2.executes(command2);
    }
 
-   private int CS(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Invalid usage! Usage: " + this.aex());
+   private int executeCommand(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Invalid usage! Usage: " + this.createCommand5());
       return 1;
    }
 
-   private int CT(CommandContext commandContext) throws CommandSyntaxException {
+   private int executeCommand2(CommandContext commandContext) throws CommandSyntaxException {
       String str = StringArgumentType.getString(commandContext, "mount");
       if (str.equalsIgnoreCase("dismount")) {
          if (client.player.isRiding() && client.player.getVehicle() != null) {
             if (this.entity != null) {
-               ChatUtils.UL("Entity vanished, must remount before mounting!");
+               ChatUtils.sendError("Entity vanished, must remount before mounting!");
                return 0;
             }
 
             this.entity = client.player.getVehicle();
             client.player.dismountVehicle();
-            ClientWorld temp = client.world;
-            int temp2 = this.entity.getId();
+            ClientWorld command56 = client.world;
+            int chat23 = this.entity.getId();
             RemovalReason removalReason = RemovalReason.DISCARDED;
-            int n = temp2;
-            temp.removeEntity(n, removalReason);
+            int chat24 = chat23;
+            command56.removeEntity(chat24, removalReason);
          }
       } else if (str.equalsIgnoreCase("remount")) {
          if (this.entity == null) {
-            ChatUtils.UL("No vanished entity!");
+            ChatUtils.sendError("No vanished entity!");
             return 0;
          }
 
          ((EntityMixin)this.entity).hookUnsetRemoved();
-         Entity entity2 = this.entity;
-         client.world.addEntity(entity2);
-         Entity entity3 = this.entity;
-         client.player.startRiding(entity3, true);
+         Entity chat25 = this.entity;
+         client.world.addEntity(chat25);
+         Entity chat26 = this.entity;
+         client.player.startRiding(chat26, true);
          this.entity = null;
       }
 

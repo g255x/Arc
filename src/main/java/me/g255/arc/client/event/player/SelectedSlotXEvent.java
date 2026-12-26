@@ -2,48 +2,48 @@ package me.g255.arc.client.event.player;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class SelectedSlotXEvent extends Event {
    private final DrawContext context;
    private final Identifier id;
-   private final int c;
-   private final int d;
-   private final int e;
-   private final int f;
+   private final int event39;
+   private final int event40;
+   private final int event41;
+   private final int event42;
 
-   public SelectedSlotXEvent(DrawContext context2, Identifier id2, int n, int n2, int n3, int n4) {
+   public SelectedSlotXEvent(DrawContext context2, Identifier event207, int event208, int event209, int event210, int event211) {
       this.context = context2;
-      this.id = id2;
-      this.c = n;
-      this.d = n2;
-      this.e = n3;
-      this.f = n4;
+      this.id = event207;
+      this.event39 = event208;
+      this.event40 = event209;
+      this.event41 = event210;
+      this.event42 = event211;
    }
 
    public DrawContext getContext() {
       return this.context;
    }
 
-   public Identifier nx() {
+   public Identifier computeIdentifier() {
       return this.id;
    }
 
-   public int ny() {
-      return this.f;
+   public int computeValue11() {
+      return this.event42;
    }
 
-   public int nz() {
-      return this.e;
+   public int getValue89() {
+      return this.event41;
    }
 
-   public int nA() {
-      return this.d;
+   public int getValue87() {
+      return this.event40;
    }
 
-   public int nB() {
-      return this.c;
+   public int getValue88() {
+      return this.event39;
    }
 }

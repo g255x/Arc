@@ -22,49 +22,49 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Sprint extends Module5 {
    private static Sprint INSTANCE;
-   public static boolean a;
+   public static boolean isSetting75;
    Setting mode = this.registerSetting(new EnumSetting("Mode", "Sprinting mode. Rage allows for multi-directional sprinting.", SprintLegitRageMode.LEGIT, SprintLegitRageMode.values()));
    Setting jumpFix = this.registerSetting(new BooleanSetting("JumpFix", "Fixes jumping slowdown in Rage sprint", true, this::isJumpFixVisible));
    Setting webFix = this.registerSetting(new BooleanSetting("WebFix", "Stop sprinting when you in web", true));
    Setting keepSprint = this.registerSetting(new BooleanSetting("KeepSprint", "Removes sprint reset when attacking", false));
-   public static boolean cu;
+   public static boolean isSetting76;
 
    public Sprint() {
       super("Sprint", "Automatically sprints", ModuleCategory.MOVEMENT, 110);
       INSTANCE = this;
    }
 
-   public static Sprint mD() {
+   public static Sprint createSetting123() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return DirectionUtils.apW((Enum)this.mode.atx());
+   public String getModuleInfo() {
+      return DirectionUtils.getWorld2((Enum)this.mode.getValue());
    }
 
    @EventListener
    public void onAttackEvent2(AttackEvent2 attackEvent2) {
-      if ((Boolean)this.keepSprint.atx()) {
-         attackEvent2.aim();
+      if ((Boolean)this.keepSprint.getValue()) {
+         attackEvent2.cancel();
       } else {
-         a = true;
+         isSetting75 = true;
       }
    }
 
    @EventListener
    public void onTickMovement(TickMovementEvent tickMovementEvent) {
-      if (a) {
-         a = false;
-         if (!(Boolean)this.keepSprint.atx()) {
+      if (isSetting75) {
+         isSetting75 = false;
+         if (!(Boolean)this.keepSprint.getValue()) {
             client.player.setSprinting(false);
             return;
          }
       }
 
-      if (this.mJ(false)) {
-         float f = this.mL(client.player.getYaw());
-         if (this.mK(f)) {
+      if (this.isEvent29(false)) {
+         float event1265 = this.getMovement5(client.player.getYaw());
+         if (this.isSprint2(event1265)) {
             return;
          }
 
@@ -74,61 +74,61 @@ public class Sprint extends Module5 {
 
    @EventListener
    public void onSetSprinting(SetSprintingEvent setSprintingEvent) {
-      if (a && !(Boolean)this.keepSprint.atx()) {
+      if (isSetting75 && !(Boolean)this.keepSprint.getValue()) {
          return;
       }
 
-      if (this.mJ(false)) {
-         float f = this.mL(client.player.getYaw());
-         if (this.mK(f)) {
+      if (this.isEvent29(false)) {
+         float event1266 = this.getMovement5(client.player.getYaw());
+         if (this.isSprint2(event1266)) {
             return;
          }
 
-         setSprintingEvent.aim();
+         setSprintingEvent.cancel();
       }
    }
 
    @EventListener
-   public void mH(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (this.mJ(true) && (this.mode.atx() == SprintLegitRageMode.RAGE_STRICT || this.mode.atx() == SprintLegitRageMode.GRIM)) {
-         this.ajM(this.mL(client.player.getYaw()), client.player.getPitch());
+   public void setEvent20(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (this.isEvent29(true) && (this.mode.getValue() == SprintLegitRageMode.RAGE_STRICT || this.mode.getValue() == SprintLegitRageMode.otherSPRINT)) {
+         this.getMovement2(this.getMovement5(client.player.getYaw()), client.player.getPitch());
       }
    }
 
    @EventListener
    public void onJump_getYaw(Jump_getYawEvent jumpgetYawEvent) {
-      if ((Boolean)this.jumpFix.atx() && (this.mode.atx() == SprintLegitRageMode.RAGE || this.mode.atx() == SprintLegitRageMode.RAGE_STRICT)) {
-         float f = jumpgetYawEvent.On();
-         float f2 = Math.signum(client.player.input.movementForward);
-         float f3 = 90.0F * Math.signum(client.player.input.movementSideways);
-         if (f2 != 0.0F) {
-            f3 *= f2 * 0.5F;
+      if ((Boolean)this.jumpFix.getValue() && (this.mode.getValue() == SprintLegitRageMode.SPRINT || this.mode.getValue() == SprintLegitRageMode.RAGE_STRICT)) {
+         float event1267 = jumpgetYawEvent.computeEvent34();
+         float event1268 = Math.signum(client.player.input.movementForward);
+         float event1269 = 90.0F * Math.signum(client.player.input.movementSideways);
+         if (event1268 != 0.0F) {
+            event1269 *= event1268 * 0.5F;
          }
 
-         f -= f3;
-         if (f2 < 0.0F) {
-            f -= 180.0F;
+         event1267 -= event1269;
+         if (event1268 < 0.0F) {
+            event1267 -= 180.0F;
          }
 
-         jumpgetYawEvent.aim();
-         jumpgetYawEvent.Oo(f);
+         jumpgetYawEvent.cancel();
+         jumpgetYawEvent.computeEvent35(event1267);
       }
    }
 
-   private boolean mJ(boolean flag) {
-      if (this.mode.atx() == SprintLegitRageMode.OFF) {
+   private boolean isEvent29(boolean isEvent228) {
+      if (this.mode.getValue() == SprintLegitRageMode.nextSPRINT) {
          return false;
       }
 
-      if ((Boolean)this.webFix.atx() && WorldUtils.Ng(0.3)) {
+      if ((Boolean)this.webFix.getValue() && WorldUtils.isKey(0.3)) {
          return false;
       }
 
-      boolean flag2;
-      if (flag) {
-         flag2 = MovementUtils.awH();
+      boolean currentIsSprint;
+      if (isEvent228) {
+         currentIsSprint = MovementUtils.isSlot17();
       } else {
-         if (MovementUtils.awI()
+         if (MovementUtils.isMovement3()
             && !client.player.isSneaking()
             && !client.player.isRiding()
             && !client.player.isFallFlying()
@@ -137,78 +137,78 @@ public class Sprint extends Module5 {
             && !client.player.isHoldingOntoLadder()) {
             RegistryEntry registryEntry = StatusEffects.BLINDNESS;
             if (!client.player.hasStatusEffect(registryEntry) && client.player.getHungerManager().getFoodLevel() > 6.0F) {
-               flag2 = true;
-               return flag2;
+               currentIsSprint = true;
+               return currentIsSprint;
             }
          }
 
-         flag2 = false;
+         currentIsSprint = false;
       }
 
-      return flag2;
+      return currentIsSprint;
    }
 
-   private boolean mK(float f) {
-      if (this.mode.atx() == SprintLegitRageMode.RAGE_STRICT) {
-         boolean flag;
-         if (MathHelper.angleBetween(f, Managers.movementTracker.Mo()) > 0.0F) {
-            flag = true;
+   private boolean isSprint2(float nextSprint) {
+      if (this.mode.getValue() == SprintLegitRageMode.RAGE_STRICT) {
+         boolean lastIsSprint;
+         if (MathHelper.angleBetween(nextSprint, Managers.movementTracker.computePlayer2()) > 0.0F) {
+            lastIsSprint = true;
          } else {
-            flag = false;
+            lastIsSprint = false;
          }
 
-         return flag;
+         return lastIsSprint;
       } else {
-         if (this.mode.atx() != SprintLegitRageMode.GRIM && this.mode.atx() != SprintLegitRageMode.LEGIT) {
+         if (this.mode.getValue() != SprintLegitRageMode.otherSPRINT && this.mode.getValue() != SprintLegitRageMode.LEGIT) {
             return false;
          }
 
-         boolean flag2;
+         boolean firstIsSprint;
          if (!(client.player.input.movementForward <= 1.0E-5F) && (!client.player.horizontalCollision || client.player.collidedSoftly)) {
-            flag2 = false;
+            firstIsSprint = false;
          } else {
-            flag2 = true;
+            firstIsSprint = true;
          }
 
-         return flag2;
+         return firstIsSprint;
       }
    }
 
-   public float mL(float f) {
-      boolean flag = client.options.forwardKey.isPressed();
-      boolean flag2 = client.options.backKey.isPressed();
-      boolean flag3 = client.options.leftKey.isPressed();
-      boolean flag4 = client.options.rightKey.isPressed();
-      if (flag && !flag2) {
-         if (flag3 && !flag4) {
-            f -= 45.0F;
-         } else if (flag4 && !flag3) {
-            f += 45.0F;
+   public float getMovement5(float movement83) {
+      boolean isFlag137 = client.options.forwardKey.isPressed();
+      boolean isFlag138 = client.options.backKey.isPressed();
+      boolean isFlag139 = client.options.leftKey.isPressed();
+      boolean isFlag140 = client.options.rightKey.isPressed();
+      if (isFlag137 && !isFlag138) {
+         if (isFlag139 && !isFlag140) {
+            movement83 -= 45.0F;
+         } else if (isFlag140 && !isFlag139) {
+            movement83 += 45.0F;
          }
-      } else if (flag2 && !flag) {
-         f += 180.0F;
-         if (flag3 && !flag4) {
-            f += 45.0F;
-         } else if (flag4 && !flag3) {
-            f -= 45.0F;
+      } else if (isFlag138 && !isFlag137) {
+         movement83 += 180.0F;
+         if (isFlag139 && !isFlag140) {
+            movement83 += 45.0F;
+         } else if (isFlag140 && !isFlag139) {
+            movement83 -= 45.0F;
          }
-      } else if (flag3 && !flag4) {
-         f -= 90.0F;
-      } else if (flag4 && !flag3) {
-         f += 90.0F;
+      } else if (isFlag139 && !isFlag140) {
+         movement83 -= 90.0F;
+      } else if (isFlag140 && !isFlag139) {
+         movement83 += 90.0F;
       }
 
-      return MathHelper.wrapDegrees(f - client.player.getYaw()) + client.player.getYaw();
+      return MathHelper.wrapDegrees(movement83 - client.player.getYaw()) + client.player.getYaw();
    }
 
    private Boolean isJumpFixVisible() {
-      boolean flag;
-      if (this.mode.atx() != SprintLegitRageMode.RAGE && this.mode.atx() != SprintLegitRageMode.RAGE_STRICT) {
-         flag = false;
+      boolean tempIsSprint;
+      if (this.mode.getValue() != SprintLegitRageMode.SPRINT && this.mode.getValue() != SprintLegitRageMode.RAGE_STRICT) {
+         tempIsSprint = false;
       } else {
-         flag = true;
+         tempIsSprint = true;
       }
 
-      return flag;
+      return tempIsSprint;
    }
 }

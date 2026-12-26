@@ -10,49 +10,49 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class DisableCommand extends ClientCommand {
    public DisableCommand() {
-      super("Disable", "Disables a module", aep("disable"));
+      super("Disable", "Disables a module", literal("disable"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      LiteralArgumentBuilder temp = (LiteralArgumentBuilder)literalArgumentBuilder.then(aer("module", CommandSourceHelper.Sc()).executes(DisableCommand::abU));
-      Command command2 = DisableCommand::abT;
-      temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      LiteralArgumentBuilder module201 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argument("module", CommandSourceHelper.createModule4()).executes(DisableCommand::executeModule12));
+      Command command2 = DisableCommand::executeModule11;
+      module201.executes(command2);
    }
 
-   private static int abT(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide module to disable!");
+   private static int executeModule11(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide module to disable!");
       return 1;
    }
 
-   private static int abU(CommandContext commandContext) throws CommandSyntaxException {
-      ModuleBase moduleBase = CommandSourceHelper.Sd(commandContext);
+   private static int executeModule12(CommandContext commandContext) throws CommandSyntaxException {
+      ModuleBase moduleBase = CommandSourceHelper.executeModule7(commandContext);
       if (moduleBase instanceof ClientModule) {
-         ((ClientModule)moduleBase).awc();
-         Object[] temp = new Object[]{"§7" + ((ClientModule)moduleBase).OO() + "§f", null};
-         boolean flag = ((ClientModule)moduleBase).awg();
-         Object[] objs = temp;
-         Object[] objs2 = temp;
-         Object[] objs3;
+         ((ClientModule)moduleBase).disable();
+         Object[] module202 = new Object[]{"§7" + ((ClientModule)moduleBase).getLocalizedModuleName() + "§f", null};
+         boolean isModule103 = ((ClientModule)moduleBase).isEnabled();
+         Object[] module203 = module202;
+         Object[] module204 = module202;
+         Object[] module205;
          String str;
-         if (flag) {
-            temp = objs2;
-            Object[] temp2 = objs;
+         if (isModule103) {
+            module202 = module204;
+            Object[] module206 = module203;
             str = "§senabled§f";
-            objs2 = temp2;
-            objs3 = temp;
+            module204 = module206;
+            module205 = module202;
          } else {
-            temp = objs2;
-            Object[] objs4 = objs;
+            module202 = module204;
+            Object[] chat6 = module203;
             str = "§cdisabled§f";
-            objs2 = objs4;
-            objs3 = temp;
+            module204 = chat6;
+            module205 = module202;
          }
 
-         String str2 = "%s is now %s";
-         Object[] objs5 = objs3;
-         objs2[1] = str;
-         ChatUtils.UD(str2, objs5);
+         String chat7 = "%s is now %s";
+         Object[] chat8 = module205;
+         module204[1] = str;
+         ChatUtils.createChat5(chat7, chat8);
       }
 
       return 1;

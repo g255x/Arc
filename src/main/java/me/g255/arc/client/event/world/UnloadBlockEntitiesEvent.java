@@ -11,16 +11,16 @@ public class UnloadBlockEntitiesEvent extends Event {
       this.worldChunk = worldChunk2;
    }
 
-   public boolean yr(BlockPos pos) {
-      int n = pos.getX() >> 4;
-      int n2 = pos.getZ() >> 4;
-      boolean flag;
-      if (n == this.worldChunk.getPos().x && n2 == this.worldChunk.getPos().z) {
-         flag = true;
+   public boolean isEvent37(BlockPos pos) {
+      int event299 = pos.getX() >> 4;
+      int event300 = pos.getZ() >> 4;
+      boolean isEvent170;
+      if (event299 == this.worldChunk.getPos().x && event300 == this.worldChunk.getPos().z) {
+         isEvent170 = true;
       } else {
-         flag = false;
+         isEvent170 = false;
       }
 
-      return flag;
+      return isEvent170;
    }
 }

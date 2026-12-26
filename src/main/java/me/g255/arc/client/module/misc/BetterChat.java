@@ -29,109 +29,109 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class BetterChat extends ClientModule {
    public final Map map = new HashMap();
    Setting chatFont = this.registerSetting(new BooleanSetting("ChatFont", "Uses custom font for chat text", false));
-   Setting timestamp = this.registerSetting(new EnumSetting("Timestamp", "Shows chat timestamps", BetterChatNormalGrayMode.OFF, BetterChatNormalGrayMode.values()));
-   Setting animation = this.registerSetting(new EnumSetting("Animation", "Animates the chat", BetterChatSlideFadeMode.OFF, BetterChatSlideFadeMode.values()));
+   Setting timestamp = this.registerSetting(new EnumSetting("Timestamp", "Shows chat timestamps", BetterChatNormalGrayMode.nextCOLOR, BetterChatNormalGrayMode.values()));
+   Setting animation = this.registerSetting(new EnumSetting("Animation", "Animates the chat", BetterChatSlideFadeMode.targetCHAT, BetterChatSlideFadeMode.values()));
    Setting animTime = this.registerSetting(new NumberSetting("Anim-Time", "Time for the animation", 0, 200, 1000));
    Setting noSignatureIndicator = this.registerSetting(new BooleanSetting("NoSignatureIndicator", "Removes the message signature indicator", false));
    Setting infinite = this.registerSetting(new BooleanSetting("Infinite", "Makes chat length infinite", false));
    Setting keepChat = this.registerSetting(new BooleanSetting("KeepChat", "Maintains chat history", false));
 
    public BetterChat() {
-      super("BetterChat", "Modifications for the chat", ModuleCategory.MISC);
+      super("BetterChat", "Modifications for the chat", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
-   public void ne(AddMessageEvent addMessageEvent) {
-      if (this.timestamp.atx() != BetterChatNormalGrayMode.OFF) {
-         String str = StyleFormattingUtils.Er(addMessageEvent.getText());
+   public void createSetting125(AddMessageEvent addMessageEvent) {
+      if (this.timestamp.getValue() != BetterChatNormalGrayMode.nextCOLOR) {
+         String str = StyleFormattingUtils.createText2(addMessageEvent.getText());
          if (!str.contains("§s[Arc] §r")) {
-            String str2 = c().format(new Date());
-            String str3 = switch ((BetterChatNormalGrayMode)this.timestamp.atx()) {
-               case NORMAL -> "<" + str2 + ">§r ";
-               case GRAY -> "§8<§7" + str2 + "§8>§r ";
-               case COLOR -> "§s<" + str2 + ">§r ";
-               case OFF -> "";
+            String event966 = getColor().format(new Date());
+            String event967 = switch ((BetterChatNormalGrayMode)this.timestamp.getValue()) {
+               case NORMAL -> "<" + event966 + ">§r ";
+               case otherCOLOR -> "§8<§7" + event966 + "§8>§r ";
+               case COLOR -> "§s<" + event966 + ">§r ";
+               case nextCOLOR -> "";
             };
-            addMessageEvent.aim();
-            addMessageEvent.setText(Text.of(str3 + str));
+            addMessageEvent.cancel();
+            addMessageEvent.setText(Text.of(event967 + str));
          }
       }
    }
 
    @EventListener
    public void onInit(InitEvent initEvent) {
-      if (this.animation.atx() != BetterChatSlideFadeMode.OFF) {
-         BetterChatHelper betterChatHelper = a(initEvent.Db(), ((Integer)this.animTime.atx()).intValue(), Easing.CUBIC_IN_OUT);
-         Map temp = this.map;
+      if (this.animation.getValue() != BetterChatSlideFadeMode.targetCHAT) {
+         BetterChatHelper betterChatHelper = createChat10(initEvent.computeEvent12(), ((Integer)this.animTime.getValue()).intValue(), Easing.CUBIC_IN_OUT);
+         Map event968 = this.map;
          Visible visible = initEvent.getVisible();
-         temp.put(visible, betterChatHelper);
-         betterChatHelper.ga();
+         event968.put(visible, betterChatHelper);
+         betterChatHelper.getTimestamp13();
       }
    }
 
    @EventListener
-   public void ng(DrawTextWithShadowHookEvent2 drawTextWithShadowHookEvent2) {
-      if (this.animation.atx() != BetterChatSlideFadeMode.OFF && drawTextWithShadowHookEvent2.getVisible() != null) {
-         Map temp = this.map;
+   public void computeEvent84(DrawTextWithShadowHookEvent2 drawTextWithShadowHookEvent2) {
+      if (this.animation.getValue() != BetterChatSlideFadeMode.targetCHAT && drawTextWithShadowHookEvent2.getVisible() != null) {
+         Map event969 = this.map;
          Visible visible = drawTextWithShadowHookEvent2.getVisible();
-         BetterChatHelper betterChatHelper = (BetterChatHelper)temp.getOrDefault(visible, null);
+         BetterChatHelper betterChatHelper = (BetterChatHelper)event969.getOrDefault(visible, null);
          if (betterChatHelper != null) {
-            drawTextWithShadowHookEvent2.aim();
-            if (this.animation.atx() == BetterChatSlideFadeMode.SLIDE) {
-               drawTextWithShadowHookEvent2.Hl(betterChatHelper.gd());
+            drawTextWithShadowHookEvent2.cancel();
+            if (this.animation.getValue() == BetterChatSlideFadeMode.SLIDE) {
+               drawTextWithShadowHookEvent2.computeEvent18(betterChatHelper.getTimestamp16());
             } else {
-               drawTextWithShadowHookEvent2.Hl(betterChatHelper.gb());
+               drawTextWithShadowHookEvent2.computeEvent18(betterChatHelper.getTimestamp14());
             }
 
-            boolean flag;
-            if (this.animation.atx() == BetterChatSlideFadeMode.SLIDE) {
-               flag = true;
+            boolean isEvent210;
+            if (this.animation.getValue() == BetterChatSlideFadeMode.SLIDE) {
+               isEvent210 = true;
             } else {
-               flag = false;
+               isEvent210 = false;
             }
 
-            drawTextWithShadowHookEvent2.Hm(flag);
+            drawTextWithShadowHookEvent2.computeValue(isEvent210);
          }
       }
    }
 
    @EventListener
    public void onRenderEvent13(RenderEvent13 renderEvent13) {
-      if ((Boolean)this.noSignatureIndicator.atx()) {
-         renderEvent13.aim();
+      if ((Boolean)this.noSignatureIndicator.getValue()) {
+         renderEvent13.cancel();
       }
    }
 
    @EventListener
    public void onClear(ClearEvent clearEvent) {
-      if ((Boolean)this.keepChat.atx()) {
-         clearEvent.aim();
+      if ((Boolean)this.keepChat.getValue()) {
+         clearEvent.cancel();
       }
    }
 
    @EventListener
-   public void nj(AddVisibleMessageEvent addVisibleMessageEvent) {
-      if ((Boolean)this.infinite.atx()) {
-         addVisibleMessageEvent.aim();
+   public void getEvent63(AddVisibleMessageEvent addVisibleMessageEvent) {
+      if ((Boolean)this.infinite.getValue()) {
+         addVisibleMessageEvent.cancel();
       }
    }
 
    @EventListener
-   public void nk(DrawTextWithShadowHookEvent drawTextWithShadowHookEvent) {
-      if ((Boolean)this.chatFont.atx()) {
-         drawTextWithShadowHookEvent.aim();
+   public void createEvent74(DrawTextWithShadowHookEvent drawTextWithShadowHookEvent) {
+      if ((Boolean)this.chatFont.getValue()) {
+         drawTextWithShadowHookEvent.cancel();
       }
    }
 
-   private static MatchException b_1() {
+   private static MatchException createSetting() {
       return new MatchException(null, null);
    }
 
-   private static SimpleDateFormat c() {
+   private static SimpleDateFormat getColor() {
       return new SimpleDateFormat("k:mm");
    }
 
-   private static BetterChatHelper a(double d, float f, Easing easing) {
-      return new BetterChatHelper(d, 0.0, f, easing);
+   private static BetterChatHelper createChat10(double chat61, float chat62, Easing easing) {
+      return new BetterChatHelper(chat61, 0.0, chat62, easing);
    }
 }

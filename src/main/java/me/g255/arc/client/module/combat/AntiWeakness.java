@@ -31,7 +31,7 @@ public class AntiWeakness extends ClientModule {
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "anti weak switch delay", 0.0F, 5.0F, 100.0F));
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   boolean d;
+   boolean isModule20;
 
    public AntiWeakness() {
       super("AntiWeakness", "Prevent weakness inability to attack", ModuleCategory.COMBAT);
@@ -40,11 +40,11 @@ public class AntiWeakness extends ClientModule {
 
    @EventListener(priority = 99)
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      if (client.player != null && client.world != null && !this.d) {
-         if (this.stopwatchImpl.afq((Float)this.delay.atx() * 1000.0F)) {
-            Packet packet2 = sendImmediatelyEvent.getPacket();
-            if (packet2 instanceof EntityHandler && ((EntityHandler)packet2).Qd() == EntityInteractType.ATTACK) {
-               ItemStack stack = Managers.inventoryTracker.JW();
+      if (client.player != null && client.world != null && !this.isModule20) {
+         if (this.stopwatchImpl.hasElapsed((Float)this.delay.getValue() * 1000.0F)) {
+            Packet event752 = sendImmediatelyEvent.getPacket();
+            if (event752 instanceof EntityHandler && ((EntityHandler)event752).createPacket() == EntityInteractType.ATTACK) {
+               ItemStack stack = Managers.inventoryTracker.computeSlot12();
                if (stack.getItem() instanceof PickaxeItem || stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem) {
                   return;
                }
@@ -57,43 +57,43 @@ public class AntiWeakness extends ClientModule {
                   return;
                }
 
-               Predicate temp = new Predicate() {
+               Predicate setting271 = new Predicate() {
                   @Override
                   public boolean test(Object sendImmediatelyEvent) {
-                     return AntiWeakness.ju((ItemStack)sendImmediatelyEvent);
+                     return AntiWeakness.isItemStack10((ItemStack)sendImmediatelyEvent);
                   }
                };
-               Setting setting2 = this.swapAction;
-               StackSlotHelper stackSlotHelper = new StackSlotHelper(temp, (SwapMode)setting2.atx()).LK();
-               if (stackSlotHelper.LL()) {
-                  int n = Managers.inventoryTracker.JS();
-                  this.d = true;
-                  stackSlotHelper.LO(n);
-                  Managers.serverManager.iP(sendImmediatelyEvent.getPacket());
-                  stackSlotHelper.LP(n);
-                  this.d = false;
-                  this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                  sendImmediatelyEvent.aim();
+               Setting setting272 = this.swapAction;
+               StackSlotHelper stackSlotHelper = new StackSlotHelper(setting271, (SwapMode)setting272.getValue()).findTargetSlot();
+               if (stackSlotHelper.isSlotValid()) {
+                  int setting273 = Managers.inventoryTracker.getSelectedSlot();
+                  this.isModule20 = true;
+                  stackSlotHelper.swapToSlot(setting273);
+                  Managers.serverManager.computePacket7(sendImmediatelyEvent.getPacket());
+                  stackSlotHelper.swapToSlotWithMode(setting273);
+                  this.isModule20 = false;
+                  this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                  sendImmediatelyEvent.cancel();
                }
             }
          }
       }
    }
 
-   public boolean js() {
-      Item item2 = Managers.inventoryTracker.JW().getItem();
-      if (!(item2 instanceof SwordItem) && !(item2 instanceof PickaxeItem)) {
+   public boolean isEvent26() {
+      Item event753 = Managers.inventoryTracker.computeSlot12().getItem();
+      if (!(event753 instanceof SwordItem) && !(event753 instanceof PickaxeItem)) {
          RegistryEntry registryEntry = StatusEffects.WEAKNESS;
          StatusEffectInstance statusEffectInstance = client.player.getStatusEffect(registryEntry);
          RegistryEntry registryEntry2 = StatusEffects.STRENGTH;
          StatusEffectInstance statusEffectInstance2 = client.player.getStatusEffect(registryEntry2);
          if (statusEffectInstance != null && (statusEffectInstance2 == null || statusEffectInstance.getAmplifier() >= statusEffectInstance2.getAmplifier())) {
-            return !INSTANCE.awg() ? false : new StackSlotHelper(new Predicate() {
+            return !INSTANCE.isEnabled() ? false : new StackSlotHelper(new Predicate() {
                @Override
-               public boolean test(Object obj) {
-                  return AntiWeakness.jt((ItemStack)obj);
+               public boolean test(Object slot274) {
+                  return AntiWeakness.isSlot19((ItemStack)slot274);
                }
-            }, (SwapMode)this.swapAction.atx()).LK().LL();
+            }, (SwapMode)this.swapAction.getValue()).findTargetSlot().isSlotValid();
          } else {
             return true;
          }
@@ -102,18 +102,18 @@ public class AntiWeakness extends ClientModule {
       }
    }
 
-   static boolean jt(ItemStack stack) {
+   static boolean isSlot19(ItemStack stack) {
       return stack.getItem() instanceof SwordItem;
    }
 
-   static boolean ju(ItemStack stack) {
-      boolean flag;
-      if (EnchantmentUtils.VN(stack, Enchantments.SHARPNESS) > 0) {
-         flag = true;
+   static boolean isItemStack10(ItemStack stack) {
+      boolean lastIsItemStack;
+      if (EnchantmentUtils.computeItemStack4(stack, Enchantments.SHARPNESS) > 0) {
+         lastIsItemStack = true;
       } else {
-         flag = false;
+         lastIsItemStack = false;
       }
 
-      return flag;
+      return lastIsItemStack;
    }
 }

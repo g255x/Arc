@@ -18,45 +18,45 @@ import me.g255.arc.client.Bootstrap;
 import java.io.BufferedReader;
 
 public abstract class FileBase {
-   protected static final Gson b = (new GsonBuilder()).setLenient().setPrettyPrinting().create();
+   protected static final Gson nextConfig = (new GsonBuilder()).setLenient().setPrettyPrinting().create();
    private final String text;
    private final Path path;
 
-   public FileBase(Path path2, String str) {
+   public FileBase(Path config27, String str) {
       LinkOption[] linkOptions = new LinkOption[0];
-      if (!Files.exists(path2, linkOptions)) {
-         Path temp = path2;
-         byte temp2 = 0;
+      if (!Files.exists(config27, linkOptions)) {
+         Path config28 = config27;
+         byte config29 = 0;
 
          try {
-            FileAttribute[] fileAttributes = new FileAttribute[temp2];
-            Files.createDirectory(temp, fileAttributes);
+            FileAttribute[] fileAttributes = new FileAttribute[config29];
+            Files.createDirectory(config28, fileAttributes);
          } catch (IOException ioException) {
-            Object[] objs = new Object[]{path2};
-            Bootstrap.Oc("Could not create {} dir", objs);
+            Object[] file7 = new Object[]{config27};
+            Bootstrap.createFile2("Could not create {} dir", file7);
             ioException.printStackTrace();
          }
       }
 
-      this.text = path2.getFileName().toString();
-      String str2 = this.aoR(str);
-      this.path = path2.resolve(str2);
+      this.text = config27.getFileName().toString();
+      String file8 = this.toJsonFileName(str);
+      this.path = config27.resolve(file8);
    }
 
    // restored with Procyon (compiles, call/field/constant fingerprint equals the deobf jar)
-   public String aoH(final Path path) throws IOException {
-       final StringBuilder sb = new StringBuilder();
+   public String createFile6(final Path path) throws IOException {
+       final StringBuilder file9 = new StringBuilder();
        final BufferedReader bufferedReader = Files.newBufferedReader(path, StandardCharsets.UTF_8);
        while (true) {
            final BufferedReader bufferedReader2 = bufferedReader;
            try {
                final String line;
                if ((line = bufferedReader2.readLine()) != null) {
-                   sb.append(line).append("\n");
+                   file9.append(line).append("\n");
                    continue;
                }
            }
-           catch (final Throwable t) {
+           catch (final Throwable otherException) {
                Label_0085: {
                    if (bufferedReader == null) {
                        break Label_0085;
@@ -64,10 +64,10 @@ public abstract class FileBase {
                    final BufferedReader bufferedReader3 = bufferedReader;
                    try {
                        bufferedReader3.close();
-                       throw t;
+                       throw otherException;
                    }
-                   catch (final Throwable t2) {
-                       t.addSuppressed(t2);
+                   catch (final Throwable nextException) {
+                       otherException.addSuppressed(nextException);
                    }
                }
            }
@@ -76,39 +76,39 @@ public abstract class FileBase {
        if (bufferedReader != null) {
            bufferedReader.close();
        }
-       return sb.toString();
+       return file9.toString();
    }
 
-   public String aoI(Object obj) {
-      return b.toJson(obj);
+   public String getConfig2(Object config30) {
+      return nextConfig.toJson(config30);
    }
 
-   public JsonObject aoJ(String str) {
-      return (JsonObject)this.aoL(str, JsonObject.class);
+   public JsonObject getConfig3(String str) {
+      return (JsonObject)this.createConfig18(str, JsonObject.class);
    }
 
-   public JsonArray aoK(String str) {
-      return (JsonArray)this.aoL(str, JsonArray.class);
+   public JsonArray getConfig4(String str) {
+      return (JsonArray)this.createConfig18(str, JsonArray.class);
    }
 
-   protected Object aoL(String str, Class classValue) {
+   protected Object createConfig18(String str, Class classValue) {
       try {
-         return b.fromJson(str, classValue);
+         return nextConfig.fromJson(str, classValue);
       } catch (JsonSyntaxException jsonSyntaxException) {
-         Bootstrap.Ob("Invalid json syntax!");
+         Bootstrap.logError("Invalid json syntax!");
          jsonSyntaxException.printStackTrace();
          return null;
       }
    }
 
-   public void aoM(Path path2, String str) throws IOException {
+   public void createIndex9(Path index26, String str) throws IOException {
       OpenOption[] openOptions = new OpenOption[0];
-      OutputStream outputStream = Files.newOutputStream(path2, openOptions);
+      OutputStream outputStream = Files.newOutputStream(index26, openOptions);
       Charset charset2 = StandardCharsets.UTF_8;
-      byte[] bs = str.getBytes(charset2);
-      OutputStream temp = outputStream;
-      int n2 = bs.length;
-      temp.write(bs, 0, n2);
+      byte[] index27 = str.getBytes(charset2);
+      OutputStream index28 = outputStream;
+      int index29 = index27.length;
+      index28.write(index27, 0, index29);
       outputStream.close();
    }
 
@@ -120,12 +120,12 @@ public abstract class FileBase {
       return this.path;
    }
 
-   public abstract void aoP();
+   public abstract void load();
 
-   public abstract void aoQ();
+   public abstract void save();
 
-   private String aoR(String str) {
-      Object[] objs = new Object[]{str};
-      return String.format("%s.json", objs).toLowerCase();
+   private String toJsonFileName(String str) {
+      Object[] file10 = new Object[]{str};
+      return String.format("%s.json", file10).toLowerCase();
    }
 }

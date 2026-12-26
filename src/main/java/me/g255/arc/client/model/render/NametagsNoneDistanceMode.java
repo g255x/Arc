@@ -1,29 +1,29 @@
 package me.g255.arc.client.model.render;
 
 public enum NametagsNoneDistanceMode {
-   None(false, false),
+   DISTANCE(false, false),
    Distance(false, true),
    Count(true, false),
-   Both(true, true);
+   otherDISTANCE(true, true);
 
-   private final boolean e;
-   private final boolean f;
-   private static final NametagsNoneDistanceMode[] g = ahM();
+   private final boolean otherIsDistance;
+   private final boolean nextIsDistance;
+   private static final NametagsNoneDistanceMode[] otherDistance = createDistance5();
 
-   NametagsNoneDistanceMode(boolean flag, boolean flag2) {
-      this.e = flag;
-      this.f = flag2;
+   NametagsNoneDistanceMode(boolean lastIsDistance, boolean firstIsDistance) {
+      this.otherIsDistance = lastIsDistance;
+      this.nextIsDistance = firstIsDistance;
    }
 
-   public boolean ahK() {
-      return this.e;
+   public boolean isDistance14() {
+      return this.otherIsDistance;
    }
 
-   public boolean ahL() {
-      return this.f;
+   public boolean isDistance15() {
+      return this.nextIsDistance;
    }
 
-   private static NametagsNoneDistanceMode[] ahM() {
-      return new NametagsNoneDistanceMode[]{None, Distance, Count, Both};
+   private static NametagsNoneDistanceMode[] createDistance5() {
+      return new NametagsNoneDistanceMode[]{DISTANCE, Distance, Count, otherDISTANCE};
    }
 }

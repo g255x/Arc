@@ -25,7 +25,7 @@ public class NoInteract extends ClientModule {
       INSTANCE = this;
    }
 
-   public static NoInteract Xz() {
+   public static NoInteract createModule12() {
       return INSTANCE;
    }
 
@@ -33,20 +33,20 @@ public class NoInteract extends ClientModule {
    public void onInteractBlock(InteractBlockEvent interactBlockEvent) {
       BlockPos pos = interactBlockEvent.getBlockHitResult().getBlockPos();
       BlockState state = client.world.getBlockState(pos);
-      if (((BlockListSetting)this.blacklist).afW(state.getBlock())) {
-         interactBlockEvent.aim();
+      if (((BlockListSetting)this.blacklist).isEvent14(state.getBlock())) {
+         interactBlockEvent.cancel();
       }
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerInteractBlockC2SPacket) {
-            BlockPos pos = ((PlayerInteractBlockC2SPacket)packet2).getBlockHitResult().getBlockPos();
+         Packet setting658 = sendImmediatelyEvent.getPacket();
+         if (setting658 instanceof PlayerInteractBlockC2SPacket) {
+            BlockPos pos = ((PlayerInteractBlockC2SPacket)setting658).getBlockHitResult().getBlockPos();
             BlockState state = client.world.getBlockState(pos);
-            if (((BlockListSetting)this.blacklist).afW(state.getBlock())) {
-               sendImmediatelyEvent.aim();
+            if (((BlockListSetting)this.blacklist).isEvent14(state.getBlock())) {
+               sendImmediatelyEvent.cancel();
             }
          }
       }
@@ -54,8 +54,8 @@ public class NoInteract extends ClientModule {
 
    @EventListener
    public void onInteractBlock_2(InteractBlock_2Event interactBlock2Event) {
-      if ((Boolean)this.border.atx() && !(client.player.getMainHandStack().getItem() instanceof BlockItem)) {
-         interactBlock2Event.aim();
+      if ((Boolean)this.border.getValue() && !(client.player.getMainHandStack().getItem() instanceof BlockItem)) {
+         interactBlock2Event.cancel();
       }
    }
 }

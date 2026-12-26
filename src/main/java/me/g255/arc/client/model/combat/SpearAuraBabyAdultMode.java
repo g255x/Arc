@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum SpearAuraBabyAdultMode {
-   Baby,
+   SPEARAURABABYADULTMODE,
    Adult,
-   Both;
+   otherSPEARAURABABYADULTMODE;
 
-   private static final SpearAuraBabyAdultMode[] d = Rm();
+   private static final SpearAuraBabyAdultMode[] value22 = createValue18();
 
-   private static SpearAuraBabyAdultMode[] Rm() {
-      return new SpearAuraBabyAdultMode[]{Baby, Adult, Both};
+   private static SpearAuraBabyAdultMode[] createValue18() {
+      return new SpearAuraBabyAdultMode[]{SPEARAURABABYADULTMODE, Adult, otherSPEARAURABABYADULTMODE};
    }
 }

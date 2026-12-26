@@ -13,24 +13,24 @@ public class ChunkWorldManager implements Iterator {
          .world
          .getChunkManager())
       .getChunks();
-   private final boolean b;
-   private int c = 0;
+   private final boolean nextIsWorld;
+   private int index9 = 0;
    private Chunk chunk;
 
    public ChunkWorldManager() {
-      this.b = false;
-      this.avb();
+      this.nextIsWorld = false;
+      this.computeIndex6();
    }
 
-   private Chunk avb() {
+   private Chunk computeIndex6() {
       Chunk chunk2 = this.chunk;
       this.chunk = null;
 
-      while (this.c < this.clientChunkManagerClientChunkMapMixin.getChunks().length()) {
-         AtomicReferenceArray temp = this.clientChunkManagerClientChunkMapMixin.getChunks();
-         int n = this.c++;
-         this.chunk = (Chunk)temp.get(n);
-         if (this.chunk != null && (!this.b || this.avc(this.chunk))) {
+      while (this.index9 < this.clientChunkManagerClientChunkMapMixin.getChunks().length()) {
+         AtomicReferenceArray index327 = this.clientChunkManagerClientChunkMapMixin.getChunks();
+         int index328 = this.index9++;
+         this.chunk = (Chunk)index327.get(index328);
+         if (this.chunk != null && (!this.nextIsWorld || this.isWorld2(this.chunk))) {
             break;
          }
       }
@@ -38,21 +38,21 @@ public class ChunkWorldManager implements Iterator {
       return chunk2;
    }
 
-   private boolean avc(Chunk chunk2) {
-      int n = chunk2.getPos().x;
-      int n2 = chunk2.getPos().z;
-      ClientChunkManager temp = Mc.client.world.getChunkManager();
-      int n3 = n + 1;
-      if (temp.isChunkLoaded(n3, n2)) {
-         temp = Mc.client.world.getChunkManager();
-         int n4 = n - 1;
-         if (temp.isChunkLoaded(n4, n2)) {
-            temp = Mc.client.world.getChunkManager();
-            int n5 = n2 + 1;
-            if (temp.isChunkLoaded(n, n5)) {
-               temp = Mc.client.world.getChunkManager();
-               int n6 = n2 - 1;
-               if (temp.isChunkLoaded(n, n6)) {
+   private boolean isWorld2(Chunk chunk2) {
+      int world28 = chunk2.getPos().x;
+      int world29 = chunk2.getPos().z;
+      ClientChunkManager world30 = Mc.client.world.getChunkManager();
+      int world31 = world28 + 1;
+      if (world30.isChunkLoaded(world31, world29)) {
+         world30 = Mc.client.world.getChunkManager();
+         int world32 = world28 - 1;
+         if (world30.isChunkLoaded(world32, world29)) {
+            world30 = Mc.client.world.getChunkManager();
+            int world33 = world29 + 1;
+            if (world30.isChunkLoaded(world28, world33)) {
+               world30 = Mc.client.world.getChunkManager();
+               int world34 = world29 - 1;
+               if (world30.isChunkLoaded(world28, world34)) {
                   return true;
                }
             }
@@ -64,22 +64,22 @@ public class ChunkWorldManager implements Iterator {
 
    @Override
    public boolean hasNext() {
-      boolean flag;
+      boolean isFlag154;
       if (this.chunk != null) {
-         flag = true;
+         isFlag154 = true;
       } else {
-         flag = false;
+         isFlag154 = false;
       }
 
-      return flag;
+      return isFlag154;
    }
 
-   public Chunk avd() {
-      return this.avb();
+   public Chunk getValue71() {
+      return this.computeIndex6();
    }
 
    @Override
    public Object next() {
-      return this.avd();
+      return this.getValue71();
    }
 }

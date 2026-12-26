@@ -1,46 +1,46 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class TickEvent extends Event {
-   private double a;
-   private double b;
-   private double c;
+   private double event6;
+   private double event7;
+   private double event8;
 
-   public TickEvent(double d, double d2, double d3) {
-      this.a = d;
-      this.b = d2;
-      this.c = d3;
+   public TickEvent(double event264, double event265, double event266) {
+      this.event6 = event264;
+      this.event7 = event265;
+      this.event8 = event266;
    }
 
-   public void aqa(double d) {
-      this.a = d;
+   public void getEvent41(double event267) {
+      this.event6 = event267;
    }
 
-   public void aqb(double d) {
-      this.b = d;
+   public void getEvent42(double event268) {
+      this.event7 = event268;
    }
 
-   public void aqc(double d) {
-      this.c = d;
+   public void getValue63(double amount3) {
+      this.event8 = amount3;
    }
 
-   public double aqd() {
-      return this.c;
+   public double getAmount31() {
+      return this.event8;
    }
 
-   public double aqe() {
-      return this.b;
+   public double getAmount32() {
+      return this.event7;
    }
 
-   public double aqf() {
-      return this.a;
+   public double getAmount33() {
+      return this.event6;
    }
 
-   public void aqg(double d, double d2, double d3) {
-      this.a = d;
-      this.b = d2;
-      this.c = d3;
+   public void getValue64(double amount4, double amount5, double amount6) {
+      this.event6 = amount4;
+      this.event7 = amount5;
+      this.event8 = amount6;
    }
 }

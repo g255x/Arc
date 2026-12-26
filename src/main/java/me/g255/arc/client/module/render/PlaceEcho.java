@@ -23,11 +23,11 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class PlaceEcho extends ClientModule {
    private static PlaceEcho INSTANCE;
    public Setting easing = this.registerSetting(new EnumSetting("Easing", "Easing", Easing.LINEAR, Easing.values()));
-   public Setting mode = this.registerSetting(new EnumSetting("Mode", "Echo mode", FadeShrinkMode.Fade, FadeShrinkMode.values()));
+   public Setting mode = this.registerSetting(new EnumSetting("Mode", "Echo mode", FadeShrinkMode.FADESHRINKMODE, FadeShrinkMode.values()));
    public Setting fadeTime = this.registerSetting(new NumberSetting("Fade-Time", "Time to fade", 0, 250, 3000));
    public Setting noFail = this.registerSetting(new BooleanSetting("NoFail", "Do not wait for server response", false));
    public Setting timeOut = this.registerSetting(new NumberSetting("TimeOut", "Waiting time for server response", 0, 500, 3000, this::isTimeOutVisible));
-   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.Both, ShapeMode.values()));
+   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.SIDE, ShapeMode.values()));
    public Setting line = this.registerSetting(new ColorSetting("Line", "Outline color", new Color(255, 255, 255, 255)));
    public Setting side = this.registerSetting(new ColorSetting("Side", "Fill color", new Color(255, 255, 255, 100)));
    public Setting blockedLine = this.registerSetting(createColorSetting("BlockedLine", "Outline color of waiting for server response", new Color(160, 0, 0, 100)));
@@ -41,55 +41,55 @@ public class PlaceEcho extends ClientModule {
       INSTANCE = this;
    }
 
-   public static PlaceEcho Mz() {
+   public static PlaceEcho createSetting32() {
       return INSTANCE;
    }
 
    @EventListener
-   public void MA(Render3DContext render3DContext) {
-      if (!(Boolean)this.postEffect.atx()) {
+   public void createEvent25(Render3DContext render3DContext) {
+      if (!(Boolean)this.postEffect.getValue()) {
          if (!this.map.isEmpty()) {
-            Collection temp = this.map.values();
+            Collection event1480 = this.map.values();
             final Render3DContext render3DContext2 = render3DContext;
             Predicate predicate = new Predicate() {
                @Override
                public boolean test(Object render3DContext) {
-                  return PlaceEcho.MC(render3DContext2, (PlaceEchoBoxBlockPosHelper)render3DContext);
+                  return PlaceEcho.isPosition12(render3DContext2, (PlaceEchoBoxBlockPosHelper)render3DContext);
                }
             };
-            temp.removeIf(predicate);
+            event1480.removeIf(predicate);
          }
       }
    }
 
-   public void MB(BlockPos pos) {
-      if (this.awg()) {
-         Map temp = this.map;
+   public void createPosition6(BlockPos pos) {
+      if (this.isEnabled()) {
+         Map position407 = this.map;
          PlaceEchoBoxBlockPosHelper placeEchoBoxBlockPosHelper = new PlaceEchoBoxBlockPosHelper(this, pos);
-         temp.put(pos, placeEchoBoxBlockPosHelper);
+         position407.put(pos, placeEchoBoxBlockPosHelper);
       }
    }
 
-   static boolean MC(Render3DContext render3DContext, PlaceEchoBoxBlockPosHelper placeEchoBoxBlockPosHelper) {
-      return placeEchoBoxBlockPosHelper.aZ(render3DContext);
+   static boolean isPosition12(Render3DContext render3DContext, PlaceEchoBoxBlockPosHelper placeEchoBoxBlockPosHelper) {
+      return placeEchoBoxBlockPosHelper.isSetting20(render3DContext);
    }
 
    private Boolean isBlurRadiusVisible() {
-      return (Boolean)this.postEffect.atx();
+      return (Boolean)this.postEffect.getValue();
    }
 
    private Boolean isTimeOutVisible() {
-      boolean flag;
-      if (!(Boolean)this.noFail.atx()) {
-         flag = true;
+      boolean isSetting227;
+      if (!(Boolean)this.noFail.getValue()) {
+         isSetting227 = true;
       } else {
-         flag = false;
+         isSetting227 = false;
       }
 
-      return flag;
+      return isSetting227;
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color) {
-      return new ColorSetting(str, str2, color, true, false);
+   private static ColorSetting createColorSetting(String str, String setting750, Color color) {
+      return new ColorSetting(str, setting750, color, true, false);
    }
 }

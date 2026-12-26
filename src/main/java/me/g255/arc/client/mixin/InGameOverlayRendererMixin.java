@@ -18,8 +18,8 @@ public class InGameOverlayRendererMixin {
    @Inject(method = "renderFireOverlay(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/util/math/MatrixStack;)V", at = @At("HEAD"), cancellable = true)
    private static void hookRenderFireOverlay(MinecraftClient client2, MatrixStack matrices, CallbackInfo callbackInfo) {
       RenderFireOverlayEvent2 renderFireOverlayEvent2 = new RenderFireOverlayEvent2(null);
-      EventBusImpl.INSTANCE.rC(renderFireOverlayEvent2);
-      if (renderFireOverlayEvent2.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderFireOverlayEvent2);
+      if (renderFireOverlayEvent2.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -27,8 +27,8 @@ public class InGameOverlayRendererMixin {
    @Inject(method = "renderUnderwaterOverlay(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/util/math/MatrixStack;)V", at = @At("HEAD"), cancellable = true)
    private static void hookRenderUnderwaterOverlay(MinecraftClient client2, MatrixStack matrices, CallbackInfo callbackInfo) {
       RenderUnderwaterOverlayEvent renderUnderwaterOverlayEvent = new RenderUnderwaterOverlayEvent(null);
-      EventBusImpl.INSTANCE.rC(renderUnderwaterOverlayEvent);
-      if (renderUnderwaterOverlayEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderUnderwaterOverlayEvent);
+      if (renderUnderwaterOverlayEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -36,8 +36,8 @@ public class InGameOverlayRendererMixin {
    @Inject(method = "renderInWallOverlay(Lnet/minecraft/client/texture/Sprite;Lnet/minecraft/client/util/math/MatrixStack;)V", at = @At("HEAD"), cancellable = true)
    private static void hookRenderFireOverlay(Sprite sprite, MatrixStack matrices, CallbackInfo callbackInfo) {
       RenderFireOverlayEvent renderFireOverlayEvent = new RenderFireOverlayEvent(null);
-      EventBusImpl.INSTANCE.rC(renderFireOverlayEvent);
-      if (renderFireOverlayEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderFireOverlayEvent);
+      if (renderFireOverlayEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

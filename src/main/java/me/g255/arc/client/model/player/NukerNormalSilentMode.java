@@ -4,11 +4,11 @@ public enum NukerNormalSilentMode {
    NORMAL,
    SILENT,
    SILENT_ALT,
-   OFF;
+   prevPLAYER;
 
-   private static final NukerNormalSilentMode[] e = abS();
+   private static final NukerNormalSilentMode[] currentPlayer = createPlayer6();
 
-   private static NukerNormalSilentMode[] abS() {
-      return new NukerNormalSilentMode[]{NORMAL, SILENT, SILENT_ALT, OFF};
+   private static NukerNormalSilentMode[] createPlayer6() {
+      return new NukerNormalSilentMode[]{NORMAL, SILENT, SILENT_ALT, prevPLAYER};
    }
 }

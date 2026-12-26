@@ -2,13 +2,13 @@ package me.g255.arc.client.model.combat;
 
 public enum PenetrateGlassLeafMode {
    Glass,
-   Leaf,
-   ICE,
+   ANCHOR,
+   otherANCHOR,
    Anchor;
 
-   private static final PenetrateGlassLeafMode[] e = ajX();
+   private static final PenetrateGlassLeafMode[] otherAnchor = createAnchor2();
 
-   private static PenetrateGlassLeafMode[] ajX() {
-      return new PenetrateGlassLeafMode[]{Glass, Leaf, ICE, Anchor};
+   private static PenetrateGlassLeafMode[] createAnchor2() {
+      return new PenetrateGlassLeafMode[]{Glass, ANCHOR, otherANCHOR, Anchor};
    }
 }

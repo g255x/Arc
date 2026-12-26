@@ -1,9 +1,9 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.UnknownEvent4;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderEvent10 extends UnknownEvent4 {
-   public static boolean dx;
+   public static boolean isEvent116;
 }

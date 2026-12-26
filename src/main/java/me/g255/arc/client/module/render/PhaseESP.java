@@ -22,7 +22,7 @@ public class PhaseESP extends ClientModule {
    Setting line = this.registerSetting(new BooleanSetting("Line", "Renders line phase blocks", true));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the render", 1.0F, 1.0F, 5.0F));
    Setting diagonal = this.registerSetting(new BooleanSetting("Diagonal", "Renders safe diagonal phase blocks", true));
-   Setting safe = this.registerSetting(new BooleanSetting("Safe", "Highlights safe phase blocks", false));
+   Setting surroundBlock5 = this.registerSetting(new BooleanSetting("Safe", "Highlights safe phase blocks", false));
    Setting unsafeColor = this.registerSetting(new ColorSetting("UnsafeColor", "The color for rendering unsafe phase blocks", new Color(255, 0, 0, 50), true, false));
    Setting obsidianColor = this.registerSetting(new ColorSetting("ObsidianColor", "The color for rendering obsidian phase blocks", new Color(255, 255, 0, 50), true, false, this::isObsidianColorVisible));
    Setting bedrockColor = this.registerSetting(new ColorSetting("BedrockColor", "The color for rendering bedrock phase blocks", new Color(0, 255, 0, 50), true, false, this::isBedrockColorVisible));
@@ -32,46 +32,46 @@ public class PhaseESP extends ClientModule {
    }
 
    @EventListener
-   public void rq(Render3DContext render3DContext) {
+   public void createSurroundBlock14(Render3DContext render3DContext) {
       if (client.player != null && client.world != null && client.player.isOnGround()) {
          BlockPos pos = client.player.getBlockPos();
          Vec3d vec = client.player.getPos();
-         double d = vec.getX() - pos.getX();
-         double d2 = vec.getZ() - pos.getZ();
+         double event1477 = vec.getX() - pos.getX();
+         double event1478 = vec.getZ() - pos.getZ();
 
          for (Direction direction : Direction.values()) {
             if (direction.getAxis().isHorizontal()) {
-               BlockPos pos2 = pos.offset(direction);
-               if (!client.world.getBlockState(pos2).isReplaceable()) {
-                  Color color = this.rr(pos2);
+               BlockPos event1479 = pos.offset(direction);
+               if (!client.world.getBlockState(event1479).isReplaceable()) {
+                  Color color = this.createColor56(event1479);
                   if (color != null) {
-                     double d3 = pos2.getX();
-                     double d4 = pos2.getY();
-                     double d5 = pos2.getZ();
-                     Box box = new Box(d3, d4, d5, d3 + 1.0, d4 + 0.01, d5 + 1.0);
-                     if (direction == Direction.EAST && d >= 0.65) {
-                        if (!(Boolean)this.line.atx()) {
-                           render3DContext.boxRenderer.Za(box, color, color, ShapeMode.Both, 0);
+                     double color195 = event1479.getX();
+                     double color196 = event1479.getY();
+                     double color197 = event1479.getZ();
+                     Box box = new Box(color195, color196, color197, color195 + 1.0, color196 + 0.01, color197 + 1.0);
+                     if (direction == Direction.EAST && event1477 >= 0.65) {
+                        if (!(Boolean)this.line.getValue()) {
+                           render3DContext.boxRenderer.computeColor16(box, color, color, ShapeMode.SIDE, 0);
                         } else {
-                           render3DContext.boxRenderer.YL(d3, d4, d5, d3, d4, d5 + 1.0, color, ((Float)this.width.atx()).floatValue());
+                           render3DContext.boxRenderer.computeColor10(color195, color196, color197, color195, color196, color197 + 1.0, color, ((Float)this.width.getValue()).floatValue());
                         }
-                     } else if (direction == Direction.WEST && d <= 0.35) {
-                        if (!(Boolean)this.line.atx()) {
-                           render3DContext.boxRenderer.Za(box, color, color, ShapeMode.Both, 0);
+                     } else if (direction == Direction.WEST && event1477 <= 0.35) {
+                        if (!(Boolean)this.line.getValue()) {
+                           render3DContext.boxRenderer.computeColor16(box, color, color, ShapeMode.SIDE, 0);
                         } else {
-                           render3DContext.boxRenderer.YL(d3 + 1.0, d4, d5, d3 + 1.0, d4, d5 + 1.0, color, ((Float)this.width.atx()).floatValue());
+                           render3DContext.boxRenderer.computeColor10(color195 + 1.0, color196, color197, color195 + 1.0, color196, color197 + 1.0, color, ((Float)this.width.getValue()).floatValue());
                         }
-                     } else if (direction == Direction.SOUTH && d2 >= 0.65) {
-                        if (!(Boolean)this.line.atx()) {
-                           render3DContext.boxRenderer.Za(box, color, color, ShapeMode.Both, 0);
+                     } else if (direction == Direction.SOUTH && event1478 >= 0.65) {
+                        if (!(Boolean)this.line.getValue()) {
+                           render3DContext.boxRenderer.computeColor16(box, color, color, ShapeMode.SIDE, 0);
                         } else {
-                           render3DContext.boxRenderer.YL(d3, d4, d5, d3 + 1.0, d4, d5, color, ((Float)this.width.atx()).floatValue());
+                           render3DContext.boxRenderer.computeColor10(color195, color196, color197, color195 + 1.0, color196, color197, color, ((Float)this.width.getValue()).floatValue());
                         }
-                     } else if (direction == Direction.NORTH && d2 <= 0.35) {
-                        if (!(Boolean)this.line.atx()) {
-                           render3DContext.boxRenderer.Za(box, color, color, ShapeMode.Both, 0);
+                     } else if (direction == Direction.NORTH && event1478 <= 0.35) {
+                        if (!(Boolean)this.line.getValue()) {
+                           render3DContext.boxRenderer.computeColor16(box, color, color, ShapeMode.SIDE, 0);
                         } else {
-                           render3DContext.boxRenderer.YL(d3, d4, d5 + 1.0, d3 + 1.0, d4, d5 + 1.0, color, ((Float)this.width.atx()).floatValue());
+                           render3DContext.boxRenderer.computeColor10(color195, color196, color197 + 1.0, color195 + 1.0, color196, color197 + 1.0, color, ((Float)this.width.getValue()).floatValue());
                         }
                      }
                   }
@@ -79,85 +79,85 @@ public class PhaseESP extends ClientModule {
             }
          }
 
-         if ((Boolean)this.diagonal.atx()) {
-            double d6 = pos.getX();
-            double d7 = pos.getY();
-            double d8 = pos.getZ();
-            Direction direction2 = Direction.WEST;
-            BlockPos temp = pos.offset(direction2);
-            Direction direction3 = Direction.NORTH;
-            BlockPos pos3 = temp.offset(direction3);
-            Color color2 = this.rr(pos3);
-            if (color2 != null && d <= 0.35 && d2 <= 0.35) {
-               if (!(Boolean)this.line.atx()) {
-                  Box box2 = new Box(pos3.getX(), pos3.getY(), pos3.getZ(), pos3.getX() + 1, pos3.getY() + 0.01, pos3.getZ() + 1);
-                  render3DContext.boxRenderer.Za(box2, color2, color2, ShapeMode.Both, 0);
+         if ((Boolean)this.diagonal.getValue()) {
+            double color198 = pos.getX();
+            double color199 = pos.getY();
+            double color200 = pos.getZ();
+            Direction color201 = Direction.WEST;
+            BlockPos color202 = pos.offset(color201);
+            Direction color203 = Direction.NORTH;
+            BlockPos color204 = color202.offset(color203);
+            Color color205 = this.createColor56(color204);
+            if (color205 != null && event1477 <= 0.35 && event1478 <= 0.35) {
+               if (!(Boolean)this.line.getValue()) {
+                  Box color206 = new Box(color204.getX(), color204.getY(), color204.getZ(), color204.getX() + 1, color204.getY() + 0.01, color204.getZ() + 1);
+                  render3DContext.boxRenderer.computeColor16(color206, color205, color205, ShapeMode.SIDE, 0);
                } else {
-                  render3DContext.boxRenderer.YL(d6, d7, d8, d6, d7 + 1.0, d8, color2, ((Float)this.width.atx()).floatValue());
+                  render3DContext.boxRenderer.computeColor10(color198, color199, color200, color198, color199 + 1.0, color200, color205, ((Float)this.width.getValue()).floatValue());
                }
             }
 
-            Direction direction4 = Direction.WEST;
-            temp = pos.offset(direction4);
-            Direction direction5 = Direction.SOUTH;
-            pos3 = temp.offset(direction5);
-            Color color3 = this.rr(pos3);
-            if (color3 != null && d <= 0.35 && d2 >= 0.65) {
-               if (!(Boolean)this.line.atx()) {
-                  Box box3 = new Box(pos3.getX(), pos3.getY(), pos3.getZ(), pos3.getX() + 1, pos3.getY() + 0.01, pos3.getZ() + 1);
-                  render3DContext.boxRenderer.Za(box3, color3, color3, ShapeMode.Both, 0);
+            Direction color207 = Direction.WEST;
+            color202 = pos.offset(color207);
+            Direction color208 = Direction.SOUTH;
+            color204 = color202.offset(color208);
+            Color color209 = this.createColor56(color204);
+            if (color209 != null && event1477 <= 0.35 && event1478 >= 0.65) {
+               if (!(Boolean)this.line.getValue()) {
+                  Box color210 = new Box(color204.getX(), color204.getY(), color204.getZ(), color204.getX() + 1, color204.getY() + 0.01, color204.getZ() + 1);
+                  render3DContext.boxRenderer.computeColor16(color210, color209, color209, ShapeMode.SIDE, 0);
                } else {
-                  render3DContext.boxRenderer.YL(d6, d7, d8 + 1.0, d6, d7 + 1.0, d8 + 1.0, color3, ((Float)this.width.atx()).floatValue());
+                  render3DContext.boxRenderer.computeColor10(color198, color199, color200 + 1.0, color198, color199 + 1.0, color200 + 1.0, color209, ((Float)this.width.getValue()).floatValue());
                }
             }
 
-            Direction direction6 = Direction.EAST;
-            temp = pos.offset(direction6);
-            Direction direction7 = Direction.NORTH;
-            pos3 = temp.offset(direction7);
-            Color color4 = this.rr(pos3);
-            if (color4 != null && d >= 0.65 && d2 <= 0.35) {
-               if (!(Boolean)this.line.atx()) {
-                  Box box4 = new Box(pos3.getX(), pos3.getY(), pos3.getZ(), pos3.getX() + 1, pos3.getY() + 0.01, pos3.getZ() + 1);
-                  render3DContext.boxRenderer.Za(box4, color4, color4, ShapeMode.Both, 0);
+            Direction color211 = Direction.EAST;
+            color202 = pos.offset(color211);
+            Direction color212 = Direction.NORTH;
+            color204 = color202.offset(color212);
+            Color color213 = this.createColor56(color204);
+            if (color213 != null && event1477 >= 0.65 && event1478 <= 0.35) {
+               if (!(Boolean)this.line.getValue()) {
+                  Box color214 = new Box(color204.getX(), color204.getY(), color204.getZ(), color204.getX() + 1, color204.getY() + 0.01, color204.getZ() + 1);
+                  render3DContext.boxRenderer.computeColor16(color214, color213, color213, ShapeMode.SIDE, 0);
                } else {
-                  render3DContext.boxRenderer.YL(d6 + 1.0, d7, d8, d6 + 1.0, d7 + 1.0, d8, color4, ((Float)this.width.atx()).floatValue());
+                  render3DContext.boxRenderer.computeColor10(color198 + 1.0, color199, color200, color198 + 1.0, color199 + 1.0, color200, color213, ((Float)this.width.getValue()).floatValue());
                }
             }
 
-            Direction direction8 = Direction.EAST;
-            temp = pos.offset(direction8);
-            Direction direction9 = Direction.SOUTH;
-            pos3 = temp.offset(direction9);
-            Color color5 = this.rr(pos3);
-            if (color5 != null && d >= 0.65 && d2 >= 0.65) {
-               if (!(Boolean)this.line.atx()) {
-                  Box box5 = new Box(pos3.getX(), pos3.getY(), pos3.getZ(), pos3.getX() + 1, pos3.getY() + 0.01, pos3.getZ() + 1);
-                  render3DContext.boxRenderer.Za(box5, color5, color5, ShapeMode.Both, 0);
+            Direction color215 = Direction.EAST;
+            color202 = pos.offset(color215);
+            Direction color216 = Direction.SOUTH;
+            color204 = color202.offset(color216);
+            Color color217 = this.createColor56(color204);
+            if (color217 != null && event1477 >= 0.65 && event1478 >= 0.65) {
+               if (!(Boolean)this.line.getValue()) {
+                  Box color218 = new Box(color204.getX(), color204.getY(), color204.getZ(), color204.getX() + 1, color204.getY() + 0.01, color204.getZ() + 1);
+                  render3DContext.boxRenderer.computeColor16(color218, color217, color217, ShapeMode.SIDE, 0);
                } else {
-                  render3DContext.boxRenderer.YL(d6 + 1.0, d7, d8 + 1.0, d6 + 1.0, d7 + 1.0, d8 + 1.0, color5, ((Float)this.width.atx()).floatValue());
+                  render3DContext.boxRenderer.computeColor10(color198 + 1.0, color199, color200 + 1.0, color198 + 1.0, color199 + 1.0, color200 + 1.0, color217, ((Float)this.width.getValue()).floatValue());
                }
             }
          }
       }
    }
 
-   private Color rr(BlockPos pos) {
+   private Color createColor56(BlockPos pos) {
       if (client.world.getBlockState(pos).isAir()) {
          return null;
       }
 
-      ClientWorld temp = client.world;
-      BlockPos pos2 = pos.down();
-      BlockState state = temp.getBlockState(pos2);
+      ClientWorld surroundBlock115 = client.world;
+      BlockPos surroundBlock116 = pos.down();
+      BlockState state = surroundBlock115.getBlockState(surroundBlock116);
       Color color = null;
       if (state.isReplaceable()) {
-         color = (Color)this.unsafeColor.atx();
-      } else if ((Boolean)this.safe.atx()) {
-         if (BlockUtils.TO(state.getBlock())) {
-            color = (Color)this.bedrockColor.atx();
+         color = (Color)this.unsafeColor.getValue();
+      } else if ((Boolean)this.surroundBlock5.getValue()) {
+         if (BlockUtils.isPosition23(state.getBlock())) {
+            color = (Color)this.bedrockColor.getValue();
          } else {
-            color = (Color)this.obsidianColor.atx();
+            color = (Color)this.obsidianColor.getValue();
          }
       }
 
@@ -165,10 +165,10 @@ public class PhaseESP extends ClientModule {
    }
 
    private Boolean isBedrockColorVisible() {
-      return (Boolean)this.safe.atx();
+      return (Boolean)this.surroundBlock5.getValue();
    }
 
    private Boolean isObsidianColorVisible() {
-      return (Boolean)this.safe.atx();
+      return (Boolean)this.surroundBlock5.getValue();
    }
 }

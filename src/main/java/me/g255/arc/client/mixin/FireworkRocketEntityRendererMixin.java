@@ -14,10 +14,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(FireworkRocketEntityRenderer.class)
 public class FireworkRocketEntityRendererMixin {
    @Inject(method = "render(Lnet/minecraft/entity/projectile/FireworkRocketEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookRender(FireworkRocketEntity fireworkRocketEntity, float f, float f2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, CallbackInfo callbackInfo) {
+   private void hookRender(FireworkRocketEntity fireworkRocketEntity, float event531, float event532, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event533, CallbackInfo callbackInfo) {
       RenderEvent15 renderEvent15 = new RenderEvent15();
-      EventBusImpl.INSTANCE.rC(renderEvent15);
-      if (renderEvent15.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent15);
+      if (renderEvent15.isCancelled()) {
          callbackInfo.cancel();
       }
    }

@@ -43,7 +43,7 @@ import me.g255.arc.client.event.network.SendMovementPacketsEvent;
 import me.g255.arc.client.event.network.SendMovementPacketsTailEvent;
 import me.g255.arc.client.event.player.SetCurrentHandEvent;
 import me.g255.arc.client.event.player.SwingHandEvent;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper20;
+import me.g255.arc.client.utils.movement.MovementState;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 @Mixin(ClientPlayerEntity.class)
@@ -91,7 +91,7 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    protected abstract boolean isCamera();
 
    @Shadow
-   protected abstract void autoJump(float var1, float var2);
+   protected abstract void autoJump(float event456, float event457);
 
    @Shadow
    public abstract void tick();
@@ -102,29 +102,29 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    @Inject(method = "sendMovementPackets()V", at = @At("TAIL"))
    private void hookSendMovementPacketsTail(CallbackInfo callbackInfo) {
       SendMovementPacketsTailEvent sendMovementPacketsTailEvent = new SendMovementPacketsTailEvent();
-      sendMovementPacketsTailEvent.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(sendMovementPacketsTailEvent);
+      sendMovementPacketsTailEvent.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(sendMovementPacketsTailEvent);
    }
 
    @ModifyExpressionValue(method = "hasCollidedSoftly(Lnet/minecraft/util/math/Vec3d;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;getYaw()F"))
-   public float hasCollidedSoftly$getYaw(float f) {
+   public float hasCollidedSoftly$getYaw(float event458) {
       if ((Object)this == Mc.client.player) {
          TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.a;
+         EventBusImpl.INSTANCE.computeEvent2(travelRotationEvent);
+         if (travelRotationEvent.isCancelled()) {
+            return travelRotationEvent.event27;
          }
       }
 
-      return f;
+      return event458;
    }
 
    @Inject(method = "sendMovementPackets()V", at = @At("HEAD"), cancellable = true)
    private void hookSendMovementPackets(CallbackInfo callbackInfo) {
       SendMovementPacketsTailEvent sendMovementPacketsTailEvent = new SendMovementPacketsTailEvent();
-      sendMovementPacketsTailEvent.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(sendMovementPacketsTailEvent);
-      UnidentifiedHelper20 unidentifiedHelper20 = new UnidentifiedHelper20(
+      sendMovementPacketsTailEvent.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(sendMovementPacketsTailEvent);
+      MovementState unidentifiedHelper20 = new MovementState(
          Mc.client.player.getX(),
          Mc.client.player.getY(),
          Mc.client.player.getZ(),
@@ -132,70 +132,70 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
          Mc.client.player.getPitch(),
          Mc.client.player.isOnGround()
       );
-      EventBusImpl.INSTANCE.rB(unidentifiedHelper20);
-      double d = unidentifiedHelper20.aqO();
-      double d2 = unidentifiedHelper20.aqQ();
-      double d3 = unidentifiedHelper20.aqS();
-      float f = unidentifiedHelper20.aqU();
-      float f2 = unidentifiedHelper20.aqW();
-      boolean flag = unidentifiedHelper20.aqY();
+      EventBusImpl.INSTANCE.createEvent5(unidentifiedHelper20);
+      double event459 = unidentifiedHelper20.getAmount26();
+      double event460 = unidentifiedHelper20.getAmount27();
+      double event461 = unidentifiedHelper20.getAmount28();
+      float event462 = unidentifiedHelper20.getAmount29();
+      float event463 = unidentifiedHelper20.getAmount30();
+      boolean isEvent183 = unidentifiedHelper20.isFlag35();
       SendMovementPacketsEvent sendMovementPacketsEvent = new SendMovementPacketsEvent();
-      EventBusImpl.INSTANCE.rC(sendMovementPacketsEvent);
-      if (sendMovementPacketsEvent.aik()) {
-         f += 3.6E7F;
+      EventBusImpl.INSTANCE.computeEvent2(sendMovementPacketsEvent);
+      if (sendMovementPacketsEvent.isCancelled()) {
+         event462 += 3.6E7F;
       }
 
-      if (unidentifiedHelper20.arf() || sendMovementPacketsEvent.aik()) {
+      if (unidentifiedHelper20.isFlag38() || sendMovementPacketsEvent.isCancelled()) {
          callbackInfo.cancel();
          this.sendSprintingPacket();
-         boolean flag2 = this.isSneaking();
-         if (flag2 != this.lastSneaking) {
-            Mode mode = flag2 ? Mode.PRESS_SHIFT_KEY : Mode.RELEASE_SHIFT_KEY;
+         boolean isEvent184 = this.isSneaking();
+         if (isEvent184 != this.lastSneaking) {
+            Mode mode = isEvent184 ? Mode.PRESS_SHIFT_KEY : Mode.RELEASE_SHIFT_KEY;
             this.networkHandler.sendPacket(new ClientCommandC2SPacket(this, mode));
-            this.lastSneaking = flag2;
+            this.lastSneaking = isEvent184;
          }
 
          if (this.isCamera()) {
-            double d4 = d - this.lastX;
-            double d5 = d2 - this.lastBaseY;
-            double d6 = d3 - this.lastZ;
-            double d7 = f - this.lastYaw;
-            double d8 = f2 - this.lastPitch;
+            double packet50 = event459 - this.lastX;
+            double packet51 = event460 - this.lastBaseY;
+            double packet52 = event461 - this.lastZ;
+            double packet53 = event462 - this.lastYaw;
+            double packet54 = event463 - this.lastPitch;
             this.ticksSinceLastPositionPacketSent++;
-            boolean flag3 = MathHelper.squaredMagnitude(d4, d5, d6) > MathHelper.square(2.0E-4) || this.ticksSinceLastPositionPacketSent >= 20 || unidentifiedHelper20.arc();
-            boolean flag4 = d7 != 0.0 || d8 != 0.0 || unidentifiedHelper20.ara();
+            boolean tempIsPacket = MathHelper.squaredMagnitude(packet50, packet51, packet52) > MathHelper.square(2.0E-4) || this.ticksSinceLastPositionPacketSent >= 20 || unidentifiedHelper20.isFlag37();
+            boolean newIsPacket = packet53 != 0.0 || packet54 != 0.0 || unidentifiedHelper20.isFlag36();
             if (this.hasVehicle()) {
                Vec3d vec = this.getVelocity();
-               this.networkHandler.sendPacket(new Full(vec.x, -999.0, vec.z, this.getYaw(), this.getPitch(), flag));
-               flag3 = false;
-            } else if (flag3 && flag4) {
-               this.networkHandler.sendPacket(new Full(d, d2, d3, f, f2, flag));
-            } else if (flag3) {
-               this.networkHandler.sendPacket(new PositionAndOnGround(d, d2, d3, flag));
-            } else if (flag4) {
-               this.networkHandler.sendPacket(new LookAndOnGround(f, f2, flag));
+               this.networkHandler.sendPacket(new Full(vec.x, -999.0, vec.z, this.getYaw(), this.getPitch(), isEvent183));
+               tempIsPacket = false;
+            } else if (tempIsPacket && newIsPacket) {
+               this.networkHandler.sendPacket(new Full(event459, event460, event461, event462, event463, isEvent183));
+            } else if (tempIsPacket) {
+               this.networkHandler.sendPacket(new PositionAndOnGround(event459, event460, event461, isEvent183));
+            } else if (newIsPacket) {
+               this.networkHandler.sendPacket(new LookAndOnGround(event462, event463, isEvent183));
             } else if (this.lastOnGround != this.isOnGround()) {
-               this.networkHandler.sendPacket(new OnGroundOnly(flag));
+               this.networkHandler.sendPacket(new OnGroundOnly(isEvent183));
             }
 
-            if (flag3) {
-               this.lastX = d;
-               this.lastBaseY = d2;
-               this.lastZ = d3;
+            if (tempIsPacket) {
+               this.lastX = event459;
+               this.lastBaseY = event460;
+               this.lastZ = event461;
                this.ticksSinceLastPositionPacketSent = 0;
             }
 
-            if (flag4) {
-               this.lastYaw = f;
-               this.lastPitch = f2;
+            if (newIsPacket) {
+               this.lastYaw = event462;
+               this.lastPitch = event463;
             }
 
-            this.lastOnGround = flag;
+            this.lastOnGround = isEvent183;
             this.autoJumpEnabled = (Boolean)this.client.options.getAutoJump().getValue();
          }
 
-         sendMovementPacketsTailEvent.aqo(EventPhase.POST);
-         EventBusImpl.INSTANCE.rC(sendMovementPacketsTailEvent);
+         sendMovementPacketsTailEvent.computeEvent63(EventPhase.otherEVENT);
+         EventBusImpl.INSTANCE.computeEvent2(sendMovementPacketsTailEvent);
       }
    }
 
@@ -203,9 +203,9 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    private void hookTick(CallbackInfo callbackInfo) {
       if (!this.c) {
          TickEvent5 tickEvent5 = new TickEvent5();
-         EventBusImpl.INSTANCE.rC(tickEvent5);
-         if (tickEvent5.aik()) {
-            for (int n = 0; n < tickEvent5.arE(); n++) {
+         EventBusImpl.INSTANCE.computeEvent2(tickEvent5);
+         if (tickEvent5.isCancelled()) {
+            for (int index65 = 0; index65 < tickEvent5.getEvent44(); index65++) {
                this.c = true;
                this.tick();
                this.c = false;
@@ -218,27 +218,27 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    @Inject(method = "tickMovement()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/input/Input;tick(ZF)V", shift = Shift.AFTER))
    private void hookTickMovementPost(CallbackInfo callbackInfo) {
       TickMovementPostEvent tickMovementPostEvent = new TickMovementPostEvent(this.input);
-      EventBusImpl.INSTANCE.rC(tickMovementPostEvent);
+      EventBusImpl.INSTANCE.computeEvent2(tickMovementPostEvent);
    }
 
    @Inject(method = "move(Lnet/minecraft/entity/MovementType;Lnet/minecraft/util/math/Vec3d;)V", at = @At("HEAD"), cancellable = true)
    private void hookMove(MovementType movementType, Vec3d vec, CallbackInfo callbackInfo) {
       MoveEvent moveEvent = new MoveEvent(movementType, vec);
-      EventBusImpl.INSTANCE.rC(moveEvent);
-      if (moveEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(moveEvent);
+      if (moveEvent.isCancelled()) {
          callbackInfo.cancel();
-         double d = this.getX();
-         double d2 = this.getZ();
-         super.move(movementType, moveEvent.yk());
-         this.autoJump((float)(this.getX() - d), (float)(this.getZ() - d2));
+         double event464 = this.getX();
+         double event465 = this.getZ();
+         super.move(movementType, moveEvent.createMovement31());
+         this.autoJump((float)(this.getX() - event464), (float)(this.getZ() - event465));
       }
    }
 
    @Inject(method = "pushOutOfBlocks(DD)V", at = @At("HEAD"), cancellable = true)
-   private void onPushOutOfBlocks(double d, double d2, CallbackInfo callbackInfo) {
+   private void onPushOutOfBlocks(double event466, double event467, CallbackInfo callbackInfo) {
       PushOutOfBlocksEvent pushOutOfBlocksEvent = new PushOutOfBlocksEvent();
-      EventBusImpl.INSTANCE.rC(pushOutOfBlocksEvent);
-      if (pushOutOfBlocksEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(pushOutOfBlocksEvent);
+      if (pushOutOfBlocksEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -246,48 +246,48 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
    @Inject(method = "setCurrentHand(Lnet/minecraft/util/Hand;)V", at = @At("HEAD"))
    private void hookSetCurrentHand(Hand hand, CallbackInfo callbackInfo) {
       SetCurrentHandEvent setCurrentHandEvent = new SetCurrentHandEvent(hand);
-      EventBusImpl.INSTANCE.rC(setCurrentHandEvent);
+      EventBusImpl.INSTANCE.computeEvent2(setCurrentHandEvent);
    }
 
    @WrapOperation(method = "tickMovement()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;setSprinting(Z)V", ordinal = 3))
-   private void hookSetSprinting(ClientPlayerEntity player2, boolean flag, Operation operation) {
+   private void hookSetSprinting(ClientPlayerEntity event468, boolean isEvent185, Operation operation) {
       SetSprintingEvent setSprintingEvent = new SetSprintingEvent();
-      EventBusImpl.INSTANCE.rC(setSprintingEvent);
-      if (setSprintingEvent.aik()) {
-         player2.setSprinting(true);
+      EventBusImpl.INSTANCE.computeEvent2(setSprintingEvent);
+      if (setSprintingEvent.isCancelled()) {
+         event468.setSprinting(true);
       } else {
-         operation.call(new Object[]{player2, flag});
+         operation.call(new Object[]{event468, isEvent185});
       }
    }
 
    @WrapOperation(method = "tickNausea(Z)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/MinecraftClient;currentScreen:Lnet/minecraft/client/gui/screen/Screen;"))
    private Screen hookCurrentScreen(MinecraftClient client2, Operation operation) {
       CurrentScreenEvent currentScreenEvent = new CurrentScreenEvent();
-      EventBusImpl.INSTANCE.rC(currentScreenEvent);
-      return currentScreenEvent.aik() ? null : (Screen)operation.call(new Object[]{client2});
+      EventBusImpl.INSTANCE.computeEvent2(currentScreenEvent);
+      return currentScreenEvent.isCancelled() ? null : (Screen)operation.call(new Object[]{client2});
    }
 
    @Inject(method = "getMountJumpStrength()F", at = @At("HEAD"), cancellable = true)
    private void hookGetMountJumpStrength(CallbackInfoReturnable callbackInfoReturnable) {
       GetMountJumpStrengthEvent getMountJumpStrengthEvent = new GetMountJumpStrengthEvent();
-      EventBusImpl.INSTANCE.rC(getMountJumpStrengthEvent);
-      if (getMountJumpStrengthEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getMountJumpStrengthEvent);
+      if (getMountJumpStrengthEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getMountJumpStrengthEvent.Dc());
+         callbackInfoReturnable.setReturnValue(getMountJumpStrengthEvent.getEvent6());
       }
    }
 
    @Inject(method = "swingHand(Lnet/minecraft/util/Hand;)V", at = @At("RETURN"))
    private void hookSwingHand(Hand hand, CallbackInfo callbackInfo) {
       SwingHandEvent swingHandEvent = new SwingHandEvent(hand);
-      EventBusImpl.INSTANCE.rC(swingHandEvent);
+      EventBusImpl.INSTANCE.computeEvent2(swingHandEvent);
    }
 
    @Inject(method = "dismountVehicle()V", at = @At("HEAD"), cancellable = true)
    private void hookDismountVehicle(CallbackInfo callbackInfo) {
       DismountVehicleEvent dismountVehicleEvent = new DismountVehicleEvent();
-      EventBusImpl.INSTANCE.rC(dismountVehicleEvent);
-      if (dismountVehicleEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(dismountVehicleEvent);
+      if (dismountVehicleEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

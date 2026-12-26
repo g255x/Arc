@@ -52,23 +52,23 @@ public abstract class ClientPlayerInteractionManagerMixin {
    protected abstract void syncSelectedSlot();
 
    @Shadow
-   protected abstract void sendSequencedPacket(ClientWorld var1, SequencedPacketCreator var2);
+   protected abstract void sendSequencedPacket(ClientWorld event469, SequencedPacketCreator event470);
 
    @WrapOperation(
       method = "isCurrentlyBreaking(Lnet/minecraft/util/math/BlockPos;)Z",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;areItemsAndComponentsEqual(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z")
    )
-   private boolean stack(ItemStack stack2, ItemStack stack3, Operation operation) {
+   private boolean stack(ItemStack oldMineTarget, ItemStack mineTarget2, Operation operation) {
       StackEvent stackEvent = new StackEvent();
-      EventBusImpl.INSTANCE.rC(stackEvent);
-      return stackEvent.aik() ? true : (Boolean)operation.call(new Object[]{stack2, stack3});
+      EventBusImpl.INSTANCE.computeEvent2(stackEvent);
+      return stackEvent.isCancelled() ? true : (Boolean)operation.call(new Object[]{oldMineTarget, mineTarget2});
    }
 
    @Inject(method = "updateBlockBreakingProgress(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;)Z", at = @At("HEAD"))
    private void MiningCooldownFix(BlockPos pos, Direction direction, CallbackInfoReturnable callbackInfoReturnable) {
       MiningCooldownFixEvent miningCooldownFixEvent = new MiningCooldownFixEvent();
-      EventBusImpl.INSTANCE.rC(miningCooldownFixEvent);
-      if (miningCooldownFixEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(miningCooldownFixEvent);
+      if (miningCooldownFixEvent.isCancelled()) {
          this.blockBreakingCooldown = 0;
       }
    }
@@ -76,8 +76,8 @@ public abstract class ClientPlayerInteractionManagerMixin {
    @Inject(method = "cancelBlockBreaking()V", at = @At("HEAD"), cancellable = true)
    private void hookCancelBlockBreaking(CallbackInfo callbackInfo) {
       CancelBlockBreakingEvent cancelBlockBreakingEvent = new CancelBlockBreakingEvent();
-      EventBusImpl.INSTANCE.rC(cancelBlockBreakingEvent);
-      if (cancelBlockBreakingEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(cancelBlockBreakingEvent);
+      if (cancelBlockBreakingEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -86,18 +86,18 @@ public abstract class ClientPlayerInteractionManagerMixin {
    private void hookAttackBlock(BlockPos pos, Direction direction, CallbackInfoReturnable callbackInfoReturnable) {
       BlockState state = this.client.world.getBlockState(pos);
       AttackBlockEvent attackBlockEvent = new AttackBlockEvent(pos, state, direction);
-      EventBusImpl.INSTANCE.rC(attackBlockEvent);
-      if (attackBlockEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(attackBlockEvent);
+      if (attackBlockEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(false);
       }
    }
 
    @Inject(method = "interactBlock(Lnet/minecraft/client/network/ClientPlayerEntity;Lnet/minecraft/util/Hand;Lnet/minecraft/util/hit/BlockHitResult;)Lnet/minecraft/util/ActionResult;", at = @At("HEAD"), cancellable = true)
-   private void hookInteractBlock(ClientPlayerEntity player2, Hand hand, BlockHitResult blockHitResult, CallbackInfoReturnable callbackInfoReturnable) {
-      InteractBlockEvent interactBlockEvent = new InteractBlockEvent(player2, hand, blockHitResult);
-      EventBusImpl.INSTANCE.rC(interactBlockEvent);
-      if (interactBlockEvent.aik()) {
+   private void hookInteractBlock(ClientPlayerEntity event471, Hand hand, BlockHitResult blockHitResult, CallbackInfoReturnable callbackInfoReturnable) {
+      InteractBlockEvent interactBlockEvent = new InteractBlockEvent(event471, hand, blockHitResult);
+      EventBusImpl.INSTANCE.computeEvent2(interactBlockEvent);
+      if (interactBlockEvent.isCancelled()) {
          callbackInfoReturnable.setReturnValue(ActionResult.SUCCESS);
          callbackInfoReturnable.cancel();
       }
@@ -106,64 +106,64 @@ public abstract class ClientPlayerInteractionManagerMixin {
    @Redirect(method = "interactBlock(Lnet/minecraft/client/network/ClientPlayerEntity;Lnet/minecraft/util/Hand;Lnet/minecraft/util/hit/BlockHitResult;)Lnet/minecraft/util/ActionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/border/WorldBorder;contains(Lnet/minecraft/util/math/BlockPos;)Z"))
    private boolean hookInteractBlock$2(WorldBorder worldBorder, BlockPos pos) {
       InteractBlock_2Event interactBlock2Event = new InteractBlock_2Event();
-      EventBusImpl.INSTANCE.rC(interactBlock2Event);
-      return interactBlock2Event.aik() ? true : worldBorder.contains(pos);
+      EventBusImpl.INSTANCE.computeEvent2(interactBlock2Event);
+      return interactBlock2Event.isCancelled() ? true : worldBorder.contains(pos);
    }
 
    @Inject(method = "breakBlock(Lnet/minecraft/util/math/BlockPos;)Z", at = @At("HEAD"), cancellable = true)
    private void hookBreakBlock(BlockPos pos, CallbackInfoReturnable callbackInfoReturnable) {
       BreakBlockEvent breakBlockEvent = new BreakBlockEvent(pos);
-      EventBusImpl.INSTANCE.rC(breakBlockEvent);
-      if (breakBlockEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(breakBlockEvent);
+      if (breakBlockEvent.isCancelled()) {
          callbackInfoReturnable.setReturnValue(false);
          callbackInfoReturnable.cancel();
       }
    }
 
    @Inject(method = "interactItem(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Hand;)Lnet/minecraft/util/ActionResult;", at = @At("HEAD"), cancellable = true)
-   public void hookInteractItem(PlayerEntity player2, Hand hand, CallbackInfoReturnable callbackInfoReturnable) {
+   public void hookInteractItem(PlayerEntity mineTarget3, Hand hand, CallbackInfoReturnable callbackInfoReturnable) {
       if (this.gameMode != GameMode.SPECTATOR) {
          InteractItemEvent interactItemEvent = new InteractItemEvent(hand);
-         EventBusImpl.INSTANCE.rC(interactItemEvent);
-         if (interactItemEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(interactItemEvent);
+         if (interactItemEvent.isCancelled()) {
             callbackInfoReturnable.setReturnValue(ActionResult.PASS);
          }
       }
    }
 
    @Redirect(method = "interactBlockInternal(Lnet/minecraft/client/network/ClientPlayerEntity;Lnet/minecraft/util/Hand;Lnet/minecraft/util/hit/BlockHitResult;)Lnet/minecraft/util/ActionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;shouldCancelInteraction()Z"))
-   private boolean hookRedirectInteractBlockInternal$shouldCancelInteraction(ClientPlayerEntity player2) {
+   private boolean hookRedirectInteractBlockInternal$shouldCancelInteraction(ClientPlayerEntity event472) {
       RedirectInteractBlockInternal_shouldCancelInteractionEvent redirectInteractBlockInternalshouldCancelInteractionEvent = new RedirectInteractBlockInternal_shouldCancelInteractionEvent();
-      EventBusImpl.INSTANCE.rC(redirectInteractBlockInternalshouldCancelInteractionEvent);
-      return player2.isSneaking() || redirectInteractBlockInternalshouldCancelInteractionEvent.aik();
+      EventBusImpl.INSTANCE.computeEvent2(redirectInteractBlockInternalshouldCancelInteractionEvent);
+      return event472.isSneaking() || redirectInteractBlockInternalshouldCancelInteractionEvent.isCancelled();
    }
 
    @WrapOperation(
       method = "interactBlockInternal(Lnet/minecraft/client/network/ClientPlayerEntity;Lnet/minecraft/util/Hand;Lnet/minecraft/util/hit/BlockHitResult;)Lnet/minecraft/util/ActionResult;",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;getStackInHand(Lnet/minecraft/util/Hand;)Lnet/minecraft/item/ItemStack;")
    )
-   private ItemStack hookRedirectInteractBlockInternal$getStackInHand(ClientPlayerEntity player2, Hand hand, Operation operation) {
+   private ItemStack hookRedirectInteractBlockInternal$getStackInHand(ClientPlayerEntity event473, Hand hand, Operation operation) {
       if (hand.equals(Hand.OFF_HAND)) {
-         return (ItemStack)operation.call(new Object[]{player2, hand});
+         return (ItemStack)operation.call(new Object[]{event473, hand});
       }
 
       UseEvent useEvent = new UseEvent();
-      EventBusImpl.INSTANCE.rC(useEvent);
-      return useEvent.aik() ? useEvent.getStack() : (ItemStack)operation.call(new Object[]{player2, hand});
+      EventBusImpl.INSTANCE.computeEvent2(useEvent);
+      return useEvent.isCancelled() ? useEvent.getStack() : (ItemStack)operation.call(new Object[]{event473, hand});
    }
 
    @WrapOperation(method = "interactBlockInternal(Lnet/minecraft/client/network/ClientPlayerEntity;Lnet/minecraft/util/Hand;Lnet/minecraft/util/hit/BlockHitResult;)Lnet/minecraft/util/ActionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;isEmpty()Z", ordinal = 0))
-   private boolean hookRedirectInteractBlockInternal$getMainHandStack(ItemStack stack2, Operation operation) {
+   private boolean hookRedirectInteractBlockInternal$getMainHandStack(ItemStack event474, Operation operation) {
       UseEvent useEvent = new UseEvent();
-      EventBusImpl.INSTANCE.rC(useEvent);
-      return useEvent.aik() ? useEvent.getStack().isEmpty() : (Boolean)operation.call(new Object[]{stack2});
+      EventBusImpl.INSTANCE.computeEvent2(useEvent);
+      return useEvent.isCancelled() ? useEvent.getStack().isEmpty() : (Boolean)operation.call(new Object[]{event474});
    }
 
    @Inject(method = "syncSelectedSlot()V", at = @At("HEAD"), cancellable = true)
    private void hookSyncSelectedSlot(CallbackInfo callbackInfo) {
       SyncSelectedSlotEvent syncSelectedSlotEvent = new SyncSelectedSlotEvent();
-      EventBusImpl.INSTANCE.rC(syncSelectedSlotEvent);
-      if (syncSelectedSlotEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(syncSelectedSlotEvent);
+      if (syncSelectedSlotEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

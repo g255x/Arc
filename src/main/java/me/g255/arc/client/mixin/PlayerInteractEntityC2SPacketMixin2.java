@@ -21,25 +21,25 @@ public abstract class PlayerInteractEntityC2SPacketMixin2 implements EntityHandl
    private int entityId;
 
    @Shadow
-   protected abstract void write(PacketByteBuf var1);
+   protected abstract void write(PacketByteBuf packet64);
 
    @Override
-   public Entity Qc() {
+   public Entity computePacket() {
       return Mc.client.world == null ? null : Mc.client.world.getEntityById(this.entityId);
    }
 
    @Override
-   public boolean Qe() {
+   public boolean isPacket() {
       return this.k;
    }
 
    @Override
-   public void Qf() {
+   public void createPacket2() {
       this.k = true;
    }
 
    @Override
-   public EntityInteractType Qd() {
+   public EntityInteractType createPacket() {
       PacketByteBuf packetByteBuf = new PacketByteBuf(Unpooled.buffer());
       this.write(packetByteBuf);
       packetByteBuf.readVarInt();

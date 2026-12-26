@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.player;
 
 public enum TweakMarcoOption {
-   a_,
-   b;
+   newPLAYER,
+   oldPLAYER;
 
-   private static final TweakMarcoOption[] c = new TweakMarcoOption[]{a_, b};
-   private static final long a = 0L;
+   private static final TweakMarcoOption[] player3 = new TweakMarcoOption[]{newPLAYER, oldPLAYER};
+   private static final long player2 = 0L;
 
-   private static TweakMarcoOption[] Ea() {
-      return new TweakMarcoOption[]{a_, b};
+   private static TweakMarcoOption[] createPlayer2() {
+      return new TweakMarcoOption[]{newPLAYER, oldPLAYER};
    }
 }

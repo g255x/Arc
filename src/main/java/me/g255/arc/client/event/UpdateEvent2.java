@@ -1,9 +1,9 @@
 package me.g255.arc.client.event;
 
 import java.awt.Color;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class UpdateEvent2 extends Event {
    private Color color;
 
@@ -11,7 +11,7 @@ public class UpdateEvent2 extends Event {
       return this.color;
    }
 
-   public void setColor(Color color2) {
-      this.color = color2;
+   public void setColor(Color event277) {
+      this.color = event277;
    }
 }

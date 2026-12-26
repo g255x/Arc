@@ -1,28 +1,28 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.entity.Entity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetTeamColorValueEvent extends Event {
    private final Entity entity;
-   private int b;
-   public static boolean eb;
+   private int event55;
+   public static boolean isEvent110;
 
-   public GetTeamColorValueEvent(Entity entity2) {
-      this.entity = entity2;
+   public GetTeamColorValueEvent(Entity event229) {
+      this.entity = event229;
    }
 
    public Entity getEntity() {
       return this.entity;
    }
 
-   public int oH() {
-      return this.b;
+   public int computeEvent86() {
+      return this.event55;
    }
 
-   public void oI(int n) {
-      this.b = n;
+   public void computeEntity8(int entity3) {
+      this.event55 = entity3;
    }
 }

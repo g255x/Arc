@@ -2,14 +2,14 @@ package me.g255.arc.client.model.movement;
 
 public enum SprintLegitRageMode {
    LEGIT,
-   RAGE,
+   SPRINT,
    RAGE_STRICT,
-   GRIM,
-   OFF;
+   otherSPRINT,
+   nextSPRINT;
 
-   private static final SprintLegitRageMode[] f = aoz();
+   private static final SprintLegitRageMode[] otherSprint = createSprint();
 
-   private static SprintLegitRageMode[] aoz() {
-      return new SprintLegitRageMode[]{LEGIT, RAGE, RAGE_STRICT, GRIM, OFF};
+   private static SprintLegitRageMode[] createSprint() {
+      return new SprintLegitRageMode[]{LEGIT, SPRINT, RAGE_STRICT, otherSPRINT, nextSPRINT};
    }
 }

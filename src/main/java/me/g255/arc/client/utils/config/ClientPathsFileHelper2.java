@@ -16,25 +16,25 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 public class ClientPathsFileHelper2 extends FileBase {
-   public ClientPathsFileHelper2(Path path2) {
-      super(path2, "clickgui");
+   public ClientPathsFileHelper2(Path module351) {
+      super(module351, "clickgui");
    }
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    @Override
-   public void aoP() {
-      ClientPathsFileHelper2 temp = this;
+   public void load() {
+      ClientPathsFileHelper2 config132 = this;
 
-      Path path2;
+      Path widget408;
       JsonArray jsonArray;
       try {
-         path2 = temp.getPath();
-         Path path3 = path2;
+         widget408 = config132.getPath();
+         Path widget409 = widget408;
          LinkOption[] linkOptions = new LinkOption[0];
-         if (!Files.exists(path3, linkOptions)) {
-            Path path4 = path2;
+         if (!Files.exists(widget409, linkOptions)) {
+            Path widget410 = widget408;
             FileAttribute[] fileAttributes = new FileAttribute[0];
-            Files.createFile(path4, fileAttributes);
+            Files.createFile(widget410, fileAttributes);
          }
 
          jsonArray = new JsonArray();
@@ -43,32 +43,32 @@ public class ClientPathsFileHelper2 extends FileBase {
          java.util.List list = UI.drawScreenScreen == null
                ? new java.util.ArrayList()
                : UI.drawScreenScreen.getList();
-         Iterator iterator2 = list.iterator();
+         Iterator widget411 = list.iterator();
 
-         while (iterator2.hasNext()) {
-            CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
-            jsonArray.add(categoryPanel.LT(25681, 44222, '\u218e'));
+         while (widget411.hasNext()) {
+            CategoryPanel categoryPanel = (CategoryPanel)widget411.next();
+            jsonArray.add(categoryPanel.encodeConfigValue(25681, 44222, '\u218e'));
          }
       } catch (IOException ioException) {
-         Bootstrap.Ob("Could not save clickgui file!");
+         Bootstrap.logError("Could not save clickgui file!");
          ioException.printStackTrace();
          return;
       }
 
-      temp = this;
-      Path temp2 = path2;
+      config132 = this;
+      Path widget412 = widget408;
 
       try {
-         temp.aoM(temp2, this.aoI(jsonArray));
+         config132.createIndex9(widget412, this.getConfig2(jsonArray));
       } catch (IOException ioException2) {
-         Bootstrap.Ob("Could not save clickgui file!");
+         Bootstrap.logError("Could not save clickgui file!");
          ioException2.printStackTrace();
       }
    }
 
    @Override
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void aoQ() {
+   public void save() {
        Iterator<JsonElement> iterator;
        try {
            Path path = this.getPath();
@@ -76,11 +76,11 @@ public class ClientPathsFileHelper2 extends FileBase {
            if (!Files.exists(path, linkOptionArray)) {
                return;
            }
-           String string = this.aoH(path);
-           iterator = this.aoK(string).getAsJsonArray().iterator();
+           String string = this.createFile6(path);
+           iterator = this.getConfig4(string).getAsJsonArray().iterator();
        }
        catch (Exception exception) {
-           Bootstrap.Ob("Could not read clickgui file!");
+           Bootstrap.logError("Could not read clickgui file!");
            exception.printStackTrace();
            return;
        }
@@ -88,16 +88,16 @@ public class ClientPathsFileHelper2 extends FileBase {
            JsonObject jsonObject = iterator.next().getAsJsonObject();
            if (!jsonObject.has("category")) continue;
            JsonElement jsonElement = jsonObject.get("category");
-           this.jH(ModuleCategory.Wj(jsonElement.getAsString())).bC(jsonObject);
+           this.computeConfig21(ModuleCategory.createMovement5(jsonElement.getAsString())).createConfig21(jsonObject);
        }
        return;
    }
 
-   public CategoryPanel jH(ModuleCategory moduleCategory) {
-      Iterator iterator2 = UI.drawScreenScreen.getList().iterator();
+   public CategoryPanel computeConfig21(ModuleCategory moduleCategory) {
+      Iterator config133 = UI.drawScreenScreen.getList().iterator();
 
-      while (iterator2.hasNext()) {
-         CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
+      while (config133.hasNext()) {
+         CategoryPanel categoryPanel = (CategoryPanel)config133.next();
          if (categoryPanel.getModuleCategory().equals(moduleCategory)) {
             return categoryPanel;
          }

@@ -46,16 +46,16 @@ public class ThanksScreen extends Screen {
     /** 跟随游戏语言：只有中文客户端用中文，其余一律英文。 */
     private static boolean chinese() {
         // 与主界面/模块文案保持同一裁决：设置里的 Chinese 开关
-        ColorHelper3 settings = ColorHelper3.auO();
+        ColorHelper3 settings = ColorHelper3.getInstance();
         return settings != null && settings.chinese();
     }
 
-    private static String t(String zh, String en) {
-        return chinese() ? zh : en;
+    private static String getSetting39(String setting198, String setting199) {
+        return chinese() ? setting198 : setting199;
     }
 
     private static String mainTitle() {
-        return t("鸣谢与著作权说明", "Credits & Attribution");
+        return getSetting39("鸣谢与著作权说明", "Credits & Attribution");
     }
 
     /**
@@ -68,7 +68,7 @@ public class ThanksScreen extends Screen {
                 .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, REPO_URL))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Text.literal(REPO_URL)))
                 .withUnderline(true);
-        return Text.literal(t("本项目采用 GPL-3.0 许可  ", "This project is licensed under GPL-3.0  "))
+        return Text.literal(getSetting39("本项目采用 GPL-3.0 许可  ", "This project is licensed under GPL-3.0  "))
                 .append(Text.literal(REPO_URL).setStyle(style));
     }
 
@@ -129,7 +129,7 @@ public class ThanksScreen extends Screen {
     private static boolean loadAttempted;
 
     private final Screen parent;
-    private int view = VIEW_MAIN;
+    private int lastWidget = VIEW_MAIN;
     private int scrollOffset;
     private int contentHeight;
     /** 「开源及协议」那一行在屏幕上的矩形 */
@@ -167,8 +167,8 @@ public class ThanksScreen extends Screen {
     }
 
     private static boolean customMenu() {
-        ColorHelper3 settings = ColorHelper3.auO();
-        return settings != null && settings.auQ();
+        ColorHelper3 settings = ColorHelper3.getInstance();
+        return settings != null && settings.isEvent23();
     }
 
     private void ensureLoaded() {
@@ -195,7 +195,7 @@ public class ThanksScreen extends Screen {
                 this.addContributor(root);
             }
         } catch (Exception exception) {
-            Bootstrap.Ob("thanks/list.json parse failed: " + exception);
+            Bootstrap.logError("thanks/list.json parse failed: " + exception);
             return;
         }
         // 只有真的读到条目才锁定；否则下次进页面重试——手改 JSON 不用重启客户端
@@ -246,32 +246,32 @@ public class ThanksScreen extends Screen {
         if (resource.isEmpty()) {
             return;
         }
-        byte[] raw;
+        byte[] texture6;
         try (var stream = resource.get().getInputStream()) {
-            raw = stream.readAllBytes();
+            texture6 = stream.readAllBytes();
         } catch (Throwable throwable) {
             return;
         }
         // PNG 走 MC 自带的 NativeImage；JPEG 它读不了（会抛异常），退回 ImageIO 解一遍。
-        int[] px = scaleByNativeImage(raw);
-        if (px == null) {
-            px = scaleByImageIo(raw);
+        int[] texture7 = scaleByNativeImage(texture6);
+        if (texture7 == null) {
+            texture7 = scaleByImageIo(texture6);
         }
-        if (px == null) {
-            Bootstrap.Ob("avatar decode failed: " + contributor.texture);
+        if (texture7 == null) {
+            Bootstrap.logError("avatar decode failed: " + contributor.texture);
             return;
         }
         try {
             NativeImage image = new NativeImage(AVATAR_TEX, AVATAR_TEX, false);
             for (int y = 0; y < AVATAR_TEX; ++y) {
                 for (int x = 0; x < AVATAR_TEX; ++x) {
-                    int argb = px[y * AVATAR_TEX + x];
-                    int a = (argb >>> 24) & 0xFF;
-                    int r = (argb >>> 16) & 0xFF;
-                    int g = (argb >>> 8) & 0xFF;
-                    int b = argb & 0xFF;
+                    int texture8 = texture7[y * AVATAR_TEX + x];
+                    int texture9 = (texture8 >>> 24) & 0xFF;
+                    int texture10 = (texture8 >>> 16) & 0xFF;
+                    int texture11 = (texture8 >>> 8) & 0xFF;
+                    int texture12 = texture8 & 0xFF;
                     // NativeImage 要 ABGR
-                    image.setColor(x, y, (a << 24) | (b << 16) | (g << 8) | r);
+                    image.setColor(x, y, (texture9 << 24) | (texture12 << 16) | (texture11 << 8) | texture10);
                 }
             }
             Identifier id = Identifier.of("arc", "thanks_avatar_" + Integer.toHexString(contributor.texture.hashCode()));
@@ -281,46 +281,46 @@ public class ThanksScreen extends Screen {
             this.client.getTextureManager().registerTexture(id, texture);
             contributor.avatarId = id;
         } catch (Throwable throwable) {
-            Bootstrap.Ob("avatar texture failed: " + contributor.texture + " -> " + throwable);
+            Bootstrap.logError("avatar texture failed: " + contributor.texture + " -> " + throwable);
         }
         contributor.registered = true;
     }
 
     /** 用 MC 的 NativeImage 解码（PNG）。失败返回 null。 */
-    private int[] scaleByNativeImage(byte[] raw) {
-        try (NativeImage image = NativeImage.read(new ByteArrayInputStream(raw))) {
-            int sw = image.getWidth();
-            int sh = image.getHeight();
-            if (sw <= 0 || sh <= 0) {
+    private int[] scaleByNativeImage(byte[] texture13) {
+        try (NativeImage image = NativeImage.read(new ByteArrayInputStream(texture13))) {
+            int texture14 = image.getWidth();
+            int texture15 = image.getHeight();
+            if (texture14 <= 0 || texture15 <= 0) {
                 return null;
             }
             // NativeImage.getColor 返回 ABGR，这里换成 ARGB 后交给面积平均
             return this.resample((x, y) -> {
-                int abgr = image.getColor(x, y);
-                int a = (abgr >>> 24) & 0xFF;
-                int b = (abgr >>> 16) & 0xFF;
-                int g = (abgr >>> 8) & 0xFF;
-                int r = abgr & 0xFF;
-                return (a << 24) | (r << 16) | (g << 8) | b;
-            }, sw, sh);
+                int color57 = image.getColor(x, y);
+                int color58 = (color57 >>> 24) & 0xFF;
+                int color59 = (color57 >>> 16) & 0xFF;
+                int color60 = (color57 >>> 8) & 0xFF;
+                int color61 = color57 & 0xFF;
+                return (color58 << 24) | (color61 << 16) | (color60 << 8) | color59;
+            }, texture14, texture15);
         } catch (Throwable ignored) {
             return null;
         }
     }
 
     /** 退回 ImageIO 解码（JPEG 用这条）。BufferedImage.getRGB 本身就是 ARGB。失败返回 null。 */
-    private int[] scaleByImageIo(byte[] raw) {
+    private int[] scaleByImageIo(byte[] color62) {
         try {
-            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new ByteArrayInputStream(raw));
+            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new ByteArrayInputStream(color62));
             if (image == null) {
                 return null;
             }
-            int sw = image.getWidth();
-            int sh = image.getHeight();
-            if (sw <= 0 || sh <= 0) {
+            int color63 = image.getWidth();
+            int color64 = image.getHeight();
+            if (color63 <= 0 || color64 <= 0) {
                 return null;
             }
-            return this.resample(image::getRGB, sw, sh);
+            return this.resample(image::getRGB, color63, color64);
         } catch (Throwable ignored) {
             return null;
         }
@@ -329,41 +329,41 @@ public class ThanksScreen extends Screen {
     /** 取一个像素的 ARGB。 */
     @FunctionalInterface
     private interface PixelSource {
-        int argb(int x, int y);
+        int createColor35(int x, int y);
     }
 
     /** 面积平均（box filter）缩放到 {@link #AVATAR_TEX} 边长。 */
-    private int[] resample(PixelSource src, int sw, int sh) {
-        int n = AVATAR_TEX;
-        int[] px = new int[n * n];
-        for (int ty = 0; ty < n; ++ty) {
-            int sy0 = ty * sh / n;
-            int sy1 = Math.max(sy0 + 1, (ty + 1) * sh / n);
-            for (int tx = 0; tx < n; ++tx) {
-                int sx0 = tx * sw / n;
-                int sx1 = Math.max(sx0 + 1, (tx + 1) * sw / n);
-                long a = 0L;
-                long r = 0L;
-                long g = 0L;
-                long b = 0L;
+    private int[] resample(PixelSource src, int otherBox, int nextBox) {
+        int targetBox = AVATAR_TEX;
+        int[] prevBox = new int[targetBox * targetBox];
+        for (int index50 = 0; index50 < targetBox; ++index50) {
+            int currentBox = index50 * nextBox / targetBox;
+            int lastBox = Math.max(currentBox + 1, (index50 + 1) * nextBox / targetBox);
+            for (int index51 = 0; index51 < targetBox; ++index51) {
+                int firstBox = index51 * otherBox / targetBox;
+                int tempBox = Math.max(firstBox + 1, (index51 + 1) * otherBox / targetBox);
+                long newBox = 0L;
+                long timestamp10 = 0L;
+                long timestamp11 = 0L;
+                long timestamp12 = 0L;
                 int count = 0;
-                for (int sy = sy0; sy < sy1; ++sy) {
-                    for (int sx = sx0; sx < sx1; ++sx) {
-                        int c = src.argb(sx, sy);
-                        a += (c >>> 24) & 0xFF;
-                        r += (c >>> 16) & 0xFF;
-                        g += (c >>> 8) & 0xFF;
-                        b += c & 0xFF;
+                for (int index52 = currentBox; index52 < lastBox; ++index52) {
+                    for (int index53 = firstBox; index53 < tempBox; ++index53) {
+                        int index54 = src.createColor35(index53, index52);
+                        newBox += (index54 >>> 24) & 0xFF;
+                        timestamp10 += (index54 >>> 16) & 0xFF;
+                        timestamp11 += (index54 >>> 8) & 0xFF;
+                        timestamp12 += index54 & 0xFF;
                         ++count;
                     }
                 }
                 if (count == 0) {
                     continue;
                 }
-                px[ty * n + tx] = (int) ((a / count) << 24 | (r / count) << 16 | (g / count) << 8 | (b / count));
+                prevBox[index50 * targetBox + index51] = (int) ((newBox / count) << 24 | (timestamp10 / count) << 16 | (timestamp11 / count) << 8 | (timestamp12 / count));
             }
         }
-        return px;
+        return prevBox;
     }
 
     // ---------------------------------------------------------------- 布局
@@ -379,7 +379,7 @@ public class ThanksScreen extends Screen {
     }
 
     private void setView(int newView) {
-        this.view = newView;
+        this.lastWidget = newView;
         this.scrollOffset = 0;
         this.clearAndInit();
     }
@@ -396,27 +396,27 @@ public class ThanksScreen extends Screen {
             }
         }
         this.scrollOffset = 0;
-        int cx = this.width / 2;
+        int texture16 = this.width / 2;
         int buttonW = 200;
         int buttonH = 20;
-        int gap = 6;
+        int texture17 = 6;
         int doneY = this.height - 40;
 
-        if (this.view == VIEW_MAIN) {
+        if (this.lastWidget == VIEW_MAIN) {
             // 和原版 CreditsAndAttributionScreen 一样：按钮组在屏幕上方约 15% 处，底部单独一个「完成」
             int y = Math.max(80, this.height * 15 / 100);
-            this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(t("鸣谢名单", "Credits")),
-                    widget -> this.setView(VIEW_THANKS)).EE(null).EB(cx - buttonW / 2, y, buttonW).EF());
-            this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(t("著作权说明", "Copyright")),
-                    widget -> this.setView(VIEW_COPYRIGHT)).EE(null).EB(cx - buttonW / 2, y + buttonH + gap, buttonW).EF());
-            this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(t("许可协议", "License")),
-                    widget -> this.setView(VIEW_LICENSE)).EE(null).EB(cx - buttonW / 2, y + (buttonH + gap) * 2, buttonW).EF());
-            this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(t("完成", "Done")),
-                    widget -> this.close()).EE(null).EB(cx - 100, doneY, 200).EF());
+            this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(getSetting39("鸣谢名单", "Credits")),
+                    widget -> this.setView(VIEW_THANKS)).createWidget2(null).getValue8(texture16 - buttonW / 2, y, buttonW).createWidget3());
+            this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(getSetting39("著作权说明", "Copyright")),
+                    widget -> this.setView(VIEW_COPYRIGHT)).createWidget2(null).getValue8(texture16 - buttonW / 2, y + buttonH + texture17, buttonW).createWidget3());
+            this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(getSetting39("许可协议", "License")),
+                    widget -> this.setView(VIEW_LICENSE)).createWidget2(null).getValue8(texture16 - buttonW / 2, y + (buttonH + texture17) * 2, buttonW).createWidget3());
+            this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(getSetting39("完成", "Done")),
+                    widget -> this.close()).createWidget2(null).getValue8(texture16 - 100, doneY, 200).createWidget3());
         } else {
             // 分栏页只有「返回」，回主页面
-            this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(t("返回", "Back")),
-                    widget -> this.setView(VIEW_MAIN)).EE(null).EB(cx - 100, doneY, 200).EF());
+            this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(getSetting39("返回", "Back")),
+                    widget -> this.setView(VIEW_MAIN)).createWidget2(null).getValue8(texture16 - 100, doneY, 200).createWidget3());
         }
     }
 
@@ -427,8 +427,8 @@ public class ThanksScreen extends Screen {
         // 保留极光背景，再压一层暗色蒙版（原版 credits 那种「背景变暗」的观感）
         if (customMenu()) {
             // 先喂鼠标位置给背景（平滑插值），背景才会跟着鼠标做视差
-            TextDrawScreen.ey(mouseX, mouseY, this.width, this.height);
-            TextDrawScreen.ez(context, this.width, this.height);
+            TextDrawScreen.getColor21(mouseX, mouseY, this.width, this.height);
+            TextDrawScreen.getValue73(context, this.width, this.height);
         }
         context.fill(0, 0, this.width, this.height, 0x88101218);
     }
@@ -438,7 +438,7 @@ public class ThanksScreen extends Screen {
         this.renderBackground(context, mouseX, mouseY, delta);
         super.render(context, mouseX, mouseY, delta);
 
-        switch (this.view) {
+        switch (this.lastWidget) {
             case VIEW_THANKS -> this.renderThanks(context);
             case VIEW_COPYRIGHT -> this.renderCopyright(context, mouseX, mouseY);
             case VIEW_LICENSE -> this.renderLicense(context);
@@ -458,7 +458,7 @@ public class ThanksScreen extends Screen {
         // 底部留给「返回」按钮，内容区裁剪，避免卡片压到按钮上
         context.enableScissor(0, 0, this.width, Math.max(0, this.height - 56));
         int y = 24 - this.scrollOffset;
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(t("鸣谢名单", "Credits")), centerX, y, COLOR_TITLE);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(getSetting39("鸣谢名单", "Credits")), centerX, y, COLOR_TITLE);
         y += 26;
 
         int perRow = this.perRow();
@@ -467,13 +467,13 @@ public class ThanksScreen extends Screen {
 
         if (contributors == null || contributors.isEmpty()) {
             context.drawCenteredTextWithShadow(this.textRenderer,
-                    Text.literal(t("（list.json 里还没有条目）", "(no entries in list.json)")), centerX, y + 8, COLOR_DIM);
+                    Text.literal(getSetting39("（list.json 里还没有条目）", "(no entries in list.json)")), centerX, y + 8, COLOR_DIM);
             y += 30;
         } else {
-            for (int i = 0; i < contributors.size(); ++i) {
-                int row = i / perRow;
-                int col = i % perRow;
-                this.drawCard(context, contributors.get(i), startX + col * (CARD_W + CARD_GAP), y + row * (CARD_H + CARD_GAP));
+            for (int index55 = 0; index55 < contributors.size(); ++index55) {
+                int row = index55 / perRow;
+                int color65 = index55 % perRow;
+                this.drawCard(context, contributors.get(index55), startX + color65 * (CARD_W + CARD_GAP), y + row * (CARD_H + CARD_GAP));
             }
             y += this.cardRows() * (CARD_H + CARD_GAP);
         }
@@ -485,21 +485,21 @@ public class ThanksScreen extends Screen {
         int centerX = this.width / 2;
         context.enableScissor(0, 0, this.width, Math.max(0, this.height - 56));
         int y = 24 - this.scrollOffset;
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(t("著作权说明", "Copyright")), centerX, y, COLOR_TITLE);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(getSetting39("著作权说明", "Copyright")), centerX, y, COLOR_TITLE);
         y += 26;
 
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(t("开源及协议", "Open Source & License")), centerX, y, COLOR_SECTION);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(getSetting39("开源及协议", "Open Source & License")), centerX, y, COLOR_SECTION);
         y += 16;
-        Text link = repoLink();
-        int linkWidth = this.textRenderer.getWidth(link);
+        Text color66 = repoLink();
+        int linkWidth = this.textRenderer.getWidth(color66);
         int linkX = centerX - linkWidth / 2;
         // 原版就是这样画的：白字 + style 自带下划线，不做 hover 变色
-        context.drawTextWithShadow(this.textRenderer, link, linkX, y, 0xFFFFFFFF);
+        context.drawTextWithShadow(this.textRenderer, color66, linkX, y, 0xFFFFFFFF);
         this.linkY = y;
         this.linkH = this.textRenderer.fontHeight + 2;
         y += 26;
 
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(t("涉及到的开源项目", "Open Source Projects")), centerX, y, COLOR_SECTION);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(getSetting39("涉及到的开源项目", "Open Source Projects")), centerX, y, COLOR_SECTION);
         y += 16;
         for (String project : PROJECTS) {
             context.drawCenteredTextWithShadow(this.textRenderer, Text.literal(project), centerX, y, COLOR_BODY);
@@ -570,13 +570,13 @@ public class ThanksScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (this.view == VIEW_COPYRIGHT && this.isInsideLink(mouseX, mouseY, this.linkY)) {
+        if (this.lastWidget == VIEW_COPYRIGHT && this.isInsideLink(mouseX, mouseY, this.linkY)) {
             // 原版点带 ClickEvent 的文本就是走 handleTextClick
             this.handleTextClick(Style.EMPTY.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, REPO_URL)));
             return true;
         }
         if (button == 1) {
-            if (this.view == VIEW_MAIN) {
+            if (this.lastWidget == VIEW_MAIN) {
                 this.close();
             } else {
                 this.setView(VIEW_MAIN);

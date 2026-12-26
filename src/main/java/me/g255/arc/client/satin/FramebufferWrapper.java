@@ -35,9 +35,9 @@ public final class FramebufferWrapper implements ManagedFramebuffer {
    }
 
    @Override
-   public void beginWrite(boolean flag) {
+   public void beginWrite(boolean otherIsFramebuffer) {
       if (this.wrapped != null) {
-         this.wrapped.beginWrite(flag);
+         this.wrapped.beginWrite(otherIsFramebuffer);
       }
    }
 
@@ -48,9 +48,9 @@ public final class FramebufferWrapper implements ManagedFramebuffer {
    }
 
    @Override
-   public void draw(int n, int n2, boolean flag) {
+   public void draw(int framebuffer61, int framebuffer62, boolean nextIsFramebuffer) {
       if (this.wrapped != null) {
-         this.wrapped.draw(n, n2, flag);
+         this.wrapped.draw(framebuffer61, framebuffer62, nextIsFramebuffer);
       }
    }
 
@@ -60,9 +60,9 @@ public final class FramebufferWrapper implements ManagedFramebuffer {
    }
 
    @Override
-   public void clear(boolean flag) {
+   public void clear(boolean isFlag144) {
       if (this.wrapped != null) {
-         this.wrapped.clear(flag);
+         this.wrapped.clear(isFlag144);
       }
    }
 }

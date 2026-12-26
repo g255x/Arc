@@ -4,11 +4,11 @@ public enum CurrentAverageMode {
    CURRENT,
    AVERAGE,
    MINIMAL,
-   NONE;
+   CURRENTAVERAGEMODE;
 
-   private static final CurrentAverageMode[] e = ahX();
+   private static final CurrentAverageMode[] value15 = createValue37();
 
-   private static CurrentAverageMode[] ahX() {
-      return new CurrentAverageMode[]{CURRENT, AVERAGE, MINIMAL, NONE};
+   private static CurrentAverageMode[] createValue37() {
+      return new CurrentAverageMode[]{CURRENT, AVERAGE, MINIMAL, CURRENTAVERAGEMODE};
    }
 }

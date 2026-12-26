@@ -19,7 +19,7 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(TextVisitFactory.class)
 public abstract class TextVisitFactoryMixin {
    @Shadow
-   private static boolean visitRegularCharacter(Style style, CharacterVisitor characterVisitor, int n, char c) {
+   private static boolean visitRegularCharacter(Style style, CharacterVisitor characterVisitor, int event694, char event695) {
       return false;
    }
 
@@ -42,62 +42,62 @@ public abstract class TextVisitFactoryMixin {
       }
 
       VisitFormattedEvent visitFormattedEvent = new VisitFormattedEvent(str);
-      EventBusImpl.INSTANCE.rC(visitFormattedEvent);
-      return visitFormattedEvent.aik() ? visitFormattedEvent.getText() : str;
+      EventBusImpl.INSTANCE.computeEvent2(visitFormattedEvent);
+      return visitFormattedEvent.isCancelled() ? visitFormattedEvent.getText() : str;
    }
 
    @Inject(method = "visitFormatted(Ljava/lang/String;ILnet/minecraft/text/Style;Lnet/minecraft/text/Style;Lnet/minecraft/text/CharacterVisitor;)Z", at = @At("HEAD"), cancellable = true)
-   private static void hookVisitFormatted$1(String str, int n, Style style, Style style2, CharacterVisitor characterVisitor, CallbackInfoReturnable callbackInfoReturnable) {
+   private static void hookVisitFormatted$1(String str, int event696, Style style, Style style2, CharacterVisitor characterVisitor, CallbackInfoReturnable callbackInfoReturnable) {
       callbackInfoReturnable.cancel();
-      int n2 = str.length();
+      int event697 = str.length();
       Style style3 = style;
 
-      for (int n3 = n; n3 < n2; n3++) {
-         char c = str.charAt(n3);
-         if (c == 167) {
-            if (n3 + 1 >= n2) {
+      for (int event698 = event696; event698 < event697; event698++) {
+         char event699 = str.charAt(event698);
+         if (event699 == 167) {
+            if (event698 + 1 >= event697) {
                break;
             }
 
-            char c2 = str.charAt(n3 + 1);
-            if (c2 == 's') {
+            char event700 = str.charAt(event698 + 1);
+            if (event700 == 's') {
                VisitFormatted_1Event2 visitFormatted1Event2 = new VisitFormatted_1Event2();
-               EventBusImpl.INSTANCE.rC(visitFormatted1Event2);
-               style3 = style3.withColor(visitFormatted1Event2.HE());
-            } else if (c2 == 'g') {
+               EventBusImpl.INSTANCE.computeEvent2(visitFormatted1Event2);
+               style3 = style3.withColor(visitFormatted1Event2.getEvent15());
+            } else if (event700 == 'g') {
                VisitFormatted_1Event visitFormatted1Event = new VisitFormatted_1Event();
-               EventBusImpl.INSTANCE.rC(visitFormatted1Event);
-               style3 = style3.withColor(visitFormatted1Event.HE());
+               EventBusImpl.INSTANCE.computeEvent2(visitFormatted1Event);
+               style3 = style3.withColor(visitFormatted1Event.getEvent15());
             } else {
-               Formatting formatting = Formatting.byCode(c2);
+               Formatting formatting = Formatting.byCode(event700);
                if (formatting != null) {
                   style3 = formatting == Formatting.RESET ? style2 : style3.withExclusiveFormatting(formatting);
                }
             }
 
-            n3++;
-         } else if (Character.isHighSurrogate(c)) {
-            if (n3 + 1 >= n2) {
-               if (!characterVisitor.accept(n3, style3, 65533)) {
+            event698++;
+         } else if (Character.isHighSurrogate(event699)) {
+            if (event698 + 1 >= event697) {
+               if (!characterVisitor.accept(event698, style3, 65533)) {
                   callbackInfoReturnable.setReturnValue(false);
                   return;
                }
                break;
             }
 
-            char c3 = str.charAt(n3 + 1);
-            if (Character.isLowSurrogate(c3)) {
-               if (!characterVisitor.accept(n3, style3, Character.toCodePoint(c, c3))) {
+            char currentCharacter = str.charAt(event698 + 1);
+            if (Character.isLowSurrogate(currentCharacter)) {
+               if (!characterVisitor.accept(event698, style3, Character.toCodePoint(event699, currentCharacter))) {
                   callbackInfoReturnable.setReturnValue(false);
                   return;
                }
 
-               n3++;
-            } else if (!characterVisitor.accept(n3, style3, 65533)) {
+               event698++;
+            } else if (!characterVisitor.accept(event698, style3, 65533)) {
                callbackInfoReturnable.setReturnValue(false);
                return;
             }
-         } else if (!visitRegularCharacter(style3, characterVisitor, n3, c)) {
+         } else if (!visitRegularCharacter(style3, characterVisitor, event698, event699)) {
             callbackInfoReturnable.setReturnValue(false);
             return;
          }

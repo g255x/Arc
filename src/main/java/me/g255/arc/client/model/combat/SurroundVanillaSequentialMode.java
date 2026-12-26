@@ -4,9 +4,9 @@ public enum SurroundVanillaSequentialMode {
    VANILLA,
    SEQUENTIAL;
 
-   private static final SurroundVanillaSequentialMode[] c = aoB();
+   private static final SurroundVanillaSequentialMode[] targetSurroundBlock = createSurroundBlock7();
 
-   private static SurroundVanillaSequentialMode[] aoB() {
+   private static SurroundVanillaSequentialMode[] createSurroundBlock7() {
       return new SurroundVanillaSequentialMode[]{VANILLA, SEQUENTIAL};
    }
 }

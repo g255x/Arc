@@ -1,13 +1,13 @@
 package me.g255.arc.client.model;
 
 public enum ModulesTopBottomMode {
-   Top,
+   MODULESTOPBOTTOMMODE,
    Bottom,
-   Auto;
+   otherMODULESTOPBOTTOMMODE;
 
-   private static final ModulesTopBottomMode[] d = abE();
+   private static final ModulesTopBottomMode[] currentValue = createValue30();
 
-   private static ModulesTopBottomMode[] abE() {
-      return new ModulesTopBottomMode[]{Top, Bottom, Auto};
+   private static ModulesTopBottomMode[] createValue30() {
+      return new ModulesTopBottomMode[]{MODULESTOPBOTTOMMODE, Bottom, otherMODULESTOPBOTTOMMODE};
    }
 }

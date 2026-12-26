@@ -5,9 +5,9 @@ public enum TeleportShortestAccurateMode {
    Accurate,
    Longest;
 
-   private static final TeleportShortestAccurateMode[] d = ajV();
+   private static final TeleportShortestAccurateMode[] movement12 = createMovement12();
 
-   private static TeleportShortestAccurateMode[] ajV() {
+   private static TeleportShortestAccurateMode[] createMovement12() {
       return new TeleportShortestAccurateMode[]{Shortest, Accurate, Longest};
    }
 }

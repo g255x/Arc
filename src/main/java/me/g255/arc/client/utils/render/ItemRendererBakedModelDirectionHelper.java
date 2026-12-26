@@ -17,40 +17,40 @@ import org.jetbrains.annotations.Nullable;
 public class ItemRendererBakedModelDirectionHelper implements BakedModel {
    private final List list = new ObjectArrayList();
    private BakedModel bakedModel;
-   public static boolean a;
+   public static boolean tempIsTexture;
 
    public void setBakedModel(BakedModel bakedModel2) {
       this.bakedModel = bakedModel2;
    }
 
-   private boolean pn(Direction direction) {
-      boolean flag;
+   private boolean isItemStack13(Direction direction) {
+      boolean isItemStack19;
       if (direction == Direction.SOUTH) {
-         flag = true;
+         isItemStack19 = true;
       } else {
-         flag = false;
+         isItemStack19 = false;
       }
 
-      return flag;
+      return isItemStack19;
    }
 
-   public List getQuads(@Nullable BlockState state, @Nullable Direction face, Random random) {
-      if (face != null) {
-         Object obj;
-         if (this.pn(face)) {
-            obj = this.bakedModel.getQuads(state, face, random);
+   public List getQuads(@Nullable BlockState state, @Nullable Direction block12, Random random) {
+      if (block12 != null) {
+         Object block13;
+         if (this.isItemStack13(block12)) {
+            block13 = this.bakedModel.getQuads(state, block12, random);
          } else {
-            obj = ImmutableList.of();
+            block13 = ImmutableList.of();
          }
 
-         return (List)obj;
+         return (List)block13;
       } else {
          this.list.clear();
-         Iterator iterator2 = this.bakedModel.getQuads(state, (Direction)null, random).iterator();
+         Iterator iterator11 = this.bakedModel.getQuads(state, (Direction)null, random).iterator();
 
-         while (iterator2.hasNext()) {
-            BakedQuad bakedQuad = (BakedQuad)iterator2.next();
-            if (this.pn(bakedQuad.getFace())) {
+         while (iterator11.hasNext()) {
+            BakedQuad bakedQuad = (BakedQuad)iterator11.next();
+            if (this.isItemStack13(bakedQuad.getFace())) {
                this.list.add(bakedQuad);
             }
          }

@@ -1,15 +1,15 @@
 package me.g255.arc.client.event.player;
 
 import net.minecraft.util.Hand;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class InteractItemEvent extends Event {
    public final Hand hand;
-   public static boolean bm;
+   public static boolean isEvent87;
 
-   public InteractItemEvent(Hand hand2) {
-      this.hand = hand2;
+   public InteractItemEvent(Hand event206) {
+      this.hand = event206;
    }
 }

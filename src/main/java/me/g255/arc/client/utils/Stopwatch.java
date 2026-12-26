@@ -1,11 +1,11 @@
 package me.g255.arc.client.utils;
 
 public interface Stopwatch {
-   boolean afq(Number var1);
+   boolean hasElapsed(Number timestamp62);
 
-   void afr(int var1, int var2, byte var3);
+   void resetStopwatch(int timestamp63, int timestamp64, byte timestamp65);
 
-   long afs();
+   long getElapsedTime();
 
-   void aft(Number var1);
+   void resetTo(Number timestamp66);
 }

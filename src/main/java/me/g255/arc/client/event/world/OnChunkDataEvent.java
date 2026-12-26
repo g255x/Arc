@@ -5,7 +5,7 @@ import me.g255.arc.client.event.Event;
 
 public class OnChunkDataEvent extends Event {
    private final ChunkDataS2CPacket chunkDataS2CPacket;
-   public static boolean dj;
+   public static boolean isEvent145;
 
    public OnChunkDataEvent(ChunkDataS2CPacket chunkDataS2CPacket2) {
       this.chunkDataS2CPacket = chunkDataS2CPacket2;

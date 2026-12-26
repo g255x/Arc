@@ -11,47 +11,47 @@ import net.minecraft.client.network.PlayerListEntry;
 import me.g255.arc.client.Mc;
 
 public class PlayerListEntryPlayerHelper implements ArgumentType {
-   public static boolean a;
+   public static boolean isCommand3;
 
-   public static PlayerListEntryPlayerHelper aic() {
+   public static PlayerListEntryPlayerHelper createCommand7() {
       return new PlayerListEntryPlayerHelper();
    }
 
-   public static String aid(CommandContext commandContext, String str) {
+   public static String executeCommand18(CommandContext commandContext, String str) {
       return (String)commandContext.getArgument(str, String.class);
    }
 
-   public String aie(StringReader stringReader) throws CommandSyntaxException {
+   public String createCommand8(StringReader stringReader) throws CommandSyntaxException {
       return stringReader.readString();
    }
 
    public CompletableFuture listSuggestions(CommandContext commandContext, SuggestionsBuilder suggestionsBuilder) {
-      String[] strs = commandContext.getInput().split(" ");
-      Iterator iterator2 = Mc.client.player.networkHandler.getPlayerList().iterator();
+      String[] command61 = commandContext.getInput().split(" ");
+      Iterator command62 = Mc.client.player.networkHandler.getPlayerList().iterator();
 
       label26:
-      while (iterator2.hasNext()) {
-         String str = ((PlayerListEntry)iterator2.next()).getProfile().getName();
-         int n = strs.length;
-         int n2 = 0;
+      while (command62.hasNext()) {
+         String str = ((PlayerListEntry)command62.next()).getProfile().getName();
+         int command63 = command61.length;
+         int command64 = 0;
 
          while (true) {
-            if (n2 >= n) {
+            if (command64 >= command63) {
                continue label26;
             }
 
-            String str2 = strs[n2];
-            if (str2.isBlank()) {
+            String index268 = command61[command64];
+            if (index268.isBlank()) {
                break;
             }
 
-            String temp = str.toLowerCase();
-            String str3 = str2.toLowerCase();
-            if (temp.startsWith(str3)) {
+            String text5 = str.toLowerCase();
+            String text6 = index268.toLowerCase();
+            if (text5.startsWith(text6)) {
                break;
             }
 
-            n2++;
+            command64++;
          }
 
          suggestionsBuilder.suggest(str);
@@ -61,6 +61,6 @@ public class PlayerListEntryPlayerHelper implements ArgumentType {
    }
 
    public Object parse(StringReader stringReader) throws CommandSyntaxException {
-      return this.aie(stringReader);
+      return this.createCommand8(stringReader);
    }
 }

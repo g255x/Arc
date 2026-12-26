@@ -25,7 +25,7 @@ public class AutoRelease extends ClientModule {
    Setting crossbow = this.registerSetting(new BooleanSetting("Crossbow", "Automatically releases crossbow when fully charged", false));
    Setting ticks = this.registerSetting(new NumberSetting("Ticks", "Ticks before releasing the bow charge", 3, 5, 20));
    Setting tPSSync = this.registerSetting(new BooleanSetting("TPS-Sync", "Sync bow release to server ticks", false));
-   public static boolean af;
+   public static boolean isModule23;
 
    public AutoRelease() {
       super("AutoRelease", "Automatically releases a charged bow", ModuleCategory.COMBAT);
@@ -33,31 +33,31 @@ public class AutoRelease extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (!SelfBow.aiZ().awg()) {
-         if (tickPreEvent.getEventPhase() == EventPhase.POST) {
+      if (!SelfBow.createPlayer7().isEnabled()) {
+         if (tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
             ItemStack stack = client.player.getMainHandStack();
             if (stack.getItem() == Items.BOW) {
-               float f;
-               if ((Boolean)this.tPSSync.atx()) {
-                  f = 20.0F - Managers.entityManager.rW();
+               float event766;
+               if ((Boolean)this.tPSSync.getValue()) {
+                  event766 = 20.0F - Managers.entityManager.computeEvent96();
                } else {
-                  f = 0.0F;
+                  event766 = 0.0F;
                }
 
-               if (client.player.getItemUseTime() + f >= ((Integer)this.ticks.atx()).intValue()) {
-                  Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
+               if (client.player.getItemUseTime() + event766 >= ((Integer)this.ticks.getValue()).intValue()) {
+                  Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
                   client.player.stopUsingItem();
                }
-            } else if ((Boolean)this.crossbow.atx() && stack.getItem() == Items.CROSSBOW) {
-               float temp = client.player.getItemUseTime();
-               ItemStack temp2 = client.player.getMainHandStack();
-               ClientPlayerEntity player2 = client.player;
-               if (temp / CrossbowItem.getPullTime(temp2, (LivingEntity)player2) > 1.0F) {
-                  Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
+            } else if ((Boolean)this.crossbow.getValue() && stack.getItem() == Items.CROSSBOW) {
+               float packet106 = client.player.getItemUseTime();
+               ItemStack packet107 = client.player.getMainHandStack();
+               ClientPlayerEntity packet108 = client.player;
+               if (packet106 / CrossbowItem.getPullTime(packet107, (LivingEntity)packet108) > 1.0F) {
+                  Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
                   client.player.stopUsingItem();
                   Hand hand = Hand.MAIN_HAND;
-                  ClientPlayerEntity player3 = client.player;
-                  client.interactionManager.interactItem((PlayerEntity)player3, hand);
+                  ClientPlayerEntity packet109 = client.player;
+                  client.interactionManager.interactItem((PlayerEntity)packet109, hand);
                }
             }
          }

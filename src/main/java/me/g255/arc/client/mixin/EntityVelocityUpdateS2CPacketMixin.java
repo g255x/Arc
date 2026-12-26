@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface EntityVelocityUpdateS2CPacketMixin {
    @Accessor("velocityX")
    @Mutable
-   void setVelocityX(int var1);
+   void setVelocityX(int packet58);
 
    @Accessor("velocityY")
    @Mutable
-   void setVelocityY(int var1);
+   void setVelocityY(int packet59);
 
    @Accessor("velocityZ")
    @Mutable
-   void setVelocityZ(int var1);
+   void setVelocityZ(int velocity5);
 }

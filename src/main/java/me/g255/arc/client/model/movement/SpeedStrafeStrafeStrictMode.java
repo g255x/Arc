@@ -11,9 +11,9 @@ public enum SpeedStrafeStrafeStrictMode {
    VANILLA,
    GRIM_COLLIDE;
 
-   private static final SpeedStrafeStrafeStrictMode[] j = PW();
+   private static final SpeedStrafeStrafeStrictMode[] otherSpeed = createSpeed();
 
-   private static SpeedStrafeStrafeStrictMode[] PW() {
+   private static SpeedStrafeStrafeStrictMode[] createSpeed() {
       return new SpeedStrafeStrafeStrictMode[]{STRAFE, STRAFE_STRICT, STRAFE_B_HOP, LOW_HOP, GAY_HOP, V_HOP, B_HOP, VANILLA, GRIM_COLLIDE};
    }
 }

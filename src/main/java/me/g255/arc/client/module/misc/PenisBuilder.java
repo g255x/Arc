@@ -26,67 +26,67 @@ import me.g255.arc.client.utils.world.PlacementUtils;
 public class PenisBuilder extends ClientModule {
    Setting swapMode = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("Rotate", "Rotate before placing", true));
-   public static boolean ak;
+   public static boolean targetIsSurroundBlock;
 
    public PenisBuilder() {
-      super("PenisBuilder", "Build a pillar in an instant", ModuleCategory.MISC);
+      super("PenisBuilder", "Build a pillar in an instant", ModuleCategory.MOVEMENT25);
    }
 
    @Override
-   protected void awd() {
+   protected void onDisable() {
       if (client.player != null) {
-         StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapMode.atx()).LK();
-         if (stackSlotHelper.LL()) {
-            int n = Managers.inventoryTracker.JS();
-            if ((Boolean)this.booleanSetting1_1.atx()) {
-               RotationUtils.nH(client.player.getYaw(), 90.0F);
+         StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapMode.getValue()).findTargetSlot();
+         if (stackSlotHelper.isSlotValid()) {
+            int surroundBlock108 = Managers.inventoryTracker.getSelectedSlot();
+            if ((Boolean)this.booleanSetting1_1.getValue()) {
+               RotationUtils.getModule9(client.player.getYaw(), 90.0F);
             }
 
-            stackSlotHelper.LO(n);
-            int n2 = 0;
+            stackSlotHelper.swapToSlot(surroundBlock108);
+            int surroundBlock109 = 0;
 
             do {
-               PositionAndOnGround positionAndOnGround = c(client.player.getX(), client.player.getY() + 0.41999998688698, client.player.getZ());
-               Managers.serverManager.iO('\uf560', positionAndOnGround);
-               positionAndOnGround = c(client.player.getX(), client.player.getY() + 0.7531999805212, client.player.getZ());
-               Managers.serverManager.iO('\uf560', positionAndOnGround);
-               positionAndOnGround = c(client.player.getX(), client.player.getY() + 1.0, client.player.getZ());
-               Managers.serverManager.iO('\uf560', positionAndOnGround);
-               ClientPlayerEntity temp = client.player;
+               PositionAndOnGround positionAndOnGround = createPacket53(client.player.getX(), client.player.getY() + 0.41999998688698, client.player.getZ());
+               Managers.serverManager.sendPacket('\uf560', positionAndOnGround);
+               positionAndOnGround = createPacket53(client.player.getX(), client.player.getY() + 0.7531999805212, client.player.getZ());
+               Managers.serverManager.sendPacket('\uf560', positionAndOnGround);
+               positionAndOnGround = createPacket53(client.player.getX(), client.player.getY() + 1.0, client.player.getZ());
+               Managers.serverManager.sendPacket('\uf560', positionAndOnGround);
+               ClientPlayerEntity slot337 = client.player;
                Vec3d vec = client.player.getPos().add(0.0, 1.0, 0.0);
-               temp.setPosition(vec);
+               slot337.setPosition(vec);
                BlockPos pos = client.player.getBlockPos().down();
                ClientPlayNetworkHandler network2 = client.getNetworkHandler();
                Hand hand = Hand.MAIN_HAND;
                ClientPlayNetworkHandler network3 = network2;
-               Hand temp2 = hand;
-               Vec3d temp3 = pos.toBottomCenterPos();
+               Hand packet205 = hand;
+               Vec3d packet206 = pos.toBottomCenterPos();
                Direction direction = Direction.UP;
-               Vec3d vec2 = temp3;
-               Hand hand2 = temp2;
+               Vec3d packet207 = packet206;
+               Hand packet208 = packet205;
                ClientPlayNetworkHandler network4 = network3;
-               PlayerInteractBlockC2SPacket playerInteractBlockC2SPacket = b(hand2, c(vec2, direction, pos.down()));
+               PlayerInteractBlockC2SPacket playerInteractBlockC2SPacket = createPacket46(packet208, createPacket52(packet207, direction, pos.down()));
                network4.sendPacket((Packet)playerInteractBlockC2SPacket);
-               PlacementUtils.swingMode2.avX(Hand.MAIN_HAND);
-            } while (++n2 < 5);
+               PlacementUtils.swingMode2.swingHand(Hand.MAIN_HAND);
+            } while (++surroundBlock109 < 5);
 
-            stackSlotHelper.LP(n);
-            RotationUtils.nK();
+            stackSlotHelper.swapToSlotWithMode(surroundBlock108);
+            RotationUtils.getMovement6();
          }
       }
 
-      this.awc();
+      this.disable();
    }
 
-   private static BlockHitResult c(Vec3d vec, Direction direction, BlockPos pos) {
+   private static BlockHitResult createPacket52(Vec3d vec, Direction direction, BlockPos pos) {
       return new BlockHitResult(vec, direction, pos, false);
    }
 
-   private static PlayerInteractBlockC2SPacket b(Hand hand, BlockHitResult blockHitResult) {
+   private static PlayerInteractBlockC2SPacket createPacket46(Hand hand, BlockHitResult blockHitResult) {
       return new PlayerInteractBlockC2SPacket(hand, blockHitResult, 0);
    }
 
-   private static PositionAndOnGround c(double d, double d2, double d3) {
-      return new PositionAndOnGround(d, d2, d3, true);
+   private static PositionAndOnGround createPacket53(double packet209, double packet210, double packet211) {
+      return new PositionAndOnGround(packet209, packet210, packet211, true);
    }
 }

@@ -45,79 +45,79 @@ public class ModuleManagerColorHelper extends Module3 {
    Setting colorSetting3 = this.registerSetting(createColorSetting("NextPathColor", "The color of the path", Color.MAGENTA));
 
    @EventListener
-   public void EO(UnknownEvent3 unknownEvent3) {
-      if (unknownEvent3.getEventPhase() == EventPhase.POST && unknownEvent3.getSetting().getConfigContainer() == this) {
-         BaritoneAPI.getSettings().blockReachDistance.value = (Float)this.numberSetting1.atx();
-         BaritoneAPI.getSettings().allowPlace.value = (Boolean)this.booleanSetting1.atx();
-         BaritoneAPI.getSettings().allowBreak.value = (Boolean)this.booleanSetting2.atx();
-         BaritoneAPI.getSettings().allowSprint.value = (Boolean)this.booleanSetting3.atx();
-         BaritoneAPI.getSettings().allowInventory.value = (Boolean)this.booleanSetting4.atx();
-         BaritoneAPI.getSettings().allowVines.value = (Boolean)this.booleanSetting5.atx();
-         BaritoneAPI.getSettings().allowJumpAt256.value = (Boolean)this.booleanSetting6.atx();
-         BaritoneAPI.getSettings().allowWaterBucketFall.value = (Boolean)this.booleanSetting7.atx();
-         BaritoneAPI.getSettings().allowParkour.value = (Boolean)this.booleanSetting8.atx();
-         BaritoneAPI.getSettings().allowParkourAscend.value = (Boolean)this.booleanSetting10.atx();
-         BaritoneAPI.getSettings().allowParkourPlace.value = (Boolean)this.booleanSetting9.atx();
-         BaritoneAPI.getSettings().allowDiagonalAscend.value = (Boolean)this.booleanSetting11.atx();
-         BaritoneAPI.getSettings().allowDiagonalDescend.value = (Boolean)this.booleanSetting12.atx();
-         BaritoneAPI.getSettings().allowDownward.value = (Boolean)this.booleanSetting13.atx();
-         BaritoneAPI.getSettings().legitMine.value = (Boolean)this.booleanSetting14.atx();
-         BaritoneAPI.getSettings().disconnectOnArrival.value = (Boolean)this.booleanSetting15.atx();
-         BaritoneAPI.getSettings().freeLook.value = (Boolean)this.booleanSetting16.atx();
-         BaritoneAPI.getSettings().antiCheatCompatibility.value = (Boolean)this.booleanSetting17.atx();
-         BaritoneAPI.getSettings().strictLiquidCheck.value = (Boolean)this.booleanSetting18.atx();
-         BaritoneAPI.getSettings().censorCoordinates.value = (Boolean)this.booleanSetting19.atx();
-         BaritoneAPI.getSettings().censorRanCommands.value = (Boolean)this.booleanSetting20.atx();
-         BaritoneAPI.getSettings().chatControl.value = (Boolean)this.booleanSetting21.atx();
-         BaritoneAPI.getSettings().chatDebug.value = (Boolean)this.booleanSetting22.atx();
-         BaritoneAPI.getSettings().colorGoalBox.value = (Color)this.colorSetting1.atx();
-         BaritoneAPI.getSettings().colorCurrentPath.value = (Color)this.colorSetting2.atx();
-         BaritoneAPI.getSettings().colorMostRecentConsidered.value = (Color)this.colorSetting2.atx();
-         BaritoneAPI.getSettings().colorNextPath.value = (Color)this.colorSetting3.atx();
+   public void createSetting22(UnknownEvent3 unknownEvent3) {
+      if (unknownEvent3.getEventPhase() == EventPhase.otherEVENT && unknownEvent3.getSetting().getConfigContainer() == this) {
+         BaritoneAPI.getSettings().blockReachDistance.value = (Float)this.numberSetting1.getValue();
+         BaritoneAPI.getSettings().allowPlace.value = (Boolean)this.booleanSetting1.getValue();
+         BaritoneAPI.getSettings().allowBreak.value = (Boolean)this.booleanSetting2.getValue();
+         BaritoneAPI.getSettings().allowSprint.value = (Boolean)this.booleanSetting3.getValue();
+         BaritoneAPI.getSettings().allowInventory.value = (Boolean)this.booleanSetting4.getValue();
+         BaritoneAPI.getSettings().allowVines.value = (Boolean)this.booleanSetting5.getValue();
+         BaritoneAPI.getSettings().allowJumpAt256.value = (Boolean)this.booleanSetting6.getValue();
+         BaritoneAPI.getSettings().allowWaterBucketFall.value = (Boolean)this.booleanSetting7.getValue();
+         BaritoneAPI.getSettings().allowParkour.value = (Boolean)this.booleanSetting8.getValue();
+         BaritoneAPI.getSettings().allowParkourAscend.value = (Boolean)this.booleanSetting10.getValue();
+         BaritoneAPI.getSettings().allowParkourPlace.value = (Boolean)this.booleanSetting9.getValue();
+         BaritoneAPI.getSettings().allowDiagonalAscend.value = (Boolean)this.booleanSetting11.getValue();
+         BaritoneAPI.getSettings().allowDiagonalDescend.value = (Boolean)this.booleanSetting12.getValue();
+         BaritoneAPI.getSettings().allowDownward.value = (Boolean)this.booleanSetting13.getValue();
+         BaritoneAPI.getSettings().legitMine.value = (Boolean)this.booleanSetting14.getValue();
+         BaritoneAPI.getSettings().disconnectOnArrival.value = (Boolean)this.booleanSetting15.getValue();
+         BaritoneAPI.getSettings().freeLook.value = (Boolean)this.booleanSetting16.getValue();
+         BaritoneAPI.getSettings().antiCheatCompatibility.value = (Boolean)this.booleanSetting17.getValue();
+         BaritoneAPI.getSettings().strictLiquidCheck.value = (Boolean)this.booleanSetting18.getValue();
+         BaritoneAPI.getSettings().censorCoordinates.value = (Boolean)this.booleanSetting19.getValue();
+         BaritoneAPI.getSettings().censorRanCommands.value = (Boolean)this.booleanSetting20.getValue();
+         BaritoneAPI.getSettings().chatControl.value = (Boolean)this.booleanSetting21.getValue();
+         BaritoneAPI.getSettings().chatDebug.value = (Boolean)this.booleanSetting22.getValue();
+         BaritoneAPI.getSettings().colorGoalBox.value = (Color)this.colorSetting1.getValue();
+         BaritoneAPI.getSettings().colorCurrentPath.value = (Color)this.colorSetting2.getValue();
+         BaritoneAPI.getSettings().colorMostRecentConsidered.value = (Color)this.colorSetting2.getValue();
+         BaritoneAPI.getSettings().colorNextPath.value = (Color)this.colorSetting3.getValue();
       }
    }
 
    @EventListener
-   public void EP(AddMessageEvent addMessageEvent) {
-      this.ER();
+   public void computeSetting8(AddMessageEvent addMessageEvent) {
+      this.computeSetting9();
    }
 
    @EventListener
    public void onMoveToWorld(MoveToWorldEvent moveToWorldEvent) {
-      this.ER();
+      this.computeSetting9();
    }
 
-   private void ER() {
-      this.numberSetting1.aty((Float)BaritoneAPI.getSettings().blockReachDistance.value);
-      this.booleanSetting1.aty((Boolean)BaritoneAPI.getSettings().allowPlace.value);
-      this.booleanSetting2.aty((Boolean)BaritoneAPI.getSettings().allowBreak.value);
-      this.booleanSetting3.aty((Boolean)BaritoneAPI.getSettings().allowSprint.value);
-      this.booleanSetting4.aty((Boolean)BaritoneAPI.getSettings().allowInventory.value);
-      this.booleanSetting5.aty((Boolean)BaritoneAPI.getSettings().allowVines.value);
-      this.booleanSetting6.aty((Boolean)BaritoneAPI.getSettings().allowJumpAt256.value);
-      this.booleanSetting7.aty((Boolean)BaritoneAPI.getSettings().allowWaterBucketFall.value);
-      this.booleanSetting8.aty((Boolean)BaritoneAPI.getSettings().allowParkour.value);
-      this.booleanSetting10.aty((Boolean)BaritoneAPI.getSettings().allowParkourAscend.value);
-      this.booleanSetting9.aty((Boolean)BaritoneAPI.getSettings().allowParkourPlace.value);
-      this.booleanSetting11.aty((Boolean)BaritoneAPI.getSettings().allowDiagonalAscend.value);
-      this.booleanSetting12.aty((Boolean)BaritoneAPI.getSettings().allowDiagonalDescend.value);
-      this.booleanSetting13.aty((Boolean)BaritoneAPI.getSettings().allowDownward.value);
-      this.booleanSetting14.aty((Boolean)BaritoneAPI.getSettings().legitMine.value);
-      this.booleanSetting15.aty((Boolean)BaritoneAPI.getSettings().disconnectOnArrival.value);
-      this.booleanSetting16.aty((Boolean)BaritoneAPI.getSettings().freeLook.value);
-      this.booleanSetting17.aty((Boolean)BaritoneAPI.getSettings().antiCheatCompatibility.value);
-      this.booleanSetting18.aty((Boolean)BaritoneAPI.getSettings().strictLiquidCheck.value);
-      this.booleanSetting19.aty((Boolean)BaritoneAPI.getSettings().censorCoordinates.value);
-      this.booleanSetting20.aty((Boolean)BaritoneAPI.getSettings().censorRanCommands.value);
-      this.booleanSetting21.aty((Boolean)BaritoneAPI.getSettings().chatControl.value);
-      this.booleanSetting22.aty((Boolean)BaritoneAPI.getSettings().chatDebug.value);
-      this.colorSetting1.aty((Color)BaritoneAPI.getSettings().colorGoalBox.value);
-      this.colorSetting2.aty((Color)BaritoneAPI.getSettings().colorCurrentPath.value);
-      this.colorSetting2.aty((Color)BaritoneAPI.getSettings().colorMostRecentConsidered.value);
-      this.colorSetting3.aty((Color)BaritoneAPI.getSettings().colorNextPath.value);
+   private void computeSetting9() {
+      this.numberSetting1.setValue((Float)BaritoneAPI.getSettings().blockReachDistance.value);
+      this.booleanSetting1.setValue((Boolean)BaritoneAPI.getSettings().allowPlace.value);
+      this.booleanSetting2.setValue((Boolean)BaritoneAPI.getSettings().allowBreak.value);
+      this.booleanSetting3.setValue((Boolean)BaritoneAPI.getSettings().allowSprint.value);
+      this.booleanSetting4.setValue((Boolean)BaritoneAPI.getSettings().allowInventory.value);
+      this.booleanSetting5.setValue((Boolean)BaritoneAPI.getSettings().allowVines.value);
+      this.booleanSetting6.setValue((Boolean)BaritoneAPI.getSettings().allowJumpAt256.value);
+      this.booleanSetting7.setValue((Boolean)BaritoneAPI.getSettings().allowWaterBucketFall.value);
+      this.booleanSetting8.setValue((Boolean)BaritoneAPI.getSettings().allowParkour.value);
+      this.booleanSetting10.setValue((Boolean)BaritoneAPI.getSettings().allowParkourAscend.value);
+      this.booleanSetting9.setValue((Boolean)BaritoneAPI.getSettings().allowParkourPlace.value);
+      this.booleanSetting11.setValue((Boolean)BaritoneAPI.getSettings().allowDiagonalAscend.value);
+      this.booleanSetting12.setValue((Boolean)BaritoneAPI.getSettings().allowDiagonalDescend.value);
+      this.booleanSetting13.setValue((Boolean)BaritoneAPI.getSettings().allowDownward.value);
+      this.booleanSetting14.setValue((Boolean)BaritoneAPI.getSettings().legitMine.value);
+      this.booleanSetting15.setValue((Boolean)BaritoneAPI.getSettings().disconnectOnArrival.value);
+      this.booleanSetting16.setValue((Boolean)BaritoneAPI.getSettings().freeLook.value);
+      this.booleanSetting17.setValue((Boolean)BaritoneAPI.getSettings().antiCheatCompatibility.value);
+      this.booleanSetting18.setValue((Boolean)BaritoneAPI.getSettings().strictLiquidCheck.value);
+      this.booleanSetting19.setValue((Boolean)BaritoneAPI.getSettings().censorCoordinates.value);
+      this.booleanSetting20.setValue((Boolean)BaritoneAPI.getSettings().censorRanCommands.value);
+      this.booleanSetting21.setValue((Boolean)BaritoneAPI.getSettings().chatControl.value);
+      this.booleanSetting22.setValue((Boolean)BaritoneAPI.getSettings().chatDebug.value);
+      this.colorSetting1.setValue((Color)BaritoneAPI.getSettings().colorGoalBox.value);
+      this.colorSetting2.setValue((Color)BaritoneAPI.getSettings().colorCurrentPath.value);
+      this.colorSetting2.setValue((Color)BaritoneAPI.getSettings().colorMostRecentConsidered.value);
+      this.colorSetting3.setValue((Color)BaritoneAPI.getSettings().colorNextPath.value);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color) {
-      return new ColorSetting(str, str2, color, false, false);
+   private static ColorSetting createColorSetting(String str, String setting525, Color color) {
+      return new ColorSetting(str, setting525, color, false, false);
    }
 }

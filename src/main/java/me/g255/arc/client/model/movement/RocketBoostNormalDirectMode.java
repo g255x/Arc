@@ -3,11 +3,11 @@ package me.g255.arc.client.model.movement;
 public enum RocketBoostNormalDirectMode {
    Normal,
    Direct,
-   Grim;
+   MOVEMENT8;
 
-   private static final RocketBoostNormalDirectMode[] d = nE();
+   private static final RocketBoostNormalDirectMode[] movement6 = createMovement26();
 
-   private static RocketBoostNormalDirectMode[] nE() {
-      return new RocketBoostNormalDirectMode[]{Normal, Direct, Grim};
+   private static RocketBoostNormalDirectMode[] createMovement26() {
+      return new RocketBoostNormalDirectMode[]{Normal, Direct, MOVEMENT8};
    }
 }

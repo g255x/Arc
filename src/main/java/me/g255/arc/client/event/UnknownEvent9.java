@@ -11,15 +11,15 @@ public class UnknownEvent9 extends Event {
       return this.color;
    }
 
-   public void setColor(Color color2) {
-      this.color = color2;
+   public void setColor(Color event274) {
+      this.color = event274;
    }
 
-   public Vec3d arM() {
+   public Vec3d createColor30() {
       return new Vec3d(this.color.getRed() / 255.0, this.color.getGreen() / 255.0, this.color.getBlue() / 255.0);
    }
 
-   public int arN() {
+   public int createColor31() {
       return this.color.getRGB();
    }
 }

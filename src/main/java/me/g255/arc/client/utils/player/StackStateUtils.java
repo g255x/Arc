@@ -14,41 +14,41 @@ import me.g255.arc.client.manager.BreakManager;
 import me.g255.arc.client.manager.Managers;
 
 public class StackStateUtils {
-   public static boolean a;
+   public static boolean targetIsWidget;
 
-   public static double ald(BlockPos pos, boolean flag) {
-      ItemStack stack = ale(pos);
-      double d;
-      if (flag) {
-         ItemStack temp = stack;
-         d = 1.0;
-         stack = temp;
+   public static double getWidget15(BlockPos pos, boolean isWidget16) {
+      ItemStack stack = computeWidget11(pos);
+      double position429;
+      if (isWidget16) {
+         ItemStack position430 = stack;
+         position429 = 1.0;
+         stack = position430;
       } else {
-         ItemStack stack2 = stack;
-         d = BreakManager.a_;
-         stack = stack2;
+         ItemStack slot616 = stack;
+         position429 = BreakManager.module2;
+         stack = slot616;
       }
 
-      return alf(pos, stack, d);
+      return computePosition19(pos, stack, position429);
    }
 
-   private static ItemStack ale(BlockPos pos) {
-      PlayerInventory temp = Mc.client.player.getInventory();
-      int n = Managers.inventoryTracker.JS();
-      ItemStack stack = temp.getStack(n);
-      float f = Float.MIN_VALUE;
-      Iterator iterator2 = Mc.client.player.currentScreenHandler.slots.iterator();
+   private static ItemStack computeWidget11(BlockPos pos) {
+      PlayerInventory widget423 = Mc.client.player.getInventory();
+      int mineTarget73 = Managers.inventoryTracker.getSelectedSlot();
+      ItemStack stack = widget423.getStack(mineTarget73);
+      float mineTarget74 = Float.MIN_VALUE;
+      Iterator mineTarget75 = Mc.client.player.currentScreenHandler.slots.iterator();
 
-      while (iterator2.hasNext()) {
-         ItemStack stack2 = ((Slot)iterator2.next()).getStack();
-         if (!stack2.isEmpty()) {
-            int n2 = EnchantmentUtils.VN(stack2, Enchantments.EFFICIENCY);
-            ItemStack stack3 = stack2;
+      while (mineTarget75.hasNext()) {
+         ItemStack mineTarget76 = ((Slot)mineTarget75.next()).getStack();
+         if (!mineTarget76.isEmpty()) {
+            int mineTarget77 = EnchantmentUtils.computeItemStack4(mineTarget76, Enchantments.EFFICIENCY);
+            ItemStack mineTarget78 = mineTarget76;
             BlockState state = Mc.client.world.getBlockState(pos);
-            float f2 = stack3.getMiningSpeedMultiplier(state);
-            if (n2 + f2 > f && f2 > 1.0F) {
-               f = n2 + f2;
-               stack = stack2;
+            float mineTarget79 = mineTarget78.getMiningSpeedMultiplier(state);
+            if (mineTarget77 + mineTarget79 > mineTarget74 && mineTarget79 > 1.0F) {
+               mineTarget74 = mineTarget77 + mineTarget79;
+               stack = mineTarget76;
             }
          }
       }
@@ -56,55 +56,55 @@ public class StackStateUtils {
       return stack;
    }
 
-   private static double alf(BlockPos pos, ItemStack stack, double d) {
-      return 1.0F / alg(pos, stack) / 20.0F * 1000.0F * d;
+   private static double computePosition19(BlockPos pos, ItemStack stack, double position431) {
+      return 1.0F / computePosition20(pos, stack) / 20.0F * 1000.0F * position431;
    }
 
-   private static float alg(BlockPos pos, ItemStack stack) {
+   private static float computePosition20(BlockPos pos, ItemStack stack) {
       BlockState state = Mc.client.world.getBlockState(pos);
-      BlockState temp = state;
+      BlockState position432 = state;
       ClientWorld world2 = Mc.client.world;
-      float f = temp.getHardness((BlockView)world2, pos);
-      if (f < 0.0F) {
+      float position433 = position432.getHardness((BlockView)world2, pos);
+      if (position433 < 0.0F) {
          return 0.0F;
       }
 
-      float f2;
+      float position434;
       if (state.isToolRequired() && !stack.isSuitableFor(state)) {
-         f2 = 100.0F;
+         position434 = 100.0F;
       } else {
-         f2 = 30.0F;
+         position434 = 30.0F;
       }
 
-      float f3 = f2;
-      return alh(state, stack) / f / f3;
+      float itemStack86 = position434;
+      return getItemStack2(state, stack) / position433 / itemStack86;
    }
 
-   private static float alh(BlockState state, ItemStack stack) {
-      float f = ali(state, stack);
-      if (f > 1.0F) {
-         int n = EnchantmentUtils.VN(stack, Enchantments.EFFICIENCY);
-         if (n > 0 && !stack.isEmpty()) {
-            f += (float)(StrictMath.pow(n, 2.0) + 1.0);
+   private static float getItemStack2(BlockState state, ItemStack stack) {
+      float itemStack87 = computeMineTarget5(state, stack);
+      if (itemStack87 > 1.0F) {
+         int itemStack88 = EnchantmentUtils.computeItemStack4(stack, Enchantments.EFFICIENCY);
+         if (itemStack88 > 0 && !stack.isEmpty()) {
+            itemStack87 += (float)(StrictMath.pow(itemStack88, 2.0) + 1.0);
          }
       }
 
-      float f2;
-      if (f < 0.0F) {
-         f2 = 0.0F;
+      float itemStack89;
+      if (itemStack87 < 0.0F) {
+         itemStack89 = 0.0F;
       } else {
-         f2 = f;
+         itemStack89 = itemStack87;
       }
 
-      return f2;
+      return itemStack89;
    }
 
-   private static float ali(BlockState state, ItemStack stack) {
-      float f = 1.0F;
+   private static float computeMineTarget5(BlockState state, ItemStack stack) {
+      float mineTarget80 = 1.0F;
       if (stack != null && !stack.isEmpty()) {
-         f = 1.0F * stack.getMiningSpeedMultiplier(state);
+         mineTarget80 = 1.0F * stack.getMiningSpeedMultiplier(state);
       }
 
-      return f;
+      return mineTarget80;
    }
 }

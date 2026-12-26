@@ -1,12 +1,12 @@
 package me.g255.arc.client.event.network;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class VisitFormattedEvent extends Event {
    private String text;
-   public static boolean dw;
+   public static boolean isEvent82;
 
    public VisitFormattedEvent(String str) {
       this.text = str;

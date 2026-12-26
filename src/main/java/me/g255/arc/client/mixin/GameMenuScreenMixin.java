@@ -13,8 +13,8 @@ public class GameMenuScreenMixin {
    @Inject(method = "disconnect()V", at = @At("HEAD"), cancellable = true)
    private void hookDisconnect(CallbackInfo callbackInfo) {
       DisconnectEvent2 disconnectEvent2 = new DisconnectEvent2();
-      EventBusImpl.INSTANCE.rC(disconnectEvent2);
-      if (disconnectEvent2.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(disconnectEvent2);
+      if (disconnectEvent2.isCancelled()) {
          callbackInfo.cancel();
       }
    }

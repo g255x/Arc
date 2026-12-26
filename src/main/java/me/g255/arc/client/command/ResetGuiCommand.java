@@ -10,25 +10,25 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class ResetGuiCommand extends ClientCommand {
    public ResetGuiCommand() {
-      super("ResetGui", "Resets gui frames", aep("resetgui"));
+      super("ResetGui", "Resets gui frames", literal("resetgui"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(ResetGuiCommand::Yv);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(ResetGuiCommand::executeCommand14);
    }
 
-   private static int Yv(CommandContext commandContext) throws CommandSyntaxException {
-      float f = 15.0F;
-      Iterator iterator2 = UI.drawScreenScreen.getList().iterator();
+   private static int executeCommand14(CommandContext commandContext) throws CommandSyntaxException {
+      float command41 = 15.0F;
+      Iterator command42 = UI.drawScreenScreen.getList().iterator();
 
-      while (iterator2.hasNext()) {
-         CategoryPanel categoryPanel = (CategoryPanel)iterator2.next();
-         categoryPanel.vE(f, 15.0F);
-         f += categoryPanel.vz() + 2.0F;
+      while (command42.hasNext()) {
+         CategoryPanel categoryPanel = (CategoryPanel)command42.next();
+         categoryPanel.computeScale2(command41, 15.0F);
+         command41 += categoryPanel.getAmount42() + 2.0F;
       }
 
-      ChatUtils.UB("Reset clickgui screen");
+      ChatUtils.sendMessage("Reset clickgui screen");
       return 1;
    }
 }

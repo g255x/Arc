@@ -1,31 +1,31 @@
 package me.g255.arc.client.model.player;
 
-import me.g255.arc.client.api.UnidentifiedInterface;
+import me.g255.arc.client.api.SlotSwapStrategy;
 import me.g255.arc.client.manager.Managers;
 
-public enum SwapModeInstanceMode2 implements UnidentifiedInterface {
+public enum SwapModeInstanceMode2 implements SlotSwapStrategy {
    INSTANCE;
 
-   private static final SwapModeInstanceMode2[] a_ = new SwapModeInstanceMode2[]{INSTANCE};
-   private static final long a = 0L;
+   private static final SwapModeInstanceMode2[] nextSlot = new SwapModeInstanceMode2[]{INSTANCE};
+   private static final long otherSlot = 0L;
 
    @Override
-   public boolean ba(int n, int n2) {
-      Managers.inventoryTracker.JF(n);
+   public boolean canSwapSlots(int slot30, int slot31) {
+      Managers.inventoryTracker.createEvent22(slot30);
       return true;
    }
 
    @Override
-   public boolean bc() {
+   public boolean isSwapping() {
       return false;
    }
 
    @Override
-   public void bb(int n, int n2) {
-      Managers.inventoryTracker.JF(n2);
+   public void swapSlots(int slot32, int slot33) {
+      Managers.inventoryTracker.createEvent22(slot33);
    }
 
-   private static SwapModeInstanceMode2[] agn() {
+   private static SwapModeInstanceMode2[] createSlot6() {
       return new SwapModeInstanceMode2[]{INSTANCE};
    }
 }

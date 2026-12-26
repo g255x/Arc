@@ -9,18 +9,18 @@ public enum OffhandItemOption {
    CRYSTAL(Items.END_CRYSTAL),
    CHORUS(Items.CHORUS_FRUIT);
 
-   private final Item e;
-   private static final OffhandItemOption[] f = Xi();
+   private final Item crystal7;
+   private static final OffhandItemOption[] crystal8 = createCrystal12();
 
-   OffhandItemOption(Item item2) {
-      this.e = item2;
+   OffhandItemOption(Item crystal147) {
+      this.crystal7 = crystal147;
    }
 
-   public Item Xh() {
-      return this.e;
+   public Item createCrystal11() {
+      return this.crystal7;
    }
 
-   private static OffhandItemOption[] Xi() {
+   private static OffhandItemOption[] createCrystal12() {
       return new OffhandItemOption[]{TOTEM, GAPPLE, CRYSTAL, CHORUS};
    }
 }

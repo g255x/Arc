@@ -2,21 +2,21 @@ package me.g255.arc.client.event.render;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.UnknownEvent8;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderHookEvent extends UnknownEvent8 {
    public final DrawContext context;
    private final ItemStack stack;
-   private final int c;
-   private final int d;
+   private final int event73;
+   private final int event74;
 
-   public RenderHookEvent(DrawContext context2, ItemStack stack2, int n, int n2) {
+   public RenderHookEvent(DrawContext context2, ItemStack event253, int event254, int event255) {
       this.context = context2;
-      this.stack = stack2;
-      this.c = n;
-      this.d = n2;
+      this.stack = event253;
+      this.event73 = event254;
+      this.event74 = event255;
    }
 
    public DrawContext getContext() {
@@ -27,11 +27,11 @@ public class RenderHookEvent extends UnknownEvent8 {
       return this.stack;
    }
 
-   public int aih() {
-      return this.c;
+   public int computeItemStack5() {
+      return this.event73;
    }
 
-   public int aii() {
-      return this.d;
+   public int computeItemStack6() {
+      return this.event74;
    }
 }

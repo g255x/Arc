@@ -6,5 +6,5 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public interface BlockHandler {
-   boolean jo(BlockState var1, World var2, BlockPos var3, PlayerEntity var4);
+   boolean isPosition3(BlockState position16, World position17, BlockPos position18, PlayerEntity position19);
 }

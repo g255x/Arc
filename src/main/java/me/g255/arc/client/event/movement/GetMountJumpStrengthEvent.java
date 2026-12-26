@@ -1,17 +1,17 @@
 package me.g255.arc.client.event.movement;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetMountJumpStrengthEvent extends Event {
-   private float a;
+   private float event18;
 
-   public float Dc() {
-      return this.a;
+   public float getEvent6() {
+      return this.event18;
    }
 
-   public void Dd(float f) {
-      this.a = f;
+   public void getEvent7(float event168) {
+      this.event18 = event168;
    }
 }

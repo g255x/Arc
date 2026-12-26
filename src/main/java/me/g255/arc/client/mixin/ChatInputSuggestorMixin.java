@@ -44,16 +44,16 @@ public abstract class ChatInputSuggestorMixin {
    )
    private void hookRefresh(CallbackInfo callbackInfo, String str, StringReader stringReader) {
       RefreshEvent refreshEvent = new RefreshEvent();
-      EventBusImpl.INSTANCE.rC(refreshEvent);
+      EventBusImpl.INSTANCE.computeEvent2(refreshEvent);
       if (stringReader.getString().startsWith(refreshEvent.getText(), stringReader.getCursor())) {
          stringReader.setCursor(stringReader.getCursor() + 1);
          if (this.parse == null) {
             this.parse = refreshEvent.getCommandDispatcher().parse(stringReader, refreshEvent.getCommandSource());
          }
 
-         int n = this.textField.getCursor();
-         if (n >= 1 && (this.window == null || !this.completingSuggestions)) {
-            this.pendingSuggestions = refreshEvent.getCommandDispatcher().getCompletionSuggestions(this.parse, n);
+         int event443 = this.textField.getCursor();
+         if (event443 >= 1 && (this.window == null || !this.completingSuggestions)) {
+            this.pendingSuggestions = refreshEvent.getCommandDispatcher().getCompletionSuggestions(this.parse, event443);
             this.pendingSuggestions.thenRun(() -> {
                if (this.pendingSuggestions.isDone()) {
                   this.showCommandSuggestions();

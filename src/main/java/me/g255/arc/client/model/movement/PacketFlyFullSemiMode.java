@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.movement;
 
 public enum PacketFlyFullSemiMode {
-   FULL,
-   SEMI,
-   OFF;
+   lastPACKET,
+   firstPACKET,
+   tempPACKET;
 
-   private static final PacketFlyFullSemiMode[] d = VE();
+   private static final PacketFlyFullSemiMode[] lastPacket = createPacket29();
 
-   private static PacketFlyFullSemiMode[] VE() {
-      return new PacketFlyFullSemiMode[]{FULL, SEMI, OFF};
+   private static PacketFlyFullSemiMode[] createPacket29() {
+      return new PacketFlyFullSemiMode[]{lastPACKET, firstPACKET, tempPACKET};
    }
 }

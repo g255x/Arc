@@ -3,17 +3,17 @@ package me.g255.arc.client.event.world;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.Vec3d;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class PlaySoundEvent extends Event {
    private final Vec3d vec;
    private final SoundEvent soundEvent;
    private final SoundCategory soundCategory;
 
-   public PlaySoundEvent(Vec3d vec2, SoundEvent soundEvent2, SoundCategory soundCategory2) {
-      this.vec = vec2;
+   public PlaySoundEvent(Vec3d event294, SoundEvent soundEvent2, SoundCategory soundCategory2) {
+      this.vec = event294;
       this.soundEvent = soundEvent2;
       this.soundCategory = soundCategory2;
    }

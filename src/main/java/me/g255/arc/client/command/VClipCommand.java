@@ -10,27 +10,27 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class VClipCommand extends ClientCommand {
    public VClipCommand() {
-      super("VClip", "Vertically clips the player", aep("vclip"));
+      super("VClip", "Vertically clips the player", literal("vclip"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      LiteralArgumentBuilder temp = (LiteralArgumentBuilder)literalArgumentBuilder.then(aer("distance", DoubleArgumentType.doubleArg()).executes(VClipCommand::je));
-      Command command2 = VClipCommand::jd;
-      temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      LiteralArgumentBuilder command57 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argument("distance", DoubleArgumentType.doubleArg()).executes(VClipCommand::executeCommand35));
+      Command command2 = VClipCommand::executeCommand34;
+      command57.executes(command2);
    }
 
-   private static int jd(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide distance!");
+   private static int executeCommand34(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide distance!");
       return 1;
    }
 
-   private static int je(CommandContext commandContext) throws CommandSyntaxException {
-      double d = DoubleArgumentType.getDouble(commandContext, "distance");
-      double d2 = Managers.vec3dPlayerHelper.BS();
-      if (Math.abs(d2) != 256.0) {
-         Managers.vec3dPlayerHelper.BK(d2 + d);
-         ChatUtils.UB("Vertically clipped §s" + d + "§f blocks");
+   private static int executeCommand35(CommandContext commandContext) throws CommandSyntaxException {
+      double command58 = DoubleArgumentType.getDouble(commandContext, "distance");
+      double command59 = Managers.vec3dPlayerHelper.computePosition();
+      if (Math.abs(command59) != 256.0) {
+         Managers.vec3dPlayerHelper.setPosition5(command59 + command58);
+         ChatUtils.sendMessage("Vertically clipped §s" + command58 + "§f blocks");
       }
 
       return 1;

@@ -5,9 +5,9 @@ public enum OffhandDisableAlwaysMode {
    Always,
    Delay;
 
-   private static final OffhandDisableAlwaysMode[] d = Co();
+   private static final OffhandDisableAlwaysMode[] otherDelay = createDelay();
 
-   private static OffhandDisableAlwaysMode[] Co() {
+   private static OffhandDisableAlwaysMode[] createDelay() {
       return new OffhandDisableAlwaysMode[]{Disable, Always, Delay};
    }
 }

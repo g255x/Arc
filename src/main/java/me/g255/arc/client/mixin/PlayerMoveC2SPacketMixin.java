@@ -9,25 +9,25 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlayerMoveC2SPacketMixin {
    @Accessor("onGround")
    @Mutable
-   void hookSetOnGround(boolean var1);
+   void hookSetOnGround(boolean oldIsPacket);
 
    @Accessor("x")
    @Mutable
-   void hookSetX(double var1);
+   void hookSetX(double packet65);
 
    @Accessor("y")
    @Mutable
-   void hookSetY(double var1);
+   void hookSetY(double yaw9);
 
    @Accessor("z")
    @Mutable
-   void hookSetZ(double var1);
+   void hookSetZ(double yaw10);
 
    @Accessor("yaw")
    @Mutable
-   void hookSetYaw(float var1);
+   void hookSetYaw(float yaw11);
 
    @Accessor("pitch")
    @Mutable
-   void hookSetPitch(float var1);
+   void hookSetPitch(float yaw12);
 }

@@ -58,7 +58,7 @@ import me.g255.arc.client.setting.ColorSetting;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 import me.g255.arc.client.utils.player.EnchantmentUtils;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.render.ColorUtils;
@@ -71,7 +71,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class Nuker extends Multitask {
    private final Queue queue = new LinkedList();
    private final Queue queue2 = new ArrayDeque();
-   Setting whitelistBlacklistMode = this.registerSetting(new EnumSetting("Selection", "The selection of blocks to use for scaffold", NukerWhitelistBlacklistMode.ALL, NukerWhitelistBlacklistMode.values()));
+   Setting whitelistBlacklistMode = this.registerSetting(new EnumSetting("Selection", "The selection of blocks to use for scaffold", NukerWhitelistBlacklistMode.currentPLAYER, NukerWhitelistBlacklistMode.values()));
    Setting blockListSetting1 = this.registerSetting(new BlockListSetting("Whitelist", "Valid block whitelist", Blocks.OBSIDIAN, Blocks.CRYING_OBSIDIAN));
    Setting blockListSetting2 = this.registerSetting(new BlockListSetting("Blacklist", "Valid block blacklist"));
    Setting sphereSelectMode = this.registerSetting(new EnumSetting("Mode", "The nuker selection mode", NukerSphereSelectMode.SPHERE, NukerSphereSelectMode.values()));
@@ -95,209 +95,209 @@ public class Nuker extends Multitask {
    private BlockPosDirectionHelper blockPosDirectionHelper;
    private BlockPosDirectionHelper blockPosDirectionHelper2;
    private boolean z;
-   private boolean A;
-   private boolean B;
-   private int C;
-   private DataAnimation dataAnimation = new DataAnimation(BlockPosDirectionHelper.cz(), d(200.0F));
-   private DataAnimation dataAnimation2 = new DataAnimation(BlockPosDirectionHelper.cz(), d(200.0F));
-   public static boolean fb;
+   private boolean lastIsMineTarget;
+   private boolean firstIsMineTarget;
+   private int lastMineTarget;
+   private DataAnimation dataAnimation = new DataAnimation(BlockPosDirectionHelper.createPosition39(), createSetting102(200.0F));
+   private DataAnimation dataAnimation2 = new DataAnimation(BlockPosDirectionHelper.createPosition39(), createSetting102(200.0F));
+   public static boolean isSetting83;
 
    public Nuker() {
       super("Nuker", "Clears nearby blocks", ModuleCategory.PLAYER);
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.queue2.clear();
       this.blockPosDirectionHelper = null;
       if (this.blockPosDirectionHelper2 != null) {
-         this.Bi(this.blockPosDirectionHelper2);
+         this.createSetting15(this.blockPosDirectionHelper2);
          this.blockPosDirectionHelper2 = null;
       }
 
-      this.dataAnimation = new DataAnimation(BlockPosDirectionHelper.cz(), d(200.0F));
-      this.dataAnimation2 = new DataAnimation(BlockPosDirectionHelper.cz(), d(200.0F));
-      this.C = 0;
-      this.B = false;
+      this.dataAnimation = new DataAnimation(BlockPosDirectionHelper.createPosition39(), createSetting102(200.0F));
+      this.dataAnimation2 = new DataAnimation(BlockPosDirectionHelper.createPosition39(), createSetting102(200.0F));
+      this.lastMineTarget = 0;
+      this.firstIsMineTarget = false;
       if (this.z) {
-         Managers.inventoryTracker.JI();
+         Managers.inventoryTracker.createPacket17();
          this.z = false;
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (!client.player.isCreative() && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (this.Bl()) {
-            if (this.A) {
-               this.A = false;
+      if (!client.player.isCreative() && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (this.isSetting2()) {
+            if (this.lastIsMineTarget) {
+               this.lastIsMineTarget = false;
             }
 
-            if (this.B) {
-               this.B = false;
+            if (this.firstIsMineTarget) {
+               this.firstIsMineTarget = false;
             }
          }
 
-         this.C--;
-         if (this.blockPosDirectionHelper != null && this.blockPosDirectionHelper.cH() > (Integer)this.numberSetting2.atx()) {
-            this.dataAnimation.animation().qV(false);
+         this.lastMineTarget--;
+         if (this.blockPosDirectionHelper != null && this.blockPosDirectionHelper.computePosition24() > (Integer)this.numberSetting2.getValue()) {
+            this.dataAnimation.animation().setReverse(false);
             if (this.z) {
-               Managers.inventoryTracker.JI();
+               Managers.inventoryTracker.createPacket17();
                this.z = false;
             }
 
-            Queue temp = this.queue;
+            Queue setting659 = this.queue;
             BlockPos pos = this.blockPosDirectionHelper.getPos();
-            temp.remove(pos);
+            setting659.remove(pos);
             this.blockPosDirectionHelper = null;
-            if (!this.Bl()) {
-               this.B = true;
+            if (!this.isSetting2()) {
+               this.firstIsMineTarget = true;
             }
          }
 
          if (this.blockPosDirectionHelper != null) {
-            BlockState state = this.blockPosDirectionHelper.cK();
-            ClientWorld temp2 = client.world;
-            BlockPos pos2 = this.blockPosDirectionHelper.getPos();
-            ClientWorld world2 = temp2;
+            BlockState state = this.blockPosDirectionHelper.computeConfig17();
+            ClientWorld setting660 = client.world;
+            BlockPos setting661 = this.blockPosDirectionHelper.getPos();
+            ClientWorld world2 = setting660;
             BlockState state2 = state;
-            float f2 = this.AW(state2, world2, pos2);
-            this.blockPosDirectionHelper.cC(f2);
-            int n = this.blockPosDirectionHelper.cL();
-            float f3 = this.blockPosDirectionHelper.cI();
-            boolean flag = (Boolean)this.booleanSetting4.atx();
-            float f4 = f3;
-            float f5;
-            if (flag) {
-               f4 = f2;
-               f5 = f4;
+            float setting662 = this.computeSetting4(state2, world2, setting661);
+            this.blockPosDirectionHelper.createPosition36(setting662);
+            int setting663 = this.blockPosDirectionHelper.computeConfig18();
+            float setting664 = this.blockPosDirectionHelper.computeConfig15();
+            boolean isSetting217 = (Boolean)this.booleanSetting4.getValue();
+            float setting665 = setting664;
+            float setting666;
+            if (isSetting217) {
+               setting665 = setting662;
+               setting666 = setting665;
             } else {
-               f4 = 0.0F;
-               f5 = f4;
+               setting665 = 0.0F;
+               setting666 = setting665;
             }
 
-            if (f5 + f4 >= 1.0F && this.Bq(this.blockPosDirectionHelper.cK()) && n != -1 && !this.RG()) {
-               this.blockPosDirectionHelper.cB();
-               Managers.inventoryTracker.JF(n);
+            if (setting666 + setting665 >= 1.0F && this.isSetting4(this.blockPosDirectionHelper.computeConfig17()) && setting663 != -1 && !this.isDistance6()) {
+               this.blockPosDirectionHelper.getValue72();
+               Managers.inventoryTracker.createEvent22(setting663);
                this.z = true;
             }
          }
 
-         if (this.z && (this.blockPosDirectionHelper == null || !this.Bq(this.blockPosDirectionHelper.cK()))) {
-            Managers.inventoryTracker.JI();
+         if (this.z && (this.blockPosDirectionHelper == null || !this.isSetting4(this.blockPosDirectionHelper.computeConfig17()))) {
+            Managers.inventoryTracker.createPacket17();
             this.z = false;
-            this.dataAnimation.animation().qV(false);
+            this.dataAnimation.animation().setReverse(false);
             if (this.blockPosDirectionHelper != null) {
                Queue queue3 = this.queue;
-               BlockPos pos3 = this.blockPosDirectionHelper.getPos();
-               queue3.remove(pos3);
+               BlockPos slot513 = this.blockPosDirectionHelper.getPos();
+               queue3.remove(slot513);
             }
 
             this.blockPosDirectionHelper = null;
-            if (!this.Bl()) {
-               this.B = true;
+            if (!this.isSetting2()) {
+               this.firstIsMineTarget = true;
             }
          }
 
          if (this.blockPosDirectionHelper2 != null) {
             Vec3d vec = client.player.getEyePos();
-            Vec3d vec2 = this.blockPosDirectionHelper2.getPos().toCenterPos();
-            if (vec.squaredDistanceTo(vec2) > ((NumberSetting)this.numberSetting1).abq()
-               || this.blockPosDirectionHelper2.cH() > (Integer)this.numberSetting2.atx()) {
-               this.Bi(this.blockPosDirectionHelper2);
-               this.dataAnimation2.animation().qV(false);
+            Vec3d setting667 = this.blockPosDirectionHelper2.getPos().toCenterPos();
+            if (vec.squaredDistanceTo(setting667) > ((NumberSetting)this.numberSetting1).computeConfig9()
+               || this.blockPosDirectionHelper2.computePosition24() > (Integer)this.numberSetting2.getValue()) {
+               this.createSetting15(this.blockPosDirectionHelper2);
+               this.dataAnimation2.animation().setReverse(false);
                Queue queue4 = this.queue;
-               BlockPos pos4 = this.blockPosDirectionHelper2.getPos();
-               queue4.remove(pos4);
+               BlockPos setting668 = this.blockPosDirectionHelper2.getPos();
+               queue4.remove(setting668);
                this.blockPosDirectionHelper2 = null;
             }
          }
 
          if (this.blockPosDirectionHelper2 != null) {
-            BlockState state3 = this.blockPosDirectionHelper2.cK();
+            BlockState state3 = this.blockPosDirectionHelper2.computeConfig17();
             ClientWorld world3 = client.world;
-            BlockPos pos5 = this.blockPosDirectionHelper2.getPos();
+            BlockPos setting669 = this.blockPosDirectionHelper2.getPos();
             ClientWorld world4 = world3;
             BlockState state4 = state3;
-            float f6 = this.AW(state4, world4, pos5);
-            this.blockPosDirectionHelper2.cC(f6);
-            if (this.blockPosDirectionHelper2.cI() >= (Float)this.numberSetting3.atx()) {
-               if (this.Bq(this.blockPosDirectionHelper2.cK())) {
-                  if (!this.RG() || (Boolean)this.breakSetting.atx() || this.normalSilentMode.atx() == NukerNormalSilentMode.OFF) {
-                     this.Bj(this.blockPosDirectionHelper2);
-                     this.blockPosDirectionHelper2.cB();
+            float setting670 = this.computeSetting4(state4, world4, setting669);
+            this.blockPosDirectionHelper2.createPosition36(setting670);
+            if (this.blockPosDirectionHelper2.computeConfig15() >= (Float)this.numberSetting3.getValue()) {
+               if (this.isSetting4(this.blockPosDirectionHelper2.computeConfig17())) {
+                  if (!this.isDistance6() || (Boolean)this.breakSetting.getValue() || this.normalSilentMode.getValue() == NukerNormalSilentMode.prevPLAYER) {
+                     this.createSetting16(this.blockPosDirectionHelper2);
+                     this.blockPosDirectionHelper2.getValue72();
                   }
                } else {
-                  this.Bi(this.blockPosDirectionHelper2);
-                  this.dataAnimation2.animation().qV(false);
+                  this.createSetting15(this.blockPosDirectionHelper2);
+                  this.dataAnimation2.animation().setReverse(false);
                   Queue queue5 = this.queue;
-                  BlockPos pos6 = this.blockPosDirectionHelper2.getPos();
-                  queue5.remove(pos6);
+                  BlockPos setting671 = this.blockPosDirectionHelper2.getPos();
+                  queue5.remove(setting671);
                   this.blockPosDirectionHelper2 = null;
                }
             }
          }
 
-         if (!this.queue2.isEmpty() && this.C <= 0) {
+         if (!this.queue2.isEmpty() && this.lastMineTarget <= 0) {
             BlockPosDirectionHelper blockPosDirectionHelper3 = (BlockPosDirectionHelper)this.queue2.poll();
             if (blockPosDirectionHelper3 != null) {
-               this.Bh(blockPosDirectionHelper3);
-               this.C = 5;
+               this.createSetting14(blockPosDirectionHelper3);
+               this.lastMineTarget = 5;
             }
          }
 
          if (this.queue2.isEmpty()) {
-            BlockPosDirectionHelper blockPosDirectionHelper4 = this.Bg();
-            if (blockPosDirectionHelper4 != null && (this.blockPosDirectionHelper == null && (Boolean)this.booleanSetting3.atx() || this.Bl())) {
-               this.Bd(blockPosDirectionHelper4);
+            BlockPosDirectionHelper blockPosDirectionHelper4 = this.computeSetting6();
+            if (blockPosDirectionHelper4 != null && (this.blockPosDirectionHelper == null && (Boolean)this.booleanSetting3.getValue() || this.isSetting2())) {
+               this.createSetting12(blockPosDirectionHelper4);
             }
          }
       }
    }
 
-   public float AW(BlockState state, BlockView blockView, BlockPos pos) {
-      if (this.normalSilentMode.atx() == NukerNormalSilentMode.OFF) {
+   public float computeSetting4(BlockState state, BlockView blockView, BlockPos pos) {
+      if (this.normalSilentMode.getValue() == NukerNormalSilentMode.prevPLAYER) {
          ClientWorld world2 = client.world;
-         ClientPlayerEntity player2 = client.player;
-         return state.calcBlockBreakingDelta((PlayerEntity)player2, (BlockView)world2, pos);
+         ClientPlayerEntity setting672 = client.player;
+         return state.calcBlockBreakingDelta((PlayerEntity)setting672, (BlockView)world2, pos);
       }
 
-      float f2 = state.getHardness(blockView, pos);
-      if (f2 == -1.0F) {
+      float position371 = state.getHardness(blockView, pos);
+      if (position371 == -1.0F) {
          return 0.0F;
       }
 
-      byte b;
-      if (this.AY(state)) {
-         b = 30;
+      byte position372;
+      if (this.isEvent2(state)) {
+         position372 = 30;
       } else {
-         b = 100;
+         position372 = 100;
       }
 
-      byte b2 = b;
-      return this.AX(state) / f2 / b2;
+      byte mineTarget60 = position372;
+      return this.computeMineTarget(state) / position371 / mineTarget60;
    }
 
-   private float AX(BlockState state) {
-      int n = AutoTool.UZ(state);
-      float f2 = client.player.getInventory().getStack(n).getMiningSpeedMultiplier(state);
-      if (f2 > 1.0F) {
-         ItemStack stack = client.player.getInventory().getStack(n);
-         int n2 = EnchantmentUtils.VN(stack, Enchantments.EFFICIENCY);
-         if (n2 > 0 && !stack.isEmpty()) {
-            f2 += n2 * n2 + 1;
+   private float computeMineTarget(BlockState state) {
+      int mineTarget61 = AutoTool.computeMineTarget3(state);
+      float mineTarget62 = client.player.getInventory().getStack(mineTarget61).getMiningSpeedMultiplier(state);
+      if (mineTarget62 > 1.0F) {
+         ItemStack stack = client.player.getInventory().getStack(mineTarget61);
+         int mineTarget63 = EnchantmentUtils.computeItemStack4(stack, Enchantments.EFFICIENCY);
+         if (mineTarget63 > 0 && !stack.isEmpty()) {
+            mineTarget62 += mineTarget63 * mineTarget63 + 1;
          }
       }
 
       if (StatusEffectUtil.hasHaste((LivingEntity)client.player)) {
-         f2 *= 1.0F + (StatusEffectUtil.getHasteAmplifier((LivingEntity)client.player) + 1) * 0.2F;
+         mineTarget62 *= 1.0F + (StatusEffectUtil.getHasteAmplifier((LivingEntity)client.player) + 1) * 0.2F;
       }
 
       RegistryEntry registryEntry = StatusEffects.MINING_FATIGUE;
       if (client.player.hasStatusEffect(registryEntry)) {
          RegistryEntry registryEntry2 = StatusEffects.MINING_FATIGUE;
 
-         f2 *= switch (client.player.getStatusEffect(registryEntry2).getAmplifier()) {
+         mineTarget62 *= switch (client.player.getStatusEffect(registryEntry2).getAmplifier()) {
             case 0 -> 0.3F;
             case 1 -> 0.09F;
             case 2 -> 0.0027F;
@@ -306,16 +306,16 @@ public class Nuker extends Multitask {
       }
 
       if (!client.player.isOnGround()) {
-         f2 /= 5.0F;
+         mineTarget62 /= 5.0F;
       }
 
-      return f2;
+      return mineTarget62;
    }
 
-   private boolean AY(BlockState state) {
+   private boolean isEvent2(BlockState state) {
       if (state.isToolRequired()) {
-         int n = AutoTool.UZ(state);
-         return client.player.getInventory().getStack(n).isSuitableFor(state);
+         int event1383 = AutoTool.computeMineTarget3(state);
+         return client.player.getInventory().getStack(event1383).isSuitableFor(state);
       } else {
          return true;
       }
@@ -324,20 +324,20 @@ public class Nuker extends Multitask {
    @EventListener
    public void onAttackBlock(AttackBlockEvent attackBlockEvent) {
       if (!client.player.isCreative() && !client.player.isSpectator()) {
-         attackBlockEvent.aim();
-         if (attackBlockEvent.getState().getBlock().getHardness() != -1.0F && this.Bq(attackBlockEvent.getState())) {
-            Queue temp = this.queue;
+         attackBlockEvent.cancel();
+         if (attackBlockEvent.getState().getBlock().getHardness() != -1.0F && this.isSetting4(attackBlockEvent.getState())) {
+            Queue setting673 = this.queue;
             BlockPos pos = attackBlockEvent.getPos();
-            if (!temp.contains(pos)) {
+            if (!setting673.contains(pos)) {
                Vec3d vec = client.player.getEyePos();
-               Vec3d vec2 = attackBlockEvent.getPos().toCenterPos();
-               if (vec.squaredDistanceTo(vec2) > ((NumberSetting)this.numberSetting1).abq()) {
+               Vec3d setting674 = attackBlockEvent.getPos().toCenterPos();
+               if (vec.squaredDistanceTo(setting674) > ((NumberSetting)this.numberSetting1).computeConfig9()) {
                   return;
                }
 
-               temp = this.queue;
-               BlockPos pos2 = attackBlockEvent.getPos();
-               temp.add(pos2);
+               setting673 = this.queue;
+               BlockPos setting675 = attackBlockEvent.getPos();
+               setting673.add(setting675);
                return;
             }
          }
@@ -346,52 +346,52 @@ public class Nuker extends Multitask {
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      if (sendImmediatelyEvent.getPacket() instanceof UpdateSelectedSlotC2SPacket && (Boolean)this.booleanSetting6.atx()) {
-         this.blockPosDirectionHelper2.cD(0.0F, 0.0F);
+      if (sendImmediatelyEvent.getPacket() instanceof UpdateSelectedSlotC2SPacket && (Boolean)this.booleanSetting6.getValue()) {
+         this.blockPosDirectionHelper2.createPosition37(0.0F, 0.0F);
       }
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      Packet packet2 = channelRead0Event.getPacket();
-      if (packet2 instanceof BlockUpdateS2CPacket && !this.Bq(((BlockUpdateS2CPacket)packet2).getState()) && this.blockPosDirectionHelper != null) {
-         BlockPos temp = this.blockPosDirectionHelper.getPos();
-         BlockPos pos = ((BlockUpdateS2CPacket)packet2).getPos();
-         if (temp.equals(pos)) {
-            this.dataAnimation.animation().qV(false);
+      Packet setting676 = channelRead0Event.getPacket();
+      if (setting676 instanceof BlockUpdateS2CPacket && !this.isSetting4(((BlockUpdateS2CPacket)setting676).getState()) && this.blockPosDirectionHelper != null) {
+         BlockPos setting677 = this.blockPosDirectionHelper.getPos();
+         BlockPos pos = ((BlockUpdateS2CPacket)setting676).getPos();
+         if (setting677.equals(pos)) {
+            this.dataAnimation.animation().setReverse(false);
             if (this.z) {
-               Managers.inventoryTracker.JI();
+               Managers.inventoryTracker.createPacket17();
                this.z = false;
             }
 
             this.blockPosDirectionHelper = null;
-            boolean flag;
-            if (!this.Bl()) {
-               flag = true;
+            boolean isPacket62;
+            if (!this.isSetting2()) {
+               isPacket62 = true;
             } else {
-               flag = false;
+               isPacket62 = false;
             }
 
-            this.B = flag;
+            this.firstIsMineTarget = isPacket62;
          }
       }
    }
 
-   private List Bc(Vec3d vec) {
+   private List createSetting11(Vec3d vec) {
       ArrayList arrayList = new ArrayList();
-      double d2 = Math.ceil(((Float)this.numberSetting1.atx()).floatValue());
+      double setting678 = Math.ceil(((Float)this.numberSetting1.getValue()).floatValue());
 
-      for (double d3 = -d2; d3 <= d2; d3++) {
-         double d4;
-         if ((Boolean)this.booleanSetting1_1.atx()) {
-            d4 = 0.0;
+      for (double setting679 = -setting678; setting679 <= setting678; setting679++) {
+         double setting680;
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
+            setting680 = 0.0;
          } else {
-            d4 = -d2;
+            setting680 = -setting678;
          }
 
-         for (double d5 = d4; d5 <= d2; d5++) {
-            for (double d6 = -d2; d6 <= d2; d6++) {
-               BlockPos pos = new BlockPos(new Vec3i((int)(vec.getX() + d3), (int)(vec.getY() + d5), (int)(vec.getZ() + d6)));
+         for (double setting681 = setting680; setting681 <= setting678; setting681++) {
+            for (double setting682 = -setting678; setting682 <= setting678; setting682++) {
+               BlockPos pos = new BlockPos(new Vec3i((int)(vec.getX() + setting679), (int)(vec.getY() + setting681), (int)(vec.getZ() + setting682)));
                arrayList.add(pos);
             }
          }
@@ -400,24 +400,24 @@ public class Nuker extends Multitask {
       return arrayList;
    }
 
-   public void Bd(BlockPosDirectionHelper blockPosDirectionHelper3) {
-      if (this.Bq(blockPosDirectionHelper3.cK()) && !this.Bo(blockPosDirectionHelper3.getPos())) {
-         if (!(Boolean)this.booleanSetting3.atx()) {
+   public void createSetting12(BlockPosDirectionHelper blockPosDirectionHelper3) {
+      if (this.isSetting4(blockPosDirectionHelper3.computeConfig17()) && !this.isSlot(blockPosDirectionHelper3.getPos())) {
+         if (!(Boolean)this.booleanSetting3.getValue()) {
             this.blockPosDirectionHelper2 = blockPosDirectionHelper3;
             this.queue2.offer(blockPosDirectionHelper3);
-         } else if ((!this.A || this.Bl()) && !this.B) {
-            if (!this.Bl() && !this.A) {
+         } else if ((!this.lastIsMineTarget || this.isSetting2()) && !this.firstIsMineTarget) {
+            if (!this.isSetting2() && !this.lastIsMineTarget) {
                if (this.blockPosDirectionHelper != null) {
                   this.blockPosDirectionHelper2 = blockPosDirectionHelper3;
                   this.queue2.offer(blockPosDirectionHelper3);
-                  this.A = true;
+                  this.lastIsMineTarget = true;
                   return;
                }
 
-               this.blockPosDirectionHelper = this.blockPosDirectionHelper2.cE();
-               Setting setting2 = this.numberSetting4;
+               this.blockPosDirectionHelper = this.blockPosDirectionHelper2.createPosition38();
+               Setting setting683 = this.numberSetting4;
                BlockPosDirectionHelper blockPosDirectionHelper4 = this.blockPosDirectionHelper;
-               this.dataAnimation = new DataAnimation(blockPosDirectionHelper4, d(((Integer)setting2.atx()).intValue()));
+               this.dataAnimation = new DataAnimation(blockPosDirectionHelper4, createSetting102(((Integer)setting683.getValue()).intValue()));
             }
 
             this.blockPosDirectionHelper2 = blockPosDirectionHelper3;
@@ -427,72 +427,72 @@ public class Nuker extends Multitask {
    }
 
    @EventListener
-   public void Be(Render3DContext render3DContext) {
+   public void createSetting13(Render3DContext render3DContext) {
       if (!client.player.isCreative() && !client.player.isSpectator()) {
-         Iterator iterator2 = this.queue.iterator();
+         Iterator event1384 = this.queue.iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos = (BlockPos)iterator2.next();
-            render3DContext.boxRenderer.Zc(pos, Color.white, ColorHelper3.auO().auW(160), ShapeMode.Lines);
+         while (event1384.hasNext()) {
+            BlockPos pos = (BlockPos)event1384.next();
+            render3DContext.boxRenderer.computeColor17(pos, Color.white, ColorHelper3.getInstance().createSetting89(160), ShapeMode.Lines);
          }
 
-         if (this.dataAnimation2 != null && this.dataAnimation2.animation().qW() > 0.01F) {
-            this.Bf(render3DContext, this.dataAnimation2, true);
+         if (this.dataAnimation2 != null && this.dataAnimation2.animation().getEasedProgress() > 0.01F) {
+            this.computeSetting5(render3DContext, this.dataAnimation2, true);
          }
 
-         if (this.dataAnimation != null && this.dataAnimation.animation().qW() > 0.01F) {
-            this.Bf(render3DContext, this.dataAnimation, false);
+         if (this.dataAnimation != null && this.dataAnimation.animation().getEasedProgress() > 0.01F) {
+            this.computeSetting5(render3DContext, this.dataAnimation, false);
          }
       }
    }
 
-   public void Bf(Render3DContext render3DContext, DataAnimation dataAnimation3, boolean flag) {
+   public void computeSetting5(Render3DContext render3DContext, DataAnimation dataAnimation3, boolean isSetting218) {
       BlockPosDirectionHelper blockPosDirectionHelper3 = dataAnimation3.getData();
-      UnidentifiedHelper7 unidentifiedHelper7 = dataAnimation3.animation();
-      int n = (int)(40.0 * unidentifiedHelper7.qW());
-      int n2 = (int)(100.0 * unidentifiedHelper7.qW());
+      EasingAnimation unidentifiedHelper7 = dataAnimation3.animation();
+      int setting684 = (int)(40.0 * unidentifiedHelper7.getEasedProgress());
+      int setting685 = (int)(100.0 * unidentifiedHelper7.getEasedProgress());
       Color color;
-      Color color2;
-      if ((Boolean)this.booleanSetting10.atx()) {
-         Color color3;
-         if (!this.Bq(blockPosDirectionHelper3.cK())) {
-            color3 = ((ColorSetting)this.colorSetting2).Tz(n);
+      Color setting686;
+      if ((Boolean)this.booleanSetting10.getValue()) {
+         Color setting687;
+         if (!this.isSetting4(blockPosDirectionHelper3.computeConfig17())) {
+            setting687 = ((ColorSetting)this.colorSetting2).createColor18(setting684);
          } else {
-            color3 = ColorUtils.iA(Math.min(blockPosDirectionHelper3.cI(), 1.0F), ((ColorSetting)this.colorSetting2).Tz(n), ((ColorSetting)this.colorSetting1).Tz(n));
+            setting687 = ColorUtils.createColor38(Math.min(blockPosDirectionHelper3.computeConfig15(), 1.0F), ((ColorSetting)this.colorSetting2).createColor18(setting684), ((ColorSetting)this.colorSetting1).createColor18(setting684));
          }
 
-         color = color3;
-         if (!this.Bq(blockPosDirectionHelper3.cK())) {
-            color3 = ((ColorSetting)this.colorSetting2).Tz(n2);
+         color = setting687;
+         if (!this.isSetting4(blockPosDirectionHelper3.computeConfig17())) {
+            setting687 = ((ColorSetting)this.colorSetting2).createColor18(setting685);
          } else {
-            color3 = ColorUtils.iA(Math.min(blockPosDirectionHelper3.cI(), 1.0F), ((ColorSetting)this.colorSetting2).Tz(n2), ((ColorSetting)this.colorSetting1).Tz(n2));
+            setting687 = ColorUtils.createColor38(Math.min(blockPosDirectionHelper3.computeConfig15(), 1.0F), ((ColorSetting)this.colorSetting2).createColor18(setting685), ((ColorSetting)this.colorSetting1).createColor18(setting685));
          }
 
-         color2 = color3;
+         setting686 = setting687;
       } else {
-         Color color4;
-         if (!(blockPosDirectionHelper3.cI() >= 0.95F) && this.Bq(blockPosDirectionHelper3.cK())) {
-            color4 = ((ColorSetting)this.colorSetting1).Tz(n);
+         Color setting688;
+         if (!(blockPosDirectionHelper3.computeConfig15() >= 0.95F) && this.isSetting4(blockPosDirectionHelper3.computeConfig17())) {
+            setting688 = ((ColorSetting)this.colorSetting1).createColor18(setting684);
          } else {
-            color4 = ((ColorSetting)this.colorSetting2).Tz(n);
+            setting688 = ((ColorSetting)this.colorSetting2).createColor18(setting684);
          }
 
-         color = color4;
-         if (!(blockPosDirectionHelper3.cI() >= 0.95F) && this.Bq(blockPosDirectionHelper3.cK())) {
-            color4 = ((ColorSetting)this.colorSetting1).Tz(n2);
+         color = setting688;
+         if (!(blockPosDirectionHelper3.computeConfig15() >= 0.95F) && this.isSetting4(blockPosDirectionHelper3.computeConfig17())) {
+            setting688 = ((ColorSetting)this.colorSetting1).createColor18(setting685);
          } else {
-            color4 = ((ColorSetting)this.colorSetting2).Tz(n2);
+            setting688 = ((ColorSetting)this.colorSetting2).createColor18(setting685);
          }
 
-         color2 = color4;
+         setting686 = setting688;
       }
 
       BlockPos pos = blockPosDirectionHelper3.getPos();
       VoxelShape voxelShape = VoxelShapes.fullCube();
-      if (!flag || blockPosDirectionHelper3.cI() < (Float)this.numberSetting3.atx()) {
-         BlockState temp = blockPosDirectionHelper3.cK();
+      if (!isSetting218 || blockPosDirectionHelper3.computeConfig15() < (Float)this.numberSetting3.getValue()) {
+         BlockState setting689 = blockPosDirectionHelper3.computeConfig17();
          ClientWorld world2 = client.world;
-         voxelShape = temp.getOutlineShape((BlockView)world2, pos);
+         voxelShape = setting689.getOutlineShape((BlockView)world2, pos);
          VoxelShape voxelShape2;
          if (voxelShape.isEmpty()) {
             voxelShape2 = VoxelShapes.fullCube();
@@ -505,94 +505,94 @@ public class Nuker extends Multitask {
 
       Box box = voxelShape.getBoundingBox();
       Vec3d vec = box.offset(pos).getCenter();
-      float f2;
-      if (flag) {
-         f2 = (Float)this.numberSetting3.atx();
+      float setting690;
+      if (isSetting218) {
+         setting690 = (Float)this.numberSetting3.getValue();
       } else {
-         f2 = 1.0F;
+         setting690 = 1.0F;
       }
 
-      float f3 = f2;
-      if ((!flag || !(blockPosDirectionHelper3.cI() >= (Float)this.numberSetting3.atx())) && this.Bq(blockPosDirectionHelper3.cK())) {
-         f2 = MathHelper.clamp((blockPosDirectionHelper3.cI() + (blockPosDirectionHelper3.cI() - blockPosDirectionHelper3.cJ()) * render3DContext.f) / f3, 0.0F, 1.0F);
+      float setting691 = setting690;
+      if ((!isSetting218 || !(blockPosDirectionHelper3.computeConfig15() >= (Float)this.numberSetting3.getValue())) && this.isSetting4(blockPosDirectionHelper3.computeConfig17())) {
+         setting690 = MathHelper.clamp((blockPosDirectionHelper3.computeConfig15() + (blockPosDirectionHelper3.computeConfig15() - blockPosDirectionHelper3.computeConfig16()) * render3DContext.newMatrix) / setting691, 0.0F, 1.0F);
       } else {
-         f2 = 1.0F;
+         setting690 = 1.0F;
       }
 
-      float f4 = f2;
-      double d2 = (box.maxX - box.minX) / 2.0;
-      double d3 = (box.maxY - box.minY) / 2.0;
-      double d4 = (box.maxZ - box.minZ) / 2.0;
-      Box box2 = new Box(vec, vec);
-      double temp2 = d2 * f4;
-      double temp3 = d3 * f4;
-      double d5 = d4 * f4;
-      double d6 = temp3;
-      double d7 = temp2;
-      Box box3 = box2.expand(d7, d6, d5);
-      render3DContext.boxRenderer.Zd(box3, color, color2, ShapeMode.Both);
-      if ((Boolean)this.booleanSetting9.atx()) {
-         RenderUtils.acv(render3DContext.matrices, String.valueOf(blockPosDirectionHelper3.cH()), vec, -1);
+      float setting692 = setting690;
+      double setting693 = (box.maxX - box.minX) / 2.0;
+      double setting694 = (box.maxY - box.minY) / 2.0;
+      double setting695 = (box.maxZ - box.minZ) / 2.0;
+      Box setting696 = new Box(vec, vec);
+      double setting697 = setting693 * setting692;
+      double setting698 = setting694 * setting692;
+      double setting699 = setting695 * setting692;
+      double setting700 = setting698;
+      double setting701 = setting697;
+      Box setting702 = setting696.expand(setting701, setting700, setting699);
+      render3DContext.boxRenderer.computeColor18(setting702, color, setting686, ShapeMode.SIDE);
+      if ((Boolean)this.booleanSetting9.getValue()) {
+         RenderUtils.renderMatrix26(render3DContext.matrices, String.valueOf(blockPosDirectionHelper3.computePosition24()), vec, -1);
       }
    }
 
-   public BlockPosDirectionHelper Bg() {
-      if (this.sphereSelectMode.atx() == NukerSphereSelectMode.SPHERE) {
-         Iterator iterator2 = this.Bc(client.player.getPos()).iterator();
+   public BlockPosDirectionHelper computeSetting6() {
+      if (this.sphereSelectMode.getValue() == NukerSphereSelectMode.SPHERE) {
+         Iterator setting703 = this.createSetting11(client.player.getPos()).iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos = (BlockPos)iterator2.next();
+         while (setting703.hasNext()) {
+            BlockPos pos = (BlockPos)setting703.next();
             BlockState state = client.world.getBlockState(pos);
-            if (this.Bq(state) && !this.Bo(pos)) {
-               Vec3d temp = client.player.getEyePos();
+            if (this.isSetting4(state) && !this.isSlot(pos)) {
+               Vec3d setting704 = client.player.getEyePos();
                Vec3d vec = pos.toCenterPos();
-               if (!(temp.squaredDistanceTo(vec) > ((NumberSetting)this.numberSetting1).abq())) {
-                  int n = pos.getY();
-                  temp = client.player.getEyePos();
-                  Vec3d vec2 = pos.toCenterPos();
-                  double d2 = temp.squaredDistanceTo(vec2);
-                  if (n > -128 || n == -128 && d2 < Double.MAX_VALUE) {
+               if (!(setting704.squaredDistanceTo(vec) > ((NumberSetting)this.numberSetting1).computeConfig9())) {
+                  int setting705 = pos.getY();
+                  setting704 = client.player.getEyePos();
+                  Vec3d setting706 = pos.toCenterPos();
+                  double setting707 = setting704.squaredDistanceTo(setting706);
+                  if (setting705 > -128 || setting705 == -128 && setting707 < Double.MAX_VALUE) {
                      label74:
                      while (true) {
-                        BlockPos pos2 = pos;
-                        int n2 = n;
-                        double d3 = d2;
+                        BlockPos setting708 = pos;
+                        int setting709 = setting705;
+                        double setting710 = setting707;
 
-                        while (iterator2.hasNext()) {
-                           pos = (BlockPos)iterator2.next();
+                        while (setting703.hasNext()) {
+                           pos = (BlockPos)setting703.next();
                            state = client.world.getBlockState(pos);
-                           if (this.Bq(state) && !this.Bo(pos)) {
-                              temp = client.player.getEyePos();
-                              Vec3d vec3 = pos.toCenterPos();
-                              if (!(temp.squaredDistanceTo(vec3) > ((NumberSetting)this.numberSetting1).abq())) {
-                                 n = pos.getY();
-                                 temp = client.player.getEyePos();
-                                 Vec3d vec4 = pos.toCenterPos();
-                                 d2 = temp.squaredDistanceTo(vec4);
-                                 if (n > n2 || n == n2 && d2 < d3) {
+                           if (this.isSetting4(state) && !this.isSlot(pos)) {
+                              setting704 = client.player.getEyePos();
+                              Vec3d setting711 = pos.toCenterPos();
+                              if (!(setting704.squaredDistanceTo(setting711) > ((NumberSetting)this.numberSetting1).computeConfig9())) {
+                                 setting705 = pos.getY();
+                                 setting704 = client.player.getEyePos();
+                                 Vec3d setting712 = pos.toCenterPos();
+                                 setting707 = setting704.squaredDistanceTo(setting712);
+                                 if (setting705 > setting709 || setting705 == setting709 && setting707 < setting710) {
                                     continue label74;
                                  }
                               }
                            }
                         }
 
-                        if (pos2 != null) {
-                           BlockPos pos3 = pos2;
-                           boolean flag = (Boolean)this.booleanSetting2_1.atx();
-                           BlockPos pos4 = pos3;
-                           BlockPos pos5;
+                        if (setting708 != null) {
+                           BlockPos setting713 = setting708;
+                           boolean isSetting219 = (Boolean)this.booleanSetting2_1.getValue();
+                           BlockPos setting714 = setting713;
+                           BlockPos setting715;
                            Direction direction;
-                           if (flag) {
-                              BlockPos pos6 = pos4;
-                              direction = PlacementUtils.Fh(pos2);
-                              pos5 = pos6;
+                           if (isSetting219) {
+                              BlockPos setting716 = setting714;
+                              direction = PlacementUtils.computeYaw2(setting708);
+                              setting715 = setting716;
                            } else {
-                              BlockPos pos7 = pos4;
+                              BlockPos setting717 = setting714;
                               direction = Direction.UP;
-                              pos5 = pos7;
+                              setting715 = setting717;
                            }
 
-                           return new BlockPosDirectionHelper(pos5, direction);
+                           return new BlockPosDirectionHelper(setting715, direction);
                         }
 
                         return null;
@@ -610,258 +610,258 @@ public class Nuker extends Multitask {
             return null;
          }
 
-         BlockPos pos8 = (BlockPos)(new LinkedList<>(this.queue)).poll();
-         if (this.blockPosDirectionHelper2 != null && this.blockPosDirectionHelper2.getPos().equals(pos8)) {
-            pos8 = (BlockPos)this.queue.poll();
+         BlockPos setting718 = (BlockPos)(new LinkedList<>(this.queue)).poll();
+         if (this.blockPosDirectionHelper2 != null && this.blockPosDirectionHelper2.getPos().equals(setting718)) {
+            setting718 = (BlockPos)this.queue.poll();
          }
 
-         if (pos8 != null) {
-            Direction direction2;
-            if ((Boolean)this.booleanSetting2_1.atx()) {
-               direction2 = PlacementUtils.Fh(pos8);
+         if (setting718 != null) {
+            Direction setting719;
+            if ((Boolean)this.booleanSetting2_1.getValue()) {
+               setting719 = PlacementUtils.computeYaw2(setting718);
             } else {
-               direction2 = Direction.UP;
+               setting719 = Direction.UP;
             }
 
-            return new BlockPosDirectionHelper(pos8, direction2);
+            return new BlockPosDirectionHelper(setting718, setting719);
          }
       }
 
       return null;
    }
 
-   public void Bh(BlockPosDirectionHelper blockPosDirectionHelper3) {
-      if ((Boolean)this.booleanSetting3.atx()) {
-         if ((Boolean)this.booleanSetting8.atx()) {
+   public void createSetting14(BlockPosDirectionHelper blockPosDirectionHelper3) {
+      if ((Boolean)this.booleanSetting3.getValue()) {
+         if ((Boolean)this.booleanSetting8.getValue()) {
             Action action = Action.STOP_DESTROY_BLOCK;
             ServerManager serverManager2 = Managers.serverManager;
             PlayerActionC2SPacket playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager2.iO('\uf560', playerActionC2SPacket);
+            serverManager2.sendPacket('\uf560', playerActionC2SPacket);
             action = Action.START_DESTROY_BLOCK;
             serverManager2 = Managers.serverManager;
             playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager2.iO('\uf560', playerActionC2SPacket);
+            serverManager2.sendPacket('\uf560', playerActionC2SPacket);
             action = Action.ABORT_DESTROY_BLOCK;
             serverManager2 = Managers.serverManager;
             playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager2.iO('\uf560', playerActionC2SPacket);
+            serverManager2.sendPacket('\uf560', playerActionC2SPacket);
             action = Action.STOP_DESTROY_BLOCK;
             serverManager2 = Managers.serverManager;
             playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager2.iO('\uf560', playerActionC2SPacket);
-            Managers.serverManager.iO('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
-            Managers.serverManager.iO('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
-            Managers.serverManager.iO('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
+            serverManager2.sendPacket('\uf560', playerActionC2SPacket);
+            Managers.serverManager.sendPacket('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
+            Managers.serverManager.sendPacket('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
+            Managers.serverManager.sendPacket('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
          } else {
             Action action2 = Action.STOP_DESTROY_BLOCK;
             ServerManager serverManager3 = Managers.serverManager;
             PlayerActionC2SPacket playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
             action2 = Action.START_DESTROY_BLOCK;
             serverManager3 = Managers.serverManager;
             playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
             action2 = Action.STOP_DESTROY_BLOCK;
             serverManager3 = Managers.serverManager;
             playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
             action2 = Action.STOP_DESTROY_BLOCK;
             serverManager3 = Managers.serverManager;
             playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
             action2 = Action.START_DESTROY_BLOCK;
             serverManager3 = Managers.serverManager;
             playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
             action2 = Action.STOP_DESTROY_BLOCK;
             serverManager3 = Managers.serverManager;
             playerActionC2SPacket2 = new PlayerActionC2SPacket(action2, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager3.iO('\uf560', playerActionC2SPacket2);
-            Managers.serverManager.iO('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
+            serverManager3.sendPacket('\uf560', playerActionC2SPacket2);
+            Managers.serverManager.sendPacket('\uf560', new HandSwingC2SPacket(Hand.MAIN_HAND));
          }
       } else {
          Action action3 = Action.START_DESTROY_BLOCK;
          ServerManager serverManager4 = Managers.serverManager;
          PlayerActionC2SPacket playerActionC2SPacket3 = new PlayerActionC2SPacket(action3, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-         serverManager4.iO('\uf560', playerActionC2SPacket3);
-         if (!(Boolean)this.booleanSetting7.atx()) {
+         serverManager4.sendPacket('\uf560', playerActionC2SPacket3);
+         if (!(Boolean)this.booleanSetting7.getValue()) {
             final BlockPosDirectionHelper blockPosDirectionHelper4 = blockPosDirectionHelper3;
-            Managers.serverManager.iQ(new SequencedPacketCreator() {
+            Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                public Packet predict(int blockPosDirectionHelper3) {
-                  return Nuker.Br(blockPosDirectionHelper4, blockPosDirectionHelper3);
+                  return Nuker.createSetting18(blockPosDirectionHelper4, blockPosDirectionHelper3);
                }
             });
             action3 = Action.STOP_DESTROY_BLOCK;
             serverManager4 = Managers.serverManager;
             playerActionC2SPacket3 = new PlayerActionC2SPacket(action3, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-            serverManager4.iO('\uf560', playerActionC2SPacket3);
+            serverManager4.sendPacket('\uf560', playerActionC2SPacket3);
          }
       }
 
-      this.dataAnimation2 = new DataAnimation(blockPosDirectionHelper3, d(((Integer)this.numberSetting4.atx()).intValue()));
+      this.dataAnimation2 = new DataAnimation(blockPosDirectionHelper3, createSetting102(((Integer)this.numberSetting4.getValue()).intValue()));
    }
 
-   public void Bi(BlockPosDirectionHelper blockPosDirectionHelper3) {
+   public void createSetting15(BlockPosDirectionHelper blockPosDirectionHelper3) {
       Action action = Action.ABORT_DESTROY_BLOCK;
       ServerManager serverManager2 = Managers.serverManager;
       PlayerActionC2SPacket playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-      serverManager2.iO('\uf560', playerActionC2SPacket);
+      serverManager2.sendPacket('\uf560', playerActionC2SPacket);
    }
 
-   public void Bj(BlockPosDirectionHelper blockPosDirectionHelper3) {
-      if ((Boolean)this.booleanSetting5.atx()) {
-         float[] fs = RotationUtils.nM(blockPosDirectionHelper3.getPos().toCenterPos());
-         if ((Boolean)this.booleanSetting7.atx()) {
-            RotationUtils.nH(fs[0], fs[1]);
+   public void createSetting16(BlockPosDirectionHelper blockPosDirectionHelper3) {
+      if ((Boolean)this.booleanSetting5.getValue()) {
+         float[] setting720 = RotationUtils.createVector24(blockPosDirectionHelper3.getPos().toCenterPos());
+         if ((Boolean)this.booleanSetting7.getValue()) {
+            RotationUtils.getModule9(setting720[0], setting720[1]);
          } else {
-            this.ajM(fs[0], fs[1]);
+            this.getMovement2(setting720[0], setting720[1]);
          }
       }
 
-      int n = blockPosDirectionHelper3.cL();
-      if (n != -1 && n != Managers.inventoryTracker.JS()) {
-         this.Bm(n);
-         this.Bk(blockPosDirectionHelper3);
-         this.Bn(n);
+      int setting721 = blockPosDirectionHelper3.computeConfig18();
+      if (setting721 != -1 && setting721 != Managers.inventoryTracker.getSelectedSlot()) {
+         this.getSetting3(setting721);
+         this.createSetting17(blockPosDirectionHelper3);
+         this.getSlot2(setting721);
       } else {
-         this.Bk(blockPosDirectionHelper3);
+         this.createSetting17(blockPosDirectionHelper3);
       }
 
-      if ((Boolean)this.booleanSetting5.atx()) {
-         RotationUtils.nK();
+      if ((Boolean)this.booleanSetting5.getValue()) {
+         RotationUtils.getMovement6();
       }
    }
 
-   private void Bk(BlockPosDirectionHelper blockPosDirectionHelper3) {
+   private void createSetting17(BlockPosDirectionHelper blockPosDirectionHelper3) {
       Action action = Action.STOP_DESTROY_BLOCK;
       ServerManager serverManager2 = Managers.serverManager;
       PlayerActionC2SPacket playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-      serverManager2.iO('\uf560', playerActionC2SPacket);
+      serverManager2.sendPacket('\uf560', playerActionC2SPacket);
       action = Action.ABORT_DESTROY_BLOCK;
       serverManager2 = Managers.serverManager;
       playerActionC2SPacket = new PlayerActionC2SPacket(action, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection());
-      serverManager2.iO('\uf560', playerActionC2SPacket);
+      serverManager2.sendPacket('\uf560', playerActionC2SPacket);
    }
 
-   public boolean Bl() {
-      boolean flag;
+   public boolean isSetting2() {
+      boolean isSetting220;
       if (this.blockPosDirectionHelper2 != null
-         && (!(this.blockPosDirectionHelper2.cI() >= (Float)this.numberSetting3.atx()) || this.Bq(this.blockPosDirectionHelper2.cK()))) {
-         flag = false;
+         && (!(this.blockPosDirectionHelper2.computeConfig15() >= (Float)this.numberSetting3.getValue()) || this.isSetting4(this.blockPosDirectionHelper2.computeConfig17()))) {
+         isSetting220 = false;
       } else {
-         flag = true;
+         isSetting220 = true;
       }
 
-      return flag;
+      return isSetting220;
    }
 
-   private void Bm(int n) {
-      switch ((NukerNormalSilentMode)this.normalSilentMode.atx()) {
+   private void getSetting3(int setting722) {
+      switch ((NukerNormalSilentMode)this.normalSilentMode.getValue()) {
          case NORMAL:
-            Managers.inventoryTracker.JU(n);
+            Managers.inventoryTracker.computeSlot10(setting722);
             break;
          case SILENT:
-            Managers.inventoryTracker.JF(n);
+            Managers.inventoryTracker.createEvent22(setting722);
             break;
          case SILENT_ALT:
-            Managers.inventoryTracker.JG(n);
+            Managers.inventoryTracker.createWidget4(setting722);
       }
    }
 
-   private void Bn(int n) {
-      switch ((NukerNormalSilentMode)this.normalSilentMode.atx()) {
+   private void getSlot2(int slot514) {
+      switch ((NukerNormalSilentMode)this.normalSilentMode.getValue()) {
          case SILENT:
-            Managers.inventoryTracker.JI();
+            Managers.inventoryTracker.createPacket17();
             break;
          case SILENT_ALT:
-            Managers.inventoryTracker.JG(n);
+            Managers.inventoryTracker.createWidget4(slot514);
       }
    }
 
-   private boolean Bo(BlockPos pos) {
-      boolean flag;
+   private boolean isSlot(BlockPos pos) {
+      boolean isSlot39;
       if ((this.blockPosDirectionHelper2 == null || !this.blockPosDirectionHelper2.getPos().equals(pos))
          && (this.blockPosDirectionHelper == null || !this.blockPosDirectionHelper.getPos().equals(pos))) {
-         flag = false;
+         isSlot39 = false;
       } else {
-         flag = true;
+         isSlot39 = true;
       }
 
-      return flag;
+      return isSlot39;
    }
 
-   private boolean Bp(Block block2) {
-      if (BlockUtils.TO(block2)) {
+   private boolean isSetting3(Block block2) {
+      if (BlockUtils.isPosition23(block2)) {
          return false;
       }
 
-      return switch ((NukerWhitelistBlacklistMode)this.whitelistBlacklistMode.atx()) {
-         case WHITELIST -> ((BlockListSetting)this.blockListSetting1).afW(block2);
+      return switch ((NukerWhitelistBlacklistMode)this.whitelistBlacklistMode.getValue()) {
+         case WHITELIST -> ((BlockListSetting)this.blockListSetting1).isEvent14(block2);
          case BLACKLIST -> {
-            if (!((BlockListSetting)this.blockListSetting2).afW(block2)) {
+            if (!((BlockListSetting)this.blockListSetting2).isEvent14(block2)) {
                yield true;
             } else {
                yield false;
             }
          }
-         case ALL -> true;
+         case currentPLAYER -> true;
       };
    }
 
-   public boolean Bq(BlockState state) {
-      boolean flag;
+   public boolean isSetting4(BlockState state) {
+      boolean isPacket63;
       if (!state.isAir() && state.getFluidState().isEmpty()) {
-         flag = true;
+         isPacket63 = true;
       } else {
-         flag = false;
+         isPacket63 = false;
       }
 
-      return flag;
+      return isPacket63;
    }
 
-   static Packet Br(BlockPosDirectionHelper blockPosDirectionHelper3, int n) {
-      return new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection(), n);
+   static Packet createSetting18(BlockPosDirectionHelper blockPosDirectionHelper3, int setting723) {
+      return new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, blockPosDirectionHelper3.getPos(), blockPosDirectionHelper3.getDirection(), setting723);
    }
 
    private Boolean isBooleanSetting8Visible() {
-      return (Boolean)this.booleanSetting7.atx();
+      return (Boolean)this.booleanSetting7.getValue();
    }
 
    private Boolean isBooleanSetting4Visible() {
-      boolean flag;
-      if (this.normalSilentMode.atx() != NukerNormalSilentMode.OFF) {
-         flag = true;
+      boolean isSetting221;
+      if (this.normalSilentMode.getValue() != NukerNormalSilentMode.prevPLAYER) {
+         isSetting221 = true;
       } else {
-         flag = false;
+         isSetting221 = false;
       }
 
-      return flag;
+      return isSetting221;
    }
 
    private Boolean isNumberSetting2Visible() {
-      return (Boolean)this.booleanSetting3.atx();
+      return (Boolean)this.booleanSetting3.getValue();
    }
 
    private Boolean isBooleanSetting1Visible() {
-      boolean flag;
-      if (this.sphereSelectMode.atx() == NukerSphereSelectMode.SPHERE) {
-         flag = true;
+      boolean isSetting222;
+      if (this.sphereSelectMode.getValue() == NukerSphereSelectMode.SPHERE) {
+         isSetting222 = true;
       } else {
-         flag = false;
+         isSetting222 = false;
       }
 
-      return flag;
+      return isSetting222;
    }
 
-   private static MatchException m() {
+   private static MatchException createSetting120() {
       return new MatchException(null, null);
    }
 
-   private static UnidentifiedHelper7 d(float f2) {
-      return new UnidentifiedHelper7(true, f2);
+   private static EasingAnimation createSetting102(float setting724) {
+      return new EasingAnimation(true, setting724);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color) {
-      return new ColorSetting(str, str2, color, false, false);
+   private static ColorSetting createColorSetting(String str, String setting725, Color color) {
+      return new ColorSetting(str, setting725, color, false, false);
    }
 }

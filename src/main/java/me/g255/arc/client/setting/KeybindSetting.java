@@ -4,26 +4,26 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.function.Supplier;
 import me.g255.arc.client.manager.Managers;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 
 public class KeybindSetting extends Setting {
-   public KeybindSetting(String str, String str2, UnidentifiedHelper17 unidentifiedHelper17) {
-      super(str, str2, unidentifiedHelper17);
+   public KeybindSetting(String str, String setting892, KeybindAction unidentifiedHelper17) {
+      super(str, setting892, unidentifiedHelper17);
    }
 
-   public KeybindSetting(String str, String str2, UnidentifiedHelper17 unidentifiedHelper17, Supplier supplier) {
-      super(str, str2, unidentifiedHelper17, supplier);
+   public KeybindSetting(String str, String setting893, KeybindAction unidentifiedHelper17, Supplier supplier) {
+      super(str, setting893, unidentifiedHelper17, supplier);
    }
 
-   public void aT(int n) {
-      ((UnidentifiedHelper17)this.h).agu(n);
-      Managers.playerScreenManager.akp((UnidentifiedHelper17)this.atx(), n);
+   public void computeSetting20(int setting894) {
+      ((KeybindAction)this.setting104).createValue36(setting894);
+      Managers.playerScreenManager.createWidget10((KeybindAction)this.getValue(), setting894);
    }
 
-   public UnidentifiedHelper17 aU(JsonObject jsonObject) {
-      boolean flag = false;
+   public KeybindAction createSetting59(JsonObject jsonObject) {
+      boolean isSetting242 = false;
       if (jsonObject.has("runOnRelease")) {
-         flag = jsonObject.getAsJsonPrimitive("runOnRelease").getAsBoolean();
+         isSetting242 = jsonObject.getAsJsonPrimitive("runOnRelease").getAsBoolean();
       }
 
       if (!jsonObject.has("value")) {
@@ -31,35 +31,35 @@ public class KeybindSetting extends Setting {
       }
 
       JsonElement jsonElement = jsonObject.get("value");
-      return new UnidentifiedHelper17(this.aV(), jsonElement.getAsInt(), this.aW(), flag);
+      return new KeybindAction(this.computeConfig5(), jsonElement.getAsInt(), this.computeConfig6(), isSetting242);
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '\u218e');
-      jsonObject.addProperty("value", this.aX());
-      jsonObject.addProperty("runOnRelease", ((UnidentifiedHelper17)this.h).d);
+   public JsonObject encodeConfigValue(int config122, int config123, char config124) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '\u218e');
+      jsonObject.addProperty("value", this.computeConfig7());
+      jsonObject.addProperty("runOnRelease", ((KeybindAction)this.setting104).lastIsConfig);
       return jsonObject;
    }
 
-   public String aV() {
-      return ((UnidentifiedHelper17)this.h).getText();
+   public String computeConfig5() {
+      return ((KeybindAction)this.setting104).getText();
    }
 
-   public Runnable aW() {
-      return ((UnidentifiedHelper17)this.h).getRunnable();
+   public Runnable computeConfig6() {
+      return ((KeybindAction)this.setting104).getRunnable();
    }
 
-   public int aX() {
-      return ((UnidentifiedHelper17)this.h).agt();
+   public int computeConfig7() {
+      return ((KeybindAction)this.setting104).createValue35();
    }
 
-   public String aY() {
-      return ((UnidentifiedHelper17)this.h).agv();
+   public String computeConfig8() {
+      return ((KeybindAction)this.setting104).createConfig6();
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.aU(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.createSetting59(jsonObject);
    }
 }

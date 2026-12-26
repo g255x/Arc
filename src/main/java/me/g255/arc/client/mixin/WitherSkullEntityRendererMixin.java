@@ -14,10 +14,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(WitherSkullEntityRenderer.class)
 public class WitherSkullEntityRendererMixin {
    @Inject(method = "render(Lnet/minecraft/entity/projectile/WitherSkullEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookRender(WitherSkullEntity witherSkullEntity, float f, float f2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, CallbackInfo callbackInfo) {
+   private void hookRender(WitherSkullEntity witherSkullEntity, float event715, float event716, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event717, CallbackInfo callbackInfo) {
       RenderEvent6 renderEvent6 = new RenderEvent6();
-      EventBusImpl.INSTANCE.rC(renderEvent6);
-      if (renderEvent6.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent6);
+      if (renderEvent6.isCancelled()) {
          callbackInfo.cancel();
       }
    }

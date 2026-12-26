@@ -2,12 +2,12 @@ package me.g255.arc.client.model.render;
 
 public enum BetterChatSlideFadeMode {
    SLIDE,
-   FADE,
-   OFF;
+   nextCHAT,
+   targetCHAT;
 
-   private static final BetterChatSlideFadeMode[] d = mr();
+   private static final BetterChatSlideFadeMode[] otherChat = createChat15();
 
-   private static BetterChatSlideFadeMode[] mr() {
-      return new BetterChatSlideFadeMode[]{SLIDE, FADE, OFF};
+   private static BetterChatSlideFadeMode[] createChat15() {
+      return new BetterChatSlideFadeMode[]{SLIDE, nextCHAT, targetCHAT};
    }
 }

@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ScreenHandler.class)
 public interface ScreenHandlerMixin {
    @Accessor("revision")
-   void hookSetRevision(int var1);
+   void hookSetRevision(int widget152);
 }

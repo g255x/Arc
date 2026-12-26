@@ -15,18 +15,18 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 public class EntityRenderDispatcherMixin {
    @Inject(method = "render(Lnet/minecraft/entity/Entity;DDDFFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("RETURN"))
    private void hookRender(
-      Entity entity2,
-      double d,
-      double d2,
-      double d3,
-      float f,
-      float f2,
+      Entity event517,
+      double event518,
+      double event519,
+      double event520,
+      float event521,
+      float event522,
       MatrixStack matrices,
       VertexConsumerProvider vertexConsumerProvider,
-      int n,
+      int event523,
       CallbackInfo callbackInfo
    ) {
-      RenderEvent5 renderEvent5 = new RenderEvent5(entity2, d, d2, d3, f, f2, matrices, vertexConsumerProvider);
-      EventBusImpl.INSTANCE.rC(renderEvent5);
+      RenderEvent5 renderEvent5 = new RenderEvent5(event517, event518, event519, event520, event521, event522, matrices, vertexConsumerProvider);
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent5);
    }
 }

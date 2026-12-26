@@ -11,64 +11,64 @@ import me.g255.arc.client.player.PlayerWorldOtherClientPlayerEntity;
 import me.g255.arc.client.setting.Setting;
 
 public class PopChamsVec3dPlayerHelper extends PlayerWorldOtherClientPlayerEntity {
-   public final UUID uuid;
-   private final UnidentifiedHelper9 unidentifiedHelper9;
+   public final UUID module170;
+   private final SmoothedValue unidentifiedHelper9;
    final PopChams popChams;
-   private static final String e = "ghost";
+   private static final String module169 = "ghost";
 
-   public PopChamsVec3dPlayerHelper(PopChams popChams2, PlayerEntity player2) {
-      super(player2, "ghost", false);
+   public PopChamsVec3dPlayerHelper(PopChams popChams2, PlayerEntity module400) {
+      super(module400, "ghost", false);
       this.popChams = popChams2;
-      this.uuid = player2.getUuid();
-      this.unidentifiedHelper9 = new UnidentifiedHelper9();
+      this.module170 = module400.getUuid();
+      this.unidentifiedHelper9 = new SmoothedValue();
    }
 
-   public boolean asW(Render3DContext render3DContext) {
-      double d = this.unidentifiedHelper9.MH(1.0, ((Integer)this.popChams.animationTime.atx()).intValue(), (Easing)this.popChams.easing.atx());
-      if (d >= 1.0) {
+   public boolean isColor16(Render3DContext render3DContext) {
+      double setting1041 = this.unidentifiedHelper9.createAmount(1.0, ((Integer)this.popChams.animationTime.getValue()).intValue(), (Easing)this.popChams.easing.getValue());
+      if (setting1041 >= 1.0) {
          return true;
       }
 
       Color color;
-      Color color2;
-      if ((Boolean)this.popChams.fadeOut.atx()) {
-         color = ColorUtils.iE((Color)this.popChams.side.atx(), (int)(((Color)this.popChams.side.atx()).getAlpha() * (1.0 - d)));
-         color2 = ColorUtils.iE((Color)this.popChams.line.atx(), (int)(((Color)this.popChams.line.atx()).getAlpha() * (1.0 - d)));
+      Color color867;
+      if ((Boolean)this.popChams.fadeOut.getValue()) {
+         color = ColorUtils.withAlpha((Color)this.popChams.side.getValue(), (int)(((Color)this.popChams.side.getValue()).getAlpha() * (1.0 - setting1041)));
+         color867 = ColorUtils.withAlpha((Color)this.popChams.line.getValue(), (int)(((Color)this.popChams.line.getValue()).getAlpha() * (1.0 - setting1041)));
       } else {
-         color = (Color)this.popChams.side.atx();
-         color2 = (Color)this.popChams.line.atx();
+         color = (Color)this.popChams.side.getValue();
+         color867 = (Color)this.popChams.line.getValue();
       }
 
       Vec3d vec = this.getPos();
-      double temp = vec.getX();
-      double temp2 = vec.getY() + ((Float)this.popChams.yadd.atx()).floatValue() * d;
-      double d2 = vec.getZ();
-      double d3 = temp2;
-      double d4 = temp;
-      this.setPos(d4, d3, d2);
-      double temp3 = ((Float)this.popChams.scale.atx()).floatValue() + ((Float)this.popChams.scaleTo.atx() - (Float)this.popChams.scale.atx()) * d;
-      ShapeMode shapeMode = (ShapeMode)this.popChams.shape.atx();
-      Setting setting2 = this.popChams.spin;
+      double setting1042 = vec.getX();
+      double setting1043 = vec.getY() + ((Float)this.popChams.totem8.getValue()).floatValue() * setting1041;
+      double setting1044 = vec.getZ();
+      double setting1045 = setting1043;
+      double setting1046 = setting1042;
+      this.setPos(setting1046, setting1045, setting1044);
+      double setting1047 = ((Float)this.popChams.scale.getValue()).floatValue() + ((Float)this.popChams.scaleTo.getValue() - (Float)this.popChams.scale.getValue()) * setting1041;
+      ShapeMode shapeMode = (ShapeMode)this.popChams.shape.getValue();
+      Setting setting1048 = this.popChams.totem7;
       ShapeMode shapeMode2 = shapeMode;
-      float f = (float)(((Float)setting2.atx()).floatValue() * d);
-      setting2 = this.popChams.noSwing;
-      float f2 = f;
+      float setting1049 = (float)(((Float)setting1048.getValue()).floatValue() * setting1041);
+      setting1048 = this.popChams.noSwing;
+      float setting1050 = setting1049;
       ShapeMode shapeMode3 = shapeMode2;
-      boolean temp4 = (Boolean)setting2.atx();
-      setting2 = this.popChams.sneaking;
-      boolean flag = temp4;
-      f2 = f2;
+      boolean isSetting248 = (Boolean)setting1048.getValue();
+      setting1048 = this.popChams.sneaking;
+      boolean isSetting249 = isSetting248;
+      setting1050 = setting1050;
       ShapeMode shapeMode4 = shapeMode3;
-      boolean flag2 = (Boolean)setting2.atx();
-      boolean flag3 = flag;
-      f2 = f2;
-      double d5 = temp3;
-      MatrixModelPartUtils.hY(render3DContext, 1.0F, this, d5, color, color2, shapeMode4, f2, flag3, flag2);
-      temp = vec.getX();
-      double d6 = vec.getZ();
-      double d7 = vec.getY();
-      double d8 = temp;
-      this.setPos(d8, d7, d6);
+      boolean isSetting250 = (Boolean)setting1048.getValue();
+      boolean isSetting251 = isSetting249;
+      setting1050 = setting1050;
+      double setting1051 = setting1047;
+      MatrixModelPartUtils.computeColor31(render3DContext, 1.0F, this, setting1051, color, color867, shapeMode4, setting1050, isSetting251, isSetting250);
+      setting1042 = vec.getX();
+      double setting1052 = vec.getZ();
+      double setting1053 = vec.getY();
+      double setting1054 = setting1042;
+      this.setPos(setting1054, setting1053, setting1052);
       return false;
    }
 }

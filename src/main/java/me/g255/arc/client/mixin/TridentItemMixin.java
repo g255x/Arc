@@ -38,44 +38,44 @@ public abstract class TridentItemMixin {
    }
 
    @Shadow
-   public abstract int getMaxUseTime(ItemStack var1, LivingEntity var2);
+   public abstract int getMaxUseTime(ItemStack event704, LivingEntity event705);
 
    @Inject(method = "use(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Hand;)Lnet/minecraft/util/TypedActionResult;", at = @At("HEAD"), cancellable = true)
-   private void hookUse(World world2, PlayerEntity player2, Hand hand, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookUse(World world2, PlayerEntity event706, Hand hand, CallbackInfoReturnable callbackInfoReturnable) {
       UseEvent2 useEvent2 = new UseEvent2();
-      EventBusImpl.INSTANCE.rC(useEvent2);
-      if (useEvent2.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(useEvent2);
+      if (useEvent2.isCancelled()) {
          callbackInfoReturnable.cancel();
-         ItemStack stack = player2.getStackInHand(hand);
+         ItemStack stack = event706.getStackInHand(hand);
          if (stack.getDamage() >= stack.getMaxDamage() - 1) {
             callbackInfoReturnable.setReturnValue(TypedActionResult.fail(stack));
             return;
          }
 
-         player2.setCurrentHand(hand);
+         event706.setCurrentHand(hand);
          callbackInfoReturnable.setReturnValue(TypedActionResult.consume(stack));
       }
    }
 
    @Inject(method = "onStoppedUsing(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/LivingEntity;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookOnStoppedUsing(ItemStack stack, World world2, LivingEntity living, int n, CallbackInfo callbackInfo) {
+   private void hookOnStoppedUsing(ItemStack stack, World world2, LivingEntity living, int event707, CallbackInfo callbackInfo) {
       if (living instanceof PlayerEntity) {
-         int n2 = this.getMaxUseTime(stack, living) - n;
+         int event708 = this.getMaxUseTime(stack, living) - event707;
          OnStoppedUsingEvent onStoppedUsingEvent = new OnStoppedUsingEvent();
-         EventBusImpl.INSTANCE.rC(onStoppedUsingEvent);
-         if (onStoppedUsingEvent.aik() || n2 >= 10) {
+         EventBusImpl.INSTANCE.computeEvent2(onStoppedUsingEvent);
+         if (onStoppedUsingEvent.isCancelled() || event708 >= 10) {
             UseEvent2 useEvent2 = new UseEvent2();
-            EventBusImpl.INSTANCE.rC(useEvent2);
-            if (useEvent2.aik()) {
+            EventBusImpl.INSTANCE.computeEvent2(useEvent2);
+            if (useEvent2.isCancelled()) {
                callbackInfo.cancel();
-               if (n2 >= 10) {
-                  float f = EnchantmentHelper.getTridentSpinAttackStrength(stack, living);
-                  if ((!(f > 0.0F) || ((PlayerEntity)living).isTouchingWaterOrRain()) && !isAboutToBreak(stack)) {
+               if (event708 >= 10) {
+                  float event709 = EnchantmentHelper.getTridentSpinAttackStrength(stack, living);
+                  if ((!(event709 > 0.0F) || ((PlayerEntity)living).isTouchingWaterOrRain()) && !isAboutToBreak(stack)) {
                      RegistryEntry registryEntry = EnchantmentHelper.getEffect(stack, EnchantmentEffectComponentTypes.TRIDENT_SOUND)
                         .orElse(SoundEvents.ITEM_TRIDENT_THROW);
                      if (!world2.isClient) {
                         stack.damage(1, living, LivingEntity.getSlotForHand(living.getActiveHand()));
-                        if (f == 0.0F) {
+                        if (event709 == 0.0F) {
                            TridentEntity tridentEntity = new TridentEntity(world2, living, stack);
                            tridentEntity.setVelocity(living, ((PlayerEntity)living).getPitch(), ((PlayerEntity)living).getYaw(), 0.0F, 2.5F, 1.0F);
                            if (((PlayerEntity)living).isInCreativeMode()) {
@@ -90,28 +90,28 @@ public abstract class TridentItemMixin {
                         }
                      }
 
-                     Stat stat2 = Stats.USED.getOrCreateStat((TridentItem)(Object)this);
-                     ((PlayerEntity)living).incrementStat(stat2);
-                     if (f > 0.0F) {
-                        float f2 = ((PlayerEntity)living).getYaw();
-                        float f3 = ((PlayerEntity)living).getPitch();
-                        float f4 = -MathHelper.sin(f2 * (float) (Math.PI / 180.0)) * MathHelper.cos(f3 * (float) (Math.PI / 180.0));
-                        float f5 = -MathHelper.sin(f3 * (float) (Math.PI / 180.0));
-                        float f6 = MathHelper.cos(f2 * (float) (Math.PI / 180.0)) * MathHelper.cos(f3 * (float) (Math.PI / 180.0));
-                        float f7 = MathHelper.sqrt(f4 * f4 + f5 * f5 + f6 * f6);
-                        f4 *= f / f7;
-                        f5 *= f / f7;
-                        f6 *= f / f7;
-                        double temp = f4;
-                        double temp2 = f5;
-                        double d = f6;
-                        double d2 = temp2;
-                        double d3 = temp;
-                        ((PlayerEntity)living).addVelocity(d3, d2, d);
-                        ItemStack stack2 = stack;
-                        float f8 = 8.0F;
-                        byte b = 20;
-                        ((PlayerEntity)living).useRiptide(b, f8, stack2);
+                     Stat event710 = Stats.USED.getOrCreateStat((TridentItem)(Object)this);
+                     ((PlayerEntity)living).incrementStat(event710);
+                     if (event709 > 0.0F) {
+                        float event711 = ((PlayerEntity)living).getYaw();
+                        float slot28 = ((PlayerEntity)living).getPitch();
+                        float slot29 = -MathHelper.sin(event711 * (float) (Math.PI / 180.0)) * MathHelper.cos(slot28 * (float) (Math.PI / 180.0));
+                        float velocity7 = -MathHelper.sin(slot28 * (float) (Math.PI / 180.0));
+                        float velocity8 = MathHelper.cos(event711 * (float) (Math.PI / 180.0)) * MathHelper.cos(slot28 * (float) (Math.PI / 180.0));
+                        float velocity9 = MathHelper.sqrt(slot29 * slot29 + velocity7 * velocity7 + velocity8 * velocity8);
+                        slot29 *= event709 / velocity9;
+                        velocity7 *= event709 / velocity9;
+                        velocity8 *= event709 / velocity9;
+                        double velocity10 = slot29;
+                        double velocity11 = velocity7;
+                        double velocity12 = velocity8;
+                        double velocity13 = velocity11;
+                        double velocity14 = velocity10;
+                        ((PlayerEntity)living).addVelocity(velocity14, velocity13, velocity12);
+                        ItemStack event712 = stack;
+                        float event713 = 8.0F;
+                        byte event714 = 20;
+                        ((PlayerEntity)living).useRiptide(event714, event713, event712);
                         if (((PlayerEntity)living).isOnGround()) {
                            MovementType movementType = MovementType.SELF;
                            Vec3d vec = new Vec3d(0.0, 1.1999999F, 0.0);

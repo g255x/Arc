@@ -1,29 +1,29 @@
 package me.g255.arc.client.event.movement;
 
 import net.minecraft.entity.LivingEntity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetStepHeightEvent extends Event {
    private final LivingEntity living;
-   private float b;
-   public static boolean ac;
+   private float event20;
+   public static boolean isEvent61;
 
-   public GetStepHeightEvent(LivingEntity living2, float f) {
+   public GetStepHeightEvent(LivingEntity living2, float event169) {
       this.living = living2;
-      this.b = f;
+      this.event20 = event169;
    }
 
    public LivingEntity getLiving() {
       return this.living;
    }
 
-   public float Df() {
-      return this.b;
+   public float computeEvent13() {
+      return this.event20;
    }
 
-   public void Dg(float f) {
-      this.b = f;
+   public void computeEntity(float oldEntity) {
+      this.event20 = oldEntity;
    }
 }

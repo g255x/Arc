@@ -15,8 +15,8 @@ public class MobEntityMixin {
    private void hookIsAiDisabled(CallbackInfoReturnable callbackInfoReturnable) {
       if ((Object)this instanceof PigEntity) {
          IsAiDisabledEvent isAiDisabledEvent = new IsAiDisabledEvent((PigEntity)(Object)this);
-         EventBusImpl.INSTANCE.rC(isAiDisabledEvent);
-         if (isAiDisabledEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(isAiDisabledEvent);
+         if (isAiDisabledEvent.isCancelled()) {
             callbackInfoReturnable.cancel();
             callbackInfoReturnable.setReturnValue(true);
          }

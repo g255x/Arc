@@ -4,17 +4,17 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.shape.VoxelShape;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetCollisionShapeEvent extends Event {
    private final BlockPos pos;
    private final BlockState state;
    private VoxelShape voxelShape;
 
-   public GetCollisionShapeEvent(VoxelShape voxelShape2, BlockPos pos2, BlockState state2) {
-      this.pos = pos2;
+   public GetCollisionShapeEvent(VoxelShape voxelShape2, BlockPos event226, BlockState state2) {
+      this.pos = event226;
       this.state = state2;
       this.voxelShape = voxelShape2;
    }
@@ -27,7 +27,7 @@ public class GetCollisionShapeEvent extends Event {
       return this.state;
    }
 
-   public Block asa() {
+   public Block computePosition22() {
       return this.state.getBlock();
    }
 

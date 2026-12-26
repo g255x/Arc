@@ -18,15 +18,15 @@ public class MultiTask2 extends ClientModule {
 
    @EventListener
    public void onIsUsingItem(IsUsingItemEvent isUsingItemEvent) {
-      if ((Boolean)this.booleanSetting1_1.atx()) {
-         isUsingItemEvent.aim();
+      if ((Boolean)this.booleanSetting1_1.getValue()) {
+         isUsingItemEvent.cancel();
       }
    }
 
    @EventListener
    public void onAttack(AttackEvent attackEvent) {
-      if ((Boolean)this.booleanSetting2_1.atx()) {
-         attackEvent.aim();
+      if ((Boolean)this.booleanSetting2_1.getValue()) {
+         attackEvent.cancel();
       }
    }
 }

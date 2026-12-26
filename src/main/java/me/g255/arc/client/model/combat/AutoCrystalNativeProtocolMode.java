@@ -4,9 +4,9 @@ public enum AutoCrystalNativeProtocolMode {
    NATIVE,
    PROTOCOL;
 
-   private static final AutoCrystalNativeProtocolMode[] c = XE();
+   private static final AutoCrystalNativeProtocolMode[] oldCrystal = createCrystal10();
 
-   private static AutoCrystalNativeProtocolMode[] XE() {
+   private static AutoCrystalNativeProtocolMode[] createCrystal10() {
       return new AutoCrystalNativeProtocolMode[]{NATIVE, PROTOCOL};
    }
 }

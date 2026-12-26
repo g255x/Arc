@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface EntityTrackerUpdateS2CPacketMixin {
    @Accessor("trackedValues")
    @Mutable
-   void hookSetTrackedValues(List var1);
+   void hookSetTrackedValues(List packet57);
 }

@@ -10,15 +10,15 @@ import java.util.TreeMap;
 import javax.net.ssl.HttpsURLConnection;
 
 public class FileManager {
-   public static boolean a;
+   public static boolean nextIsConfig;
 
-   public Map acL(String str) {
+   public Map createFile5(String str) {
       TreeMap treeMap = new TreeMap(Collections.reverseOrder());
       HttpsURLConnection httpsURLConnection = null;
 
       try {
-         String str2 = String.format("https://api.2b2t.vc/stats/player?playerName=%s", str);
-         httpsURLConnection = (HttpsURLConnection)new URL(str2).openConnection();
+         String file11 = String.format("https://api.2b2t.vc/stats/player?playerName=%s", str);
+         httpsURLConnection = (HttpsURLConnection)new URL(file11).openConnection();
          httpsURLConnection.setDoOutput(true);
          httpsURLConnection.setRequestMethod("GET");
          httpsURLConnection.setRequestProperty("Content-Type", "application/json");
@@ -31,8 +31,8 @@ public class FileManager {
          }
 
          scanner.close();
-         String str3 = stringBuilder.toString();
-         JsonObject jsonObject = JsonParser.parseString(str3).getAsJsonObject();
+         String config49 = stringBuilder.toString();
+         JsonObject jsonObject = JsonParser.parseString(config49).getAsJsonObject();
          if (httpsURLConnection != null) {
             httpsURLConnection.disconnect();
          }
@@ -62,7 +62,7 @@ public class FileManager {
       return treeMap;
    }
 
-   public String acM() {
+   public String createItemStack5() {
       HttpsURLConnection httpsURLConnection = null;
 
       try {

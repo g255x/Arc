@@ -20,7 +20,7 @@ public class RenderPhaseMixin {
 
    @WrapOperation(method = "setupGlintTexturing(F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;"))
    private static Object modifyGlintSpeed(SimpleOption simpleOption, Operation operation) {
-      return Glint.OU() ? Glint.OX() : operation.call(new Object[]{simpleOption});
+      return Glint.isSetting8() ? Glint.createSetting36() : operation.call(new Object[]{simpleOption});
    }
 
    @Inject(method = "<init>", at = @At("TAIL"))
@@ -32,14 +32,14 @@ public class RenderPhaseMixin {
    @Inject(method = "startDrawing()V", at = @At("TAIL"))
    private void onStartDrawing(CallbackInfo callbackInfo) {
       if (this.q || this.l) {
-         Glint.OV(this.l);
+         Glint.setTexture3(this.l);
       }
    }
 
    @Inject(method = "endDrawing()V", at = @At("TAIL"))
    private void onEndDrawing(CallbackInfo callbackInfo) {
       if (this.q || this.l) {
-         Glint.OW();
+         Glint.setSetting2();
       }
    }
 }

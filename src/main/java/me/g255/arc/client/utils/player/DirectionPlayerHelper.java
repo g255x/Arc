@@ -13,21 +13,21 @@ public class DirectionPlayerHelper extends BlockPosDirectionBase {
    public static final DirectionPlayerHelper INSTANCE = new DirectionPlayerHelper();
 
    @Override
-   public Direction Hs(BlockPos pos, PlayerEntity player2, long l, ClientWorld world2) {
-      if (PlacementUtils.m) {
+   public Direction createDistance(BlockPos pos, PlayerEntity distance164, long distance165, ClientWorld world2) {
+      if (PlacementUtils.lastIsPosition) {
          Direction direction = null;
-         double d = Double.MAX_VALUE;
+         double distance166 = Double.MAX_VALUE;
          Direction[] directions = Direction.values();
-         int n = directions.length;
+         int distance167 = directions.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            Direction direction2 = directions[n2];
-            Vec3d temp = player2.getEyePos();
-            Vec3d vec = pos.toCenterPos().offset(direction2, 0.5);
-            double d2 = temp.distanceTo(vec);
-            if (d2 < d) {
-               d = d2;
-               direction = direction2;
+         for (int index266 = 0; index266 < distance167; index266++) {
+            Direction distance168 = directions[index266];
+            Vec3d distance169 = distance164.getEyePos();
+            Vec3d vec = pos.toCenterPos().offset(distance168, 0.5);
+            double distance170 = distance169.distanceTo(vec);
+            if (distance170 < distance166) {
+               distance166 = distance170;
+               direction = distance168;
             }
          }
 
@@ -38,12 +38,12 @@ public class DirectionPlayerHelper extends BlockPosDirectionBase {
    }
 
    @Override
-   public boolean Ht(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2) {
+   public boolean isPosition(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position426) {
       return true;
    }
 
    @Override
-   public boolean Hu(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2, PosState posState) {
-      return this.Ht(pos, direction, world2, player2);
+   public boolean isPosition2(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position427, PosState posState) {
+      return this.isPosition(pos, direction, world2, position427);
    }
 }

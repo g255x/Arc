@@ -13,17 +13,17 @@ import me.g255.arc.client.event.network.ChannelRead0Event;
 import me.g255.arc.client.event.render.BeginRenderTickEvent;
 import me.g255.arc.client.model.combat.CurrentAverageMode;
 import me.g255.arc.client.utils.ConcurrentLinkedDeque;
-import me.g255.arc.client.utils.UnidentifiedHelper10;
+import me.g255.arc.client.utils.CurrentAverageModeSwitchMap;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class EntityManager {
    private final Deque deque = new ConcurrentLinkedDeque();
-   private long b;
-   private float c = 1.0F;
+   private long event103;
+   private float event104 = 1.0F;
 
    public EntityManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
@@ -35,24 +35,24 @@ public class EntityManager {
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (Mc.client.player != null && Mc.client.world != null) {
          if (channelRead0Event.getPacket() instanceof WorldTimeUpdateS2CPacket) {
-            float f = 20000.0F / (float)(System.currentTimeMillis() - this.b);
-            Deque temp = this.deque;
-            Float floatValue = f;
-            temp.addFirst(floatValue);
-            this.b = System.currentTimeMillis();
+            float event341 = 20000.0F / (float)(System.currentTimeMillis() - this.event103);
+            Deque event342 = this.deque;
+            Float floatValue = event341;
+            event342.addFirst(floatValue);
+            this.event103 = System.currentTimeMillis();
          }
       }
    }
 
-   public void rT(float f) {
-      this.c = f;
+   public void computeEvent95(float event343) {
+      this.event104 = event343;
    }
 
    @EventListener
    public void onBeginRenderTick(BeginRenderTickEvent beginRenderTickEvent) {
-      if (this.c != 1.0F) {
-         beginRenderTickEvent.aim();
-         beginRenderTickEvent.qT(this.c);
+      if (this.event104 != 1.0F) {
+         beginRenderTickEvent.cancel();
+         beginRenderTickEvent.getEvent65(this.event104);
       }
    }
 
@@ -60,31 +60,31 @@ public class EntityManager {
       return this.deque;
    }
 
-   public float rW() {
-      float f = 0.0F;
+   public float computeEvent96() {
+      float event344 = 0.0F;
 
       try {
          ArrayList arrayList = Lists.newArrayList(this.deque);
          if (!arrayList.isEmpty()) {
-            Iterator iterator2 = arrayList.iterator();
+            Iterator index56 = arrayList.iterator();
 
-            while (iterator2.hasNext()) {
-               f += (Float)iterator2.next();
+            while (index56.hasNext()) {
+               event344 += (Float)index56.next();
             }
 
-            f /= Math.max((float)arrayList.size(), 1.0F);
+            event344 /= Math.max((float)arrayList.size(), 1.0F);
          }
       } catch (NullPointerException nullPointerException) {
       }
 
-      return Math.min(100.0F, f);
+      return Math.min(100.0F, event344);
    }
 
-   public float rX() {
-      EntityManager temp = this;
+   public float computeIndex10() {
+      EntityManager index57 = this;
 
       try {
-         if (!temp.deque.isEmpty()) {
+         if (!index57.deque.isEmpty()) {
             return Math.min(100.0F, (Float)this.deque.getFirst());
          }
       } catch (NoSuchElementException noSuchElementException) {
@@ -93,52 +93,52 @@ public class EntityManager {
       return 20.0F;
    }
 
-   public float rY() {
-      float f = 20.0F;
+   public float computeAmount4() {
+      float amount19 = 20.0F;
 
       try {
-         Iterator iterator2 = this.deque.iterator();
+         Iterator iterator4 = this.deque.iterator();
 
-         while (iterator2.hasNext()) {
-            float f2 = (Float)iterator2.next();
-            if (f2 < f) {
-               f = f2;
+         while (iterator4.hasNext()) {
+            float amount20 = (Float)iterator4.next();
+            if (amount20 < amount19) {
+               amount19 = amount20;
             }
          }
       } catch (NullPointerException nullPointerException) {
       }
 
-      return f;
+      return amount19;
    }
 
-   public boolean rZ() {
-      boolean flag;
+   public boolean isIndex3() {
+      boolean prevIsIndex;
       if (this.deque.size() >= 20) {
-         flag = true;
+         prevIsIndex = true;
       } else {
-         flag = false;
+         prevIsIndex = false;
       }
 
-      return flag;
+      return prevIsIndex;
    }
 
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-   public float sa(CurrentAverageMode currentAverageMode) {
-      return switch (UnidentifiedHelper10.a[currentAverageMode.ordinal()]) {
-         case 1 -> this.rW();
-         case 2 -> this.rX();
-         case 3 -> this.rY();
+   public float getIndex3(CurrentAverageMode currentAverageMode) {
+      return switch (CurrentAverageModeSwitchMap.prevIndex[currentAverageMode.ordinal()]) {
+         case 1 -> this.computeEvent96();
+         case 2 -> this.computeIndex10();
+         case 3 -> this.computeAmount4();
          case 4 -> 20.0F;
-         default -> throw a();
+         default -> throw createChat();
       };
    }
 
-   public float sb(CurrentAverageMode currentAverageMode) {
-      return 20.0F / this.sa(currentAverageMode);
+   public float createIndex13(CurrentAverageMode currentAverageMode) {
+      return 20.0F / this.getIndex3(currentAverageMode);
    }
 
-   private static MatchException a() {
+   private static MatchException createChat() {
       return new MatchException(null, null);
    }
 }

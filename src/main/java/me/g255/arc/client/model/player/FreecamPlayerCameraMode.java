@@ -4,9 +4,9 @@ public enum FreecamPlayerCameraMode {
    PLAYER,
    CAMERA;
 
-   private static final FreecamPlayerCameraMode[] c = Ag();
+   private static final FreecamPlayerCameraMode[] prevPlayer = createPlayer();
 
-   private static FreecamPlayerCameraMode[] Ag() {
+   private static FreecamPlayerCameraMode[] createPlayer() {
       return new FreecamPlayerCameraMode[]{PLAYER, CAMERA};
    }
 }

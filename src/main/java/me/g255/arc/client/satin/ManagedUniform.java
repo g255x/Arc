@@ -34,28 +34,28 @@ public final class ManagedUniform
    private static final GlUniform[] NO_TARGETS = new GlUniform[0];
    private final int count;
    private GlUniform[] targets = NO_TARGETS;
-   private int i0;
-   private int i1;
-   private int i2;
-   private int i3;
-   private float f0;
-   private float f1;
-   private float f2;
-   private float f3;
+   private int shader2;
+   private int shader3;
+   private int shader4;
+   private int shader5;
+   private float firstShader;
+   private float tempShader;
+   private float newShader;
+   private float oldShader;
    private boolean firstUpload = true;
 
-   public ManagedUniform(String str, int n) {
+   public ManagedUniform(String str, int shader98) {
       super(str);
-      this.count = n;
+      this.count = shader98;
    }
 
    @Override
    public boolean findUniformTargets(List list) {
       ArrayList arrayList = new ArrayList();
-      Iterator iterator2 = list.iterator();
+      Iterator shader99 = list.iterator();
 
-      while (iterator2.hasNext()) {
-         GlUniform glUniform = ((PostEffectPass)iterator2.next()).getProgram().getUniformByName(this.name);
+      while (shader99.hasNext()) {
+         GlUniform glUniform = ((PostEffectPass)shader99.next()).getProgram().getUniformByName(this.name);
          if (glUniform != null) {
             if (glUniform.getCount() != this.count) {
                throw new IllegalStateException("Mismatched number of values, expected " + this.count + " but JSON definition declares " + glUniform.getCount());
@@ -92,108 +92,108 @@ public final class ManagedUniform
       if (!this.firstUpload) {
          for (GlUniform glUniform : this.targets) {
             if (glUniform.getIntData() != null) {
-               glUniform.setForDataType(this.i0, this.i1, this.i2, this.i3);
+               glUniform.setForDataType(this.shader2, this.shader3, this.shader4, this.shader5);
             } else {
                assert glUniform.getFloatData() != null;
-               glUniform.setForDataType(this.f0, this.f1, this.f2, this.f3);
+               glUniform.setForDataType(this.firstShader, this.tempShader, this.newShader, this.oldShader);
             }
          }
       }
    }
 
    @Override
-   public void set(int n) {
+   public void set(int shader100) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.i0 != n)) {
-         int n2 = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.shader2 != shader100)) {
+         int shader101 = glUniforms.length;
 
-         for (int n3 = 0; n3 < n2; n3++) {
-            glUniforms[n3].set(n);
+         for (int index252 = 0; index252 < shader101; index252++) {
+            glUniforms[index252].set(shader100);
          }
 
-         this.i0 = n;
+         this.shader2 = shader100;
          this.firstUpload = false;
       }
    }
 
    @Override
-   public void set(int n, int n2) {
+   public void set(int shader102, int shader103) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.i0 != n || this.i1 != n2)) {
-         int n3 = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.shader2 != shader102 || this.shader3 != shader103)) {
+         int shader104 = glUniforms.length;
 
-         for (int n4 = 0; n4 < n3; n4++) {
-            glUniforms[n4].set(n, n2);
+         for (int index253 = 0; index253 < shader104; index253++) {
+            glUniforms[index253].set(shader102, shader103);
          }
 
-         this.i0 = n;
-         this.i1 = n2;
+         this.shader2 = shader102;
+         this.shader3 = shader103;
          this.firstUpload = false;
       }
    }
 
    @Override
-   public void set(int n, int n2, int n3) {
+   public void set(int shader105, int shader106, int shader107) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.i0 != n || this.i1 != n2 || this.i2 != n3)) {
-         int n4 = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.shader2 != shader105 || this.shader3 != shader106 || this.shader4 != shader107)) {
+         int shader108 = glUniforms.length;
 
-         for (int n5 = 0; n5 < n4; n5++) {
-            glUniforms[n5].set(n, n2, n3);
+         for (int index254 = 0; index254 < shader108; index254++) {
+            glUniforms[index254].set(shader105, shader106, shader107);
          }
 
-         this.i0 = n;
-         this.i1 = n2;
-         this.i2 = n3;
+         this.shader2 = shader105;
+         this.shader3 = shader106;
+         this.shader4 = shader107;
          this.firstUpload = false;
       }
    }
 
    @Override
-   public void set(int n, int n2, int n3, int n4) {
+   public void set(int shader109, int shader110, int shader111, int shader112) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.i0 != n || this.i1 != n2 || this.i2 != n3 || this.i3 != n4)) {
-         int n5 = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.shader2 != shader109 || this.shader3 != shader110 || this.shader4 != shader111 || this.shader5 != shader112)) {
+         int shader113 = glUniforms.length;
 
-         for (int n6 = 0; n6 < n5; n6++) {
-            glUniforms[n6].set(n, n2, n3, n4);
+         for (int index255 = 0; index255 < shader113; index255++) {
+            glUniforms[index255].set(shader109, shader110, shader111, shader112);
          }
 
-         this.i0 = n;
-         this.i1 = n2;
-         this.i2 = n3;
-         this.i3 = n4;
+         this.shader2 = shader109;
+         this.shader3 = shader110;
+         this.shader4 = shader111;
+         this.shader5 = shader112;
          this.firstUpload = false;
       }
    }
 
    @Override
-   public void set(float f) {
+   public void set(float shader114) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.f0 != f)) {
-         int n = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.firstShader != shader114)) {
+         int shader115 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(f);
+         for (int index256 = 0; index256 < shader115; index256++) {
+            glUniforms[index256].set(shader114);
          }
 
-         this.f0 = f;
+         this.firstShader = shader114;
          this.firstUpload = false;
       }
    }
 
    @Override
-   public void set(float f, float f4) {
+   public void set(float shader116, float shader117) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.f0 != f || this.f1 != f4)) {
-         int n = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.firstShader != shader116 || this.tempShader != shader117)) {
+         int shader118 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(f, f4);
+         for (int index257 = 0; index257 < shader118; index257++) {
+            glUniforms[index257].set(shader116, shader117);
          }
 
-         this.f0 = f;
-         this.f1 = f4;
+         this.firstShader = shader116;
+         this.tempShader = shader117;
          this.firstUpload = false;
       }
    }
@@ -204,18 +204,18 @@ public final class ManagedUniform
    }
 
    @Override
-   public void set(float f, float f4, float f5) {
+   public void set(float shader119, float shader120, float shader121) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.f0 != f || this.f1 != f4 || this.f2 != f5)) {
-         int n = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.firstShader != shader119 || this.tempShader != shader120 || this.newShader != shader121)) {
+         int shader122 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(f, f4, f5);
+         for (int index258 = 0; index258 < shader122; index258++) {
+            glUniforms[index258].set(shader119, shader120, shader121);
          }
 
-         this.f0 = f;
-         this.f1 = f4;
-         this.f2 = f5;
+         this.firstShader = shader119;
+         this.tempShader = shader120;
+         this.newShader = shader121;
          this.firstUpload = false;
       }
    }
@@ -226,19 +226,19 @@ public final class ManagedUniform
    }
 
    @Override
-   public void set(float f, float f4, float f5, float f6) {
+   public void set(float shader123, float shader124, float shader125, float shader126) {
       GlUniform[] glUniforms = this.targets;
-      if (glUniforms.length > 0 && (this.firstUpload || this.f0 != f || this.f1 != f4 || this.f2 != f5 || this.f3 != f6)) {
-         int n = glUniforms.length;
+      if (glUniforms.length > 0 && (this.firstUpload || this.firstShader != shader123 || this.tempShader != shader124 || this.newShader != shader125 || this.oldShader != shader126)) {
+         int shader127 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(f, f4, f5, f6);
+         for (int index259 = 0; index259 < shader127; index259++) {
+            glUniforms[index259].set(shader123, shader124, shader125, shader126);
          }
 
-         this.f0 = f;
-         this.f1 = f4;
-         this.f2 = f5;
-         this.f3 = f6;
+         this.firstShader = shader123;
+         this.tempShader = shader124;
+         this.newShader = shader125;
+         this.oldShader = shader126;
          this.firstUpload = false;
       }
    }
@@ -252,26 +252,26 @@ public final class ManagedUniform
    public void set(Matrix4f matrix4f) {
       GlUniform[] glUniforms = this.targets;
       if (glUniforms.length > 0) {
-         int n = glUniforms.length;
+         int matrix540 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(matrix4f);
+         for (int index260 = 0; index260 < matrix540; index260++) {
+            glUniforms[index260].set(matrix4f);
          }
       }
    }
 
    @Override
-   public void setFromArray(float[] fs) {
-      if (this.count != fs.length) {
-         throw new IllegalArgumentException("Mismatched values size, expected " + this.count + " but got " + fs.length);
+   public void setFromArray(float[] matrix541) {
+      if (this.count != matrix541.length) {
+         throw new IllegalArgumentException("Mismatched values size, expected " + this.count + " but got " + matrix541.length);
       }
 
       GlUniform[] glUniforms = this.targets;
       if (glUniforms.length > 0) {
-         int n = glUniforms.length;
+         int shader128 = glUniforms.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            glUniforms[n2].set(fs);
+         for (int index261 = 0; index261 < shader128; index261++) {
+            glUniforms[index261].set(matrix541);
          }
       }
    }

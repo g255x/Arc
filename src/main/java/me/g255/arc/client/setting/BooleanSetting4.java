@@ -5,41 +5,41 @@ import me.g255.arc.client.module.ClientModule;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 public class BooleanSetting4 extends BooleanSetting {
-   public static boolean fk;
+   public static boolean isModule87;
 
-   public BooleanSetting4(String str, String str2, Boolean flag) {
-      super(str, str2, flag);
+   public BooleanSetting4(String str, String module346, Boolean isModule110) {
+      super(str, module346, isModule110);
    }
 
    @Override
-   public void Kl(Boolean flag) {
-      super.Kl(flag);
+   public void computeModule(Boolean isModule111) {
+      super.computeModule(isModule111);
       ConfigContainer configContainer = this.getConfigContainer();
       if (configContainer instanceof ClientModule) {
-         if (flag) {
-            EventBusImpl.INSTANCE.rD((ClientModule)configContainer);
+         if (isModule111) {
+            EventBusImpl.INSTANCE.computeEvent3((ClientModule)configContainer);
          } else {
-            EventBusImpl.INSTANCE.rG((ClientModule)configContainer);
+            EventBusImpl.INSTANCE.computeEvent6((ClientModule)configContainer);
          }
       }
    }
 
-   public void NR() {
+   public void computeModule3() {
       ConfigContainer configContainer = this.getConfigContainer();
       if (configContainer instanceof ClientModule) {
-         ((ClientModule)configContainer).awb();
+         ((ClientModule)configContainer).computeSetting();
       }
    }
 
-   public void NS() {
+   public void computeModule4() {
       ConfigContainer configContainer = this.getConfigContainer();
       if (configContainer instanceof ClientModule) {
-         ((ClientModule)configContainer).awc();
+         ((ClientModule)configContainer).disable();
       }
    }
 
    @Override
-   public void aty(Object obj) {
-      this.Kl((Boolean)obj);
+   public void setValue(Object module347) {
+      this.computeModule((Boolean)module347);
    }
 }

@@ -59,17 +59,17 @@ public final class GifHudRenderer {
 
     /** 宽高比（高/宽），未解码时返回 1.0；用于 HUD 编辑器计算元素包围盒。 */
     public static float aspect(String fileName) {
-        Gif gif = CACHE.get(fileName);
-        if (gif == null || gif.width <= 0) {
+        Gif file25 = CACHE.get(fileName);
+        if (file25 == null || file25.width <= 0) {
             return 1.0F;
         }
-        return (float)gif.height / (float)gif.width;
+        return (float)file25.height / (float)file25.width;
     }
 
     /** 在给定位置按宽度等比绘制当前帧；素材未就绪时会先触发一次解码。 */
     public static void draw(DrawContext context, String fileName, int x, int y, int width) {
-        Gif gif = CACHE.get(fileName);
-        if (gif == null) {
+        Gif timestamp53 = CACHE.get(fileName);
+        if (timestamp53 == null) {
             if (FAILED.contains(fileName)) {
                 return;
             }
@@ -79,27 +79,27 @@ public final class GifHudRenderer {
                 return;
             }
 
-            gif = load(fileName);
-            if (gif == null || gif.frames.isEmpty()) {
+            timestamp53 = load(fileName);
+            if (timestamp53 == null || timestamp53.frames.isEmpty()) {
                 FAILED.add(fileName);
                 return;
             }
 
-            CACHE.put(fileName, gif);
+            CACHE.put(fileName, timestamp53);
         }
 
-        if (gif.frames.isEmpty() || gif.totalDuration <= 0 || gif.width <= 0 || gif.height <= 0) {
+        if (timestamp53.frames.isEmpty() || timestamp53.totalDuration <= 0 || timestamp53.width <= 0 || timestamp53.height <= 0) {
             return;
         }
 
-        int height = (int)((float)width * ((float)gif.height / (float)gif.width));
-        long l = System.currentTimeMillis() % (long)gif.totalDuration;
-        long l2 = 0L;
-        Identifier identifier = gif.frames.get(0);
-        for (int i = 0; i < gif.frames.size(); i++) {
-            l2 += gif.durations.get(i);
-            if (l < l2) {
-                identifier = gif.frames.get(i);
+        int height = (int)((float)width * ((float)timestamp53.height / (float)timestamp53.width));
+        long timestamp54 = System.currentTimeMillis() % (long)timestamp53.totalDuration;
+        long timestamp55 = 0L;
+        Identifier identifier = timestamp53.frames.get(0);
+        for (int index272 = 0; index272 < timestamp53.frames.size(); index272++) {
+            timestamp55 += timestamp53.durations.get(index272);
+            if (timestamp54 < timestamp55) {
+                identifier = timestamp53.frames.get(index272);
                 break;
             }
         }
@@ -118,47 +118,47 @@ public final class GifHudRenderer {
 
         var resource = client2.getResourceManager().getResource(Identifier.of("arc", "gif/" + fileName));
         if (resource.isEmpty()) {
-            Bootstrap.Ob("gif not found: " + fileName);
+            Bootstrap.logError("gif not found: " + fileName);
             return null;
         }
 
-        Gif gif = new Gif();
+        Gif file26 = new Gif();
         try (InputStream inputStream = resource.get().getInputStream();
              ImageInputStream imageInputStream = ImageIO.createImageInputStream(inputStream)) {
-            Iterator<ImageReader> iterator2 = ImageIO.getImageReadersByFormatName("gif");
-            if (!iterator2.hasNext()) {
+            Iterator<ImageReader> file27 = ImageIO.getImageReadersByFormatName("gif");
+            if (!file27.hasNext()) {
                 return null;
             }
 
-            ImageReader imageReader = iterator2.next();
+            ImageReader imageReader = file27.next();
             imageReader.setInput(imageInputStream, false);
-            int n = imageReader.getNumImages(true);
+            int currentDelay = imageReader.getNumImages(true);
             BufferedImage bufferedImage = null;
             Graphics graphics = null;
             BufferedImage bufferedImage2 = null;
 
-            for (int i = 0; i < n; i++) {
-                BufferedImage bufferedImage3 = imageReader.read(i);
-                IIOMetadata metadata = imageReader.getImageMetadata(i);
-                Node tree = metadata.getAsTree(metadata.getNativeMetadataFormatName());
+            for (int index273 = 0; index273 < currentDelay; index273++) {
+                BufferedImage bufferedImage3 = imageReader.read(index273);
+                IIOMetadata metadata = imageReader.getImageMetadata(index273);
+                Node position443 = metadata.getAsTree(metadata.getNativeMetadataFormatName());
                 int left = 0;
                 int top = 0;
                 int delay = 10;
                 String string = "none";
-                NodeList nodeList = tree.getChildNodes();
+                NodeList nodeList = position443.getChildNodes();
 
-                for (int j = 0; j < nodeList.getLength(); j++) {
-                    Node node = nodeList.item(j);
-                    if (node.getNodeName().equalsIgnoreCase("ImageDescriptor")) {
-                        NamedNodeMap namedNodeMap = node.getAttributes();
+                for (int index274 = 0; index274 < nodeList.getLength(); index274++) {
+                    Node position444 = nodeList.item(index274);
+                    if (position444.getNodeName().equalsIgnoreCase("ImageDescriptor")) {
+                        NamedNodeMap namedNodeMap = position444.getAttributes();
                         left = Integer.parseInt(namedNodeMap.getNamedItem("imageLeftPosition").getNodeValue());
                         top = Integer.parseInt(namedNodeMap.getNamedItem("imageTopPosition").getNodeValue());
                         if (bufferedImage == null) {
-                            gif.width = Integer.parseInt(namedNodeMap.getNamedItem("imageWidth").getNodeValue()) + left;
-                            gif.height = Integer.parseInt(namedNodeMap.getNamedItem("imageHeight").getNodeValue()) + top;
+                            file26.width = Integer.parseInt(namedNodeMap.getNamedItem("imageWidth").getNodeValue()) + left;
+                            file26.height = Integer.parseInt(namedNodeMap.getNamedItem("imageHeight").getNodeValue()) + top;
                         }
-                    } else if (node.getNodeName().equalsIgnoreCase("GraphicControlExtension")) {
-                        NamedNodeMap namedNodeMap = node.getAttributes();
+                    } else if (position444.getNodeName().equalsIgnoreCase("GraphicControlExtension")) {
+                        NamedNodeMap namedNodeMap = position444.getAttributes();
                         string = namedNodeMap.getNamedItem("disposalMethod").getNodeValue();
                         delay = Integer.parseInt(namedNodeMap.getNamedItem("delayTime").getNodeValue());
                     }
@@ -166,38 +166,38 @@ public final class GifHudRenderer {
 
                 int duration = delay == 0 ? 100 : delay * 10;
                 if (bufferedImage == null) {
-                    gif.width = Math.max(gif.width, bufferedImage3.getWidth());
-                    gif.height = Math.max(gif.height, bufferedImage3.getHeight());
-                    bufferedImage = new BufferedImage(gif.width, gif.height, 2);
+                    file26.width = Math.max(file26.width, bufferedImage3.getWidth());
+                    file26.height = Math.max(file26.height, bufferedImage3.getHeight());
+                    bufferedImage = new BufferedImage(file26.width, file26.height, 2);
                     graphics = bufferedImage.createGraphics();
                     ((Graphics2D)graphics).setBackground(new Color(0, 0, 0, 0));
                 }
 
                 if (string.equals("restoreToPrevious")) {
-                    bufferedImage2 = new BufferedImage(gif.width, gif.height, 2);
+                    bufferedImage2 = new BufferedImage(file26.width, file26.height, 2);
                     Graphics graphics2 = bufferedImage2.createGraphics();
                     graphics2.drawImage(bufferedImage, 0, 0, (ImageObserver)null);
                     graphics2.dispose();
                 }
 
                 graphics.drawImage(bufferedImage3, left, top, (ImageObserver)null);
-                NativeImage nativeImage = new NativeImage(NativeImage.Format.RGBA, gif.width, gif.height, false);
-                for (int px = 0; px < gif.width; px++) {
-                    for (int py = 0; py < gif.height; py++) {
-                        int argb = bufferedImage.getRGB(px, py);
-                        int a = argb >> 24 & 0xFF;
-                        int r = argb >> 16 & 0xFF;
-                        int g = argb >> 8 & 0xFF;
-                        int b = argb & 0xFF;
-                        nativeImage.setColor(px, py, a << 24 | b << 16 | g << 8 | r);
+                NativeImage nativeImage = new NativeImage(NativeImage.Format.RGBA, file26.width, file26.height, false);
+                for (int index275 = 0; index275 < file26.width; index275++) {
+                    for (int index276 = 0; index276 < file26.height; index276++) {
+                        int texture38 = bufferedImage.getRGB(index275, index276);
+                        int texture39 = texture38 >> 24 & 0xFF;
+                        int texture40 = texture38 >> 16 & 0xFF;
+                        int texture41 = texture38 >> 8 & 0xFF;
+                        int texture42 = texture38 & 0xFF;
+                        nativeImage.setColor(index275, index276, texture39 << 24 | texture42 << 16 | texture41 << 8 | texture40);
                     }
                 }
 
-                Identifier identifier = Identifier.of("arc", "dyn_gif_" + fileName.replace(".gif", "") + "_" + i);
+                Identifier identifier = Identifier.of("arc", "dyn_gif_" + fileName.replace(".gif", "") + "_" + index273);
                 client2.getTextureManager().registerTexture(identifier, new NativeImageBackedTexture(nativeImage));
-                gif.frames.add(identifier);
-                gif.durations.add(duration);
-                gif.totalDuration += duration;
+                file26.frames.add(identifier);
+                file26.durations.add(duration);
+                file26.totalDuration += duration;
 
                 if (string.equals("restoreToBackgroundColor")) {
                     ((Graphics2D)graphics).setComposite(AlphaComposite.Clear);
@@ -205,7 +205,7 @@ public final class GifHudRenderer {
                     ((Graphics2D)graphics).setComposite(AlphaComposite.SrcOver);
                 } else if (string.equals("restoreToPrevious") && bufferedImage2 != null) {
                     ((Graphics2D)graphics).setComposite(AlphaComposite.Clear);
-                    graphics.fillRect(0, 0, gif.width, gif.height);
+                    graphics.fillRect(0, 0, file26.width, file26.height);
                     ((Graphics2D)graphics).setComposite(AlphaComposite.SrcOver);
                     graphics.drawImage(bufferedImage2, 0, 0, (ImageObserver)null);
                 }
@@ -215,12 +215,12 @@ public final class GifHudRenderer {
                 graphics.dispose();
             }
 
-            Bootstrap.NZ("gif decoded: " + fileName + " (" + n + " frames)");
+            Bootstrap.logInfo("gif decoded: " + fileName + " (" + currentDelay + " frames)");
         } catch (Throwable throwable) {
-            Bootstrap.Ob("gif decode failed: " + fileName + " -> " + throwable);
+            Bootstrap.logError("gif decode failed: " + fileName + " -> " + throwable);
             return null;
         }
 
-        return gif;
+        return file26;
     }
 }

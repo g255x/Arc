@@ -3,11 +3,11 @@ package me.g255.arc.client.model.combat;
 public enum AutoMineWhitelistBlacklistMode {
    Whitelist,
    Blacklist,
-   All;
+   AUTOMINEWHITELISTBLACKLISTMODE;
 
-   private static final AutoMineWhitelistBlacklistMode[] d = ase();
+   private static final AutoMineWhitelistBlacklistMode[] value12 = createValue46();
 
-   private static AutoMineWhitelistBlacklistMode[] ase() {
-      return new AutoMineWhitelistBlacklistMode[]{Whitelist, Blacklist, All};
+   private static AutoMineWhitelistBlacklistMode[] createValue46() {
+      return new AutoMineWhitelistBlacklistMode[]{Whitelist, Blacklist, AUTOMINEWHITELISTBLACKLISTMODE};
    }
 }

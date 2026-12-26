@@ -7,61 +7,61 @@ import net.minecraft.util.math.Vec3d;
 import me.g255.arc.client.Mc;
 
 public class EntityBoxUtils {
-   public static Vec3d By(Vec3d vec, Vec3d vec2, float f) {
+   public static Vec3d createVector8(Vec3d vec, Vec3d vector262, float vector263) {
       return new Vec3d(
-         vec.x - MathHelper.lerp(f, vec2.x, vec.x), vec.y - MathHelper.lerp(f, vec2.y, vec.y), vec.z - MathHelper.lerp(f, vec2.z, vec.z)
+         vec.x - MathHelper.lerp(vector263, vector262.x, vec.x), vec.y - MathHelper.lerp(vector263, vector262.y, vec.y), vec.z - MathHelper.lerp(vector263, vector262.z, vec.z)
       );
    }
 
-   public static Vec3d Bz(Entity entity2, float f) {
+   public static Vec3d createVector9(Entity vector264, float vector265) {
       return new Vec3d(
-         entity2.getX() - MathHelper.lerp(f, entity2.lastRenderX, entity2.getX()),
-         entity2.getY() - MathHelper.lerp(f, entity2.lastRenderY, entity2.getY()),
-         entity2.getZ() - MathHelper.lerp(f, entity2.lastRenderZ, entity2.getZ())
+         vector264.getX() - MathHelper.lerp(vector265, vector264.lastRenderX, vector264.getX()),
+         vector264.getY() - MathHelper.lerp(vector265, vector264.lastRenderY, vector264.getY()),
+         vector264.getZ() - MathHelper.lerp(vector265, vector264.lastRenderZ, vector264.getZ())
       );
    }
 
-   public static Vec3d BA(Entity entity2, float f) {
+   public static Vec3d createVector(Entity vector266, float vector267) {
       return new Vec3d(
-         entity2.prevX + (entity2.getX() - entity2.prevX) * f, entity2.prevY + (entity2.getY() - entity2.prevY) * f, entity2.prevZ + (entity2.getZ() - entity2.prevZ) * f
+         vector266.prevX + (vector266.getX() - vector266.prevX) * vector267, vector266.prevY + (vector266.getY() - vector266.prevY) * vector267, vector266.prevZ + (vector266.getZ() - vector266.prevZ) * vector267
       );
    }
 
-   public static float BB(float f, float f2, float f3) {
-      return f + (f2 - f) * f3;
+   public static float createVector2(float vector268, float vector269, float vector270) {
+      return vector268 + (vector269 - vector268) * vector270;
    }
 
-   public static double BC(double d, double d2, double d3) {
-      return d + (d2 - d) * d3;
+   public static double createVector3(double vector271, double vector272, double vector273) {
+      return vector271 + (vector272 - vector271) * vector273;
    }
 
-   public static Box BD(Box box, Box box2) {
-      double d;
+   public static Box createBox(Box box, Box box82) {
+      double box83;
       if (Mc.client.isPaused()) {
-         d = 1.0;
+         box83 = 1.0;
       } else {
-         d = Mc.client.getRenderTickCounter().getTickDelta(true);
+         box83 = Mc.client.getRenderTickCounter().getTickDelta(true);
       }
 
-      double d2 = d;
+      double box84 = box83;
       return new Box(
-         BC(box.minX, box2.minX, d2),
-         BC(box.minY, box2.minY, d2),
-         BC(box.minZ, box2.minZ, d2),
-         BC(box.maxX, box2.maxX, d2),
-         BC(box.maxY, box2.maxY, d2),
-         BC(box.maxZ, box2.maxZ, d2)
+         createVector3(box.minX, box82.minX, box84),
+         createVector3(box.minY, box82.minY, box84),
+         createVector3(box.minZ, box82.minZ, box84),
+         createVector3(box.maxX, box82.maxX, box84),
+         createVector3(box.maxY, box82.maxY, box84),
+         createVector3(box.maxZ, box82.maxZ, box84)
       );
    }
 
-   public static Box BE(Entity entity2) {
-      Box box = entity2.getBoundingBox();
-      Box temp = entity2.getBoundingBox();
-      double temp2 = entity2.prevX - entity2.getX();
-      double temp3 = entity2.prevY - entity2.getY();
-      double d = entity2.prevZ - entity2.getZ();
-      double d2 = temp3;
-      double d3 = temp2;
-      return BD(temp.offset(d3, d2, d), box);
+   public static Box createBox2(Entity box85) {
+      Box box = box85.getBoundingBox();
+      Box box86 = box85.getBoundingBox();
+      double box87 = box85.prevX - box85.getX();
+      double box88 = box85.prevY - box85.getY();
+      double box89 = box85.prevZ - box85.getZ();
+      double box90 = box88;
+      double box91 = box87;
+      return createBox(box86.offset(box91, box90, box89), box);
    }
 }

@@ -5,9 +5,9 @@ public enum StepVanillaNormalMode {
    NORMAL,
    INSTANT;
 
-   private static final StepVanillaNormalMode[] d = Xw();
+   private static final StepVanillaNormalMode[] movement9 = createMovement7();
 
-   private static StepVanillaNormalMode[] Xw() {
+   private static StepVanillaNormalMode[] createMovement7() {
       return new StepVanillaNormalMode[]{VANILLA, NORMAL, INSTANT};
    }
 }

@@ -5,7 +5,7 @@ import me.g255.arc.client.event.Event;
 
 public class SetPerspectiveEvent extends Event {
    private final Perspective perspective;
-   public static boolean gx;
+   public static boolean isEvent134;
 
    public SetPerspectiveEvent(Perspective perspective2) {
       this.perspective = perspective2;

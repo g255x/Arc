@@ -4,9 +4,9 @@ public enum ScaffoldNormalGreatestMode {
    NORMAL,
    GREATEST;
 
-   private static final ScaffoldNormalGreatestMode[] c = OH();
+   private static final ScaffoldNormalGreatestMode[] tempPlayer = createPlayer4();
 
-   private static ScaffoldNormalGreatestMode[] OH() {
+   private static ScaffoldNormalGreatestMode[] createPlayer4() {
       return new ScaffoldNormalGreatestMode[]{NORMAL, GREATEST};
    }
 }

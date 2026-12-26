@@ -20,7 +20,7 @@ import me.g255.arc.client.event.network.SendImmediatelyEvent;
 import me.g255.arc.client.mixin.PlayerMoveC2SPacketMixin;
 import me.g255.arc.client.model.CheatPlaceMode;
 import me.g255.arc.client.model.GrimNCPMode;
-import me.g255.arc.client.model.UnidentifiedOption5;
+import me.g255.arc.client.model.AttackMode;
 import me.g255.arc.client.model.network.NormalPacketMode;
 import me.g255.arc.client.model.player.DisableLimitMode;
 import me.g255.arc.client.model.player.SwingMode;
@@ -54,273 +54,273 @@ public class HitResultWorldHelper extends Module3 {
    Setting swingMode2 = this.registerSetting(new EnumSetting("AttackSwing", "Swing side for attack entity", SwingMode.Normal, SwingMode.values(), this::isSwingMode2Visible));
    Setting numberSetting2 = this.registerSetting(new NumberSetting("AttackDelay", "Delay (tick) for break crystal", 0.0F, 1.0F, 20.0F, this::isNumberSetting2Visible));
    Setting unidentifiedOption5Mode = this.registerSetting(
-      new EnumSetting("Attack", "Attack mode", UnidentifiedOption5.a_, UnidentifiedOption5.values(), this::isUnidentifiedOption5ModeVisible)
+      new EnumSetting("Attack", "Attack mode", AttackMode.UNIDENTIFIEDOPTION5, AttackMode.values(), this::isUnidentifiedOption5ModeVisible)
    );
    Setting booleanSetting7 = this.registerSetting(new BooleanSetting("MovementSync", "Fixes movement on Grim when rotating", false, this::isBooleanSetting7Visible));
    Setting booleanSetting8 = this.registerSetting(new BooleanSetting("MouseSensFix", "Fixes movement on Grim when applying mouse sensitivity", false, this::isBooleanSetting8Visible));
    Setting normalHeadOnlyMode = this.registerSetting(new EnumSetting("Animation", "Rotation apply player animation", NormalHeadOnlyMode.Normal, NormalHeadOnlyMode.values(), this::isNormalHeadOnlyModeVisible));
    Setting disableLimitMode = this.registerSetting(new EnumSetting("RotateBack", "Snap back to bypass the grim check", DisableLimitMode.Disable, DisableLimitMode.values(), this::isDisableLimitModeVisible));
    Setting booleanSetting9 = this.registerSetting(new BooleanSetting("RaytraceFix", "Allows you to spoof your raytrace", false, this::isBooleanSetting9Visible));
-   private float v = Float.NaN;
-   public static boolean bu;
+   private float crystal9 = Float.NaN;
+   public static boolean prevIsCrystal;
 
    public HitResultWorldHelper() {
       super("AntiCheat", "Settings for anticheat configs", ModuleCategory.CLIENT);
       INSTANCE = this;
    }
 
-   public static HitResultWorldHelper Sq() {
+   public static HitResultWorldHelper getInstance() {
       return INSTANCE;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         PlacementUtils.EZ();
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         PlacementUtils.getPosition();
       }
    }
 
    @EventListener(priority = 10000)
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null && client.world != null) {
-         if (this.SJ() && (Boolean)this.booleanSetting9.atx()) {
-            Packet packet2 = sendImmediatelyEvent.getPacket();
-            if (packet2 instanceof PlayerInteractBlockC2SPacket && this.stopwatch.afq(250)) {
-               BlockHitResult blockHitResult = ((PlayerInteractBlockC2SPacket)packet2).getBlockHitResult();
+         if (this.isFlag23() && (Boolean)this.booleanSetting9.getValue()) {
+            Packet setting408 = sendImmediatelyEvent.getPacket();
+            if (setting408 instanceof PlayerInteractBlockC2SPacket && this.stopwatch.hasElapsed(250)) {
+               BlockHitResult blockHitResult = ((PlayerInteractBlockC2SPacket)setting408).getBlockHitResult();
                BlockPos pos = blockHitResult.getBlockPos();
-               ClientPlayerEntity player2 = client.player;
-               ClientWorld temp = client.world;
-               Vec3d temp2 = player2.getEyePos();
-               Vec3d temp3 = pos.toCenterPos();
+               ClientPlayerEntity setting409 = client.player;
+               ClientWorld setting410 = client.world;
+               Vec3d setting411 = setting409.getEyePos();
+               Vec3d setting412 = pos.toCenterPos();
                net.minecraft.util.math.Direction direction = blockHitResult.getSide();
-               RaycastContext raycastContext = new RaycastContext(temp2, temp3.offset(direction, 0.5), ShapeType.COLLIDER, FluidHandling.NONE, client.player);
-               BlockHitResult blockHitResult2 = temp.raycast(raycastContext);
-               temp = client.world;
+               RaycastContext raycastContext = new RaycastContext(setting411, setting412.offset(direction, 0.5), ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+               BlockHitResult blockHitResult2 = setting410.raycast(raycastContext);
+               setting410 = client.world;
                Box box = client.player.getBoundingBox().stretch(0.0, 0.15, 0.0);
-               if (temp.isSpaceEmpty(box) && blockHitResult2 != null && blockHitResult2.getType() == Type.BLOCK && !blockHitResult2.getBlockPos().equals(pos)) {
-                  this.v = -75.0F;
-                  this.stopwatch.afr(29432, 5265492, (byte)40);
+               if (setting410.isSpaceEmpty(box) && blockHitResult2 != null && blockHitResult2.getType() == Type.BLOCK && !blockHitResult2.getBlockPos().equals(pos)) {
+                  this.crystal9 = -75.0F;
+                  this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                }
             }
          }
 
-         Packet packet3 = sendImmediatelyEvent.getPacket();
-         if (packet3 instanceof PlayerMoveC2SPacket && ((PlayerMoveC2SPacket)packet3).changesLook() && !Float.isNaN(this.v)) {
-            ((PlayerMoveC2SPacketMixin)((PlayerMoveC2SPacket)packet3)).hookSetPitch(this.v);
-            this.v = Float.NaN;
+         Packet setting413 = sendImmediatelyEvent.getPacket();
+         if (setting413 instanceof PlayerMoveC2SPacket && ((PlayerMoveC2SPacket)setting413).changesLook() && !Float.isNaN(this.crystal9)) {
+            ((PlayerMoveC2SPacketMixin)((PlayerMoveC2SPacket)setting413)).hookSetPitch(this.crystal9);
+            this.crystal9 = Float.NaN;
          }
       }
    }
 
    @EventListener
-   public void St(UnknownEvent3 unknownEvent3) {
-      if (unknownEvent3.getEventPhase() == EventPhase.POST && unknownEvent3.getSetting() == this.booleanSetting9 && !(Boolean)this.booleanSetting9.atx()) {
-         this.v = Float.NaN;
+   public void computeSetting15(UnknownEvent3 unknownEvent3) {
+      if (unknownEvent3.getEventPhase() == EventPhase.otherEVENT && unknownEvent3.getSetting() == this.booleanSetting9 && !(Boolean)this.booleanSetting9.getValue()) {
+         this.crystal9 = Float.NaN;
       }
    }
 
-   public boolean Su() {
-      return (Boolean)this.booleanSetting1.atx();
+   public boolean isSetting14() {
+      return (Boolean)this.booleanSetting1.getValue();
    }
 
-   public boolean Sv() {
-      return (Boolean)this.booleanSetting6.atx();
+   public boolean isSetting15() {
+      return (Boolean)this.booleanSetting6.getValue();
    }
 
-   public VanillaNcpMode Sw() {
-      return (VanillaNcpMode)this.vanillaNcpMode.atx();
+   public VanillaNcpMode getSetting16() {
+      return (VanillaNcpMode)this.vanillaNcpMode.getValue();
    }
 
-   public SwingMode Sx() {
-      return (SwingMode)this.swingMode2.atx();
+   public SwingMode getSetting17() {
+      return (SwingMode)this.swingMode2.getValue();
    }
 
-   public SwingMode Sy() {
-      return (SwingMode)this.swingMode.atx();
+   public SwingMode getSetting18() {
+      return (SwingMode)this.swingMode.getValue();
    }
 
-   public Float Sz() {
-      return (Float)this.numberSetting2.atx();
+   public Float getSetting19() {
+      return (Float)this.numberSetting2.getValue();
    }
 
-   public Boolean SA() {
-      boolean flag;
-      if (this.unidentifiedOption5Mode.atx() == UnidentifiedOption5.b) {
-         flag = true;
+   public Boolean getSetting8() {
+      boolean isSetting155;
+      if (this.unidentifiedOption5Mode.getValue() == AttackMode.otherUNIDENTIFIEDOPTION5) {
+         isSetting155 = true;
       } else {
-         flag = false;
+         isSetting155 = false;
       }
 
-      return flag;
+      return isSetting155;
    }
 
-   public Boolean SB() {
-      boolean flag;
-      if (this.normalPacketMode.atx() != NormalPacketMode.PACKET && this.normalPacketMode.atx() != NormalPacketMode.SOUND_PACKET) {
-         flag = false;
+   public Boolean getPacket5() {
+      boolean isPacket53;
+      if (this.normalPacketMode.getValue() != NormalPacketMode.PACKET && this.normalPacketMode.getValue() != NormalPacketMode.SOUND_PACKET) {
+         isPacket53 = false;
       } else {
-         flag = true;
+         isPacket53 = true;
       }
 
-      return flag;
+      return isPacket53;
    }
 
-   public Boolean SC() {
-      boolean flag;
-      if (this.normalPacketMode.atx() == NormalPacketMode.SOUND_PACKET) {
-         flag = true;
+   public Boolean getPacket6() {
+      boolean isSetting156;
+      if (this.normalPacketMode.getValue() == NormalPacketMode.SOUND_PACKET) {
+         isSetting156 = true;
       } else {
-         flag = false;
+         isSetting156 = false;
       }
 
-      return flag;
+      return isSetting156;
    }
 
-   public Boolean SD() {
-      return (Boolean)this.booleanSetting2.atx();
+   public Boolean getSetting9() {
+      return (Boolean)this.booleanSetting2.getValue();
    }
 
-   public Boolean SE() {
-      return (Boolean)this.booleanSetting3.atx();
+   public Boolean getSetting10() {
+      return (Boolean)this.booleanSetting3.getValue();
    }
 
-   public Boolean SF() {
-      return (Boolean)this.booleanSetting4.atx();
+   public Boolean getSetting11() {
+      return (Boolean)this.booleanSetting4.getValue();
    }
 
-   public Boolean SG() {
-      return (Boolean)this.booleanSetting5.atx();
+   public Boolean getSetting12() {
+      return (Boolean)this.booleanSetting5.getValue();
    }
 
-   public Double SH() {
-      return (Double)this.numberSetting1.atx();
+   public Double getSetting13() {
+      return (Double)this.numberSetting1.getValue();
    }
 
-   public boolean SI() {
-      boolean flag;
-      if (this.grimNCPMode.atx() == GrimNCPMode.GRIM) {
-         flag = true;
+   public boolean isSetting11() {
+      boolean isSetting157;
+      if (this.grimNCPMode.getValue() == GrimNCPMode.GRIMNCPMODE) {
+         isSetting157 = true;
       } else {
-         flag = false;
+         isSetting157 = false;
       }
 
-      return flag;
+      return isSetting157;
    }
 
-   public boolean SJ() {
-      boolean flag;
-      if (this.grimNCPMode.atx() == GrimNCPMode.N_C_P) {
-         flag = true;
+   public boolean isFlag23() {
+      boolean isFlag126;
+      if (this.grimNCPMode.getValue() == GrimNCPMode.N_C_P) {
+         isFlag126 = true;
       } else {
-         flag = false;
+         isFlag126 = false;
       }
 
-      return flag;
+      return isFlag126;
    }
 
-   public boolean SK() {
-      boolean flag;
-      if (!(Boolean)this.booleanSetting7.atx() || Disabler.kt().awg() && Disabler.kt().kz()) {
-         flag = false;
+   public boolean isSetting12() {
+      boolean isSetting158;
+      if (!(Boolean)this.booleanSetting7.getValue() || Disabler.createSetting117().isEnabled() && Disabler.createSetting117().isEvent27()) {
+         isSetting158 = false;
       } else {
-         flag = true;
+         isSetting158 = true;
       }
 
-      return flag;
+      return isSetting158;
    }
 
-   public DisableLimitMode SL() {
-      return (DisableLimitMode)this.disableLimitMode.atx();
+   public DisableLimitMode getSetting14() {
+      return (DisableLimitMode)this.disableLimitMode.getValue();
    }
 
-   public boolean SM() {
-      return (Boolean)this.booleanSetting8.atx();
+   public boolean isSetting13() {
+      return (Boolean)this.booleanSetting8.getValue();
    }
 
-   public NormalHeadOnlyMode SN() {
-      return (NormalHeadOnlyMode)this.normalHeadOnlyMode.atx();
+   public NormalHeadOnlyMode getSetting15() {
+      return (NormalHeadOnlyMode)this.normalHeadOnlyMode.getValue();
    }
 
    private Boolean isBooleanSetting9Visible() {
-      boolean flag;
-      if (this.grimNCPMode.atx() == GrimNCPMode.N_C_P && ((CheatPlaceMode)this.cheatPlaceMode.atx()).xo()) {
-         flag = true;
+      boolean isSetting159;
+      if (this.grimNCPMode.getValue() == GrimNCPMode.N_C_P && ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget10()) {
+         isSetting159 = true;
       } else {
-         flag = false;
+         isSetting159 = false;
       }
 
-      return flag;
+      return isSetting159;
    }
 
    private Boolean isDisableLimitModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xo();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget10();
    }
 
    private Boolean isNormalHeadOnlyModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xo();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget10();
    }
 
    private Boolean isBooleanSetting8Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xo();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget10();
    }
 
    private Boolean isBooleanSetting7Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xo();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget10();
    }
 
    private Boolean isUnidentifiedOption5ModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xn();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget9();
    }
 
    private Boolean isNumberSetting2Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xn();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget9();
    }
 
    private Boolean isSwingMode2Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xn();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget9();
    }
 
    private Boolean isBooleanSetting6Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isBooleanSetting5Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isBooleanSetting4Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isBooleanSetting3Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isBooleanSetting2Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isSwingModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isNormalPacketModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isVanillaNcpModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xm();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isFlag61();
    }
 
    private Boolean isNumberSetting1Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xl();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget8();
    }
 
    private Boolean isBooleanSetting1Visible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xl();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget8();
    }
 
    private Boolean isGrimNCPModeVisible() {
-      return ((CheatPlaceMode)this.cheatPlaceMode.atx()).xl();
+      return ((CheatPlaceMode)this.cheatPlaceMode.getValue()).isTarget8();
    }
 }

@@ -6,86 +6,86 @@ import java.util.function.Supplier;
 import me.g255.arc.client.model.DefaultDegreesMode;
 
 public class NumberSetting extends Setting {
-   private final Number a;
-   private final Number b;
+   private final Number setting100;
+   private final Number setting101;
    private final DefaultDegreesMode defaultDegreesMode;
-   private final int d;
-   public static boolean ai;
+   private final int setting102;
+   public static boolean isSetting94;
 
-   public NumberSetting(String str, String str2, Number number, Number number2, Number number3, DefaultDegreesMode defaultDegreesMode2) {
-      super(str, str2, number2);
-      this.a = number;
-      this.b = number3;
+   public NumberSetting(String str, String setting895, Number number, Number number2, Number number3, DefaultDegreesMode defaultDegreesMode2) {
+      super(str, setting895, number2);
+      this.setting100 = number;
+      this.setting101 = number3;
       this.defaultDegreesMode = defaultDegreesMode2;
-      String str3 = String.valueOf(number2);
-      int n = str3.indexOf(".") + 1;
-      this.d = str3.substring(n).length();
+      String setting896 = String.valueOf(number2);
+      int setting897 = setting896.indexOf(".") + 1;
+      this.setting102 = setting896.substring(setting897).length();
    }
 
-   public NumberSetting(String str, String str2, Number number, Number number2, Number number3, DefaultDegreesMode defaultDegreesMode2, Supplier supplier) {
-      super(str, str2, number2, supplier);
-      this.a = number;
-      this.b = number3;
+   public NumberSetting(String str, String setting898, Number number, Number number2, Number number3, DefaultDegreesMode defaultDegreesMode2, Supplier supplier) {
+      super(str, setting898, number2, supplier);
+      this.setting100 = number;
+      this.setting101 = number3;
       this.defaultDegreesMode = defaultDegreesMode2;
-      String str3 = String.valueOf(number2);
-      int n = str3.indexOf(".") + 1;
-      this.d = str3.substring(n).length();
+      String setting899 = String.valueOf(number2);
+      int setting900 = setting899.indexOf(".") + 1;
+      this.setting102 = setting899.substring(setting900).length();
    }
 
-   public NumberSetting(String str, String str2, Number number, Number number2, Number number3) {
-      this(str, str2, number, number2, number3, DefaultDegreesMode.DEFAULT);
+   public NumberSetting(String str, String setting901, Number number, Number number2, Number number3) {
+      this(str, setting901, number, number2, number3, DefaultDegreesMode.DEFAULT);
    }
 
-   public NumberSetting(String str, String str2, Number number, Number number2, Number number3, Supplier supplier) {
-      this(str, str2, number, number2, number3, DefaultDegreesMode.DEFAULT, supplier);
+   public NumberSetting(String str, String setting902, Number number, Number number2, Number number3, Supplier supplier) {
+      this(str, setting902, number, number2, number3, DefaultDegreesMode.DEFAULT, supplier);
    }
 
-   public Number abk() {
-      return this.a;
+   public Number getSetting23() {
+      return this.setting100;
    }
 
-   public Number abl() {
-      return this.b;
+   public Number getSetting24() {
+      return this.setting101;
    }
 
-   public boolean abm() {
-      return this.a.doubleValue() == ((Number)this.atx()).doubleValue();
+   public boolean isFlag30() {
+      return this.setting100.doubleValue() == ((Number)this.getValue()).doubleValue();
    }
 
-   public boolean abn() {
-      return this.b.doubleValue() == ((Number)this.atx()).doubleValue();
+   public boolean isFlag31() {
+      return this.setting101.doubleValue() == ((Number)this.getValue()).doubleValue();
    }
 
-   public int abo() {
-      return this.d;
+   public int computeValue2() {
+      return this.setting102;
    }
 
    public DefaultDegreesMode getDefaultDegreesMode() {
       return this.defaultDegreesMode;
    }
 
-   public double abq() {
-      Number number = (Number)this.atx();
+   public double computeConfig9() {
+      Number number = (Number)this.getValue();
       return number.doubleValue() * number.doubleValue();
    }
 
-   public void abr(Number number) {
-      super.aty(number);
+   public void computeConfig10(Number number) {
+      super.setValue(number);
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '\u218e');
-      if (!(this.atx() instanceof Integer)) {
-         if (!(this.atx() instanceof Float)) {
-            if (this.atx() instanceof Double) {
-               jsonObject.addProperty("value", (Number)this.atx());
+   public JsonObject encodeConfigValue(int config125, int config126, char config127) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '\u218e');
+      if (!(this.getValue() instanceof Integer)) {
+         if (!(this.getValue() instanceof Float)) {
+            if (this.getValue() instanceof Double) {
+               jsonObject.addProperty("value", (Number)this.getValue());
             }
          } else {
-            jsonObject.addProperty("value", (Number)this.atx());
+            jsonObject.addProperty("value", (Number)this.getValue());
          }
       } else {
-         jsonObject.addProperty("value", (Number)this.atx());
+         jsonObject.addProperty("value", (Number)this.getValue());
       }
 
       return jsonObject;
@@ -94,15 +94,15 @@ public class NumberSetting extends Setting {
    public Number abs(JsonObject jsonObject) {
       if (jsonObject.has("value")) {
          JsonElement jsonElement = jsonObject.get("value");
-         if (this.atx() instanceof Integer) {
+         if (this.getValue() instanceof Integer) {
             return jsonElement.getAsInt();
          }
 
-         if (this.atx() instanceof Float) {
+         if (this.getValue() instanceof Float) {
             return jsonElement.getAsFloat();
          }
 
-         if (this.atx() instanceof Double) {
+         if (this.getValue() instanceof Double) {
             return jsonElement.getAsDouble();
          }
       }
@@ -111,12 +111,12 @@ public class NumberSetting extends Setting {
    }
 
    @Override
-   public void aty(Object obj) {
-      this.abr((Number)obj);
+   public void setValue(Object config128) {
+      this.computeConfig10((Number)config128);
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
+   public Object decodeConfigValue(JsonObject jsonObject) {
       return this.abs(jsonObject);
    }
 }

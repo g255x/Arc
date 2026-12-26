@@ -34,391 +34,391 @@ import me.g255.arc.client.render.FontRenderer;
 
 public class DrawBufferHelper extends BufferVertexHelper {
    private final ArrayList arrayList = new ArrayList();
-   private final ArrayList arrayList2 = new ArrayList();
+   private final ArrayList newGlyph = new ArrayList();
    private List list;
-   private List list2;
-   private boolean u = true;
-   private boolean v = false;
+   private List oldGlyph;
+   private boolean currentIsGlyph = true;
+   private boolean lastIsGlyph = false;
    private String text = "Search";
 
-   public DrawBufferHelper(List list3, boolean flag) {
-      this(Mc.client.getWindow().getScaledWidth() / 2.0F - 100.0F, Mc.client.getWindow().getScaledHeight() / 2.0F - 150.0F, list3, flag);
+   public DrawBufferHelper(List scale29, boolean currentIsScale) {
+      this(Mc.client.getWindow().getScaledWidth() / 2.0F - 100.0F, Mc.client.getWindow().getScaledHeight() / 2.0F - 150.0F, scale29, currentIsScale);
    }
 
-   public DrawBufferHelper(float f, float f2, List list3, boolean flag) {
-      super(f, f2);
-      if (flag) {
-         this.list2 = list3;
+   public DrawBufferHelper(float scale30, float scale31, List scale32, boolean lastIsScale) {
+      super(scale30, scale31);
+      if (lastIsScale) {
+         this.oldGlyph = scale32;
       } else {
-         this.list = list3;
+         this.list = scale32;
       }
 
-      this.ahD();
-      int n = 0;
+      this.setOffset();
+      int offset14 = 0;
 
-      for (Iterator iterator2 = Registries.BLOCK.iterator(); iterator2.hasNext(); n++) {
-         Block block2 = (Block)iterator2.next();
-         ArrayList temp = this.arrayList2;
-         OffsetItem offsetItem = new OffsetItem(n, n * 20, block2.asItem(), block2.getTranslationKey());
-         temp.add(offsetItem);
+      for (Iterator offset15 = Registries.BLOCK.iterator(); offset15.hasNext(); offset14++) {
+         Block block2 = (Block)offset15.next();
+         ArrayList offset16 = this.newGlyph;
+         OffsetItem offsetItem = new OffsetItem(offset14, offset14 * 20, block2.asItem(), block2.getTranslationKey());
+         offset16.add(offsetItem);
       }
 
-      if (this.list2 == null) {
-         for (Iterator iterator3 = Registries.ITEM.iterator(); iterator3.hasNext(); n++) {
-            Item item2 = (Item)iterator3.next();
-            ArrayList arrayList3 = this.arrayList2;
-            OffsetItem offsetItem2 = new OffsetItem(n, n * 20, item2, item2.getTranslationKey());
-            arrayList3.add(offsetItem2);
+      if (this.oldGlyph == null) {
+         for (Iterator offset17 = Registries.ITEM.iterator(); offset17.hasNext(); offset14++) {
+            Item offset18 = (Item)offset17.next();
+            ArrayList offset19 = this.newGlyph;
+            OffsetItem offsetItem2 = new OffsetItem(offset14, offset14 * 20, offset18, offset18.getTranslationKey());
+            offset19.add(offsetItem2);
          }
       }
    }
 
-   public static String ahC(String str) {
-      String str2 = "";
+   public static String createOffset3(String str) {
+      String offset20 = "";
       if (str != null && !str.isEmpty()) {
-         int n = str.length() - 1;
-         str2 = str.substring(0, n);
+         int matrix617 = str.length() - 1;
+         offset20 = str.substring(0, matrix617);
       }
 
-      return str2;
+      return offset20;
    }
 
    @Override
-   public void XV(DrawContext context, int n, int n2) {
-      super.XV(context, n, n2);
-      boolean flag = XN(n, n2, this.Yb() + this.Yf() - 90.0F, this.Yd() + 3.0F, 70.0, 10.0);
-      MatrixStack temp = context.getMatrices();
-      float temp2 = this.Yb() + this.Yf() - 90.0F;
-      float temp3 = this.Yd() + 3.0F;
-      Color color2 = flag ? new Color(-981236861, true) : new Color(-984131753, true);
-      XS(temp, temp2, temp3, 70.0F, 10.0F, color2);
-      FontLoader.fontRenderer.aaS(context.getMatrices(), this.text, this.Yb() + this.Yf() - 86.0F, this.Yd() + 5.0F, (new Color(14013909)).getRGB());
+   public void setGlyph(DrawContext context, int glyph146, int glyph147) {
+      super.setGlyph(context, glyph146, glyph147);
+      boolean isGlyph5 = isMatrix2(glyph146, glyph147, this.getWidget10() + this.getAmount15() - 90.0F, this.getAmount14() + 3.0F, 70.0, 10.0);
+      MatrixStack glyph148 = context.getMatrices();
+      float glyph149 = this.getWidget10() + this.getAmount15() - 90.0F;
+      float glyph150 = this.getAmount14() + 3.0F;
+      Color glyph151 = isGlyph5 ? new Color(-981236861, true) : new Color(-984131753, true);
+      renderMatrix10(glyph148, glyph149, glyph150, 70.0F, 10.0F, glyph151);
+      FontLoader.fontRenderer.renderMatrix15(context.getMatrices(), this.text, this.getWidget10() + this.getAmount15() - 86.0F, this.getAmount14() + 5.0F, (new Color(14013909)).getRGB());
       RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      int n3 = this.u ? (new Color(14013909)).getRGB() : Color.GRAY.getRGB();
-      int n4 = this.u ? Color.GRAY.getRGB() : (new Color(12434877)).getRGB();
+      int glyph152 = this.currentIsGlyph ? (new Color(14013909)).getRGB() : Color.GRAY.getRGB();
+      int glyph153 = this.currentIsGlyph ? Color.GRAY.getRGB() : (new Color(12434877)).getRGB();
       Tessellator tessellator = Tessellator.getInstance();
       VertexFormat vertexFormat = VertexFormats.POSITION_COLOR;
       DrawMode drawMode = DrawMode.DEBUG_LINE_STRIP;
       BufferBuilder bufferBuilder = tessellator.begin(drawMode, vertexFormat);
-      temp2 = this.Yb() + 1.5F;
-      float f = this.Yd() + 29.0F;
-      float f2 = temp2;
-      VertexConsumer vertexConsumer = bufferBuilder.vertex(f2, f, 0.0F);
-      int n5 = Color.DARK_GRAY.getRGB();
-      vertexConsumer.color(n5);
-      temp2 = this.Yb() + 8.0F;
-      float f3 = this.Yd() + 29.0F;
-      float f4 = temp2;
-      bufferBuilder.vertex(f4, f3, 0.0F).color(n3);
-      temp2 = this.Yb() + 8.0F;
-      float f5 = this.Yd() + 19.0F;
-      float f6 = temp2;
-      bufferBuilder.vertex(f6, f5, 0.0F).color(n3);
-      temp2 = this.Yb() + 48.0F;
-      float f7 = this.Yd() + 19.0F;
-      float f8 = temp2;
-      bufferBuilder.vertex(f8, f7, 0.0F).color(n3);
-      temp2 = this.Yb() + 54.0F;
-      float f9 = this.Yd() + 29.0F;
-      float f10 = temp2;
-      bufferBuilder.vertex(f10, f9, 0.0F).color(n3);
-      temp2 = this.Yb() + 52.0F;
-      float f11 = this.Yd() + 25.0F;
-      float f12 = temp2;
-      bufferBuilder.vertex(f12, f11, 0.0F).color(n4);
-      temp2 = this.Yb() + 52.0F;
-      float f13 = this.Yd() + 19.0F;
-      float f14 = temp2;
-      bufferBuilder.vertex(f14, f13, 0.0F).color(n4);
-      temp2 = this.Yb() + 92.0F;
-      float f15 = this.Yd() + 19.0F;
-      float f16 = temp2;
-      bufferBuilder.vertex(f16, f15, 0.0F).color(n4);
-      temp2 = this.Yb() + 100.0F;
-      float f17 = this.Yd() + 29.0F;
-      float f18 = temp2;
-      VertexConsumer vertexConsumer2 = bufferBuilder.vertex(f18, f17, 0.0F);
-      int n6 = Color.GRAY.getRGB();
-      vertexConsumer2.color(n6);
-      temp2 = this.Yb() + this.Yf() - 1.0F;
-      float f19 = this.Yd() + 29.0F;
-      float f20 = temp2;
-      VertexConsumer vertexConsumer3 = bufferBuilder.vertex(f20, f19, 0.0F);
-      int n7 = Color.DARK_GRAY.getRGB();
-      vertexConsumer3.color(n7);
+      glyph149 = this.getWidget10() + 1.5F;
+      float glyph154 = this.getAmount14() + 29.0F;
+      float glyph155 = glyph149;
+      VertexConsumer vertexConsumer = bufferBuilder.vertex(glyph155, glyph154, 0.0F);
+      int color750 = Color.DARK_GRAY.getRGB();
+      vertexConsumer.color(color750);
+      glyph149 = this.getWidget10() + 8.0F;
+      float color751 = this.getAmount14() + 29.0F;
+      float color752 = glyph149;
+      bufferBuilder.vertex(color752, color751, 0.0F).color(glyph152);
+      glyph149 = this.getWidget10() + 8.0F;
+      float color753 = this.getAmount14() + 19.0F;
+      float color754 = glyph149;
+      bufferBuilder.vertex(color754, color753, 0.0F).color(glyph152);
+      glyph149 = this.getWidget10() + 48.0F;
+      float color755 = this.getAmount14() + 19.0F;
+      float color756 = glyph149;
+      bufferBuilder.vertex(color756, color755, 0.0F).color(glyph152);
+      glyph149 = this.getWidget10() + 54.0F;
+      float color757 = this.getAmount14() + 29.0F;
+      float color758 = glyph149;
+      bufferBuilder.vertex(color758, color757, 0.0F).color(glyph152);
+      glyph149 = this.getWidget10() + 52.0F;
+      float color759 = this.getAmount14() + 25.0F;
+      float color760 = glyph149;
+      bufferBuilder.vertex(color760, color759, 0.0F).color(glyph153);
+      glyph149 = this.getWidget10() + 52.0F;
+      float color761 = this.getAmount14() + 19.0F;
+      float color762 = glyph149;
+      bufferBuilder.vertex(color762, color761, 0.0F).color(glyph153);
+      glyph149 = this.getWidget10() + 92.0F;
+      float color763 = this.getAmount14() + 19.0F;
+      float color764 = glyph149;
+      bufferBuilder.vertex(color764, color763, 0.0F).color(glyph153);
+      glyph149 = this.getWidget10() + 100.0F;
+      float color765 = this.getAmount14() + 29.0F;
+      float glyph156 = glyph149;
+      VertexConsumer vertexConsumer2 = bufferBuilder.vertex(glyph156, color765, 0.0F);
+      int glyph157 = Color.GRAY.getRGB();
+      vertexConsumer2.color(glyph157);
+      glyph149 = this.getWidget10() + this.getAmount15() - 1.0F;
+      float glyph158 = this.getAmount14() + 29.0F;
+      float glyph159 = glyph149;
+      VertexConsumer vertexConsumer3 = bufferBuilder.vertex(glyph159, glyph158, 0.0F);
+      int glyph160 = Color.DARK_GRAY.getRGB();
+      vertexConsumer3.color(glyph160);
       BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-      FontLoader.fontRenderer.aaS(context.getMatrices(), "All", this.Yb() + 25.0F, this.Yd() + 22.0F, n3);
-      FontLoader.fontRenderer.aaS(context.getMatrices(), "Selected", this.Yb() + 58.0F, this.Yd() + 22.0F, n4);
-      if (!this.u && this.arrayList.isEmpty()) {
+      FontLoader.fontRenderer.renderMatrix15(context.getMatrices(), "All", this.getWidget10() + 25.0F, this.getAmount14() + 22.0F, glyph152);
+      FontLoader.fontRenderer.renderMatrix15(context.getMatrices(), "Selected", this.getWidget10() + 58.0F, this.getAmount14() + 22.0F, glyph153);
+      if (!this.currentIsGlyph && this.arrayList.isEmpty()) {
          FontLoader.fontRenderer
-            .aaS(
+            .renderMatrix15(
                context.getMatrices(),
                "It's empty here yet",
-               this.Yb() + this.Yf() / 2.0F - FontLoader.fontRenderer.abc("It's empty here yet") / 2.0F,
-               this.Yd() + this.Yh() / 2.0F,
+               this.getWidget10() + this.getAmount15() / 2.0F - FontLoader.fontRenderer.createMatrix7("It's empty here yet") / 2.0F,
+               this.getAmount14() + this.getAmount16() / 2.0F,
                (new Color(12434877)).getRGB()
             );
       }
 
-      int n8 = (int)this.Yb();
-      int n9 = (int)(this.Yd() + 30.0F);
-      int temp4 = (int)(this.Yb() + this.Yf());
-      int n10 = (int)(this.Yd() + this.Yh() - 1.0F);
-      int n11 = temp4;
-      int n12 = n9;
-      int n13 = n8;
-      context.enableScissor(n13, n12, n11, n10);
-      Iterator iterator2 = (this.u ? this.arrayList2 : this.arrayList).iterator();
+      int glyph161 = (int)this.getWidget10();
+      int glyph162 = (int)(this.getAmount14() + 30.0F);
+      int glyph163 = (int)(this.getWidget10() + this.getAmount15());
+      int glyph164 = (int)(this.getAmount14() + this.getAmount16() - 1.0F);
+      int glyph165 = glyph163;
+      int color766 = glyph162;
+      int color767 = glyph161;
+      context.enableScissor(color767, color766, glyph165, glyph164);
+      Iterator offset21 = (this.currentIsGlyph ? this.newGlyph : this.arrayList).iterator();
 
-      while (iterator2.hasNext()) {
-         OffsetItem offsetItem = (OffsetItem)iterator2.next();
-         if (!(offsetItem.offset() + this.Yd() + 25.0F + this.Yj() > this.Yd() + this.Yh()) && !(offsetItem.offset() + this.Yj() + this.Yd() + 10.0F < this.Yd())) {
+      while (offset21.hasNext()) {
+         OffsetItem offsetItem = (OffsetItem)offset21.next();
+         if (!(offsetItem.offset() + this.getAmount14() + 25.0F + this.getAmount17() > this.getAmount14() + this.getAmount16()) && !(offsetItem.offset() + this.getAmount17() + this.getAmount14() + 10.0F < this.getAmount14())) {
             context.getMatrices().push();
-            temp = context.getMatrices();
-            temp2 = this.Yb() + 6.0F;
-            float f21 = offsetItem.offset() + this.Yd() + 32.0F + this.Yj();
-            float f22 = temp2;
-            temp.translate(f22, f21, 0.0F);
+            glyph148 = context.getMatrices();
+            glyph149 = this.getWidget10() + 6.0F;
+            float glyph166 = offsetItem.offset() + this.getAmount14() + 32.0F + this.getAmount17();
+            float glyph167 = glyph149;
+            glyph148.translate(glyph167, glyph166, 0.0F);
             ItemStack stack = offsetItem.getItem().getDefaultStack();
             context.drawItem(stack, 0, 0);
             context.getMatrices().pop();
             FontRenderer fontRenderer2 = FontLoader.fontRenderer;
             MatrixStack matrices = context.getMatrices();
             String str = offsetItem.getKey();
-            Object[] objs = new Object[0];
-            fontRenderer2.aaS(matrices, I18n.translate(str, objs), this.Yb() + 26.0F, offsetItem.offset() + this.Yd() + 38.0F + this.Yj(), (new Color(12434877)).getRGB());
-            boolean flag2 = XN(n, n2, this.Yb() + this.Yf() - 20.0F, offsetItem.offset() + this.Yd() + 35.0F + this.Yj(), 11.0, 11.0);
-            temp = context.getMatrices();
-            temp2 = this.Yb() + this.Yf() - 20.0F;
-            temp3 = offsetItem.offset() + this.Yd() + 35.0F + this.Yj();
-            color2 = flag2 ? new Color(-981828998, true) : new Color(-984131753, true);
-            XS(temp, temp2, temp3, 11.0F, 11.0F, color2);
+            Object[] glyph168 = new Object[0];
+            fontRenderer2.renderMatrix15(matrices, I18n.translate(str, glyph168), this.getWidget10() + 26.0F, offsetItem.offset() + this.getAmount14() + 38.0F + this.getAmount17(), (new Color(12434877)).getRGB());
+            boolean isGlyph6 = isMatrix2(glyph146, glyph147, this.getWidget10() + this.getAmount15() - 20.0F, offsetItem.offset() + this.getAmount14() + 35.0F + this.getAmount17(), 11.0, 11.0);
+            glyph148 = context.getMatrices();
+            glyph149 = this.getWidget10() + this.getAmount15() - 20.0F;
+            glyph150 = offsetItem.offset() + this.getAmount14() + 35.0F + this.getAmount17();
+            glyph151 = isGlyph6 ? new Color(-981828998, true) : new Color(-984131753, true);
+            renderMatrix10(glyph148, glyph149, glyph150, 11.0F, 11.0F, glyph151);
             Stream stream2 = this.arrayList.stream();
             final OffsetItem offsetItem2 = offsetItem;
             Predicate predicate = new Predicate() {
                @Override
                public boolean test(Object context) {
-                  return DrawBufferHelper.ahG(offsetItem2, (OffsetItem)context);
+                  return DrawBufferHelper.isOffset2(offsetItem2, (OffsetItem)context);
                }
             };
-            boolean flag3 = stream2.anyMatch(predicate);
-            if (this.u && !flag3) {
+            boolean isColor38 = stream2.anyMatch(predicate);
+            if (this.currentIsGlyph && !isColor38) {
                TextRenderer textRenderer2 = Mc.client.textRenderer;
-               int n14 = (int)(this.Yb() + this.Yf() - 17.0F);
-               int n15 = (int)(offsetItem.offset() + this.Yd() + 37.0F + this.Yj());
-               int n16 = n14;
+               int offset22 = (int)(this.getWidget10() + this.getAmount15() - 17.0F);
+               int offset23 = (int)(offsetItem.offset() + this.getAmount14() + 37.0F + this.getAmount17());
+               int offset24 = offset22;
                TextRenderer textRenderer3 = textRenderer2;
-               context.drawText(textRenderer3, "+", n16, n15, -1, true);
+               context.drawText(textRenderer3, "+", offset24, offset23, -1, true);
             } else {
                TextRenderer textRenderer4 = Mc.client.textRenderer;
-               int n17 = (int)(this.Yb() + this.Yf() - 16.5);
-               int n18 = (int)(offsetItem.offset() + this.Yd() + 37.5 + this.Yj());
-               int n19 = n17;
+               int offset25 = (int)(this.getWidget10() + this.getAmount15() - 16.5);
+               int offset26 = (int)(offsetItem.offset() + this.getAmount14() + 37.5 + this.getAmount17());
+               int offset27 = offset25;
                TextRenderer textRenderer5 = textRenderer4;
-               context.drawText(textRenderer5, "-", n19, n18, -1, true);
+               context.drawText(textRenderer5, "-", offset27, offset26, -1, true);
             }
          }
       }
 
-      this.Yl((this.u ? this.arrayList2 : this.arrayList).size() * 20);
+      this.getValue48((this.currentIsGlyph ? this.newGlyph : this.arrayList).size() * 20);
       context.disableScissor();
    }
 
    @Override
-   public void XW(double d, double d2) {
-      super.XW(d, d2);
-      if (XN(d, d2, this.Yb() + 8.0F, this.Yd() + 19.0F, 52.0, 19.0)) {
-         this.u = true;
-         this.Yk();
+   public void computeEvent(double offset28, double offset29) {
+      super.computeEvent(offset28, offset29);
+      if (isMatrix2(offset28, offset29, this.getWidget10() + 8.0F, this.getAmount14() + 19.0F, 52.0, 19.0)) {
+         this.currentIsGlyph = true;
+         this.getValue47();
       }
 
-      if (XN(d, d2, this.Yb() + 54.0F, this.Yd() + 19.0F, 70.0, 19.0)) {
-         this.u = false;
-         this.Yk();
+      if (isMatrix2(offset28, offset29, this.getWidget10() + 54.0F, this.getAmount14() + 19.0F, 70.0, 19.0)) {
+         this.currentIsGlyph = false;
+         this.getValue47();
       }
 
-      if (XN(d, d2, this.Yb() + this.Yf() - 90.0F, this.Yd() + 3.0F, 70.0, 10.0)) {
-         this.v = true;
+      if (isMatrix2(offset28, offset29, this.getWidget10() + this.getAmount15() - 90.0F, this.getAmount14() + 3.0F, 70.0, 10.0)) {
+         this.lastIsGlyph = true;
          this.text = "";
       }
 
-      Iterator iterator2 = Lists.newArrayList(this.u ? this.arrayList2 : this.arrayList).iterator();
+      Iterator offset30 = Lists.newArrayList(this.currentIsGlyph ? this.newGlyph : this.arrayList).iterator();
 
-      while (iterator2.hasNext()) {
-         OffsetItem offsetItem = (OffsetItem)iterator2.next();
-         if (!((int)(offsetItem.offset() + this.Yd() + 50.0F) + this.Yj() > this.Yd() + this.Yh())
-            && XN(d, d2, this.Yb() + this.Yf() - 20.0F, offsetItem.offset() + this.Yd() + 35.0F + this.Yj(), 10.0, 10.0)) {
-            Stream temp = this.arrayList.stream();
+      while (offset30.hasNext()) {
+         OffsetItem offsetItem = (OffsetItem)offset30.next();
+         if (!((int)(offsetItem.offset() + this.getAmount14() + 50.0F) + this.getAmount17() > this.getAmount14() + this.getAmount16())
+            && isMatrix2(offset28, offset29, this.getWidget10() + this.getAmount15() - 20.0F, offsetItem.offset() + this.getAmount14() + 35.0F + this.getAmount17(), 10.0, 10.0)) {
+            Stream offset31 = this.arrayList.stream();
             final OffsetItem offsetItem2 = offsetItem;
             Predicate predicate = new Predicate() {
                @Override
-               public boolean test(Object d) {
-                  return DrawBufferHelper.ahF(offsetItem2, (OffsetItem)d);
+               public boolean test(Object offset32) {
+                  return DrawBufferHelper.isOffset(offsetItem2, (OffsetItem)offset32);
                }
             };
-            boolean flag = temp.anyMatch(predicate);
-            if (this.u && !flag) {
-               if (this.list2 != null) {
-                  Item item2 = offsetItem.getItem();
-                  if (item2 instanceof BlockItem) {
-                     List list3 = this.list2;
-                     Block block2 = ((BlockItem)item2).getBlock();
-                     if (!list3.contains(block2)) {
-                        List list4 = this.list2;
-                        Block block3 = ((BlockItem)item2).getBlock();
-                        list4.add(block3);
-                        this.ahD();
+            boolean otherIsOffset = offset31.anyMatch(predicate);
+            if (this.currentIsGlyph && !otherIsOffset) {
+               if (this.oldGlyph != null) {
+                  Item offset33 = offsetItem.getItem();
+                  if (offset33 instanceof BlockItem) {
+                     List offset34 = this.oldGlyph;
+                     Block block2 = ((BlockItem)offset33).getBlock();
+                     if (!offset34.contains(block2)) {
+                        List offset35 = this.oldGlyph;
+                        Block block3 = ((BlockItem)offset33).getBlock();
+                        offset35.add(block3);
+                        this.setOffset();
                      }
                   }
                } else {
-                  List list5 = this.list;
-                  Item item3 = offsetItem.getItem();
-                  if (!list5.contains(item3)) {
-                     List list6 = this.list;
-                     Item item4 = offsetItem.getItem();
-                     list6.add(item4);
-                     this.ahD();
+                  List offset36 = this.list;
+                  Item offset37 = offsetItem.getItem();
+                  if (!offset36.contains(offset37)) {
+                     List movement121 = this.list;
+                     Item movement122 = offsetItem.getItem();
+                     movement121.add(movement122);
+                     this.setOffset();
                   }
                }
-            } else if (this.list2 != null) {
-               Item item5 = offsetItem.getItem();
-               if (item5 instanceof BlockItem) {
-                  List list7 = this.list2;
-                  Block block4 = ((BlockItem)item5).getBlock();
-                  list7.remove(block4);
-                  this.ahD();
+            } else if (this.oldGlyph != null) {
+               Item movement123 = offsetItem.getItem();
+               if (movement123 instanceof BlockItem) {
+                  List movement124 = this.oldGlyph;
+                  Block block4 = ((BlockItem)movement123).getBlock();
+                  movement124.remove(block4);
+                  this.setOffset();
                }
             } else {
-               List list8 = this.list;
-               Item item6 = offsetItem.getItem();
-               list8.remove(item6);
-               this.ahD();
+               List movement125 = this.list;
+               Item movement126 = offsetItem.getItem();
+               movement125.remove(movement126);
+               this.setOffset();
             }
          }
       }
    }
 
    @Override
-   public void XX(int n) {
-      if (n != 70 || !InputUtil.isKeyPressed(Mc.client.getWindow().getHandle(), 341) && !InputUtil.isKeyPressed(Mc.client.getWindow().getHandle(), 345)) {
-         if (this.v) {
-            switch (n) {
+   public void setWidget(int movement127) {
+      if (movement127 != 70 || !InputUtil.isKeyPressed(Mc.client.getWindow().getHandle(), 341) && !InputUtil.isKeyPressed(Mc.client.getWindow().getHandle(), 345)) {
+         if (this.lastIsGlyph) {
+            switch (movement127) {
                case 32:
                   this.text = this.text + " ";
                   break;
                case 256:
-                  this.v = false;
+                  this.lastIsGlyph = false;
                   this.text = "Search";
-                  this.ahE();
+                  this.setOffset2();
                   break;
                case 259:
-                  this.text = ahC(this.text);
-                  this.ahE();
+                  this.text = createOffset3(this.text);
+                  this.setOffset2();
                   if (Objects.equals(this.text, "")) {
-                     this.v = false;
+                     this.lastIsGlyph = false;
                      this.text = "Search";
                   }
             }
          }
       } else {
-         this.v = !this.v;
+         this.lastIsGlyph = !this.lastIsGlyph;
       }
    }
 
    @Override
-   public void XY(char c) {
-      if (StringHelper.isValidChar(c) && this.v) {
-         this.text = this.text + c;
-         this.ahE();
+   public void findItemStack(char itemStack92) {
+      if (StringHelper.isValidChar(itemStack92) && this.lastIsGlyph) {
+         this.text = this.text + itemStack92;
+         this.setOffset2();
       }
    }
 
-   private void ahD() {
+   private void setOffset() {
       this.arrayList.clear();
-      int n = 0;
-      if (this.list2 == null) {
-         Iterator iterator2 = Registries.ITEM.iterator();
+      int offset38 = 0;
+      if (this.oldGlyph == null) {
+         Iterator offset39 = Registries.ITEM.iterator();
 
-         while (iterator2.hasNext()) {
-            Item item2 = (Item)iterator2.next();
-            if (this.list.contains(item2)) {
-               ArrayList temp = this.arrayList;
-               OffsetItem offsetItem = new OffsetItem(n, n * 20, item2.asItem(), item2.getTranslationKey());
-               temp.add(offsetItem);
-               n++;
+         while (offset39.hasNext()) {
+            Item offset40 = (Item)offset39.next();
+            if (this.list.contains(offset40)) {
+               ArrayList offset41 = this.arrayList;
+               OffsetItem offsetItem = new OffsetItem(offset38, offset38 * 20, offset40.asItem(), offset40.getTranslationKey());
+               offset41.add(offsetItem);
+               offset38++;
             }
          }
       } else {
-         Iterator iterator3 = Registries.BLOCK.iterator();
+         Iterator offset42 = Registries.BLOCK.iterator();
 
-         while (iterator3.hasNext()) {
-            Block block2 = (Block)iterator3.next();
-            if (this.list2.contains(block2)) {
-               ArrayList arrayList3 = this.arrayList;
-               OffsetItem offsetItem2 = new OffsetItem(n, n * 20, block2.asItem(), block2.getTranslationKey());
-               arrayList3.add(offsetItem2);
-               n++;
+         while (offset42.hasNext()) {
+            Block block2 = (Block)offset42.next();
+            if (this.oldGlyph.contains(block2)) {
+               ArrayList offset43 = this.arrayList;
+               OffsetItem offsetItem2 = new OffsetItem(offset38, offset38 * 20, block2.asItem(), block2.getTranslationKey());
+               offset43.add(offsetItem2);
+               offset38++;
             }
          }
       }
    }
 
-   private void ahE() {
-      this.arrayList2.clear();
-      this.Yk();
-      int n = 0;
-      if (this.list2 == null) {
-         Iterator iterator2 = Registries.ITEM.iterator();
+   private void setOffset2() {
+      this.newGlyph.clear();
+      this.getValue47();
+      int offset44 = 0;
+      if (this.oldGlyph == null) {
+         Iterator itemStack93 = Registries.ITEM.iterator();
 
-         while (iterator2.hasNext()) {
-            Item item2 = (Item)iterator2.next();
+         while (itemStack93.hasNext()) {
+            Item offset45 = (Item)itemStack93.next();
             if (!this.text.equals("Search") && !this.text.isEmpty()) {
-               String temp = item2.getTranslationKey();
+               String itemStack94 = offset45.getTranslationKey();
                String str = this.text;
-               if (!temp.contains(str)) {
-                  temp = item2.getName().getString().toLowerCase();
-                  String str2 = this.text.toLowerCase();
-                  if (!temp.contains(str2)) {
+               if (!itemStack94.contains(str)) {
+                  itemStack94 = offset45.getName().getString().toLowerCase();
+                  String offset46 = this.text.toLowerCase();
+                  if (!itemStack94.contains(offset46)) {
                      continue;
                   }
                }
             }
 
-            ArrayList arrayList3 = this.arrayList2;
-            OffsetItem offsetItem = new OffsetItem(n, n * 20, item2, item2.getTranslationKey());
-            arrayList3.add(offsetItem);
-            n++;
+            ArrayList offset47 = this.newGlyph;
+            OffsetItem offsetItem = new OffsetItem(offset44, offset44 * 20, offset45, offset45.getTranslationKey());
+            offset47.add(offsetItem);
+            offset44++;
          }
       } else {
-         Iterator iterator3 = Registries.BLOCK.iterator();
+         Iterator offset48 = Registries.BLOCK.iterator();
 
-         while (iterator3.hasNext()) {
-            Block block2 = (Block)iterator3.next();
+         while (offset48.hasNext()) {
+            Block block2 = (Block)offset48.next();
             if (!this.text.equals("Search") && !this.text.isEmpty()) {
-               String str3 = block2.getTranslationKey();
-               String str4 = this.text;
-               if (!str3.contains(str4)) {
-                  str3 = block2.getName().getString().toLowerCase();
-                  String str5 = this.text.toLowerCase();
-                  if (!str3.contains(str5)) {
+               String offset49 = block2.getTranslationKey();
+               String offset50 = this.text;
+               if (!offset49.contains(offset50)) {
+                  offset49 = block2.getName().getString().toLowerCase();
+                  String offset51 = this.text.toLowerCase();
+                  if (!offset49.contains(offset51)) {
                      continue;
                   }
                }
             }
 
-            ArrayList arrayList4 = this.arrayList2;
-            OffsetItem offsetItem2 = new OffsetItem(n, n * 20, block2.asItem(), block2.getTranslationKey());
-            arrayList4.add(offsetItem2);
-            n++;
+            ArrayList offset52 = this.newGlyph;
+            OffsetItem offsetItem2 = new OffsetItem(offset44, offset44 * 20, block2.asItem(), block2.getTranslationKey());
+            offset52.add(offsetItem2);
+            offset44++;
          }
       }
    }
 
-   static boolean ahF(OffsetItem offsetItem, OffsetItem offsetItem2) {
+   static boolean isOffset(OffsetItem offsetItem, OffsetItem offsetItem2) {
       return Objects.equals(offsetItem2.getKey(), offsetItem.getKey());
    }
 
-   static boolean ahG(OffsetItem offsetItem, OffsetItem offsetItem2) {
+   static boolean isOffset2(OffsetItem offsetItem, OffsetItem offsetItem2) {
       return Objects.equals(offsetItem2.getKey(), offsetItem.getKey());
    }
 }

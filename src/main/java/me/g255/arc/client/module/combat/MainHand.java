@@ -30,7 +30,7 @@ import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.player.StackPlayerUtils2;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.utils.world.BlockStateUtils;
@@ -47,131 +47,131 @@ public class MainHand extends ClientModule {
    Setting pickaxeGap = this.registerSetting(new BooleanSetting("PickaxeGap", "Equips a golden apple if holding down the item use button", false));
    Setting switchBack = this.registerSetting(new BooleanSetting("SwitchBack", "Switch to old slot", true));
    Setting lethal = this.registerSetting(new BooleanSetting("Lethal", "Calculates lethal damage sources", false));
-   Setting fall = this.registerSetting(new BooleanSetting("Fall", "Calculates fall damage sources", false));
+   Setting prevTotem = this.registerSetting(new BooleanSetting("Fall", "Calculates fall damage sources", false));
    Setting totemSlot = this.registerSetting(new NumberSetting("TotemSlot", "Slot to use for mainhand totem", 1, 1, 9, this::isTotemSlotVisible));
    Setting totemGap = this.registerSetting(new BooleanSetting("TotemGap", "Equips a golden apple if holding down the item use button", true, this::isTotemGapVisible));
    Setting always = this.registerSetting(new BooleanSetting("Always", "Always equips a golden apple if holding down the item use button", true, this::isAlwaysVisible));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "The item steal delay", 0.0F, 0.15F, 2.0F));
-   boolean n;
-   int o;
-   private boolean p;
+   boolean nextIsTotem;
+   int currentTotem;
+   private boolean targetIsTotem;
    Setting chorus;
    private Item item;
-   public static boolean ef;
+   public static boolean otherIsTotem;
 
    public MainHand() {
       super("MainHand", "Automatically replenishes the item in your main hand", ModuleCategory.COMBAT);
-      KeybindSetting keybindSetting = new KeybindSetting("Chorus", "Swaps chorus item when click", i(this.Kn() + "-chorusswap", this::isChorusVisible));
+      KeybindSetting keybindSetting = new KeybindSetting("Chorus", "Swaps chorus item when click", createTotem2(this.getConfigKey() + "-chorusswap", this::isChorusVisible));
       this.chorus = this.registerSetting(keybindSetting);
       INSTANCE = this;
-      Managers.playerScreenManager.akr((UnidentifiedHelper17)this.chorus.atx());
+      Managers.playerScreenManager.setMovement((KeybindAction)this.chorus.getValue());
    }
 
-   public static MainHand hz() {
+   public static MainHand createSetting112() {
       return INSTANCE;
    }
 
    private void isChorusVisible() {
-      if (this.awg()) {
-         boolean flag;
-         if (!this.p) {
-            flag = true;
+      if (this.isEnabled()) {
+         boolean firstIsWidget;
+         if (!this.targetIsTotem) {
+            firstIsWidget = true;
          } else {
-            flag = false;
+            firstIsWidget = false;
          }
 
-         this.p = flag;
+         this.targetIsTotem = firstIsWidget;
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.item = null;
    }
 
-   public boolean hB() {
-      boolean flag;
-      if (this.awg() && this.hD() && (Boolean)this.totem.atx()) {
-         flag = true;
+   public boolean isTotem2() {
+      boolean newIsTotem;
+      if (this.isEnabled() && this.isSlot18() && (Boolean)this.totem.getValue()) {
+         newIsTotem = true;
       } else {
-         flag = false;
+         newIsTotem = false;
       }
 
-      return flag;
+      return newIsTotem;
    }
 
    @EventListener(priority = 2147483646)
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (client.player != null && tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         int n2 = (Integer)this.totemSlot.atx() - 1;
-         boolean flag = this.hD();
-         if (flag && (Boolean)this.totem.atx() && !this.p) {
+      if (client.player != null && tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         int totem25 = (Integer)this.totemSlot.getValue() - 1;
+         boolean oldIsTotem = this.isSlot18();
+         if (oldIsTotem && (Boolean)this.totem.getValue() && !this.targetIsTotem) {
             this.item = Items.TOTEM_OF_UNDYING;
-            if (Managers.inventoryTracker.JW().getItem() != Items.TOTEM_OF_UNDYING
-               && Managers.inventoryTracker.JS() != n2
-               && client.player.getInventory().getStack(n2).getItem() == Items.TOTEM_OF_UNDYING) {
-               if ((Boolean)this.switchBack.atx()) {
-                  this.o = client.player.getInventory().selectedSlot;
+            if (Managers.inventoryTracker.computeSlot12().getItem() != Items.TOTEM_OF_UNDYING
+               && Managers.inventoryTracker.getSelectedSlot() != totem25
+               && client.player.getInventory().getStack(totem25).getItem() == Items.TOTEM_OF_UNDYING) {
+               if ((Boolean)this.switchBack.getValue()) {
+                  this.currentTotem = client.player.getInventory().selectedSlot;
                }
 
-               client.player.getInventory().selectedSlot = n2;
-               Managers.inventoryTracker.JF(n2);
+               client.player.getInventory().selectedSlot = totem25;
+               Managers.inventoryTracker.createEvent22(totem25);
             }
 
-            Managers.inventoryTracker.JI();
+            Managers.inventoryTracker.createPacket17();
          }
 
-         if (this.p) {
-            ItemCooldownManager temp = client.player.getItemCooldownManager();
-            Item item2 = Items.CHORUS_FRUIT;
-            if (temp.isCoolingDown(item2)) {
-               this.p = false;
+         if (this.targetIsTotem) {
+            ItemCooldownManager event790 = client.player.getItemCooldownManager();
+            Item event791 = Items.CHORUS_FRUIT;
+            if (event790.isCoolingDown(event791)) {
+               this.targetIsTotem = false;
                this.onTickPre(tickPreEvent);
                return;
             }
 
             this.item = Items.CHORUS_FRUIT;
             if (client.player.getMainHandStack().getItem() != Items.CHORUS_FRUIT
-               && client.player.getInventory().selectedSlot != n2
-               && client.player.getInventory().getStack(n2).getItem() == Items.CHORUS_FRUIT) {
-               Managers.inventoryTracker.JU(n2);
+               && client.player.getInventory().selectedSlot != totem25
+               && client.player.getInventory().getStack(totem25).getItem() == Items.CHORUS_FRUIT) {
+               Managers.inventoryTracker.computeSlot10(totem25);
             }
          } else if (!client.options.useKey.isPressed()
-            || !(Boolean)this.totemGap.atx()
-            || !(Boolean)this.totem.atx()
-            || client.player.getInventory().selectedSlot != n2
-            || flag && !(Boolean)this.always.atx()) {
-            if (!flag) {
-               if (this.n) {
-                  this.n = false;
+            || !(Boolean)this.totemGap.getValue()
+            || !(Boolean)this.totem.getValue()
+            || client.player.getInventory().selectedSlot != totem25
+            || oldIsTotem && !(Boolean)this.always.getValue()) {
+            if (!oldIsTotem) {
+               if (this.nextIsTotem) {
+                  this.nextIsTotem = false;
                   this.item = Items.TOTEM_OF_UNDYING;
                }
 
-               Item item3 = client.player.getMainHandStack().getItem();
+               Item totem26 = client.player.getMainHandStack().getItem();
                if (!client.options.useKey.isPressed()
-                  || (!(item3 instanceof PickaxeItem) || !(Boolean)this.pickaxeGap.atx()) && (!(item3 instanceof SwordItem) || !(Boolean)this.swordGap.atx())) {
-                  if (!client.options.useKey.isPressed() || (Boolean)this.totem.atx() && client.player.getMainHandStack().getItem() == Items.TOTEM_OF_UNDYING) {
+                  || (!(totem26 instanceof PickaxeItem) || !(Boolean)this.pickaxeGap.getValue()) && (!(totem26 instanceof SwordItem) || !(Boolean)this.swordGap.getValue())) {
+                  if (!client.options.useKey.isPressed() || (Boolean)this.totem.getValue() && client.player.getMainHandStack().getItem() == Items.TOTEM_OF_UNDYING) {
                      this.item = Items.TOTEM_OF_UNDYING;
-                     if (this.o != -1) {
-                        Managers.inventoryTracker.JU(this.o);
-                        this.o = -1;
+                     if (this.currentTotem != -1) {
+                        Managers.inventoryTracker.computeSlot10(this.currentTotem);
+                        this.currentTotem = -1;
                      }
                   }
                } else {
-                  int n3 = -1;
+                  int totem27 = -1;
 
-                  for (int n4 = 0; n4 < 9; n4++) {
+                  for (int index112 = 0; index112 < 9; index112++) {
                      PlayerInventory playerInventory = client.player.getInventory();
-                     int n5 = n4;
-                     if (playerInventory.getStack(n5).getItem() == this.hF()) {
-                        n3 = n4;
+                     int slot296 = index112;
+                     if (playerInventory.getStack(slot296).getItem() == this.computeCrystal5()) {
+                        totem27 = index112;
                         break;
                      }
                   }
 
-                  if (n3 != -1) {
-                     this.o = client.player.getInventory().selectedSlot;
-                     Managers.inventoryTracker.JU(n3);
+                  if (totem27 != -1) {
+                     this.currentTotem = client.player.getInventory().selectedSlot;
+                     Managers.inventoryTracker.computeSlot10(totem27);
                   }
                }
             }
@@ -180,35 +180,35 @@ public class MainHand extends ClientModule {
             if (hitResult instanceof BlockHitResult) {
                ClientWorld world2 = client.world;
                BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-               if (!BlockStateUtils.Ww(world2.getBlockState(pos))) {
-                  this.item = this.hF();
-                  this.n = true;
+               if (!BlockStateUtils.isPosition32(world2.getBlockState(pos))) {
+                  this.item = this.computeCrystal5();
+                  this.nextIsTotem = true;
                }
             } else {
-               this.item = this.hF();
-               this.n = true;
+               this.item = this.computeCrystal5();
+               this.nextIsTotem = true;
             }
          }
 
-         if ((Boolean)this.totem.atx()
-            && this.stopwatch.afq((Float)this.delay.atx() * 1000.0F)
+         if ((Boolean)this.totem.getValue()
+            && this.stopwatch.hasElapsed((Float)this.delay.getValue() * 1000.0F)
             && this.item != null
-            && client.player.getInventory().getStack(n2).getItem() != this.item) {
-            for (int n6 = 35; n6 >= 0; n6--) {
+            && client.player.getInventory().getStack(totem25).getItem() != this.item) {
+            for (int totem28 = 35; totem28 >= 0; totem28--) {
                PlayerInventory playerInventory2 = client.player.getInventory();
-               int n7 = n6;
-               if (playerInventory2.getStack(n7).getItem() == this.item) {
-                  int n8;
-                  if (n6 < 9) {
-                     n8 = n6 + 36;
+               int totem29 = totem28;
+               if (playerInventory2.getStack(totem29).getItem() == this.item) {
+                  int totem30;
+                  if (totem28 < 9) {
+                     totem30 = totem28 + 36;
                   } else {
-                     n8 = n6;
+                     totem30 = totem28;
                   }
 
-                  ClientPlayerEntity player2 = client.player;
+                  ClientPlayerEntity slot297 = client.player;
                   SlotActionType slotActionType = SlotActionType.SWAP;
-                  client.interactionManager.clickSlot(0, n8, n2, slotActionType, (PlayerEntity)player2);
-                  this.stopwatch.afr(29432, 5265492, (byte)40);
+                  client.interactionManager.clickSlot(0, totem30, totem25, slotActionType, (PlayerEntity)slot297);
+                  this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                   this.item = null;
                   return;
                }
@@ -217,28 +217,28 @@ public class MainHand extends ClientModule {
       }
    }
 
-   public boolean hD() {
-      float f = WorldUtils.Nc();
-      boolean flag;
-      if (!(f <= (Float)this.health.atx())
-         && (!(Boolean)this.lethal.atx() || !this.hE(f))
-         && (!(WorldUtils.Nd(client.player.fallDistance, 1.0F) + 0.5F > client.player.getHealth()) || !(Boolean)this.fall.atx())) {
-         flag = false;
+   public boolean isSlot18() {
+      float distance89 = WorldUtils.createDamage();
+      boolean oldIsDistance;
+      if (!(distance89 <= (Float)this.health.getValue())
+         && (!(Boolean)this.lethal.getValue() || !this.isCrystal22(distance89))
+         && (!(WorldUtils.computeDamage2(client.player.fallDistance, 1.0F) + 0.5F > client.player.getHealth()) || !(Boolean)this.prevTotem.getValue())) {
+         oldIsDistance = false;
       } else {
-         flag = true;
+         oldIsDistance = true;
       }
 
-      return flag;
+      return oldIsDistance;
    }
 
-   private boolean hE(float f) {
-      Iterator iterator2 = Lists.newArrayList(client.world.getEntities()).iterator();
+   private boolean isCrystal22(float crystal284) {
+      Iterator crystal285 = Lists.newArrayList(client.world.getEntities()).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2 != null && entity2.isAlive() && entity2 instanceof EndCrystalEntity && !(client.player.squaredDistanceTo(entity2) > 144.0)) {
-            double d = Vec3dEntityUtils.vK(client.player, ((EndCrystalEntity)entity2).getPos(), false);
-            if (!(f - d > ((Float)this.health.atx()).floatValue())) {
+      while (crystal285.hasNext()) {
+         Entity crystal286 = (Entity)crystal285.next();
+         if (crystal286 != null && crystal286.isAlive() && crystal286 instanceof EndCrystalEntity && !(client.player.squaredDistanceTo(crystal286) > 144.0)) {
+            double crystal287 = Vec3dEntityUtils.getConfig6(client.player, ((EndCrystalEntity)crystal286).getPos(), false);
+            if (!(crystal284 - crystal287 > ((Float)this.health.getValue()).floatValue())) {
                return true;
             }
          }
@@ -247,10 +247,10 @@ public class MainHand extends ClientModule {
       return false;
    }
 
-   private Item hF() {
-      if ((Boolean)this.crapple.atx() && StackPlayerUtils2.abI(Items.GOLDEN_APPLE)) {
+   private Item computeCrystal5() {
+      if ((Boolean)this.crapple.getValue() && StackPlayerUtils2.isSlot8(Items.GOLDEN_APPLE)) {
          RegistryEntry registryEntry = StatusEffects.ABSORPTION;
-         if (client.player.hasStatusEffect(registryEntry) || !StackPlayerUtils2.abI(Items.ENCHANTED_GOLDEN_APPLE)) {
+         if (client.player.hasStatusEffect(registryEntry) || !StackPlayerUtils2.isSlot8(Items.ENCHANTED_GOLDEN_APPLE)) {
             return Items.GOLDEN_APPLE;
          }
       }
@@ -259,25 +259,25 @@ public class MainHand extends ClientModule {
    }
 
    private Boolean isAlwaysVisible() {
-      boolean flag;
-      if ((Boolean)this.totem.atx() && (Boolean)this.totemGap.atx()) {
-         flag = true;
+      boolean isTotem5;
+      if ((Boolean)this.totem.getValue() && (Boolean)this.totemGap.getValue()) {
+         isTotem5 = true;
       } else {
-         flag = false;
+         isTotem5 = false;
       }
 
-      return flag;
+      return isTotem5;
    }
 
    private Boolean isTotemGapVisible() {
-      return (Boolean)this.totem.atx();
+      return (Boolean)this.totem.getValue();
    }
 
    private Boolean isTotemSlotVisible() {
-      return (Boolean)this.totem.atx();
+      return (Boolean)this.totem.getValue();
    }
 
-   private static UnidentifiedHelper17 i(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, -1, runnable);
+   private static KeybindAction createTotem2(String str, Runnable runnable) {
+      return new KeybindAction(str, -1, runnable);
    }
 }

@@ -26,7 +26,7 @@ import me.g255.arc.client.Mc;
 import me.g255.arc.client.handler.BlockHandler;
 
 public class BlockStateUtils {
-   private static final Set a_ = Set.of(
+   private static final Set position3 = Set.of(
       new Block[]{
          Blocks.CHEST,
          Blocks.ENDER_CHEST,
@@ -79,19 +79,19 @@ public class BlockStateUtils {
          Blocks.CRIMSON_TRAPDOOR
       }
    );
-   private static final long a = 0L;
+   private static final long position2 = 0L;
 
-   public static boolean Ww(BlockState state) {
-      return Wx(state.getBlock());
+   public static boolean isPosition32(BlockState state) {
+      return isPosition33(state.getBlock());
    }
 
-   public static boolean Wx(Block block2) {
-      return a_.contains(block2);
+   public static boolean isPosition33(Block block2) {
+      return position3.contains(block2);
    }
 
-   public static boolean Wy(BlockState state, BlockPos pos) {
+   public static boolean isPosition34(BlockState state, BlockPos pos) {
       Block block2 = state.getBlock();
-      boolean flag;
+      boolean isPosition112;
       if (!(block2 instanceof CraftingTableBlock)
          && !(block2 instanceof AnvilBlock)
          && !(block2 instanceof LoomBlock)
@@ -106,16 +106,16 @@ public class BlockStateUtils {
          && !(block2 instanceof DoorBlock)
          && !(block2 instanceof NoteBlock)
          && !(block2 instanceof TrapdoorBlock)
-         && (!(state.getBlock() instanceof RedstoneWireBlock) || !Wz(state, Mc.client.world, pos, Mc.client.player))) {
-         flag = false;
+         && (!(state.getBlock() instanceof RedstoneWireBlock) || !isPosition35(state, Mc.client.world, pos, Mc.client.player))) {
+         isPosition112 = false;
       } else {
-         flag = true;
+         isPosition112 = true;
       }
 
-      return flag;
+      return isPosition112;
    }
 
-   public static boolean Wz(BlockState state, World world2, BlockPos pos, PlayerEntity player2) {
-      return ((BlockHandler)Blocks.REDSTONE_WIRE).jo(state, world2, pos, player2);
+   public static boolean isPosition35(BlockState state, World world2, BlockPos pos, PlayerEntity position567) {
+      return ((BlockHandler)Blocks.REDSTONE_WIRE).isPosition3(state, world2, pos, position567);
    }
 }

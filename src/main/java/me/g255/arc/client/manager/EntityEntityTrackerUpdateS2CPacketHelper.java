@@ -21,66 +21,66 @@ import net.minecraft.network.packet.s2c.play.EntityTrackerUpdateS2CPacket;
 
 public class EntityEntityTrackerUpdateS2CPacketHelper {
    private final List list = new CopyOnWriteArrayList();
-   public static boolean a;
+   public static boolean isEvent154;
 
    public EntityEntityTrackerUpdateS2CPacketHelper() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
        List list;
-       int n;
+       int event338;
        if (Mc.client.player == null || Mc.client.world == null) {
            return;
        }
        Packet packet = channelRead0Event.getPacket();
        if (!(packet instanceof EntityTrackerUpdateS2CPacket)) return;
        try {
-           n = ((EntityTrackerUpdateS2CPacket)packet).id();
+           event338 = ((EntityTrackerUpdateS2CPacket)packet).id();
        }
        catch (Throwable throwable) {
            throw new MatchException(throwable.toString(), throwable);
        }
-       final List list2 = list = ((EntityTrackerUpdateS2CPacket)packet).trackedValues();
-       final int n2 = n;
+       final List event339 = list = ((EntityTrackerUpdateS2CPacket)packet).trackedValues();
+       final int event340 = event338;
        EntityEntityTrackerUpdateS2CPacketHelper entityEntityTrackerUpdateS2CPacketHelper = this;
        Runnable runnable = new Runnable(){
 
            @Override
            public void run() {
-               EntityEntityTrackerUpdateS2CPacketHelper.this.PM(n2, list2);
+               EntityEntityTrackerUpdateS2CPacketHelper.this.computeMovement3(event340, event339);
            }
        };
        Mc.client.execute(runnable);
    }
 
-   public boolean PK(Entity entity2) {
-      return this.list.contains(entity2);
+   public boolean isPacket10(Entity packet15) {
+      return this.list.contains(packet15);
    }
 
-   public Box PL(Entity entity2) {
+   public Box computePacket3(Entity packet16) {
       EntityPose entityPose = EntityPose.SWIMMING;
-      EntityDimensions temp = entity2.getDimensions(entityPose);
-      Vec3d vec = entity2.getPos();
-      return temp.getBoxAt(vec);
+      EntityDimensions vector12 = packet16.getDimensions(entityPose);
+      Vec3d vec = packet16.getPos();
+      return vector12.getBoxAt(vec);
    }
 
-   void PM(int n3, List list3) {
-      Entity entity2 = Mc.client.world.getEntityById(n3);
-      if (entity2 instanceof PlayerEntity) {
-         Iterator iterator2 = list3.iterator();
+   void computeMovement3(int movement35, List movement36) {
+      Entity movement37 = Mc.client.world.getEntityById(movement35);
+      if (movement37 instanceof PlayerEntity) {
+         Iterator movement38 = movement36.iterator();
 
-         while (iterator2.hasNext()) {
-            SerializedEntry serializedEntry = (SerializedEntry)iterator2.next();
-            TrackedData temp = entity2.getDataTracker().entries[serializedEntry.id()].getData();
+         while (movement38.hasNext()) {
+            SerializedEntry serializedEntry = (SerializedEntry)movement38.next();
+            TrackedData movement39 = movement37.getDataTracker().entries[serializedEntry.id()].getData();
             TrackedData trackedData = Entity.POSE;
-            if (temp.equals(trackedData)) {
+            if (movement39.equals(trackedData)) {
                if (!serializedEntry.value().equals(EntityPose.SWIMMING)) {
-                  this.list.remove(entity2);
-               } else if (!this.list.contains(entity2)) {
-                  this.list.add(entity2);
+                  this.list.remove(movement37);
+               } else if (!this.list.contains(movement37)) {
+                  this.list.add(movement37);
                }
             }
          }

@@ -1,18 +1,18 @@
 package me.g255.arc.client.event.player;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class CollectPlayerEntriesEvent extends Event {
-   private int a;
-   public static boolean eh;
+   private int event33;
+   public static boolean isEvent83;
 
-   public int Au() {
-      return this.a;
+   public int getEvent3() {
+      return this.event33;
    }
 
-   public void Av(int n) {
-      this.a = n;
+   public void getEvent4(int event193) {
+      this.event33 = event193;
    }
 }

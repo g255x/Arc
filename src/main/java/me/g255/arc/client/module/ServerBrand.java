@@ -6,8 +6,8 @@ public class ServerBrand extends DrawRenderModule {
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
       this.text = "Brand §f" + client.player.networkHandler.getBrand();
-      super.adb();
+      super.onPreRender();
    }
 }

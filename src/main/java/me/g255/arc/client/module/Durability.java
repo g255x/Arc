@@ -6,10 +6,10 @@ public class Durability extends DrawRenderModule {
    }
 
    @Override
-   public void adb() {
-      int n = client.player.getMainHandStack().getMaxDamage();
-      int n2 = client.player.getMainHandStack().getDamage();
-      this.text = "Durability §f" + (n - n2);
-      super.adb();
+   public void onPreRender() {
+      int module289 = client.player.getMainHandStack().getMaxDamage();
+      int module290 = client.player.getMainHandStack().getDamage();
+      this.text = "Durability §f" + (module289 - module290);
+      super.onPreRender();
    }
 }

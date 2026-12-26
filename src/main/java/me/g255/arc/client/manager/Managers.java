@@ -5,10 +5,10 @@ public class Managers {
    public static PlayerScreenManager playerScreenManager;
    public static ModuleManager moduleManager;
    public static DrawMatrixManager drawMatrixManager;
-   public static UnidentifiedHelper3 unidentifiedHelper3;
+   public static FontLoaderInitListener unidentifiedHelper3;
    public static CommandSourceChatScreenHelper commandSourceChatScreenHelper;
    public static FriendManager friendManager;
-   public static UnidentifiedHelper19 unidentifiedHelper19;
+   public static WaypointManager unidentifiedHelper19;
    public static EntityManager entityManager;
    public static InventoryTracker inventoryTracker;
    public static Vec3dPlayerHelper vec3dPlayerHelper;
@@ -24,5 +24,5 @@ public class Managers {
    public static BreakManager breakManager;
    public static TextManager textManager;
    public static RenderUtils renderUtils;
-   public static boolean a;
+   public static boolean prevIsPacket;
 }

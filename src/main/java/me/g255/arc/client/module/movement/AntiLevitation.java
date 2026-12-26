@@ -6,7 +6,7 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AntiLevitation extends ClientModule {
-   public static boolean fw;
+   public static boolean isModule47;
 
    public AntiLevitation() {
       super("AntiLevitation", "Prevents the player from being levitated", ModuleCategory.MOVEMENT);
@@ -14,6 +14,6 @@ public class AntiLevitation extends ClientModule {
 
    @EventListener
    public void onHasStatusEffect(HasStatusEffectEvent hasStatusEffectEvent) {
-      hasStatusEffectEvent.aim();
+      hasStatusEffectEvent.cancel();
    }
 }

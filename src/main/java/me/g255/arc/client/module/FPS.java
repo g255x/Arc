@@ -2,7 +2,7 @@ package me.g255.arc.client.module;
 
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.combat.UnidentifiedHelper11;
+import me.g255.arc.client.utils.combat.AttackWindowCounter;
 
 public class FPS extends DrawRenderModule {
    public FPS() {
@@ -10,35 +10,35 @@ public class FPS extends DrawRenderModule {
    }
 
    Setting postEffect = this.registerSetting(new BooleanSetting("ShowLow", "0.1% low fps", true));
-   private final UnidentifiedHelper11 unidentifiedHelper11 = new UnidentifiedHelper11();
-   private static long c;
-   private static long d;
-   private static long e;
-   private static long f;
+   private final AttackWindowCounter unidentifiedHelper11 = new AttackWindowCounter();
+   private static long lastSetting;
+   private static long firstSetting;
+   private static long tempSetting;
+   private static long newSetting;
 
    @Override
-   public void adb() {
-      this.unidentifiedHelper11.Ln();
-      Object[] objs = new Object[]{this.unidentifiedHelper11.Lo()};
-      this.text = String.format("FPS §f%d", objs);
-      if ((Boolean)this.postEffect.atx()) {
-         long l = System.nanoTime();
-         long l2 = l - d;
-         d = l;
-         if (l2 > e) {
-            e = l2;
+   public void onPreRender() {
+      this.unidentifiedHelper11.createTimestamp();
+      Object[] setting407 = new Object[]{this.unidentifiedHelper11.createMovement2()};
+      this.text = String.format("FPS §f%d", setting407);
+      if ((Boolean)this.postEffect.getValue()) {
+         long timestamp22 = System.nanoTime();
+         long timestamp23 = timestamp22 - firstSetting;
+         firstSetting = timestamp22;
+         if (timestamp23 > tempSetting) {
+            tempSetting = timestamp23;
          }
 
-         if (l - c > 1000000000L) {
-            c = l;
-            f = e;
-            e = 0L;
+         if (timestamp22 - lastSetting > 1000000000L) {
+            lastSetting = timestamp22;
+            newSetting = tempSetting;
+            tempSetting = 0L;
          }
 
-         double d2 = 1.0E9 / f;
-         this.text = this.text + "§7[" + (int)d2 + "]";
+         double amount81 = 1.0E9 / newSetting;
+         this.text = this.text + "§7[" + (int)amount81 + "]";
       }
 
-      super.adb();
+      super.onPreRender();
    }
 }

@@ -22,58 +22,58 @@ public class Font extends ClientModule {
    Setting vanillaShadow = this.registerSetting(new NumberSetting("VanillaShadow", "The vanilla shadow offset", 0.1F, 1.0F, 1.5F));
    Setting shadowOffset = this.registerSetting(new NumberSetting("ShadowOffset", "The font shadow offset", 0.1F, 0.8F, 1.5F));
    Setting shadowBrightness = this.registerSetting(new NumberSetting("ShadowBrightness", "The font shadow brightness", 0.0F, 0.25F, 0.7F));
-   public static boolean eh;
+   public static boolean isModule19;
 
    public Font() {
       super("Font", "Changes the client text to custom font rendering", ModuleCategory.CLIENT);
       INSTANCE = this;
-      this.awb();
-      this.WT(true);
+      this.computeSetting();
+      this.setHidden(true);
    }
 
-   public static Font kT() {
+   public static Font createSetting116() {
       return INSTANCE;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE && FontLoader.g != ((Integer)this.size.atx()).intValue()) {
-         FontLoader.aou(((Integer)this.size.atx()).intValue());
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT && FontLoader.glyph4 != ((Integer)this.size.getValue()).intValue()) {
+         FontLoader.createGlyph6(((Integer)this.size.getValue()).intValue());
       }
    }
 
    @EventListener
-   public void kV(UnknownEvent3 unknownEvent3) {
-      if (!FontLoader.aov()) {
+   public void computeSetting30(UnknownEvent3 unknownEvent3) {
+      if (!FontLoader.isGlyph()) {
          return;
       }
 
-      if (unknownEvent3.getEventPhase() == EventPhase.POST && (unknownEvent3.getSetting() == this.antiAlias || unknownEvent3.getSetting() == this.fractionalMetrics)) {
-         FontLoader.aot();
+      if (unknownEvent3.getEventPhase() == EventPhase.otherEVENT && (unknownEvent3.getSetting() == this.antiAlias || unknownEvent3.getSetting() == this.fractionalMetrics)) {
+         FontLoader.createGlyph5();
       }
    }
 
-   public boolean kW() {
-      return (Boolean)this.antiAlias.atx();
+   public boolean isSetting44() {
+      return (Boolean)this.antiAlias.getValue();
    }
 
-   public boolean kX() {
-      return (Boolean)this.fractionalMetrics.atx();
+   public boolean isSetting45() {
+      return (Boolean)this.fractionalMetrics.getValue();
    }
 
-   public float kY() {
-      return (Float)this.vanillaShadow.atx();
+   public float getOffset() {
+      return (Float)this.vanillaShadow.getValue();
    }
 
-   public float kZ() {
-      return (Float)this.shadowOffset.atx();
+   public float getOffset2() {
+      return (Float)this.shadowOffset.getValue();
    }
 
-   public float la() {
-      return (Float)this.shadowBrightness.atx();
+   public float getOffset3() {
+      return (Float)this.shadowBrightness.getValue();
    }
 
-   public DisableNormalMode lb() {
-      return (DisableNormalMode)this.shadow.atx();
+   public DisableNormalMode getOffset4() {
+      return (DisableNormalMode)this.shadow.getValue();
    }
 }

@@ -2,6 +2,7 @@ package me.g255.arc.client.utils.world;
 
 import java.util.Iterator;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.RespawnAnchorBlock;
 import net.minecraft.block.LadderBlock;
 import net.minecraft.client.network.SequencedPacketCreator;
 import net.minecraft.client.world.ClientWorld;
@@ -15,7 +16,7 @@ import net.minecraft.screen.slot.Slot;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import me.g255.arc.client.api.UnidentifiedInterface;
+import me.g255.arc.client.api.SlotSwapStrategy;
 import me.g255.arc.client.config.ConfigContainer;
 import me.g255.arc.client.event.EventPhase;
 import me.g255.arc.client.event.world.BlockPosEvent;
@@ -34,51 +35,52 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 
 public class BlockPosPlayerHelper {
    public BlockPos pos;
-   public float b;
-   public float c;
-   public float d;
-   public boolean e;
-   public boolean f;
+   public float module175;
+   public float module176;
+   public float module177;
+   public boolean isModule101;
+   public boolean isSetting104;
    public ItemStack stack;
-   public int h;
-   public int i;
-   public int j;
+   public int event134;
+   public int tempSlot;
+   public int config6;
    public BlockState state;
-   public int l;
-   public int m;
-   public int n;
-   public boolean o;
-   public double p;
+   public int config7;
+   public int setting109;
+   public int setting110;
+   public boolean newIsSlot;
+   public double newSlot;
    final BlockPosBoxMultitask blockPosBoxMultitask;
-   public static boolean a;
+   public static boolean tempIsSlot;
    /** 防假切：切镐子前玩家原来的快捷栏槽位 */
    private int fakeOriginalSlot = -1;
    /** 防假切：当前切过去的镐子槽位 */
    private int fakePickSlot = -1;
 
-   public BlockPosPlayerHelper(BlockPosBoxMultitask blockPosBoxMultitask2, BlockPos pos2, int n2, float f2) {
+   public BlockPosPlayerHelper(BlockPosBoxMultitask blockPosBoxMultitask2, BlockPos slot655, int slot656, float slot657) {
       this.blockPosBoxMultitask = blockPosBoxMultitask2;
-      this.pos = pos2;
-      this.h = n2;
-      this.b = f2;
+      this.pos = slot655;
+      this.event134 = slot656;
+      this.module175 = slot657;
    }
 
-   public void xq() {
+   public void createSetting133() {
       // 塞锚标签格：包挖停手并中止服务端挖掘进度，别把刚塞的锚误挖掉
-      if ((Boolean)this.blockPosBoxMultitask.penetrateCompat.atx() && Penetrate.isTagged(this.pos)) {
+      if ((Boolean)this.blockPosBoxMultitask.penetrateCompat.getValue() && Penetrate.isProtectedAnchor(this.pos)
+         && ConfigContainer.client.world.getBlockState(this.pos).getBlock() instanceof RespawnAnchorBlock) {
          this.restoreFakeSwitch();
-         if (this.f) {
-            Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
+         if (this.isSetting104) {
+            Direction direction = PlacementUtils.computeDistance(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.getValue());
             final Direction abortDirection = direction == null ? Direction.UP : direction;
             final BlockPos abortPos = this.pos;
-            Managers.serverManager.iQ(sequence -> new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, abortPos, abortDirection, sequence));
-            this.f = false;
+            Managers.serverManager.sendSequencedPacket(sequence -> new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, abortPos, abortDirection, sequence));
+            this.isSetting104 = false;
          }
-         this.d = 0.0F;
-         this.c = 0.0F;
-         this.e = true;
-         this.l = 0;
-         this.m = 0;
+         this.module177 = 0.0F;
+         this.module176 = 0.0F;
+         this.isModule101 = true;
+         this.config7 = 0;
+         this.setting109 = 0;
          return;
       }
 
@@ -87,178 +89,180 @@ public class BlockPosPlayerHelper {
          this.restoreFakeSwitch();
       }
 
-      if (!Blink.bm()) {
+      if (!Blink.isSetting41()) {
          label99: {
-            if ((Boolean)this.blockPosBoxMultitask.booleanSetting17.atx() && !ConfigContainer.client.player.isOnGround()) {
-               ClientWorld temp = ConfigContainer.client.world;
-               BlockPos pos2 = ConfigContainer.client.player.getBlockPos();
-               if (!(temp.getBlockState(pos2).getBlock() instanceof LadderBlock)) {
+            if ((Boolean)this.blockPosBoxMultitask.booleanSetting17.getValue() && !ConfigContainer.client.player.isOnGround()) {
+               ClientWorld setting1081 = ConfigContainer.client.world;
+               BlockPos setting1082 = ConfigContainer.client.player.getBlockPos();
+               if (!(setting1081.getBlockState(setting1082).getBlock() instanceof LadderBlock)) {
                   break label99;
                }
             }
 
-            if ((!(Boolean)this.blockPosBoxMultitask.booleanSetting18.atx() || !ConfigContainer.client.player.isFallFlying())
-               && (!(Boolean)this.blockPosBoxMultitask.booleanSetting19.atx() || !ConfigContainer.client.player.isInFluid())
-               && ((Boolean)BlockPosBoxMultitask.alR(this.blockPosBoxMultitask).atx() || !this.blockPosBoxMultitask.RG())
-               && !this.blockPosBoxMultitask.k) {
-               if (!this.f && !this.blockPosBoxMultitask.alP()) {
-                  this.xr();
+            if ((!(Boolean)this.blockPosBoxMultitask.booleanSetting18.getValue() || !ConfigContainer.client.player.isFallFlying())
+               && (!(Boolean)this.blockPosBoxMultitask.booleanSetting19.getValue() || !ConfigContainer.client.player.isInFluid())
+               && ((Boolean)BlockPosBoxMultitask.createSetting70(this.blockPosBoxMultitask).getValue() || !this.blockPosBoxMultitask.isDistance6())
+               && !this.blockPosBoxMultitask.currentIsMineTarget) {
+               if (!this.isSetting104 && !this.blockPosBoxMultitask.isEvent18()) {
+                  this.computeSetting36();
                }
 
-               if (this.f) {
-                  this.xs();
+               if (this.isSetting104) {
+                  this.computeSetting37();
                }
 
                 // 塞锚标签格不发 STOP（保护塞入的锚）；其他格子正常处理
-                if (this.d >= 1.0F && !BlockUtils.TP(this.pos)) {
+                if (this.module177 >= 1.0F && !BlockUtils.isPosition24(this.pos)) {
                    if (!ConfigContainer.client.world.isAir(this.pos)
-                      && !((Boolean)this.blockPosBoxMultitask.penetrateCompat.atx() && Penetrate.isTagged(this.pos))) {
+                      && !((Boolean)this.blockPosBoxMultitask.penetrateCompat.getValue()
+                         && Penetrate.isProtectedAnchor(this.pos)
+                         && ConfigContainer.client.world.getBlockState(this.pos).getBlock() instanceof RespawnAnchorBlock)) {
                       // 本来该挖掉了（进度 100%）但方块还在：真实切一下镐子，破块后再切回原槽位
                       this.maybeFakeSwitch();
-                      this.xt();
+                      this.computeSetting38();
                    }
                 }
 
-               this.n++;
+               this.setting110++;
                return;
             }
          }
 
-         if (!this.f && !this.blockPosBoxMultitask.alP() && !(Boolean)this.blockPosBoxMultitask.booleanSetting16.atx()) {
-            this.xr();
+         if (!this.isSetting104 && !this.blockPosBoxMultitask.isEvent18() && !(Boolean)this.blockPosBoxMultitask.booleanSetting16.getValue()) {
+            this.computeSetting36();
          }
 
-         if (this.f) {
-            this.xs();
+         if (this.isSetting104) {
+            this.computeSetting37();
          }
-      } else if (this.f) {
-         this.xs();
+      } else if (this.isSetting104) {
+         this.computeSetting37();
       }
    }
 
-   public void xr() {
-      BlockPos pos2 = this.pos;
-      this.state = ConfigContainer.client.world.getBlockState(pos2);
-      Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
+   public void computeSetting36() {
+      BlockPos setting1083 = this.pos;
+      this.state = ConfigContainer.client.world.getBlockState(setting1083);
+      Direction direction = PlacementUtils.computeDistance(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.getValue());
       if (direction != null) {
          if (this.state.isAir()) {
             this.restoreFakeSwitch();
-            if (!(Boolean)this.blockPosBoxMultitask.booleanSetting11.atx()) {
+            if (!(Boolean)this.blockPosBoxMultitask.booleanSetting11.getValue()) {
                return;
             }
 
-            this.o = true;
+            this.newIsSlot = true;
          }
 
-         if (!BlockUtils.TQ(this.state)) {
-            if ((Boolean)this.blockPosBoxMultitask.booleanSetting9.atx()) {
-               RotationUtils.nJ(this.pos, direction);
+         if (!BlockUtils.isPosition25(this.state)) {
+            if ((Boolean)this.blockPosBoxMultitask.booleanSetting9.getValue()) {
+               RotationUtils.getYaw2(this.pos, direction);
             }
 
-            if (this.blockPosBoxMultitask.disablerNewDisablerMode.atx() == DisablerNewDisablerMode.Disabler) {
-               final Direction direction2 = direction;
+            if (this.blockPosBoxMultitask.disablerNewDisablerMode.getValue() == DisablerNewDisablerMode.Disabler) {
+               final Direction setting1084 = direction;
                final BlockPosPlayerHelper blockPosPlayerHelper3 = this;
-               Managers.serverManager.iQ(new SequencedPacketCreator() {
-                  public Packet predict(int n2) {
-                     return blockPosPlayerHelper3.xG(direction2, n2);
+               Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+                  public Packet predict(int setting1085) {
+                     return blockPosPlayerHelper3.createPacket71(setting1084, setting1085);
                   }
                });
             }
 
-            UnidentifiedInterface unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.atx()).er();
-            int n3 = Managers.inventoryTracker.JS();
-            final Direction direction3 = direction;
+            SlotSwapStrategy unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.getValue()).createWidget12();
+            int packet398 = Managers.inventoryTracker.getSelectedSlot();
+            final Direction setting1086 = direction;
             final BlockPosPlayerHelper blockPosPlayerHelper4 = this;
-            Managers.serverManager.iQ(new SequencedPacketCreator() {
-               public Packet predict(int n2) {
-                  return blockPosPlayerHelper4.xF(direction3, n2);
+            Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+               public Packet predict(int setting1087) {
+                  return blockPosPlayerHelper4.createPacket70(setting1086, setting1087);
                }
             });
-            if (this.blockPosBoxMultitask.disablerNewDisablerMode.atx() == DisablerNewDisablerMode.NewDisabler) {
-               Managers.serverManager.iQ(BlockPosPlayerHelper::xE);
+            if (this.blockPosBoxMultitask.disablerNewDisablerMode.getValue() == DisablerNewDisablerMode.NewDisabler) {
+               Managers.serverManager.sendSequencedPacket(BlockPosPlayerHelper::createConfig25);
             }
 
-            if ((Boolean)this.blockPosBoxMultitask.booleanSetting7.atx()) {
-               final Direction direction4 = direction;
+            if ((Boolean)this.blockPosBoxMultitask.booleanSetting7.getValue()) {
+               final Direction setting1088 = direction;
                final BlockPosPlayerHelper blockPosPlayerHelper5 = this;
-               Managers.serverManager.iQ(new SequencedPacketCreator() {
-                  public Packet predict(int n2) {
-                     return blockPosPlayerHelper5.xD(direction4, n2);
+               Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+                  public Packet predict(int setting1089) {
+                     return blockPosPlayerHelper5.createConfig24(setting1088, setting1089);
                   }
                });
-               if (this.blockPosBoxMultitask.blockPosPlayerHelper == null || this.blockPosBoxMultitask.blockPosPlayerHelper.e) {
-                  this.blockPosBoxMultitask.blockPosPlayerHelper = new BlockPosPlayerHelper(this.blockPosBoxMultitask, this.pos, this.h, 1.0F);
-                  this.blockPosBoxMultitask.blockPosPlayerHelper.f = true;
+               if (this.blockPosBoxMultitask.blockPosPlayerHelper == null || this.blockPosBoxMultitask.blockPosPlayerHelper.isModule101) {
+                  this.blockPosBoxMultitask.blockPosPlayerHelper = new BlockPosPlayerHelper(this.blockPosBoxMultitask, this.pos, this.event134, 1.0F);
+                  this.blockPosBoxMultitask.blockPosPlayerHelper.isSetting104 = true;
                }
             }
 
-            if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.atx()).FX() && this.i != -1) {
-               unidentifiedInterface.ba(this.i, n3);
-               ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
-               unidentifiedInterface.bb(this.i, n3);
+            if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.getValue()).isFlag18() && this.tempSlot != -1) {
+               unidentifiedInterface.canSwapSlots(this.tempSlot, packet398);
+               ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+               unidentifiedInterface.swapSlots(this.tempSlot, packet398);
             } else {
-               ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
+               ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
             }
 
-            this.f = true;
+            this.isSetting104 = true;
          }
       }
    }
 
-   public void xs() {
-      this.l++;
-      this.c = this.d;
+   public void computeSetting37() {
+      this.config7++;
+      this.module176 = this.module177;
       this.stack = null;
-      BlockPos pos2 = this.pos;
-      this.state = ConfigContainer.client.world.getBlockState(pos2);
+      BlockPos setting1090 = this.pos;
+      this.state = ConfigContainer.client.world.getBlockState(setting1090);
       if (this.state.isAir()) {
          this.restoreFakeSwitch();
-         this.m = 0;
-         if (!this.o) {
-            if (!(Boolean)this.blockPosBoxMultitask.booleanSetting6.atx()) {
-               this.f = false;
-               this.d = 0.0F;
-               this.c = 0.0F;
-               this.l = 0;
+         this.setting109 = 0;
+         if (!this.newIsSlot) {
+            if (!(Boolean)this.blockPosBoxMultitask.booleanSetting6.getValue()) {
+               this.isSetting104 = false;
+               this.module177 = 0.0F;
+               this.module176 = 0.0F;
+               this.config7 = 0;
             }
 
-            this.e = true;
+            this.isModule101 = true;
          }
       }
 
-      int n2;
-      if ((n2 = UnidentifiedHelper25.a[((SwapMode)this.blockPosBoxMultitask.swapMode.atx()).ordinal()]) != 1) {
-         if (n2 != 2) {
-            if (n2 == 3) {
-               this.i = this.xw(this.state);
+      int slot658;
+      if ((slot658 = SwapModeSwitchMap.widget14[((SwapMode)this.blockPosBoxMultitask.swapMode.getValue()).ordinal()]) != 1) {
+         if (slot658 != 2) {
+            if (slot658 == 3) {
+               this.tempSlot = this.computeConfig24(this.state);
             }
          } else {
-            this.i = this.xv(this.state);
+            this.tempSlot = this.computeConfig23(this.state);
          }
       } else {
-         this.i = this.xx(this.state);
+         this.tempSlot = this.computeConfig25(this.state);
       }
 
-      this.j = ConfigContainer.client.player.currentScreenHandler.syncId;
+      this.config6 = ConfigContainer.client.player.currentScreenHandler.syncId;
       if (this.stack == null) {
-         this.stack = this.blockPosBoxMultitask.alL();
+         this.stack = this.blockPosBoxMultitask.getSetting29();
       }
 
-      if (this.f && !this.state.isAir() && !BlockUtils.TQ(this.state)) {
-         float f2 = StackPlayerUtils.oQ(
+      if (this.isSetting104 && !this.state.isAir() && !BlockUtils.isPosition25(this.state)) {
+         float setting1091 = StackPlayerUtils.computeModule10(
                ConfigContainer.client.player,
                this.stack,
                this.state,
-               ConfigContainer.client.player.isOnGround() || !(Boolean)this.blockPosBoxMultitask.booleanSetting12.atx(),
-               ConfigContainer.client.player.isFallFlying() && (Boolean)this.blockPosBoxMultitask.booleanSetting13.atx(),
+               ConfigContainer.client.player.isOnGround() || !(Boolean)this.blockPosBoxMultitask.booleanSetting12.getValue(),
+               ConfigContainer.client.player.isFallFlying() && (Boolean)this.blockPosBoxMultitask.booleanSetting13.getValue(),
                ConfigContainer.client.player.isSubmergedInWater()
             )
-            / this.b;
-         this.d += f2;
-         this.d = Math.min(1.0F, this.d);
-         double d2 = Math.max(
-            this.p,
-            StackPlayerUtils.oQ(
+            / this.module175;
+         this.module177 += setting1091;
+         this.module177 = Math.min(1.0F, this.module177);
+         double setting1092 = Math.max(
+            this.newSlot,
+            StackPlayerUtils.computeModule10(
                ConfigContainer.client.player,
                this.stack,
                this.state,
@@ -267,17 +271,17 @@ public class BlockPosPlayerHelper {
                ConfigContainer.client.player.isSubmergedInWater()
             )
          );
-         if (d2 > this.p) {
-            this.p = d2;
-            if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.atx()).FX()) {
-               ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
+         if (setting1092 > this.newSlot) {
+            this.newSlot = setting1092;
+            if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.getValue()).isFlag18()) {
+               ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
             }
          }
 
-         float f3 = StackPlayerUtils.oQ(ConfigContainer.client.player, this.stack, this.state, true, false, false) / this.b * this.l;
-         if (f3 < this.d || this.o) {
-            this.d = f3;
-            this.o = false;
+         float config152 = StackPlayerUtils.computeModule10(ConfigContainer.client.player, this.stack, this.state, true, false, false) / this.module175 * this.config7;
+         if (config152 < this.module177 || this.newIsSlot) {
+            this.module177 = config152;
+            this.newIsSlot = false;
          }
       }
    }
@@ -289,10 +293,10 @@ public class BlockPosPlayerHelper {
     */
    private void maybeFakeSwitch() {
       BlockPosBoxMultitask speedMine = this.blockPosBoxMultitask;
-      if (speedMine == null || !(Boolean)speedMine.fakeSwitch.atx()) {
+      if (speedMine == null || !(Boolean)speedMine.fakeSwitch.getValue()) {
          return;
       }
-      if ((Boolean)speedMine.onlyAntiCrawl.atx() && !speedMine.isAntiCrawlTarget(this.pos)) {
+      if ((Boolean)speedMine.onlyAntiCrawl.getValue() && !speedMine.isAntiCrawlTarget(this.pos)) {
          return;
       }
       if (this.fakeOriginalSlot != -1) {
@@ -314,36 +318,36 @@ public class BlockPosPlayerHelper {
 
       this.fakeOriginalSlot = current;
       this.fakePickSlot = pickSlot;
-      Managers.inventoryTracker.JU(pickSlot);
+      Managers.inventoryTracker.computeSlot10(pickSlot);
    }
 
    private int findPickaxeSlot() {
       BlockState state = ConfigContainer.client.world.getBlockState(this.pos);
-      int best = -1;
+      int config153 = -1;
       float bestSpeed = 1.0F;
 
-      for (int i = 0; i < 9; i++) {
-         ItemStack stack = ConfigContainer.client.player.getInventory().getStack(i);
+      for (int index296 = 0; index296 < 9; index296++) {
+         ItemStack stack = ConfigContainer.client.player.getInventory().getStack(index296);
          if (!(stack.getItem() instanceof PickaxeItem)) {
             continue;
          }
 
-         float speed = StackPlayerUtils.oR(state, stack);
+         float speed = StackPlayerUtils.computeMineTarget7(state, stack);
          if (speed > bestSpeed) {
             bestSpeed = speed;
-            best = i;
+            config153 = index296;
          }
       }
 
-      if (best == -1) {
-         for (int i = 0; i < 9; i++) {
-            if (ConfigContainer.client.player.getInventory().getStack(i).getItem() instanceof PickaxeItem) {
-               return i;
+      if (config153 == -1) {
+         for (int index297 = 0; index297 < 9; index297++) {
+            if (ConfigContainer.client.player.getInventory().getStack(index297).getItem() instanceof PickaxeItem) {
+               return index297;
             }
          }
       }
 
-      return best;
+      return config153;
    }
 
    public void restoreFakeSwitch() {
@@ -351,7 +355,7 @@ public class BlockPosPlayerHelper {
          if (ConfigContainer.client.player != null
             && (this.fakePickSlot == -1
                || ConfigContainer.client.player.getInventory().selectedSlot == this.fakePickSlot)) {
-            Managers.inventoryTracker.JU(this.fakeOriginalSlot);
+            Managers.inventoryTracker.computeSlot10(this.fakeOriginalSlot);
          }
          this.fakeOriginalSlot = -1;
          this.fakePickSlot = -1;
@@ -363,328 +367,328 @@ public class BlockPosPlayerHelper {
       return this.fakeOriginalSlot;
    }
 
-   public void xt() {
-      BlockPos pos2 = this.pos;
-      if (this.blockPosBoxMultitask.alM(ConfigContainer.client.world.getBlockState(pos2).getBlock())) {
-         if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.atx()).FX()) {
-            double d2 = Math.ceil(1.0 / this.p) * 50.0;
-            double d3 = System.currentTimeMillis() - this.blockPosBoxMultitask.j;
-            if (d2 - d3 >= 25.0) {
+   public void computeSetting38() {
+      BlockPos setting1093 = this.pos;
+      if (this.blockPosBoxMultitask.isSetting27(ConfigContainer.client.world.getBlockState(setting1093).getBlock())) {
+         if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.getValue()).isFlag18()) {
+            double setting1094 = Math.ceil(1.0 / this.newSlot) * 50.0;
+            double setting1095 = System.currentTimeMillis() - this.blockPosBoxMultitask.currentMineTarget;
+            if (setting1094 - setting1095 >= 25.0) {
                return;
             }
          }
 
-         Direction direction = PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx());
+         Direction direction = PlacementUtils.computeDistance(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.getValue());
          if (direction != null) {
-            BlockPosEvent blockPosEvent = (BlockPosEvent)new BlockPosEvent(this.pos, direction).aqo(EventPhase.PRE);
-            EventBusImpl.INSTANCE.rC(blockPosEvent);
-            if (!blockPosEvent.aik()) {
-               int n2 = this.i;
-               if (n2 == -1) {
-                  if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.atx()) {
-                     RotationUtils.nJ(this.pos, direction);
+            BlockPosEvent blockPosEvent = (BlockPosEvent)new BlockPosEvent(this.pos, direction).computeEvent63(EventPhase.EVENT);
+            EventBusImpl.INSTANCE.computeEvent2(blockPosEvent);
+            if (!blockPosEvent.isCancelled()) {
+               int setting1096 = this.tempSlot;
+               if (setting1096 == -1) {
+                  if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.getValue()) {
+                     RotationUtils.getYaw2(this.pos, direction);
                   }
 
-                  this.m++;
-                  final Direction direction2 = direction;
+                  this.setting109++;
+                  final Direction setting1097 = direction;
                   final BlockPosPlayerHelper blockPosPlayerHelper3 = this;
-                  Managers.serverManager.iQ(new SequencedPacketCreator() {
-                     public Packet predict(int n3) {
-                        return blockPosPlayerHelper3.xz(direction2, n3);
+                  Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+                     public Packet predict(int setting1098) {
+                        return blockPosPlayerHelper3.createMineTarget9(setting1097, setting1098);
                      }
                   });
-                  ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
-                  EventBusImpl.INSTANCE.rC(new BlockPosEvent(this.pos, direction).aqo(EventPhase.POST));
-               } else if (!this.blockPosBoxMultitask.alL().equals(this.stack)) {
+                  ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+                  EventBusImpl.INSTANCE.computeEvent2(new BlockPosEvent(this.pos, direction).computeEvent63(EventPhase.otherEVENT));
+               } else if (!this.blockPosBoxMultitask.getSetting29().equals(this.stack)) {
                   if (this.blockPosBoxMultitask.runnable != null) {
-                     this.blockPosBoxMultitask.d = true;
+                     this.blockPosBoxMultitask.targetIsMineTarget = true;
                      this.blockPosBoxMultitask.runnable.run();
-                     this.blockPosBoxMultitask.d = false;
+                     this.blockPosBoxMultitask.targetIsMineTarget = false;
                   }
 
-                  UnidentifiedInterface unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.atx()).er();
-                  int n4 = Managers.inventoryTracker.JS();
-                  if (!(Boolean)this.blockPosBoxMultitask.booleanSetting4.atx()) {
-                     this.n = 0;
-                     unidentifiedInterface.ba(n2, n4);
-                     if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.atx()) {
-                        RotationUtils.nJ(this.pos, direction);
+                  SlotSwapStrategy unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.getValue()).createWidget12();
+                  int setting1099 = Managers.inventoryTracker.getSelectedSlot();
+                  if (!(Boolean)this.blockPosBoxMultitask.booleanSetting4.getValue()) {
+                     this.setting110 = 0;
+                     unidentifiedInterface.canSwapSlots(setting1096, setting1099);
+                     if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.getValue()) {
+                        RotationUtils.getYaw2(this.pos, direction);
                      }
 
-                     this.m++;
-                     final Direction direction3 = direction;
+                     this.setting109++;
+                     final Direction setting1100 = direction;
                      final BlockPosPlayerHelper blockPosPlayerHelper4 = this;
-                     Managers.serverManager.iQ(new SequencedPacketCreator() {
-                        public Packet predict(int n3) {
-                           return blockPosPlayerHelper4.xA(direction3, n3);
+                     Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+                        public Packet predict(int setting1101) {
+                           return blockPosPlayerHelper4.createMineTarget7(setting1100, setting1101);
                         }
                      });
-                     unidentifiedInterface.bb(n2, n4);
-                     ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
-                     BlockPosBoxMultitask.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                     BlockPos pos3 = this.pos;
-                     BlockPosBoxMultitask.list.add(pos3);
-                     EventBusImpl.INSTANCE.rC(new BlockPosEvent(this.pos, direction).aqo(EventPhase.POST));
-                  } else if (!(Boolean)this.blockPosBoxMultitask.booleanSetting5.atx() && !MainHand.hz().hB()) {
-                     unidentifiedInterface.ba(n2, n4);
-                     int n5 = this.j;
-                     this.n = 0;
-                     final int n6 = n4;
-                     final int n7 = n2;
-                     final UnidentifiedInterface unidentifiedInterface2 = unidentifiedInterface;
-                     final int n8 = n5;
+                     unidentifiedInterface.swapSlots(setting1096, setting1099);
+                     ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+                     BlockPosBoxMultitask.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                     BlockPos setting1102 = this.pos;
+                     BlockPosBoxMultitask.list.add(setting1102);
+                     EventBusImpl.INSTANCE.computeEvent2(new BlockPosEvent(this.pos, direction).computeEvent63(EventPhase.otherEVENT));
+                  } else if (!(Boolean)this.blockPosBoxMultitask.booleanSetting5.getValue() && !MainHand.createSetting112().isTotem2()) {
+                     unidentifiedInterface.canSwapSlots(setting1096, setting1099);
+                     int setting1103 = this.config6;
+                     this.setting110 = 0;
+                     final int setting1104 = setting1099;
+                     final int setting1105 = setting1096;
+                     final SlotSwapStrategy unidentifiedInterface2 = unidentifiedInterface;
+                     final int setting1106 = setting1103;
                      final BlockPosPlayerHelper blockPosPlayerHelper5 = this;
                      this.blockPosBoxMultitask.runnable = new Runnable() {
                         @Override
                         public void run() {
-                           blockPosPlayerHelper5.xB(n8, unidentifiedInterface2, n7, n6);
+                           blockPosPlayerHelper5.createSetting132(setting1106, unidentifiedInterface2, setting1105, setting1104);
                         }
                      };
-                     this.blockPosBoxMultitask.e = false;
+                     this.blockPosBoxMultitask.prevIsMineTarget = false;
                   }
                } else {
-                  this.n = 0;
-                  if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.atx()) {
-                     RotationUtils.nJ(this.pos, direction);
+                  this.setting110 = 0;
+                  if ((Boolean)this.blockPosBoxMultitask.booleanSetting10.getValue()) {
+                     RotationUtils.getYaw2(this.pos, direction);
                   }
 
-                  this.m++;
-                  if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.atx()).FX()) {
-                     ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
+                  this.setting109++;
+                  if (((DisablerNewDisablerMode)this.blockPosBoxMultitask.disablerNewDisablerMode.getValue()).isFlag18()) {
+                     ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
                   }
 
-                  final Direction direction4 = direction;
+                  final Direction setting1107 = direction;
                   final BlockPosPlayerHelper blockPosPlayerHelper6 = this;
-                  Managers.serverManager.iQ(new SequencedPacketCreator() {
-                     public Packet predict(int n3) {
-                        return blockPosPlayerHelper6.xC(direction4, n3);
+                  Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+                     public Packet predict(int packet399) {
+                        return blockPosPlayerHelper6.createMineTarget8(setting1107, packet399);
                      }
                   });
-                  ((SwingMode)this.blockPosBoxMultitask.swingMode.atx()).avX(Hand.MAIN_HAND);
-                  BlockPosBoxMultitask.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                  BlockPos pos4 = this.pos;
-                  BlockPosBoxMultitask.list.add(pos4);
-                  if (!this.blockPosBoxMultitask.e && this.blockPosBoxMultitask.runnable != null) {
+                  ((SwingMode)this.blockPosBoxMultitask.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+                  BlockPosBoxMultitask.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                  BlockPos setting1108 = this.pos;
+                  BlockPosBoxMultitask.list.add(setting1108);
+                  if (!this.blockPosBoxMultitask.prevIsMineTarget && this.blockPosBoxMultitask.runnable != null) {
                      this.blockPosBoxMultitask.runnable.run();
                   }
 
-                  EventBusImpl.INSTANCE.rC(new BlockPosEvent(this.pos, direction).aqo(EventPhase.POST));
+                  EventBusImpl.INSTANCE.computeEvent2(new BlockPosEvent(this.pos, direction).computeEvent63(EventPhase.otherEVENT));
                }
 
-               if (this.m > (Integer)this.blockPosBoxMultitask.numberSetting5.atx() && (!(Boolean)this.blockPosBoxMultitask.booleanSetting6.atx() || !this.e)) {
-                  this.f = false;
-                  this.l = 0;
-                  this.m = 0;
-                  this.d = 0.0F;
-                  this.c = 0.0F;
+               if (this.setting109 > (Integer)this.blockPosBoxMultitask.numberSetting5.getValue() && (!(Boolean)this.blockPosBoxMultitask.booleanSetting6.getValue() || !this.isModule101)) {
+                  this.isSetting104 = false;
+                  this.config7 = 0;
+                  this.setting109 = 0;
+                  this.module177 = 0.0F;
+                  this.module176 = 0.0F;
                }
-            } else if (!this.blockPosBoxMultitask.e && this.blockPosBoxMultitask.runnable != null) {
-               this.blockPosBoxMultitask.d = true;
+            } else if (!this.blockPosBoxMultitask.prevIsMineTarget && this.blockPosBoxMultitask.runnable != null) {
+               this.blockPosBoxMultitask.targetIsMineTarget = true;
                this.blockPosBoxMultitask.runnable.run();
-               this.blockPosBoxMultitask.d = false;
+               this.blockPosBoxMultitask.targetIsMineTarget = false;
             }
          }
       }
    }
 
-   public boolean xu() {
-      if (this.e) {
+   public boolean isSetting50() {
+      if (this.isModule101) {
          return true;
       }
 
-      if (this.d >= 1.0F) {
-         if (this.i == -1 || this.blockPosBoxMultitask.alL().equals(this.stack)) {
-            this.m++;
-            return this.m > (Integer)this.blockPosBoxMultitask.numberSetting6.atx();
+      if (this.module177 >= 1.0F) {
+         if (this.tempSlot == -1 || this.blockPosBoxMultitask.getSetting29().equals(this.stack)) {
+            this.setting109++;
+            return this.setting109 > (Integer)this.blockPosBoxMultitask.numberSetting6.getValue();
          }
 
-         if ((Boolean)this.blockPosBoxMultitask.booleanSetting8.atx() && this.blockPosBoxMultitask.runnable == null) {
-            if ((Boolean)this.blockPosBoxMultitask.booleanSetting17.atx() && !ConfigContainer.client.player.isOnGround()) {
-               ClientWorld temp = ConfigContainer.client.world;
-               BlockPos pos2 = ConfigContainer.client.player.getBlockPos();
-               if (!(temp.getBlockState(pos2).getBlock() instanceof LadderBlock)) {
+         if ((Boolean)this.blockPosBoxMultitask.booleanSetting8.getValue() && this.blockPosBoxMultitask.runnable == null) {
+            if ((Boolean)this.blockPosBoxMultitask.booleanSetting17.getValue() && !ConfigContainer.client.player.isOnGround()) {
+               ClientWorld setting1109 = ConfigContainer.client.world;
+               BlockPos setting1110 = ConfigContainer.client.player.getBlockPos();
+               if (!(setting1109.getBlockState(setting1110).getBlock() instanceof LadderBlock)) {
                   return false;
                }
             }
 
-            if ((!(Boolean)this.blockPosBoxMultitask.booleanSetting18.atx() || !ConfigContainer.client.player.isFallFlying())
-               && (!(Boolean)this.blockPosBoxMultitask.booleanSetting19.atx() || !ConfigContainer.client.player.isInFluid())
+            if ((!(Boolean)this.blockPosBoxMultitask.booleanSetting18.getValue() || !ConfigContainer.client.player.isFallFlying())
+               && (!(Boolean)this.blockPosBoxMultitask.booleanSetting19.getValue() || !ConfigContainer.client.player.isInFluid())
                && !ConfigContainer.client.player.isUsingItem()
-               && !Blink.bm()
-               && !this.blockPosBoxMultitask.k
-               && !MainHand.hz().hB()) {
-               UnidentifiedInterface unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.atx()).er();
-               int n2 = Managers.inventoryTracker.JS();
-               int n3 = this.i;
-               unidentifiedInterface.ba(n3, n2);
-               int n4 = this.j;
-               final int n5 = n2;
-               final int n6 = n3;
-               final UnidentifiedInterface unidentifiedInterface2 = unidentifiedInterface;
-               final int n7 = n4;
+               && !Blink.isSetting41()
+               && !this.blockPosBoxMultitask.currentIsMineTarget
+               && !MainHand.createSetting112().isTotem2()) {
+               SlotSwapStrategy unidentifiedInterface = ((SwapMode)this.blockPosBoxMultitask.swapMode.getValue()).createWidget12();
+               int setting1111 = Managers.inventoryTracker.getSelectedSlot();
+               int setting1112 = this.tempSlot;
+               unidentifiedInterface.canSwapSlots(setting1112, setting1111);
+               int setting1113 = this.config6;
+               final int setting1114 = setting1111;
+               final int config154 = setting1112;
+               final SlotSwapStrategy unidentifiedInterface2 = unidentifiedInterface;
+               final int setting1115 = setting1113;
                final BlockPosPlayerHelper blockPosPlayerHelper3 = this;
                this.blockPosBoxMultitask.runnable = new Runnable() {
                   @Override
                   public void run() {
-                     blockPosPlayerHelper3.xy(n7, unidentifiedInterface2, n6, n5);
+                     blockPosPlayerHelper3.getMineTarget3(setting1115, unidentifiedInterface2, config154, setting1114);
                   }
                };
-               this.blockPosBoxMultitask.e = true;
-               this.m++;
-               return this.m > (Integer)this.blockPosBoxMultitask.numberSetting6.atx();
+               this.blockPosBoxMultitask.prevIsMineTarget = true;
+               this.setting109++;
+               return this.setting109 > (Integer)this.blockPosBoxMultitask.numberSetting6.getValue();
             }
 
             return false;
          }
       }
 
-      this.m = 0;
+      this.setting109 = 0;
       return false;
    }
 
-   public int xv(BlockState state2) {
-      int n2 = -1;
-      float f2 = 1.0F;
-      int n3 = 0;
+   public int computeConfig23(BlockState state2) {
+      int config155 = -1;
+      float config156 = 1.0F;
+      int config157 = 0;
 
       do {
-         PlayerInventory temp = ConfigContainer.client.player.getInventory();
-         int n4 = n3;
-         ItemStack stack2 = temp.getStack(n4);
-         float f3 = StackPlayerUtils.oR(state2, stack2);
-         if (f3 > f2) {
-            this.stack = stack2;
-            f2 = f3;
-            n2 = n3;
+         PlayerInventory config158 = ConfigContainer.client.player.getInventory();
+         int config159 = config157;
+         ItemStack config160 = config158.getStack(config159);
+         float config161 = StackPlayerUtils.computeMineTarget7(state2, config160);
+         if (config161 > config156) {
+            this.stack = config160;
+            config156 = config161;
+            config155 = config157;
          }
-      } while (++n3 < 9);
+      } while (++config157 < 9);
 
-      return n2;
+      return config155;
    }
 
-   public int xw(BlockState state2) {
-      int n2 = -1;
-      float f2 = 1.0F;
-      Iterator iterator2 = ConfigContainer.client.player.currentScreenHandler.slots.iterator();
+   public int computeConfig24(BlockState state2) {
+      int config162 = -1;
+      float config163 = 1.0F;
+      Iterator config164 = ConfigContainer.client.player.currentScreenHandler.slots.iterator();
 
-      while (iterator2.hasNext()) {
-         Slot slot2 = (Slot)iterator2.next();
-         ItemStack stack2 = slot2.getStack();
-         float f3 = StackPlayerUtils.oR(state2, stack2);
-         if (f3 > f2) {
-            this.stack = stack2;
-            f2 = f3;
-            n2 = slot2.id;
+      while (config164.hasNext()) {
+         Slot config165 = (Slot)config164.next();
+         ItemStack config166 = config165.getStack();
+         float config167 = StackPlayerUtils.computeMineTarget7(state2, config166);
+         if (config167 > config163) {
+            this.stack = config166;
+            config163 = config167;
+            config162 = config165.id;
          }
       }
 
-      return n2;
+      return config162;
    }
 
-   public int xx(BlockState state2) {
-      int n2 = -1;
-      float f2 = 1.0F;
-      int n3 = 0;
+   public int computeConfig25(BlockState state2) {
+      int config168 = -1;
+      float config169 = 1.0F;
+      int config170 = 0;
 
       do {
-         PlayerInventory temp = ConfigContainer.client.player.getInventory();
-         int n4 = n3;
-         ItemStack stack2 = temp.getStack(n4);
-         float f3 = StackPlayerUtils.oR(state2, stack2);
-         if (f3 > f2) {
-            this.stack = stack2;
-            f2 = f3;
-            n2 = n3;
+         PlayerInventory config171 = ConfigContainer.client.player.getInventory();
+         int config172 = config170;
+         ItemStack config173 = config171.getStack(config172);
+         float config174 = StackPlayerUtils.computeMineTarget7(state2, config173);
+         if (config174 > config169) {
+            this.stack = config173;
+            config169 = config174;
+            config168 = config170;
          }
-      } while (++n3 < 36);
+      } while (++config170 < 36);
 
-      return n2;
+      return config168;
    }
 
-   void xy(int n2, UnidentifiedInterface unidentifiedInterface, int n3, int n4) {
-      if ((Blink.bm() || this.blockPosBoxMultitask.d || this.e || MainHand.hz().hB())
-         && (this.blockPosBoxMultitask.swapMode.atx() != SwapMode.Screen || n2 == ConfigContainer.client.player.currentScreenHandler.syncId)) {
-         unidentifiedInterface.bb(n3, n4);
+   void getMineTarget3(int mineTarget81, SlotSwapStrategy unidentifiedInterface, int mineTarget82, int mineTarget83) {
+      if ((Blink.isSetting41() || this.blockPosBoxMultitask.targetIsMineTarget || this.isModule101 || MainHand.createSetting112().isTotem2())
+         && (this.blockPosBoxMultitask.swapMode.getValue() != SwapMode.Screen || mineTarget81 == ConfigContainer.client.player.currentScreenHandler.syncId)) {
+         unidentifiedInterface.swapSlots(mineTarget82, mineTarget83);
          this.blockPosBoxMultitask.runnable = null;
       }
    }
 
-   Packet xz(Direction direction, int n2) {
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cU()) {
-         BlockPos pos2 = this.pos;
-         ConfigContainer.client.interactionManager.breakBlock(pos2);
+   Packet createMineTarget9(Direction direction, int mineTarget84) {
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag47()) {
+         BlockPos mineTarget85 = this.pos;
+         ConfigContainer.client.interactionManager.breakBlock(mineTarget85);
       }
 
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cV()) {
-         BlockPos pos3 = this.pos;
-         ConfigContainer.client.world.removeBlock(pos3, false);
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag48()) {
+         BlockPos mineTarget86 = this.pos;
+         ConfigContainer.client.world.removeBlock(mineTarget86, false);
       }
 
-      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, n2);
+      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, mineTarget84);
    }
 
-   Packet xA(Direction direction, int n2) {
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cU()) {
-         BlockPos pos2 = this.pos;
-         ConfigContainer.client.interactionManager.breakBlock(pos2);
+   Packet createMineTarget7(Direction direction, int mineTarget87) {
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag47()) {
+         BlockPos mineTarget88 = this.pos;
+         ConfigContainer.client.interactionManager.breakBlock(mineTarget88);
       }
 
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cV()) {
-         BlockPos pos3 = this.pos;
-         ConfigContainer.client.world.removeBlock(pos3, false);
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag48()) {
+         BlockPos mineTarget89 = this.pos;
+         ConfigContainer.client.world.removeBlock(mineTarget89, false);
       }
 
-      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, n2);
+      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, mineTarget87);
    }
 
-   void xB(int n2, UnidentifiedInterface unidentifiedInterface, int n3, int n4) {
-      if (this.blockPosBoxMultitask.blockPosPlayerHelper2 != null && !Blink.bm() && !MainHand.hz().hB() && !this.blockPosBoxMultitask.k) {
-         BlockPos pos2 = this.pos;
-         if ((!ConfigContainer.client.world.isAir(pos2) || this.n < (Integer)this.blockPosBoxMultitask.numberSetting4.atx())
-            && !BlockUtils.TP(this.pos)
-            && !this.blockPosBoxMultitask.d
-            && PlacementUtils.Fi(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.atx()) != null) {
+   void createSetting132(int setting1116, SlotSwapStrategy unidentifiedInterface, int setting1117, int setting1118) {
+      if (this.blockPosBoxMultitask.blockPosPlayerHelper2 != null && !Blink.isSetting41() && !MainHand.createSetting112().isTotem2() && !this.blockPosBoxMultitask.currentIsMineTarget) {
+         BlockPos setting1119 = this.pos;
+         if ((!ConfigContainer.client.world.isAir(setting1119) || this.setting110 < (Integer)this.blockPosBoxMultitask.numberSetting4.getValue())
+            && !BlockUtils.isPosition24(this.pos)
+            && !this.blockPosBoxMultitask.targetIsMineTarget
+            && PlacementUtils.computeDistance(this.pos, (Double)this.blockPosBoxMultitask.numberSetting2.getValue()) != null) {
             return;
          }
       }
 
-      if (this.blockPosBoxMultitask.swapMode.atx() != SwapMode.Screen || n2 == ConfigContainer.client.player.currentScreenHandler.syncId) {
-         unidentifiedInterface.bb(n3, n4);
+      if (this.blockPosBoxMultitask.swapMode.getValue() != SwapMode.Screen || setting1116 == ConfigContainer.client.player.currentScreenHandler.syncId) {
+         unidentifiedInterface.swapSlots(setting1117, setting1118);
          this.blockPosBoxMultitask.runnable = null;
       }
    }
 
-   Packet xC(Direction direction, int n2) {
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cU()) {
-         BlockPos pos2 = this.pos;
-         ConfigContainer.client.interactionManager.breakBlock(pos2);
+   Packet createMineTarget8(Direction direction, int mineTarget90) {
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag47()) {
+         BlockPos mineTarget91 = this.pos;
+         ConfigContainer.client.interactionManager.breakBlock(mineTarget91);
       }
 
-      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.atx()).cV()) {
-         BlockPos pos3 = this.pos;
-         ConfigContainer.client.world.removeBlock(pos3, false);
+      if (((NoneNormalMode)this.blockPosBoxMultitask.noneNormalMode.getValue()).isFlag48()) {
+         BlockPos mineTarget92 = this.pos;
+         ConfigContainer.client.world.removeBlock(mineTarget92, false);
       }
 
-      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, n2);
+      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, mineTarget90);
    }
 
-   Packet xD(Direction direction, int n2) {
-      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, n2);
+   Packet createConfig24(Direction direction, int config175) {
+      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, config175);
    }
 
-   private static Packet xE(int n2) {
-      return new PlayerActionC2SPacket(Action.START_DESTROY_BLOCK, a(), Direction.UP, n2);
+   private static Packet createConfig25(int config176) {
+      return new PlayerActionC2SPacket(Action.START_DESTROY_BLOCK, createChat(), Direction.UP, config176);
    }
 
-   Packet xF(Direction direction, int n2) {
-      return new PlayerActionC2SPacket(Action.START_DESTROY_BLOCK, this.pos, direction, n2);
+   Packet createPacket70(Direction direction, int packet400) {
+      return new PlayerActionC2SPacket(Action.START_DESTROY_BLOCK, this.pos, direction, packet400);
    }
 
-   Packet xG(Direction direction, int n2) {
-      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, n2);
+   Packet createPacket71(Direction direction, int packet401) {
+      return new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.pos, direction, packet401);
    }
 
-   private static BlockPos a() {
+   private static BlockPos createChat() {
       return new BlockPos(0, -999, 0);
    }
 }

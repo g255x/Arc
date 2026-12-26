@@ -11,24 +11,24 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class FreeLook extends ClientModule {
-   private float a;
-   private float b;
+   private float module101;
+   private float module102;
    private Perspective perspective;
-   public static boolean cy;
+   public static boolean isModule71;
 
    public FreeLook() {
       super("FreeLook", "Allows you to freely move the camera in third person", ModuleCategory.PLAYER);
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.options != null) {
          this.perspective = client.options.getPerspective();
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (this.perspective != null) {
          Perspective perspective2 = this.perspective;
          client.options.setPerspective(perspective2);
@@ -46,32 +46,32 @@ public class FreeLook extends ClientModule {
    @EventListener
    public void onSetPerspective(SetPerspectiveEvent setPerspectiveEvent) {
       if (client.options.getPerspective() != setPerspectiveEvent.getPerspective() && setPerspectiveEvent.getPerspective() != Perspective.FIRST_PERSON) {
-         this.a = client.player.getYaw();
-         this.b = client.player.getPitch();
+         this.module101 = client.player.getYaw();
+         this.module102 = client.player.getPitch();
       }
    }
 
    @EventListener
    public void onUpdateRotation(UpdateRotationEvent updateRotationEvent) {
       if (client.options.getPerspective() != Perspective.FIRST_PERSON) {
-         updateRotationEvent.EU(this.a);
-         updateRotationEvent.EW(this.b);
+         updateRotationEvent.getEvent10(this.module101);
+         updateRotationEvent.getValue10(this.module102);
       }
    }
 
    @EventListener
    public void onUpdate(UpdateEvent updateEvent) {
       if (client.options.getPerspective() != Perspective.FIRST_PERSON) {
-         updateEvent.aim();
-         this.AE(updateEvent.lR(), updateEvent.lS());
+         updateEvent.cancel();
+         this.computeEvent8(updateEvent.getEvent61(), updateEvent.getEvent62());
       }
    }
 
-   private void AE(double d, double d2) {
-      float f = (float)d2 * 0.15F;
-      float f2 = (float)d * 0.15F;
-      this.b += f;
-      this.a += f2;
-      this.b = MathHelper.clamp(this.b, -90.0F, 90.0F);
+   private void computeEvent8(double event1368, double event1369) {
+      float event1370 = (float)event1369 * 0.15F;
+      float event1371 = (float)event1368 * 0.15F;
+      this.module102 += event1370;
+      this.module101 += event1371;
+      this.module102 = MathHelper.clamp(this.module102, -90.0F, 90.0F);
    }
 }

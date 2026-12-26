@@ -1,26 +1,26 @@
 package me.g255.arc.client.event.player;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public final class GetHandSwingDurationEvent extends Event {
-   int a;
-   boolean b;
+   int event34;
+   boolean isEvent86;
 
-   public int Mv() {
-      return this.a;
+   public int getEvent22() {
+      return this.event34;
    }
 
-   public void Mw(int n) {
-      this.a = n;
+   public void getEvent23(int event195) {
+      this.event34 = event195;
    }
 
-   public boolean Mx() {
-      return this.b;
+   public boolean isFlag21() {
+      return this.isEvent86;
    }
 
-   public void My(boolean flag) {
-      this.b = flag;
+   public void getValue27(boolean isFlag81) {
+      this.isEvent86 = isFlag81;
    }
 }

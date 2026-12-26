@@ -14,14 +14,14 @@ import me.g255.arc.client.utils.StallWatchdog;
  * 所以这里只做入口标记与早期日志，不重复触发 Bootstrap。
  */
 public class Arc implements ClientModInitializer {
-    public static final String NAME = "Arc";
-    public static final String ID = "arc";
+    public static final String nextTick = "Arc";
+    public static final String otherTick = "arc";
 
-    private static final Logger LOGGER = LogManager.getLogger(NAME);
+    private static final Logger LOGGER = LogManager.getLogger(nextTick);
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("[{}] client entrypoint loaded", NAME);
+        LOGGER.info("[{}] client entrypoint loaded", nextTick);
         // 卡死自证：3 秒没 tick 就把线程栈写到 logs/arc-stall-*.txt
         StallWatchdog.start();
     }

@@ -6,8 +6,8 @@ import me.g255.arc.client.event.Event;
 public class AddEntityEvent extends Event {
    private final Entity entity;
 
-   public AddEntityEvent(Entity entity2) {
-      this.entity = entity2;
+   public AddEntityEvent(Entity event279) {
+      this.entity = event279;
    }
 
    public Entity getEntity() {

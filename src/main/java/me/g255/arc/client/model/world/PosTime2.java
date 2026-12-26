@@ -4,7 +4,7 @@ import net.minecraft.util.math.Position;
 import net.minecraft.util.math.Vec3d;
 
 public record PosTime2(Vec3d pos, long time) implements Position {
-   public static boolean m;
+   public static boolean nextIsPosition;
 
    public double getX() {
       return this.pos.getX();

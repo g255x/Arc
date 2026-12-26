@@ -12,48 +12,48 @@ import me.g255.arc.client.module.ModuleBase;
 
 public class FileHelper extends FileBase {
    private final ModuleBase moduleBase;
-   public static boolean f;
+   public static boolean isModule90;
 
-   public FileHelper(Path path2, ModuleBase moduleBase2) {
-      super(path2, moduleBase2.Kn());
+   public FileHelper(Path module358, ModuleBase moduleBase2) {
+      super(module358, moduleBase2.getConfigKey());
       this.moduleBase = moduleBase2;
    }
 
    @Override
-   public void aoP() {
-      FileHelper temp = this;
+   public void load() {
+      FileHelper module359 = this;
 
       try {
-         Path path2 = temp.getPath();
-         Path path3 = path2;
+         Path module360 = module359.getPath();
+         Path module361 = module360;
          LinkOption[] linkOptions = new LinkOption[0];
-         if (!Files.exists(path3, linkOptions)) {
-            Path path4 = path2;
+         if (!Files.exists(module361, linkOptions)) {
+            Path module362 = module360;
             FileAttribute[] fileAttributes = new FileAttribute[0];
-            Files.createFile(path4, fileAttributes);
+            Files.createFile(module362, fileAttributes);
          }
 
-         JsonObject jsonObject = this.moduleBase.LT(25681, 44222, '\u218e');
-         this.aoM(path2, this.aoI(jsonObject));
+         JsonObject jsonObject = this.moduleBase.encodeConfigValue(25681, 44222, '\u218e');
+         this.createIndex9(module360, this.getConfig2(jsonObject));
       } catch (IOException ioException) {
-         Object[] objs = new Object[]{this.moduleBase.getText2()};
-         Bootstrap.Oc("Could not save file for {}!", objs);
+         Object[] module363 = new Object[]{this.moduleBase.getText2()};
+         Bootstrap.createFile2("Could not save file for {}!", module363);
          ioException.printStackTrace();
       }
    }
 
    @Override
    // restored with Procyon (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void aoQ() {
+   public void save() {
        try {
            final Path path = this.getPath();
            if (Files.exists(path, (LinkOption[])new LinkOption[0])) {
-               this.moduleBase.OM(this.aoJ(this.aoH(path)));
+               this.moduleBase.computeSetting14(this.getConfig3(this.createFile6(path)));
            }
        }
-       catch (final IOException ex) {
-           Bootstrap.Oc("Could not read file for {}!", this.moduleBase.getText2());
-           ex.printStackTrace();
+       catch (final IOException lastException) {
+           Bootstrap.createFile2("Could not read file for {}!", this.moduleBase.getText2());
+           lastException.printStackTrace();
        }
    }
 }

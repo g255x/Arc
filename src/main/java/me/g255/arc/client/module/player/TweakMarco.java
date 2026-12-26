@@ -47,7 +47,7 @@ import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.player.StackSlotHelper;
 import me.g255.arc.client.utils.world.BlockPosBlockItemHelper;
@@ -74,105 +74,105 @@ public class TweakMarco extends Module5 {
 
    public TweakMarco() {
       super("TweakMarco", "Adds an additional bind on the button", ModuleCategory.PLAYER);
-      KeybindSetting keybindSetting = new KeybindSetting("Friend", "Friends players when click", a(this.Kn() + "-friend", this::isFriendVisible));
+      KeybindSetting keybindSetting = new KeybindSetting("Friend", "Friends players when click", createItemStack4(this.getConfigKey() + "-friend", this::isFriendVisible));
       this.friend = this.registerSetting(keybindSetting);
-      keybindSetting = new KeybindSetting("Firework", "Uses firework to boost elytra when click", a(this.Kn() + "-firework", this::isFireworkVisible));
+      keybindSetting = new KeybindSetting("Firework", "Uses firework to boost elytra when click", createItemStack4(this.getConfigKey() + "-firework", this::isFireworkVisible));
       this.firework = this.registerSetting(keybindSetting);
-      keybindSetting = new KeybindSetting("ChestSwap", "Swaps chestplate when click", a(this.Kn() + "-chestswap", this::isChestSwapVisible));
+      keybindSetting = new KeybindSetting("ChestSwap", "Swaps chestplate when click", createItemStack4(this.getConfigKey() + "-chestswap", this::isChestSwapVisible));
       this.chestSwap = this.registerSetting(keybindSetting);
-      this.priority = this.registerSetting(new EnumSetting("Priority", "The chestplate material to prioritize", TweakMarcoOption.a_, TweakMarcoOption.values()));
+      this.priority = this.registerSetting(new EnumSetting("Priority", "The chestplate material to prioritize", TweakMarcoOption.newPLAYER, TweakMarcoOption.values()));
       this.withFirework = this.registerSetting(new BooleanSetting("WithFirework", "Automatically fireworks when swapping to an elytra", false));
-      keybindSetting = new KeybindSetting("Pearl", "Throws a pearl when click", a(this.Kn() + "-pearl", this::isPearlVisible));
+      keybindSetting = new KeybindSetting("Pearl", "Throws a pearl when click", createItemStack4(this.getConfigKey() + "-pearl", this::isPearlVisible));
       this.pearl = this.registerSetting(keybindSetting);
-      keybindSetting = new KeybindSetting("Regear", "Regear when click", a(this.Kn() + "-shulkerbox", this::isRegearVisible));
+      keybindSetting = new KeybindSetting("Regear", "Regear when click", createItemStack4(this.getConfigKey() + "-shulkerbox", this::isRegearVisible));
       this.regear = this.registerSetting(keybindSetting);
-      keybindSetting = new KeybindSetting("EnderChest", "Regear when click", a(this.Kn() + "-enderchest", this::isEnderChestVisible));
+      keybindSetting = new KeybindSetting("EnderChest", "Regear when click", createItemStack4(this.getConfigKey() + "-enderchest", this::isEnderChestVisible));
       this.enderChest = this.registerSetting(keybindSetting);
       this.throughWall = this.registerSetting(new BooleanSetting("ThroughWall", "Place the shulkerbox through the wall", false));
       this.airPlace = this.registerSetting(new BooleanSetting("AirPlace", "Replace block exploit allow you place block at air", false));
       this.autoOpen = this.registerSetting(new BooleanSetting("AutoOpen", "Open shulkerbox after place", true));
       this.rotate = this.registerSetting(new BooleanSetting("Rotate", "Automatically faces towards the block being placed", true));
       Managers.playerScreenManager
-         .akq(
-            (UnidentifiedHelper17)this.pearl.atx(),
-            (UnidentifiedHelper17)this.firework.atx(),
-            (UnidentifiedHelper17)this.friend.atx(),
-            (UnidentifiedHelper17)this.chestSwap.atx(),
-            (UnidentifiedHelper17)this.regear.atx(),
-            (UnidentifiedHelper17)this.enderChest.atx()
+         .setWidget4(
+            (KeybindAction)this.pearl.getValue(),
+            (KeybindAction)this.firework.getValue(),
+            (KeybindAction)this.friend.getValue(),
+            (KeybindAction)this.chestSwap.getValue(),
+            (KeybindAction)this.regear.getValue(),
+            (KeybindAction)this.enderChest.getValue()
          );
    }
 
    public void isEnderChestVisible() {
-      if (this.awg()) {
+      if (this.isEnabled()) {
          HitResult hitResult = client.crosshairTarget;
          if (hitResult instanceof BlockHitResult) {
-            ClientWorld temp = client.world;
-            BlockPos pos2 = ((BlockHitResult)hitResult).getBlockPos();
-            if (temp.getBlockState(pos2).getBlock() instanceof EnderChestBlock) {
-               PlacementUtils.Fe(((BlockHitResult)hitResult).getBlockPos(), (Boolean)this.rotate.atx());
+            ClientWorld slot536 = client.world;
+            BlockPos target32 = ((BlockHitResult)hitResult).getBlockPos();
+            if (slot536.getBlockState(target32).getBlock() instanceof EnderChestBlock) {
+               PlacementUtils.isPacket5(((BlockHitResult)hitResult).getBlockPos(), (Boolean)this.rotate.getValue());
                return;
             }
          }
 
-         BlockPos pos3 = this.GQ();
-         if (pos3 != null) {
-            Direction direction3 = GI(pos3);
-            if (direction3 != null) {
-               BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos3, new Predicate() {
+         BlockPos slot537 = this.createYaw();
+         if (slot537 != null) {
+            Direction slot538 = computeDistance3(slot537);
+            if (slot538 != null) {
+               BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(slot537, new Predicate() {
                   @Override
-                  public boolean test(Object obj) {
-                     return TweakMarco.GX((ItemStack)obj);
+                  public boolean test(Object slot539) {
+                     return TweakMarco.isItemStack((ItemStack)slot539);
                   }
-               }, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx());
-               blockPosBlockItemHelper.avK(4.5, false);
-               if (blockPosBlockItemHelper.avJ()) {
-                  int n = this.GH();
-                  int n2 = Managers.inventoryTracker.JS();
-                  if (!(Boolean)this.autoOpen.atx() || this.swapAction.atx() == SwapMode.Hotbar || n == -1) {
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n2);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+               }, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue());
+               blockPosBlockItemHelper.isSurroundBlock8(4.5, false);
+               if (blockPosBlockItemHelper.isSlot13()) {
+                  int slot540 = this.computeSlot2();
+                  int slot541 = Managers.inventoryTracker.getSelectedSlot();
+                  if (!(Boolean)this.autoOpen.getValue() || this.swapAction.getValue() == SwapMode.Hotbar || slot540 == -1) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot541);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot538, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     blockPosBlockItemHelper.avP();
-                     if ((Boolean)this.autoOpen.atx()) {
-                        PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+                     blockPosBlockItemHelper.computeSlot23();
+                     if ((Boolean)this.autoOpen.getValue()) {
+                        PlacementUtils.placeBlock(slot537, slot538, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
                      }
 
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n2);
-                  } else if (n != -2) {
-                     Managers.inventoryTracker.JF(n);
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot541);
+                  } else if (slot540 != -2) {
+                     Managers.inventoryTracker.createEvent22(slot540);
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot540);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot538, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     blockPosBlockItemHelper.avP();
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n);
-                     PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                     Managers.inventoryTracker.JF(n2);
+                     blockPosBlockItemHelper.computeSlot23();
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot540);
+                     PlacementUtils.placeBlock(slot537, slot538, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                     Managers.inventoryTracker.createEvent22(slot541);
                   } else {
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n2);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot541);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot538, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     blockPosBlockItemHelper.avP();
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n2);
-                     PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+                     blockPosBlockItemHelper.computeSlot23();
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot541);
+                     PlacementUtils.placeBlock(slot537, slot538, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
                   }
                }
             }
@@ -181,79 +181,79 @@ public class TweakMarco extends Module5 {
    }
 
    public void isRegearVisible() {
-      if (this.awg()) {
+      if (this.isEnabled()) {
          HitResult hitResult = client.crosshairTarget;
          if (hitResult instanceof BlockHitResult) {
-            ClientWorld temp = client.world;
-            BlockPos pos2 = ((BlockHitResult)hitResult).getBlockPos();
-            if (temp.getBlockState(pos2).getBlock() instanceof ShulkerBoxBlock) {
-               PlacementUtils.Fe(((BlockHitResult)hitResult).getBlockPos(), (Boolean)this.rotate.atx());
+            ClientWorld target33 = client.world;
+            BlockPos target34 = ((BlockHitResult)hitResult).getBlockPos();
+            if (target33.getBlockState(target34).getBlock() instanceof ShulkerBoxBlock) {
+               PlacementUtils.isPacket5(((BlockHitResult)hitResult).getBlockPos(), (Boolean)this.rotate.getValue());
                return;
             }
          }
 
-         BlockPos pos3 = this.GR();
-         if (pos3 != null) {
-            Direction direction3 = GI(pos3);
-            if (direction3 != null) {
-               BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos3, new Predicate() {
+         BlockPos slot542 = this.createYaw2();
+         if (slot542 != null) {
+            Direction slot543 = computeDistance3(slot542);
+            if (slot543 != null) {
+               BlockPosBlockItemHelper blockPosBlockItemHelper = new BlockPosBlockItemHelper(slot542, new Predicate() {
                   @Override
-                  public boolean test(Object obj) {
-                     return TweakMarco.GW((ItemStack)obj);
+                  public boolean test(Object slot544) {
+                     return TweakMarco.isPacket6((ItemStack)slot544);
                   }
-               }, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx());
-               blockPosBlockItemHelper.avK(4.5, false);
-               blockPosBlockItemHelper.direction2 = GJ(pos3);
-               if (blockPosBlockItemHelper.avJ()) {
-                  int n = this.GH();
-                  int n2 = Managers.inventoryTracker.JS();
-                  if (!(Boolean)this.autoOpen.atx() || this.swapAction.atx() == SwapMode.Hotbar || n == -1) {
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n2);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+               }, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue());
+               blockPosBlockItemHelper.isSurroundBlock8(4.5, false);
+               blockPosBlockItemHelper.firstSlot = createPosition5(slot542);
+               if (blockPosBlockItemHelper.isSlot13()) {
+                  int slot545 = this.computeSlot2();
+                  int slot546 = Managers.inventoryTracker.getSelectedSlot();
+                  if (!(Boolean)this.autoOpen.getValue() || this.swapAction.getValue() == SwapMode.Hotbar || slot545 == -1) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot546);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot543, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     AntiRegear.yz().yE(pos3);
-                     blockPosBlockItemHelper.avP();
-                     if ((Boolean)this.autoOpen.atx()) {
-                        PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+                     AntiRegear.createSetting136().createCrystal36(slot542);
+                     blockPosBlockItemHelper.computeSlot23();
+                     if ((Boolean)this.autoOpen.getValue()) {
+                        PlacementUtils.placeBlock(slot542, slot543, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
                      }
 
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n2);
-                  } else if (n != -2) {
-                     Managers.inventoryTracker.JF(n);
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot546);
+                  } else if (slot545 != -2) {
+                     Managers.inventoryTracker.createEvent22(slot545);
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot545);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot543, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     AntiRegear.yz().yE(pos3);
-                     blockPosBlockItemHelper.avP();
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n);
-                     PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                     Managers.inventoryTracker.JF(n2);
+                     AntiRegear.createSetting136().createCrystal36(slot542);
+                     blockPosBlockItemHelper.computeSlot23();
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot545);
+                     PlacementUtils.placeBlock(slot542, slot543, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                     Managers.inventoryTracker.createEvent22(slot546);
                   } else {
-                     blockPosBlockItemHelper.stackSlotHelper.LO(n2);
-                     if (blockPosBlockItemHelper.direction2 == null) {
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlot(slot546);
+                     if (blockPosBlockItemHelper.firstSlot == null) {
                         if (blockPosBlockItemHelper.direction != null) {
-                           PlacementUtils.Fc(blockPosBlockItemHelper.pos, direction3, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                           PlacementUtils.createPacket8(blockPosBlockItemHelper.pos, slot543, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                         }
                      } else {
-                        PlacementUtils.Fd(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.direction2, Hand.MAIN_HAND, blockPosBlockItemHelper.a, (Boolean)this.rotate.atx());
+                        PlacementUtils.createPacket9(blockPosBlockItemHelper.pos, blockPosBlockItemHelper.firstSlot, Hand.MAIN_HAND, blockPosBlockItemHelper.isModule99, (Boolean)this.rotate.getValue());
                      }
 
-                     AntiRegear.yz().yE(pos3);
-                     blockPosBlockItemHelper.avP();
-                     blockPosBlockItemHelper.stackSlotHelper.LP(n2);
-                     PlacementUtils.Fg(pos3, direction3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
+                     AntiRegear.createSetting136().createCrystal36(slot542);
+                     blockPosBlockItemHelper.computeSlot23();
+                     blockPosBlockItemHelper.stackSlotHelper.swapToSlotWithMode(slot546);
+                     PlacementUtils.placeBlock(slot542, slot543, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
                   }
                }
             }
@@ -261,81 +261,81 @@ public class TweakMarco extends Module5 {
       }
    }
 
-   private int GH() {
-      ItemStack stack = Managers.inventoryTracker.JV();
-      int n;
+   private int computeSlot2() {
+      ItemStack stack = Managers.inventoryTracker.computeSlot11();
+      int slot547;
       if (!stack.isEmpty()) {
          if (stack.getItem() instanceof BlockItem) {
             return -2;
          }
 
-         n = 0;
+         slot547 = 0;
       } else {
-         n = 0;
+         slot547 = 0;
          if (0 >= 9) {
             return -1;
          }
       }
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n2 = n;
-         ItemStack stack2 = temp.getStack(n2);
-         if (!stack2.isEmpty() && stack2.getItem() instanceof BlockItem) {
-            return n;
+         PlayerInventory slot548 = client.player.getInventory();
+         int slot549 = slot547;
+         ItemStack slot550 = slot548.getStack(slot549);
+         if (!slot550.isEmpty() && slot550.getItem() instanceof BlockItem) {
+            return slot547;
          }
-      } while (++n < 9);
+      } while (++slot547 < 9);
 
       return -1;
    }
 
-   public static Direction GI(BlockPos pos2) {
-      Direction direction3 = null;
-      double d5 = Double.MAX_VALUE;
+   public static Direction computeDistance3(BlockPos distance121) {
+      Direction distance122 = null;
+      double distance123 = Double.MAX_VALUE;
       Direction[] directions = Direction.values();
-      int n = directions.length;
+      int distance124 = directions.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Direction direction4 = directions[n2];
-         Vec3d temp = client.player.getEyePos();
-         Vec3d vec = pos2.toCenterPos().offset(direction4, 0.5);
-         double d6 = temp.distanceTo(vec);
-         if (d6 < d5
-            && PlacementUtils.blockPosDirectionBase.Hu(pos2, direction4, client.world, client.player, new PosState(pos2, Blocks.SHULKER_BOX.getDefaultState()))) {
-            d5 = d6;
-            direction3 = direction4;
+      for (int index212 = 0; index212 < distance124; index212++) {
+         Direction distance125 = directions[index212];
+         Vec3d distance126 = client.player.getEyePos();
+         Vec3d vec = distance121.toCenterPos().offset(distance125, 0.5);
+         double distance127 = distance126.distanceTo(vec);
+         if (distance127 < distance123
+            && PlacementUtils.blockPosDirectionBase.isPosition2(distance121, distance125, client.world, client.player, new PosState(distance121, Blocks.SHULKER_BOX.getDefaultState()))) {
+            distance123 = distance127;
+            distance122 = distance125;
          }
       }
 
-      return direction3;
+      return distance122;
    }
 
-   public static Direction GJ(BlockPos pos2) {
-      if (pos2.getY() >= client.world.getBottomY() && pos2.getY() < client.world.getTopY()) {
+   public static Direction createPosition5(BlockPos position389) {
+      if (position389.getY() >= client.world.getBottomY() && position389.getY() < client.world.getTopY()) {
          Direction[] directions = Direction.values();
-         int n = directions.length;
+         int position390 = directions.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            Direction direction3 = directions[n2];
-            BlockPos pos3 = pos2.offset(direction3);
-            BlockState state = client.world.getBlockState(pos3);
-            ClientWorld temp = client.world;
-            Direction direction4 = direction3.getOpposite();
-            BlockPos pos4 = pos2.offset(direction4);
-            if (!temp.isAir(pos4)) {
-               temp = client.world;
-               Direction direction5 = direction3.getOpposite();
-               BlockPos pos5 = pos2.offset(direction5);
-               if (temp.getBlockState(pos5).getFluidState().isEmpty()) {
+         for (int index213 = 0; index213 < position390; index213++) {
+            Direction position391 = directions[index213];
+            BlockPos position392 = position389.offset(position391);
+            BlockState state = client.world.getBlockState(position392);
+            ClientWorld position393 = client.world;
+            Direction position394 = position391.getOpposite();
+            BlockPos position395 = position389.offset(position394);
+            if (!position393.isAir(position395)) {
+               position393 = client.world;
+               Direction position396 = position391.getOpposite();
+               BlockPos position397 = position389.offset(position396);
+               if (position393.getBlockState(position397).getFluidState().isEmpty()) {
                   continue;
                }
             }
 
-            if (!PlacementUtils.Fm(state, pos3)
+            if (!PlacementUtils.isPosition7(state, position392)
                && !state.isReplaceable()
                && state.getFluidState().isEmpty()
-               && PlacementUtils.blockPosDirectionBase.Ht(pos3, direction3.getOpposite(), client.world, client.player)) {
-               return direction3;
+               && PlacementUtils.blockPosDirectionBase.isPosition(position392, position391.getOpposite(), client.world, client.player)) {
+               return position391;
             }
          }
 
@@ -346,150 +346,150 @@ public class TweakMarco extends Module5 {
    }
 
    public void isFriendVisible() {
-      if (this.awg()) {
-         double d5 = client.player.getEntityInteractionRange();
+      if (this.isEnabled()) {
+         double friend79 = client.player.getEntityInteractionRange();
          HitResult hitResult;
-         if (Freecam.gP().awg()) {
-            float[] fs = Freecam.gP().hh();
-            Vec3d vec = Freecam.gP().getVec();
-            hitResult = Vec3dEntityUtils2.Ry(d5, vec, fs);
+         if (Freecam.createSetting110().isEnabled()) {
+            float[] friend80 = Freecam.createSetting110().createVector20();
+            Vec3d vec = Freecam.createSetting110().getVec();
+            hitResult = Vec3dEntityUtils2.createYaw5(friend79, vec, friend80);
          } else {
-            hitResult = Vec3dEntityUtils2.Rz(d5);
+            hitResult = Vec3dEntityUtils2.computeYaw3(friend79);
          }
 
          if (hitResult != null && hitResult.getType() == Type.ENTITY) {
-            Entity entity2 = ((EntityHitResult)hitResult).getEntity();
-            if (entity2 instanceof PlayerEntity) {
-               if (Managers.friendManager.awt(((PlayerEntity)entity2).getName())) {
-                  Managers.friendManager.awy(((PlayerEntity)entity2).getName());
+            Entity friend81 = ((EntityHitResult)hitResult).getEntity();
+            if (friend81 instanceof PlayerEntity) {
+               if (Managers.friendManager.isColor23(((PlayerEntity)friend81).getName())) {
+                  Managers.friendManager.createMovement16(((PlayerEntity)friend81).getName());
                } else {
-                  Managers.friendManager.aww(((PlayerEntity)entity2).getName());
+                  Managers.friendManager.computeFriend8(((PlayerEntity)friend81).getName());
                }
 
                return;
             }
          }
 
-         ((UnidentifiedHelper17)this.friend.atx()).agy();
+         ((KeybindAction)this.friend.getValue()).createConfig9();
       }
    }
 
    public void isFireworkVisible() {
-      if (this.awg()) {
-         if (((UnidentifiedHelper17)this.friend.atx()).c
-            && ((UnidentifiedHelper17)this.firework.atx()).agt() == ((UnidentifiedHelper17)this.friend.atx()).agt()) {
+      if (this.isEnabled()) {
+         if (((KeybindAction)this.friend.getValue()).currentIsConfig
+            && ((KeybindAction)this.firework.getValue()).createValue35() == ((KeybindAction)this.friend.getValue()).createValue35()) {
             return;
          }
 
-         StackSlotHelper stackSlotHelper2 = new StackSlotHelper(Items.FIREWORK_ROCKET, (SwapMode)this.swapAction.atx()).LK();
-         if (!client.player.isFallFlying() || !stackSlotHelper2.LL()) {
-            ((UnidentifiedHelper17)this.firework.atx()).agy();
+         StackSlotHelper stackSlotHelper2 = new StackSlotHelper(Items.FIREWORK_ROCKET, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+         if (!client.player.isFallFlying() || !stackSlotHelper2.isSlotValid()) {
+            ((KeybindAction)this.firework.getValue()).createConfig9();
             return;
          }
 
-         int n = Managers.inventoryTracker.JS();
-         stackSlotHelper2.LO(n);
-         Managers.serverManager.iQ(TweakMarco::GV);
-         ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-         stackSlotHelper2.LP(n);
+         int friend82 = Managers.inventoryTracker.getSelectedSlot();
+         stackSlotHelper2.swapToSlot(friend82);
+         Managers.serverManager.sendSequencedPacket(TweakMarco::createPacket14);
+         ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+         stackSlotHelper2.swapToSlotWithMode(friend82);
       }
    }
 
    public void isPearlVisible() {
-      if (this.awg()) {
-         ItemCooldownManager temp = client.player.getItemCooldownManager();
-         Item item2 = Items.ENDER_PEARL;
-         if (temp.isCoolingDown(item2)) {
+      if (this.isEnabled()) {
+         ItemCooldownManager friend83 = client.player.getItemCooldownManager();
+         Item friend84 = Items.ENDER_PEARL;
+         if (friend83.isCoolingDown(friend84)) {
             return;
          }
 
-         if (((UnidentifiedHelper17)this.friend.atx()).c && ((UnidentifiedHelper17)this.pearl.atx()).agt() == ((UnidentifiedHelper17)this.friend.atx()).agt()) {
+         if (((KeybindAction)this.friend.getValue()).currentIsConfig && ((KeybindAction)this.pearl.getValue()).createValue35() == ((KeybindAction)this.friend.getValue()).createValue35()) {
             return;
          }
 
-         if (((UnidentifiedHelper17)this.firework.atx()).c
-            && ((UnidentifiedHelper17)this.pearl.atx()).agt() == ((UnidentifiedHelper17)this.firework.atx()).agt()) {
+         if (((KeybindAction)this.firework.getValue()).currentIsConfig
+            && ((KeybindAction)this.pearl.getValue()).createValue35() == ((KeybindAction)this.firework.getValue()).createValue35()) {
             return;
          }
 
-         if (((UnidentifiedHelper17)this.pearl.atx()).agt() == ((UnidentifiedHelper17)this.firework.atx()).agt()
+         if (((KeybindAction)this.pearl.getValue()).createValue35() == ((KeybindAction)this.firework.getValue()).createValue35()
             && client.player.isFallFlying()
-            && new StackSlotHelper(Items.FIREWORK_ROCKET, (SwapMode)this.swapAction.atx()).LK().LL()) {
+            && new StackSlotHelper(Items.FIREWORK_ROCKET, (SwapMode)this.swapAction.getValue()).findTargetSlot().isSlotValid()) {
             return;
          }
 
-         StackSlotHelper stackSlotHelper2 = new StackSlotHelper(Items.ENDER_PEARL, (SwapMode)this.swapAction.atx()).LK();
-         if (!stackSlotHelper2.LL()) {
+         StackSlotHelper stackSlotHelper2 = new StackSlotHelper(Items.ENDER_PEARL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+         if (!stackSlotHelper2.isSlotValid()) {
             return;
          }
 
-         float f = client.player.getYaw();
-         float f2 = client.player.getPitch();
-         int n = Managers.inventoryTracker.JS();
-         RotationUtils.nH(f, f2);
-         stackSlotHelper2.LO(n);
-         final float f3 = f2;
-         final float f4 = f;
-         Managers.serverManager.iQ(new SequencedPacketCreator() {
-            public Packet predict(int n2) {
-               return TweakMarco.GU(f4, f3, n2);
+         float packet355 = client.player.getYaw();
+         float packet356 = client.player.getPitch();
+         int packet357 = Managers.inventoryTracker.getSelectedSlot();
+         RotationUtils.getModule9(packet355, packet356);
+         stackSlotHelper2.swapToSlot(packet357);
+         final float packet358 = packet356;
+         final float packet359 = packet355;
+         Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
+            public Packet predict(int packet360) {
+               return TweakMarco.createPacket13(packet359, packet358, packet360);
             }
          });
-         ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-         stackSlotHelper2.LP(n);
-         RotationUtils.nK();
+         ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+         stackSlotHelper2.swapToSlotWithMode(packet357);
+         RotationUtils.getMovement6();
       }
    }
 
    public void isChestSwapVisible() {
-      if (this.awg()) {
-         Item item2 = client.player.getInventory().getArmorStack(2).getItem();
-         if (item2 instanceof ArmorItem && ((ArmorItem)item2).getSlotType() == EquipmentSlot.CHEST) {
-            int n = this.GP();
-            if (n != -1) {
+      if (this.isEnabled()) {
+         Item slot551 = client.player.getInventory().getArmorStack(2).getItem();
+         if (slot551 instanceof ArmorItem && ((ArmorItem)slot551).getSlotType() == EquipmentSlot.CHEST) {
+            int slot552 = this.computeSlot4();
+            if (slot552 != -1) {
                InventoryTracker inventoryTracker2 = Managers.inventoryTracker;
-               int n2;
-               if (n < 9) {
+               int slot553;
+               if (slot552 < 9) {
                   InventoryTracker inventoryTracker3 = inventoryTracker2;
-                  n2 = n + 36;
+                  slot553 = slot552 + 36;
                   inventoryTracker2 = inventoryTracker3;
                } else {
                   InventoryTracker inventoryTracker4 = inventoryTracker2;
-                  n2 = n;
+                  slot553 = slot552;
                   inventoryTracker2 = inventoryTracker4;
                }
 
-               inventoryTracker2.JM(n2);
-               Managers.inventoryTracker.JM(6);
+               inventoryTracker2.createPacket19(slot553);
+               Managers.inventoryTracker.createPacket19(6);
                inventoryTracker2 = Managers.inventoryTracker;
-               if (n < 9) {
+               if (slot552 < 9) {
                   InventoryTracker inventoryTracker5 = inventoryTracker2;
-                  n2 = n + 36;
+                  slot553 = slot552 + 36;
                   inventoryTracker2 = inventoryTracker5;
                } else {
                   InventoryTracker inventoryTracker6 = inventoryTracker2;
-                  n2 = n;
+                  slot553 = slot552;
                   inventoryTracker2 = inventoryTracker6;
                }
 
-               inventoryTracker2.JM(n2);
-               if ((Boolean)this.withFirework.atx() && !client.player.isOnGround()) {
-                  Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING));
+               inventoryTracker2.createPacket19(slot553);
+               if ((Boolean)this.withFirework.getValue() && !client.player.isOnGround()) {
+                  Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING));
                   client.player.startFallFlying();
-                  int n3 = 0;
-                  int n4;
+                  int packet361 = 0;
+                  int packet362;
                   if (client.player.getInventory().getStack(0).getItem() == Items.FIREWORK_ROCKET) {
-                     n4 = 0;
+                     packet362 = 0;
                   } else {
                      label77: {
-                        while (++n3 < 45) {
-                           if (client.player.getInventory().getStack(n3).getItem() == Items.FIREWORK_ROCKET) {
-                              n4 = n3;
-                              if (n3 != -1) {
-                                 if (n3 >= 9) {
-                                    Managers.inventoryTracker.JK(n3, Managers.inventoryTracker.JS());
-                                    Managers.serverManager.iQ(TweakMarco::GS);
-                                    Managers.inventoryTracker.JK(n3, Managers.inventoryTracker.JS());
+                        while (++packet361 < 45) {
+                           if (client.player.getInventory().getStack(packet361).getItem() == Items.FIREWORK_ROCKET) {
+                              packet362 = packet361;
+                              if (packet361 != -1) {
+                                 if (packet361 >= 9) {
+                                    Managers.inventoryTracker.computeSlot6(packet361, Managers.inventoryTracker.getSelectedSlot());
+                                    Managers.serverManager.sendSequencedPacket(TweakMarco::createPacket11);
+                                    Managers.inventoryTracker.computeSlot6(packet361, Managers.inventoryTracker.getSelectedSlot());
                                     return;
                                  }
                                  break label77;
@@ -502,151 +502,151 @@ public class TweakMarco extends Module5 {
                      }
                   }
 
-                  n3 = Managers.inventoryTracker.JS();
-                  Managers.inventoryTracker.JF(n4);
-                  Managers.serverManager.iQ(TweakMarco::GT);
-                  Managers.inventoryTracker.JF(n3);
+                  packet361 = Managers.inventoryTracker.getSelectedSlot();
+                  Managers.inventoryTracker.createEvent22(packet362);
+                  Managers.serverManager.sendSequencedPacket(TweakMarco::createPacket12);
+                  Managers.inventoryTracker.createEvent22(packet361);
                }
             }
          } else {
-            int n5 = this.GO();
-            if (n5 != -1) {
+            int slot554 = this.computeSlot3();
+            if (slot554 != -1) {
                InventoryTracker inventoryTracker7 = Managers.inventoryTracker;
-               int n6;
-               if (n5 < 9) {
-                  InventoryTracker temp = inventoryTracker7;
-                  n6 = n5 + 36;
-                  inventoryTracker7 = temp;
+               int slot555;
+               if (slot554 < 9) {
+                  InventoryTracker slot556 = inventoryTracker7;
+                  slot555 = slot554 + 36;
+                  inventoryTracker7 = slot556;
                } else {
                   InventoryTracker inventoryTracker8 = inventoryTracker7;
-                  n6 = n5;
+                  slot555 = slot554;
                   inventoryTracker7 = inventoryTracker8;
                }
 
-               inventoryTracker7.JM(n6);
-               Managers.inventoryTracker.JM(6);
+               inventoryTracker7.createPacket19(slot555);
+               Managers.inventoryTracker.createPacket19(6);
                inventoryTracker7 = Managers.inventoryTracker;
-               if (n5 < 9) {
+               if (slot554 < 9) {
                   InventoryTracker inventoryTracker9 = inventoryTracker7;
-                  n6 = n5 + 36;
+                  slot555 = slot554 + 36;
                   inventoryTracker7 = inventoryTracker9;
                } else {
                   InventoryTracker inventoryTracker10 = inventoryTracker7;
-                  n6 = n5;
+                  slot555 = slot554;
                   inventoryTracker7 = inventoryTracker10;
                }
 
-               inventoryTracker7.JM(n6);
+               inventoryTracker7.createPacket19(slot555);
             }
          }
       }
    }
 
-   private int GO() {
-      int n = -1;
-      int n2 = 0;
+   private int computeSlot3() {
+      int slot557 = -1;
+      int slot558 = 0;
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n2;
-         Item item2 = temp.getStack(n3).getItem();
-         if (item2 instanceof ArmorItem && ((ArmorItem)item2).getSlotType() == EquipmentSlot.CHEST) {
-            if (((ArmorItem)item2).getMaterial() == ArmorMaterials.NETHERITE && this.priority.atx() == TweakMarcoOption.a_) {
-               n = n2;
+         PlayerInventory slot559 = client.player.getInventory();
+         int slot560 = slot558;
+         Item slot561 = slot559.getStack(slot560).getItem();
+         if (slot561 instanceof ArmorItem && ((ArmorItem)slot561).getSlotType() == EquipmentSlot.CHEST) {
+            if (((ArmorItem)slot561).getMaterial() == ArmorMaterials.NETHERITE && this.priority.getValue() == TweakMarcoOption.newPLAYER) {
+               slot557 = slot558;
                break;
             }
 
-            if (((ArmorItem)item2).getMaterial() == ArmorMaterials.DIAMOND && this.priority.atx() == TweakMarcoOption.b) {
-               n = n2;
+            if (((ArmorItem)slot561).getMaterial() == ArmorMaterials.DIAMOND && this.priority.getValue() == TweakMarcoOption.oldPLAYER) {
+               slot557 = slot558;
                break;
             }
 
-            n = n2;
+            slot557 = slot558;
          }
-      } while (++n2 < 36);
+      } while (++slot558 < 36);
 
-      return n;
+      return slot557;
    }
 
-   private int GP() {
-      int n = -1;
-      int n2 = 0;
+   private int computeSlot4() {
+      int slot562 = -1;
+      int slot563 = 0;
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n2;
-         if (temp.getStack(n3).getItem() instanceof ElytraItem) {
-            n = n2;
+         PlayerInventory slot564 = client.player.getInventory();
+         int slot565 = slot563;
+         if (slot564.getStack(slot565).getItem() instanceof ElytraItem) {
+            slot562 = slot563;
             break;
          }
-      } while (++n2 < 36);
+      } while (++slot563 < 36);
 
-      return n;
+      return slot562;
    }
 
-   private BlockPos GQ() {
+   private BlockPos createYaw() {
       Vec3d vec = client.player.getEyePos();
-      Vec3d vec2 = client.player.getRotationVec(1.0F);
-      Vec3d temp = vec;
-      Vec3d vec3 = vec2.multiply(4.5);
-      Vec3d vec4 = temp.add(vec3);
-      double d5 = 4.5;
+      Vec3d yaw116 = client.player.getRotationVec(1.0F);
+      Vec3d yaw117 = vec;
+      Vec3d yaw118 = yaw116.multiply(4.5);
+      Vec3d yaw119 = yaw117.add(yaw118);
+      double yaw120 = 4.5;
       ClientWorld world2 = client.world;
-      RaycastContext raycastContext2 = new RaycastContext(vec, vec4, ShapeType.OUTLINE, FluidHandling.NONE, client.player);
+      RaycastContext raycastContext2 = new RaycastContext(vec, yaw119, ShapeType.OUTLINE, FluidHandling.NONE, client.player);
       BlockHitResult blockHitResult2 = world2.raycast(raycastContext2);
       if (blockHitResult2.getType() == Type.BLOCK) {
-         temp = vec;
-         Vec3d vec5 = blockHitResult2.getPos();
-         d5 = temp.distanceTo(vec5);
+         yaw117 = vec;
+         Vec3d yaw121 = blockHitResult2.getPos();
+         yaw120 = yaw117.distanceTo(yaw121);
       }
 
-      BlockPos pos2 = null;
-      double d6 = 0.0;
+      BlockPos distance128 = null;
+      double distance129 = 0.0;
 
       while (true) {
          label96: {
-            if (d6 <= d5) {
-               temp = vec;
-               Vec3d temp2 = vec2;
-               double d7 = d6;
-               Vec3d vec6 = temp2.multiply(d7);
-               Vec3d vec7 = temp.add(vec6);
-               BlockPos pos3 = new BlockPos((int)Math.floor(vec7.x), (int)Math.floor(vec7.y), (int)Math.floor(vec7.z));
-               if (pos3.equals(null)) {
+            if (distance129 <= yaw120) {
+               yaw117 = vec;
+               Vec3d distance130 = yaw116;
+               double movement87 = distance129;
+               Vec3d movement88 = distance130.multiply(movement87);
+               Vec3d movement89 = yaw117.add(movement88);
+               BlockPos movement90 = new BlockPos((int)Math.floor(movement89.x), (int)Math.floor(movement89.y), (int)Math.floor(movement89.z));
+               if (movement90.equals(null)) {
                   break label96;
                }
 
                ClientWorld world3 = client.world;
-               BlockPos pos4 = pos3.up();
-               if (world3.getBlockState(pos4).blocksMovement()
-                  || !CollisionUtils.aiE(pos3, true, Blocks.ENDER_CHEST)
-                  || !(Boolean)this.airPlace.atx() && PlacementUtils.Fk(pos3, 4.5) == null) {
+               BlockPos movement91 = movement90.up();
+               if (world3.getBlockState(movement91).blocksMovement()
+                  || !CollisionUtils.isSurroundBlock6(movement90, true, Blocks.ENDER_CHEST)
+                  || !(Boolean)this.airPlace.getValue() && PlacementUtils.computePosition3(movement90, 4.5) == null) {
                   break label96;
                }
 
                label76:
                while (true) {
-                  pos2 = pos3;
+                  distance128 = movement90;
 
                   while (true) {
-                     d6 += 0.2;
-                     if (!(d6 <= d5)) {
-                        if (pos2 != null) {
-                           return pos2;
+                     distance129 += 0.2;
+                     if (!(distance129 <= yaw120)) {
+                        if (distance128 != null) {
+                           return distance128;
                         }
                         break label76;
                      }
 
-                     temp = vec;
-                     Vec3d vec8 = vec2.multiply(d6);
-                     vec7 = temp.add(vec8);
-                     pos3 = new BlockPos((int)Math.floor(vec7.x), (int)Math.floor(vec7.y), (int)Math.floor(vec7.z));
-                     if (!pos3.equals(pos2)) {
+                     yaw117 = vec;
+                     Vec3d movement92 = yaw116.multiply(distance129);
+                     movement89 = yaw117.add(movement92);
+                     movement90 = new BlockPos((int)Math.floor(movement89.x), (int)Math.floor(movement89.y), (int)Math.floor(movement89.z));
+                     if (!movement90.equals(distance128)) {
                         ClientWorld world4 = client.world;
-                        BlockPos pos5 = pos3.up();
-                        if (!world4.getBlockState(pos5).blocksMovement()
-                           && CollisionUtils.aiE(pos3, true, Blocks.ENDER_CHEST)
-                           && ((Boolean)this.airPlace.atx() || PlacementUtils.Fk(pos3, 4.5) != null)) {
+                        BlockPos movement93 = movement90.up();
+                        if (!world4.getBlockState(movement93).blocksMovement()
+                           && CollisionUtils.isSurroundBlock6(movement90, true, Blocks.ENDER_CHEST)
+                           && ((Boolean)this.airPlace.getValue() || PlacementUtils.computePosition3(movement90, 4.5) != null)) {
                            break;
                         }
                      }
@@ -654,78 +654,78 @@ public class TweakMarco extends Module5 {
                }
             }
 
-            if ((Boolean)this.throughWall.atx()) {
-               for (double d8 = 0.0; d8 <= 4.5; d8 += 0.2) {
-                  temp = vec;
-                  Vec3d vec9 = vec2;
-                  double d9 = d8;
-                  Vec3d vec10 = vec9.multiply(d9);
-                  Vec3d vec11 = temp.add(vec10);
-                  BlockPos pos6 = new BlockPos((int)Math.floor(vec11.x), (int)Math.floor(vec11.y), (int)Math.floor(vec11.z));
+            if ((Boolean)this.throughWall.getValue()) {
+               for (double movement94 = 0.0; movement94 <= 4.5; movement94 += 0.2) {
+                  yaw117 = vec;
+                  Vec3d movement95 = yaw116;
+                  double movement96 = movement94;
+                  Vec3d movement97 = movement95.multiply(movement96);
+                  Vec3d movement98 = yaw117.add(movement97);
+                  BlockPos movement99 = new BlockPos((int)Math.floor(movement98.x), (int)Math.floor(movement98.y), (int)Math.floor(movement98.z));
                   ClientWorld world5 = client.world;
-                  BlockPos pos7 = pos6.up();
-                  if (!world5.getBlockState(pos7).blocksMovement()
-                     && CollisionUtils.aiE(pos6, true, Blocks.SHULKER_BOX)
-                     && ((Boolean)this.airPlace.atx() || PlacementUtils.Fk(pos6, 4.5) != null)) {
-                     return pos6;
+                  BlockPos movement100 = movement99.up();
+                  if (!world5.getBlockState(movement100).blocksMovement()
+                     && CollisionUtils.isSurroundBlock6(movement99, true, Blocks.SHULKER_BOX)
+                     && ((Boolean)this.airPlace.getValue() || PlacementUtils.computePosition3(movement99, 4.5) != null)) {
+                     return movement99;
                   }
                }
             }
 
-            return pos2;
+            return distance128;
          }
 
-         d6 += 0.2;
+         distance129 += 0.2;
       }
    }
 
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   private BlockPos GR() {
+   private BlockPos createYaw2() {
        BlockPos blockPos;
        block7: {
            BlockPos blockPos2;
            Vec3d vec3d;
-           double d;
+           double yaw122;
            Vec3d vec3d2 = TweakMarco.client.player.getEyePos();
            Vec3d vec3d3 = TweakMarco.client.player.getRotationVec(1.0f);
            Vec3d vec3d4 = vec3d3.multiply(4.5);
            Vec3d vec3d5 = vec3d2.add(vec3d4);
-           double d2 = 4.5;
+           double yaw123 = 4.5;
            RaycastContext raycastContext = new RaycastContext(vec3d2, vec3d5, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, (Entity)TweakMarco.client.player);
            BlockHitResult blockHitResult = TweakMarco.client.world.raycast(raycastContext);
            if (blockHitResult.getType() == HitResult.Type.BLOCK) {
                Vec3d vec3d6 = blockHitResult.getPos();
-               d2 = vec3d2.distanceTo(vec3d6);
+               yaw123 = vec3d2.distanceTo(vec3d6);
            }
            blockPos = null;
-           for (d = 0.0; d <= d2; d += 0.2) {
-               double d3 = d;
-               Vec3d vec3d7 = vec3d3.multiply(d3);
+           for (yaw122 = 0.0; yaw122 <= yaw123; yaw122 += 0.2) {
+               double distance131 = yaw122;
+               Vec3d vec3d7 = vec3d3.multiply(distance131);
                vec3d = vec3d2.add(vec3d7);
                blockPos2 = new BlockPos((int)Math.floor(vec3d.x), (int)Math.floor(vec3d.y), (int)Math.floor(vec3d.z));
-               if (blockPos2.equals(null) || !CollisionUtils.aiE(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.atx()).booleanValue() && TweakMarco.GJ(blockPos2) == null) {
+               if (blockPos2.equals(null) || !CollisionUtils.isSurroundBlock6(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.getValue()).booleanValue() && TweakMarco.createPosition5(blockPos2) == null) {
                    continue;
                }
                block1: while (true) {
                    blockPos = blockPos2;
-                   while ((d += 0.2) <= d2) {
-                       Vec3d vec3d8 = vec3d3.multiply(d);
+                   while ((yaw122 += 0.2) <= yaw123) {
+                       Vec3d vec3d8 = vec3d3.multiply(yaw122);
                        vec3d = vec3d2.add(vec3d8);
                        blockPos2 = new BlockPos((int)Math.floor(vec3d.x), (int)Math.floor(vec3d.y), (int)Math.floor(vec3d.z));
-                       if (blockPos2.equals((Object)blockPos) || !CollisionUtils.aiE(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.atx()).booleanValue() && TweakMarco.GJ(blockPos2) == null) continue;
+                       if (blockPos2.equals((Object)blockPos) || !CollisionUtils.isSurroundBlock6(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.getValue()).booleanValue() && TweakMarco.createPosition5(blockPos2) == null) continue;
                        continue block1;
                    }
                    break;
                }
                if (blockPos != null) break block7;
            }
-           if (((Boolean)this.throughWall.atx()).booleanValue()) {
-               for (d = 0.0; d <= 4.5; d += 0.2) {
-                   double d4 = d;
-                   Vec3d vec3d9 = vec3d3.multiply(d4);
+           if (((Boolean)this.throughWall.getValue()).booleanValue()) {
+               for (yaw122 = 0.0; yaw122 <= 4.5; yaw122 += 0.2) {
+                   double position398 = yaw122;
+                   Vec3d vec3d9 = vec3d3.multiply(position398);
                    vec3d = vec3d2.add(vec3d9);
                    blockPos2 = new BlockPos((int)Math.floor(vec3d.x), (int)Math.floor(vec3d.y), (int)Math.floor(vec3d.z));
-                   if (!CollisionUtils.aiE(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.atx()).booleanValue() && TweakMarco.GJ(blockPos2) == null) continue;
+                   if (!CollisionUtils.isSurroundBlock6(blockPos2, true, Blocks.SHULKER_BOX) || !((Boolean)this.airPlace.getValue()).booleanValue() && TweakMarco.createPosition5(blockPos2) == null) continue;
                    return blockPos2;
                }
            }
@@ -733,47 +733,47 @@ public class TweakMarco extends Module5 {
        return blockPos;
    }
 
-   private static Packet GS(int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket11(int packet363) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet363, client.player.getYaw(), client.player.getPitch());
    }
 
-   private static Packet GT(int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket12(int packet364) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet364, client.player.getYaw(), client.player.getPitch());
    }
 
-   static Packet GU(float f, float f2, int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, f, f2);
+   static Packet createPacket13(float packet365, float packet366, int packet367) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet367, packet365, packet366);
    }
 
-   private static Packet GV(int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket14(int packet368) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet368, client.player.getYaw(), client.player.getPitch());
    }
 
-   static boolean GW(ItemStack stack) {
-      Item item2 = stack.getItem();
-      boolean flag;
-      if (item2 instanceof BlockItem && ((BlockItem)item2).getBlock() instanceof ShulkerBoxBlock) {
-         flag = true;
+   static boolean isPacket6(ItemStack stack) {
+      Item packet369 = stack.getItem();
+      boolean isPacket64;
+      if (packet369 instanceof BlockItem && ((BlockItem)packet369).getBlock() instanceof ShulkerBoxBlock) {
+         isPacket64 = true;
       } else {
-         flag = false;
+         isPacket64 = false;
       }
 
-      return flag;
+      return isPacket64;
    }
 
-   static boolean GX(ItemStack stack) {
-      Item item2 = stack.getItem();
-      boolean flag;
-      if (item2 instanceof BlockItem && ((BlockItem)item2).getBlock() instanceof EnderChestBlock) {
-         flag = true;
+   static boolean isItemStack(ItemStack stack) {
+      Item itemStack63 = stack.getItem();
+      boolean oldIsItemStack;
+      if (itemStack63 instanceof BlockItem && ((BlockItem)itemStack63).getBlock() instanceof EnderChestBlock) {
+         oldIsItemStack = true;
       } else {
-         flag = false;
+         oldIsItemStack = false;
       }
 
-      return flag;
+      return oldIsItemStack;
    }
 
-   private static UnidentifiedHelper17 a(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, -1, runnable);
+   private static KeybindAction createItemStack4(String str, Runnable runnable) {
+      return new KeybindAction(str, -1, runnable);
    }
 }

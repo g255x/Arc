@@ -9,8 +9,8 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoRespawn extends ClientModule {
-   private boolean a;
-   public static boolean dq;
+   private boolean isModule67;
+   public static boolean isModule68;
 
    public AutoRespawn() {
       super("AutoRespawn", "Respawns automatically after a death", ModuleCategory.PLAYER);
@@ -18,16 +18,16 @@ public class AutoRespawn extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE && this.a && client.player.isDead()) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT && this.isModule67 && client.player.isDead()) {
          client.player.requestRespawn();
-         this.a = false;
+         this.isModule67 = false;
       }
    }
 
    @EventListener
    public void onSetScreen(SetScreenEvent setScreenEvent) {
       if (setScreenEvent.getScreen() instanceof DeathScreen) {
-         this.a = true;
+         this.isModule67 = true;
       }
    }
 }

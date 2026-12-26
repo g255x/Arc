@@ -6,16 +6,16 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class ElytraFlyUtils {
-   public static int a_;
-   public static boolean a;
+   public static int module154;
+   public static boolean isModule91;
 
    @EventListener
-   public static void auN(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (a_ <= 0) {
-         EventBusImpl.INSTANCE.rH(ElytraFlyUtils.class);
+   public static void getModule7(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (module154 <= 0) {
+         EventBusImpl.INSTANCE.computeEvent7(ElytraFlyUtils.class);
       } else {
-         ElytraFly.di().do_();
-         a_--;
+         ElytraFly.getMovement4().getSlot6();
+         module154--;
       }
    }
 }

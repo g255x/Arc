@@ -23,10 +23,10 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
    public boolean findUniformTargets(List list) {
       ArrayList arrayList = new ArrayList(list.size());
       IntArrayList intArrayList = new IntArrayList(list.size());
-      Iterator iterator2 = list.iterator();
+      Iterator shader73 = list.iterator();
 
-      while (iterator2.hasNext()) {
-         JsonEffectShaderProgram jsonEffectShaderProgram = ((PostEffectPass)iterator2.next()).getProgram();
+      while (shader73.hasNext()) {
+         JsonEffectShaderProgram jsonEffectShaderProgram = ((PostEffectPass)shader73.next()).getProgram();
          String str = this.name;
          if (((SamplerAccess)jsonEffectShaderProgram).hasSampler(str)) {
             arrayList.add(jsonEffectShaderProgram);
@@ -62,12 +62,12 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
    }
 
    private void syncCurrentValues() {
-      Object obj = this.cachedValue;
-      if (obj != null) {
+      Object target39 = this.cachedValue;
+      if (target39 != null) {
          this.cachedValue = null;
-         this.set(obj);
+         this.set(target39);
       }
    }
 
-   protected abstract void set(Object var1);
+   protected abstract void set(Object value152);
 }

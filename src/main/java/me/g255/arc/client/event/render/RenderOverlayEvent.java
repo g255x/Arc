@@ -2,9 +2,9 @@ package me.g255.arc.client.event.render;
 
 import net.minecraft.client.gui.DrawContext;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderOverlayEvent extends DrawContextEvent {
    public RenderOverlayEvent(DrawContext context) {
       super(context);

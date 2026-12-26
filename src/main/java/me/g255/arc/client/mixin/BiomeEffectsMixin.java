@@ -15,18 +15,18 @@ public class BiomeEffectsMixin {
    @Inject(method = "getSkyColor()I", at = @At("HEAD"), cancellable = true)
    private void hookGetSkyColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetSkyColorEvent getSkyColorEvent = new GetSkyColorEvent();
-      EventBusImpl.INSTANCE.rC(getSkyColorEvent);
-      if (getSkyColorEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getSkyColorEvent);
+      if (getSkyColorEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getSkyColorEvent.arN());
+         callbackInfoReturnable.setReturnValue(getSkyColorEvent.createColor31());
       }
    }
 
    @Inject(method = "getParticleConfig()Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
    private void hookGetParticleConfig(CallbackInfoReturnable callbackInfoReturnable) {
       GetParticleConfigEvent getParticleConfigEvent = new GetParticleConfigEvent();
-      EventBusImpl.INSTANCE.rC(getParticleConfigEvent);
-      if (getParticleConfigEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getParticleConfigEvent);
+      if (getParticleConfigEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(Optional.ofNullable(getParticleConfigEvent.getBiomeParticleConfig()));
       }

@@ -24,35 +24,35 @@ import net.minecraft.world.BlockView;
 import me.g255.arc.client.Mc;
 
 public class Vec3dWorldHelper {
-   private static final Vec3d[] a_ = new Vec3d[]{new Vec3d(1.0, 0.0, 0.0), new Vec3d(-1.0, 0.0, 0.0), new Vec3d(0.0, 0.0, 1.0), new Vec3d(0.0, 0.0, -1.0)};
+   private static final Vec3d[] position14 = new Vec3d[]{new Vec3d(1.0, 0.0, 0.0), new Vec3d(-1.0, 0.0, 0.0), new Vec3d(0.0, 0.0, 1.0), new Vec3d(0.0, 0.0, -1.0)};
    private final Vec3d vec;
-   private final Vec3d vec2;
+   private final Vec3d position15;
    private final ArrayList arrayList;
-   private final ArrayList arrayList2;
-   private ArrayList arrayList3;
-   private static final long a = 0L;
+   private final ArrayList movement33;
+   private ArrayList vector4;
+   private static final long vector3 = 0L;
 
-   public Vec3dWorldHelper(Vec3d vec3, Vec3d vec4) {
+   public Vec3dWorldHelper(Vec3d vector339, Vec3d vector340) {
       this.arrayList = new ArrayList();
-      this.vec = this.rp(vec3);
-      this.arrayList2 = new ArrayList();
-      this.vec2 = this.rp(vec4);
-      this.arrayList3 = new ArrayList();
+      this.vec = this.createVector36(vector339);
+      this.movement33 = new ArrayList();
+      this.position15 = this.createVector36(vector340);
+      this.vector4 = new ArrayList();
    }
 
-   public static boolean rg(Vec3d vec3) {
-      return rh((int)vec3.getX(), (int)vec3.getY(), (int)vec3.getZ());
+   public static boolean isPosition55(Vec3d position731) {
+      return isPosition56((int)position731.getX(), (int)position731.getY(), (int)position731.getZ());
    }
 
-   public static boolean rh(int n, int n2, int n3) {
-      BlockPos pos = new BlockPos(n, n2, n3);
-      BlockPos pos2 = new BlockPos(n, n2 + 1, n3);
-      BlockPos pos3 = new BlockPos(n, n2 - 1, n3);
-      if (!ri(pos) && !ri(pos2)) {
-         if (!ri(pos3)) {
+   public static boolean isPosition56(int position732, int position733, int position734) {
+      BlockPos pos = new BlockPos(position732, position733, position734);
+      BlockPos position735 = new BlockPos(position732, position733 + 1, position734);
+      BlockPos position736 = new BlockPos(position732, position733 - 1, position734);
+      if (!isPosition57(pos) && !isPosition57(position735)) {
+         if (!isPosition57(position736)) {
          }
 
-         if (rj(pos3)) {
+         if (isPosition58(position736)) {
             return true;
          }
       }
@@ -60,11 +60,11 @@ public class Vec3dWorldHelper {
       return false;
    }
 
-   private static boolean ri(BlockPos pos) {
-      BlockState temp = Mc.client.world.getBlockState(pos);
+   private static boolean isPosition57(BlockPos pos) {
+      BlockState position737 = Mc.client.world.getBlockState(pos);
       ClientWorld world2 = Mc.client.world;
-      boolean flag;
-      if (!temp.isFullCube((BlockView)world2, pos)
+      boolean isPosition127;
+      if (!position737.isFullCube((BlockView)world2, pos)
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof SlabBlock)
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof StairsBlock)
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof CactusBlock)
@@ -80,101 +80,101 @@ public class Vec3dWorldHelper {
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof PistonHeadBlock)
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof StainedGlassBlock)
          && !(Mc.client.world.getBlockState(pos).getBlock() instanceof TrapdoorBlock)) {
-         flag = false;
+         isPosition127 = false;
       } else {
-         flag = true;
+         isPosition127 = true;
       }
 
-      return flag;
+      return isPosition127;
    }
 
-   private static boolean rj(BlockPos pos) {
-      boolean flag;
+   private static boolean isPosition58(BlockPos pos) {
+      boolean isPosition128;
       if (!(Mc.client.world.getBlockState(pos).getBlock() instanceof FenceBlock) && !(Mc.client.world.getBlockState(pos).getBlock() instanceof WallBlock)) {
-         flag = true;
+         isPosition128 = true;
       } else {
-         flag = false;
+         isPosition128 = false;
       }
 
-      return flag;
+      return isPosition128;
    }
 
    public ArrayList getArrayList3() {
-      return this.arrayList3;
+      return this.vector4;
    }
 
-   public void rl() {
-      this.rm();
+   public void createVector34() {
+      this.createDistance8();
    }
 
-   public void rm() {
-      this.arrayList3.clear();
-      this.arrayList2.clear();
-      ArrayList arrayList4 = new ArrayList();
-      Vec3d vec3 = this.vec;
-      arrayList4.add(vec3);
-      ArrayList temp = this.arrayList2;
-      Vec3d vec4 = this.vec2;
-      Vec3dHelper vec3dHelper = a(this.vec, null, arrayList4, this.vec.squaredDistanceTo(vec4), 0.0, 0.0);
-      temp.add(vec3dHelper);
-      int n = 0;
-      temp = this.arrayList2;
-      UnidentifiedHelper13 unidentifiedHelper13 = new UnidentifiedHelper13();
-      temp.sort(unidentifiedHelper13);
-      int n2 = 0;
-      if (this.arrayList2.isEmpty()) {
-         temp = this.arrayList;
-         UnidentifiedHelper13 unidentifiedHelper132 = new UnidentifiedHelper13();
-         temp.sort(unidentifiedHelper132);
-         this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+   public void createDistance8() {
+      this.vector4.clear();
+      this.movement33.clear();
+      ArrayList distance309 = new ArrayList();
+      Vec3d distance310 = this.vec;
+      distance309.add(distance310);
+      ArrayList distance311 = this.movement33;
+      Vec3d distance312 = this.position15;
+      Vec3dHelper vec3dHelper = createVector15(this.vec, null, distance309, this.vec.squaredDistanceTo(distance312), 0.0, 0.0);
+      distance311.add(vec3dHelper);
+      int distance313 = 0;
+      distance311 = this.movement33;
+      Vec3dHelperSumComparator unidentifiedHelper13 = new Vec3dHelperSumComparator();
+      distance311.sort(unidentifiedHelper13);
+      int distance314 = 0;
+      if (this.movement33.isEmpty()) {
+         distance311 = this.arrayList;
+         Vec3dHelperSumComparator unidentifiedHelper132 = new Vec3dHelperSumComparator();
+         distance311.sort(unidentifiedHelper132);
+         this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
       } else {
          label104: {
-            Iterator iterator2 = new ArrayList(this.arrayList2).iterator();
+            Iterator movement139 = new ArrayList(this.movement33).iterator();
             Vec3dHelper vec3dHelper2;
-            Vec3d[] vecs;
-            int n3;
-            if (iterator2.hasNext()) {
-               vec3dHelper2 = (Vec3dHelper)iterator2.next();
-               n2++;
-               this.arrayList2.remove(vec3dHelper2);
+            Vec3d[] movement140;
+            int movement141;
+            if (movement139.hasNext()) {
+               vec3dHelper2 = (Vec3dHelper)movement139.next();
+               distance314++;
+               this.movement33.remove(vec3dHelper2);
                this.arrayList.add(vec3dHelper2);
-               vecs = a_;
-               int n4 = vecs.length;
-               n3 = 0;
-               Vec3d vec5 = vecs[0];
-               Vec3d vec6 = this.rp(vec3dHelper2.getVec().add(vec5));
-               if (rg(vec6) && this.ro(vec3dHelper2, vec6)) {
-                  temp = this.arrayList;
-                  UnidentifiedHelper13 unidentifiedHelper133 = new UnidentifiedHelper13();
-                  temp.sort(unidentifiedHelper133);
-                  this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+               movement140 = position14;
+               int movement142 = movement140.length;
+               movement141 = 0;
+               Vec3d movement143 = movement140[0];
+               Vec3d movement144 = this.createVector36(vec3dHelper2.getVec().add(movement143));
+               if (isPosition55(movement144) && this.isVector8(vec3dHelper2, movement144)) {
+                  distance311 = this.arrayList;
+                  Vec3dHelperSumComparator unidentifiedHelper133 = new Vec3dHelperSumComparator();
+                  distance311.sort(unidentifiedHelper133);
+                  this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
                   return;
                }
 
-               n3++;
+               movement141++;
             } else {
                while (true) {
-                  if (++n >= 1000) {
+                  if (++distance313 >= 1000) {
                      break label104;
                   }
 
-                  temp = this.arrayList2;
-                  UnidentifiedHelper13 unidentifiedHelper134 = new UnidentifiedHelper13();
-                  temp.sort(unidentifiedHelper134);
-                  n2 = 0;
-                  if (this.arrayList2.isEmpty()) {
+                  distance311 = this.movement33;
+                  Vec3dHelperSumComparator unidentifiedHelper134 = new Vec3dHelperSumComparator();
+                  distance311.sort(unidentifiedHelper134);
+                  distance314 = 0;
+                  if (this.movement33.isEmpty()) {
                      break label104;
                   }
 
-                  iterator2 = new ArrayList(this.arrayList2).iterator();
-                  if (iterator2.hasNext()) {
-                     vec3dHelper2 = (Vec3dHelper)iterator2.next();
-                     if (++n2 <= 4) {
-                        this.arrayList2.remove(vec3dHelper2);
+                  movement139 = new ArrayList(this.movement33).iterator();
+                  if (movement139.hasNext()) {
+                     vec3dHelper2 = (Vec3dHelper)movement139.next();
+                     if (++distance314 <= 4) {
+                        this.movement33.remove(vec3dHelper2);
                         this.arrayList.add(vec3dHelper2);
-                        vecs = a_;
-                        int n5 = vecs.length;
-                        n3 = 0;
+                        movement140 = position14;
+                        int movement145 = movement140.length;
+                        movement141 = 0;
                         break;
                      }
                   }
@@ -183,95 +183,95 @@ public class Vec3dWorldHelper {
 
             label88:
             while (true) {
-               while (n3 < 4) {
-                  Vec3d vec7 = vecs[n3];
-                  Vec3d vec8 = this.rp(vec3dHelper2.getVec().add(vec7));
-                  if (rg(vec8) && this.ro(vec3dHelper2, vec8)) {
-                     temp = this.arrayList;
-                     UnidentifiedHelper13 unidentifiedHelper135 = new UnidentifiedHelper13();
-                     temp.sort(unidentifiedHelper135);
-                     this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+               while (movement141 < 4) {
+                  Vec3d vector341 = movement140[movement141];
+                  Vec3d vector342 = this.createVector36(vec3dHelper2.getVec().add(vector341));
+                  if (isPosition55(vector342) && this.isVector8(vec3dHelper2, vector342)) {
+                     distance311 = this.arrayList;
+                     Vec3dHelperSumComparator unidentifiedHelper135 = new Vec3dHelperSumComparator();
+                     distance311.sort(unidentifiedHelper135);
+                     this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
                      return;
                   }
 
-                  n3++;
+                  movement141++;
                }
 
-               Vec3d vec9 = this.rp(vec3dHelper2.getVec().add(0.0, 1.0, 0.0));
-               Vec3d vec10;
-               if ((!rg(vec9) || !this.ro(vec3dHelper2, vec9)) && (!rg(vec10 = this.rp(vec3dHelper2.getVec().add(0.0, -1.0, 0.0))) || !this.ro(vec3dHelper2, vec10))) {
-                  if (iterator2.hasNext()) {
-                     vec3dHelper2 = (Vec3dHelper)iterator2.next();
-                     if (++n2 <= 4) {
-                        this.arrayList2.remove(vec3dHelper2);
+               Vec3d movement146 = this.createVector36(vec3dHelper2.getVec().add(0.0, 1.0, 0.0));
+               Vec3d movement147;
+               if ((!isPosition55(movement146) || !this.isVector8(vec3dHelper2, movement146)) && (!isPosition55(movement147 = this.createVector36(vec3dHelper2.getVec().add(0.0, -1.0, 0.0))) || !this.isVector8(vec3dHelper2, movement147))) {
+                  if (movement139.hasNext()) {
+                     vec3dHelper2 = (Vec3dHelper)movement139.next();
+                     if (++distance314 <= 4) {
+                        this.movement33.remove(vec3dHelper2);
                         this.arrayList.add(vec3dHelper2);
-                        vecs = a_;
-                        int n6 = vecs.length;
-                        n3 = 0;
+                        movement140 = position14;
+                        int movement148 = movement140.length;
+                        movement141 = 0;
                         continue;
                      }
                   }
 
-                  while (++n < 1000) {
-                     temp = this.arrayList2;
-                     UnidentifiedHelper13 unidentifiedHelper136 = new UnidentifiedHelper13();
-                     temp.sort(unidentifiedHelper136);
-                     n2 = 0;
-                     if (this.arrayList2.isEmpty()) {
+                  while (++distance313 < 1000) {
+                     distance311 = this.movement33;
+                     Vec3dHelperSumComparator unidentifiedHelper136 = new Vec3dHelperSumComparator();
+                     distance311.sort(unidentifiedHelper136);
+                     distance314 = 0;
+                     if (this.movement33.isEmpty()) {
                         break;
                      }
 
-                     iterator2 = new ArrayList(this.arrayList2).iterator();
-                     if (iterator2.hasNext()) {
-                        vec3dHelper2 = (Vec3dHelper)iterator2.next();
-                        if (++n2 <= 4) {
-                           this.arrayList2.remove(vec3dHelper2);
+                     movement139 = new ArrayList(this.movement33).iterator();
+                     if (movement139.hasNext()) {
+                        vec3dHelper2 = (Vec3dHelper)movement139.next();
+                        if (++distance314 <= 4) {
+                           this.movement33.remove(vec3dHelper2);
                            this.arrayList.add(vec3dHelper2);
-                           vecs = a_;
-                           int n7 = vecs.length;
-                           n3 = 0;
+                           movement140 = position14;
+                           int movement149 = movement140.length;
+                           movement141 = 0;
                            continue label88;
                         }
                      }
                   }
 
-                  temp = this.arrayList;
-                  UnidentifiedHelper13 unidentifiedHelper137 = new UnidentifiedHelper13();
-                  temp.sort(unidentifiedHelper137);
-                  this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+                  distance311 = this.arrayList;
+                  Vec3dHelperSumComparator unidentifiedHelper137 = new Vec3dHelperSumComparator();
+                  distance311.sort(unidentifiedHelper137);
+                  this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
                   return;
                }
 
-               temp = this.arrayList;
-               UnidentifiedHelper13 unidentifiedHelper138 = new UnidentifiedHelper13();
-               temp.sort(unidentifiedHelper138);
-               this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+               distance311 = this.arrayList;
+               Vec3dHelperSumComparator unidentifiedHelper138 = new Vec3dHelperSumComparator();
+               distance311.sort(unidentifiedHelper138);
+               this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
                return;
             }
          }
 
-         temp = this.arrayList;
-         UnidentifiedHelper13 unidentifiedHelper139 = new UnidentifiedHelper13();
-         temp.sort(unidentifiedHelper139);
-         this.arrayList3 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
+         distance311 = this.arrayList;
+         Vec3dHelperSumComparator unidentifiedHelper139 = new Vec3dHelperSumComparator();
+         distance311.sort(unidentifiedHelper139);
+         this.vector4 = ((Vec3dHelper)this.arrayList.getFirst()).getArrayList();
       }
    }
 
-   public Vec3dHelper rn(Vec3d vec3) {
-      Iterator iterator2 = this.arrayList.iterator();
+   public Vec3dHelper createVector35(Vec3d vector343) {
+      Iterator vector344 = this.arrayList.iterator();
 
-      while (iterator2.hasNext()) {
+      while (vector344.hasNext()) {
          Vec3dHelper vec3dHelper;
-         if ((vec3dHelper = (Vec3dHelper)iterator2.next()).getVec().getX() == vec3.getX() && vec3dHelper.getVec().getY() == vec3.getY() && vec3dHelper.getVec().getZ() == vec3.getZ()) {
+         if ((vec3dHelper = (Vec3dHelper)vector344.next()).getVec().getX() == vector343.getX() && vec3dHelper.getVec().getY() == vector343.getY() && vec3dHelper.getVec().getZ() == vector343.getZ()) {
             return vec3dHelper;
          }
       }
 
-      iterator2 = this.arrayList2.iterator();
+      vector344 = this.movement33.iterator();
 
-      while (iterator2.hasNext()) {
+      while (vector344.hasNext()) {
          Vec3dHelper vec3dHelper2;
-         if ((vec3dHelper2 = (Vec3dHelper)iterator2.next()).getVec().getX() == vec3.getX() && vec3dHelper2.getVec().getY() == vec3.getY() && vec3dHelper2.getVec().getZ() == vec3.getZ()) {
+         if ((vec3dHelper2 = (Vec3dHelper)vector344.next()).getVec().getX() == vector343.getX() && vec3dHelper2.getVec().getY() == vector343.getY() && vec3dHelper2.getVec().getZ() == vector343.getZ()) {
             return vec3dHelper2;
          }
       }
@@ -279,57 +279,57 @@ public class Vec3dWorldHelper {
       return null;
    }
 
-   public boolean ro(Vec3dHelper vec3dHelper, Vec3d vec3) {
-      Vec3dHelper vec3dHelper2 = this.rn(vec3);
-      double d = 0.0;
+   public boolean isVector8(Vec3dHelper vec3dHelper, Vec3d distance315) {
+      Vec3dHelper vec3dHelper2 = this.createVector35(distance315);
+      double distance316 = 0.0;
       if (vec3dHelper != null) {
-         d = 0.0 + vec3dHelper.Hi();
+         distance316 = 0.0 + vec3dHelper.getAmount8();
       }
 
       label27: {
          if (vec3dHelper2 == null) {
-            if (vec3.getX() == this.vec2.getX() && vec3.getY() == this.vec2.getY() && vec3.getZ() == this.vec2.getZ()) {
+            if (distance315.getX() == this.position15.getX() && distance315.getY() == this.position15.getY() && distance315.getZ() == this.position15.getZ()) {
                break label27;
             }
 
-            Vec3d vec4 = this.vec2;
-            if (vec3.squaredDistanceTo(vec4) <= 9.0) {
+            Vec3d distance317 = this.position15;
+            if (distance315.squaredDistanceTo(distance317) <= 9.0) {
                break label27;
             }
 
-            ArrayList arrayList5 = new ArrayList(vec3dHelper.getArrayList());
-            arrayList5.add(vec3);
-            ArrayList temp = this.arrayList2;
-            Vec3d vec5 = this.vec2;
-            Vec3dHelper vec3dHelper3 = a(vec3, vec3dHelper, arrayList5, vec3.squaredDistanceTo(vec5), 0.0, d);
-            temp.add(vec3dHelper3);
-         } else if (vec3dHelper2.Hg() > 0.0) {
-            ArrayList arrayList4 = new ArrayList(vec3dHelper.getArrayList());
-            arrayList4.add(vec3);
-            vec3dHelper2.setVec(vec3);
+            ArrayList distance318 = new ArrayList(vec3dHelper.getArrayList());
+            distance318.add(distance315);
+            ArrayList distance319 = this.movement33;
+            Vec3d distance320 = this.position15;
+            Vec3dHelper vec3dHelper3 = createVector15(distance315, vec3dHelper, distance318, distance315.squaredDistanceTo(distance320), 0.0, distance316);
+            distance319.add(vec3dHelper3);
+         } else if (vec3dHelper2.getAmount7() > 0.0) {
+            ArrayList distance321 = new ArrayList(vec3dHelper.getArrayList());
+            distance321.add(distance315);
+            vec3dHelper2.setVec(distance315);
             vec3dHelper2.setVec3dHelper(vec3dHelper);
-            vec3dHelper2.setArrayList(arrayList4);
+            vec3dHelper2.setArrayList(distance321);
             Vec3dHelper vec3dHelper4 = vec3dHelper2;
-            Vec3d vec6 = this.vec2;
-            vec3dHelper4.Hf(vec3.squaredDistanceTo(vec6));
-            vec3dHelper2.Hh();
-            vec3dHelper2.Hj(d);
+            Vec3d distance322 = this.position15;
+            vec3dHelper4.setValue3(distance315.squaredDistanceTo(distance322));
+            vec3dHelper2.getValue13();
+            vec3dHelper2.getValue14(distance316);
          }
 
          return false;
       }
 
-      this.arrayList3.clear();
-      this.arrayList3 = vec3dHelper.getArrayList();
-      this.arrayList3.add(vec3);
+      this.vector4.clear();
+      this.vector4 = vec3dHelper.getArrayList();
+      this.vector4.add(distance315);
       return true;
    }
 
-   public Vec3d rp(Vec3d vec3) {
-      return new Vec3d(Math.floor(vec3.x), Math.floor(vec3.y), Math.floor(vec3.z));
+   public Vec3d createVector36(Vec3d vector345) {
+      return new Vec3d(Math.floor(vector345.x), Math.floor(vector345.y), Math.floor(vector345.z));
    }
 
-   private static Vec3dHelper a(Vec3d vec3, Vec3dHelper vec3dHelper, ArrayList arrayList4, double d, double d2, double d3) {
-      return new Vec3dHelper(vec3, vec3dHelper, arrayList4, d, d2, d3);
+   private static Vec3dHelper createVector15(Vec3d vector346, Vec3dHelper vec3dHelper, ArrayList vector347, double vector348, double vector349, double vector350) {
+      return new Vec3dHelper(vector346, vec3dHelper, vector347, vector348, vector349, vector350);
    }
 }

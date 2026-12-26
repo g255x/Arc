@@ -14,7 +14,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class NoSlotSet extends ClientModule {
    private final StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   public static boolean fp;
+   public static boolean isModule74;
 
    public NoSlotSet() {
       super("NoSlotSet", "Prevents server from forcing slot set", ModuleCategory.PLAYER);
@@ -22,23 +22,23 @@ public class NoSlotSet extends ClientModule {
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+      this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      if (this.stopwatchImpl.afq(500) && client.player != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof UpdateSelectedSlotS2CPacket) {
-            channelRead0Event.aim();
-            Managers.inventoryTracker.JE();
-            ClientPlayNetworkHandler temp = client.player.networkHandler;
-            UpdateSelectedSlotC2SPacket updateSelectedSlotC2SPacket = new UpdateSelectedSlotC2SPacket(((UpdateSelectedSlotS2CPacket)packet2).getSlot());
-            temp.sendPacket((Packet)updateSelectedSlotC2SPacket);
-            Managers.inventoryTracker.JE();
-            temp = client.player.networkHandler;
+      if (this.stopwatchImpl.hasElapsed(500) && client.player != null) {
+         Packet event1381 = channelRead0Event.getPacket();
+         if (event1381 instanceof UpdateSelectedSlotS2CPacket) {
+            channelRead0Event.cancel();
+            Managers.inventoryTracker.createEvent21();
+            ClientPlayNetworkHandler event1382 = client.player.networkHandler;
+            UpdateSelectedSlotC2SPacket updateSelectedSlotC2SPacket = new UpdateSelectedSlotC2SPacket(((UpdateSelectedSlotS2CPacket)event1381).getSlot());
+            event1382.sendPacket((Packet)updateSelectedSlotC2SPacket);
+            Managers.inventoryTracker.createEvent21();
+            event1382 = client.player.networkHandler;
             UpdateSelectedSlotC2SPacket updateSelectedSlotC2SPacket2 = new UpdateSelectedSlotC2SPacket(client.player.getInventory().selectedSlot);
-            temp.sendPacket((Packet)updateSelectedSlotC2SPacket2);
+            event1382.sendPacket((Packet)updateSelectedSlotC2SPacket2);
          }
       }
    }

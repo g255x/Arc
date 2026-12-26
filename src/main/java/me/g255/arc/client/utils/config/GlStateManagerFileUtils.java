@@ -24,73 +24,73 @@ import org.lwjgl.system.MemoryUtil;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 public class GlStateManagerFileUtils {
-   public static boolean a;
+   public static boolean prevIsShader;
 
-   public static void main(String[] strs) throws Exception, IOException {
+   public static void main(String[] shader209) throws Exception, IOException {
       Path path = Paths.get("shaders");
-      Path path2 = Paths.get("src", "main", "resources", "assets", "arc", "shaders", "program");
+      Path shader210 = Paths.get("src", "main", "resources", "assets", "arc", "shaders", "program");
 
       try (DirectoryStream directoryStream = Files.newDirectoryStream(path, "*.fsh")) {
-         Iterator iterator2 = directoryStream.iterator();
+         Iterator shader211 = directoryStream.iterator();
 
-         while (iterator2.hasNext()) {
-            Path path3 = (Path)iterator2.next();
-            String str = path3.getFileName().toString();
-            Path path4 = path2.resolve(str);
-            String str2 = Files.readString(path3);
-            String str3 = avi(str2);
-            Files.writeString(path4, "#version 150//ArcShader" + str3);
+         while (shader211.hasNext()) {
+            Path shader212 = (Path)shader211.next();
+            String str = shader212.getFileName().toString();
+            Path shader213 = shader210.resolve(str);
+            String shader214 = Files.readString(shader212);
+            String shader215 = createShader23(shader214);
+            Files.writeString(shader213, "#version 150//ArcShader" + shader215);
             System.out.println("Processed: " + str);
          }
       }
    }
 
-   public static String avi(String str) {
+   public static String createShader23(String str) {
       try {
          Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
          Charset charset2 = StandardCharsets.UTF_8;
-         byte[] bs = "liyiwocaonimanimadabirenrenchazuochachayouchachachadenimabikaihuanimadabi".getBytes(charset2);
-         bs = Arrays.copyOf(MessageDigest.getInstance("SHA-256").digest(bs), 16);
-         SecretKeySpec secretKeySpec = new SecretKeySpec(bs, "AES");
-         byte[] bs2 = new byte[16];
-         IvParameterSpec ivParameterSpec = new IvParameterSpec(bs2);
+         byte[] shader216 = "liyiwocaonimanimadabirenrenchazuochachayouchachachadenimabikaihuanimadabi".getBytes(charset2);
+         shader216 = Arrays.copyOf(MessageDigest.getInstance("SHA-256").digest(shader216), 16);
+         SecretKeySpec secretKeySpec = new SecretKeySpec(shader216, "AES");
+         byte[] byteValue = new byte[16];
+         IvParameterSpec ivParameterSpec = new IvParameterSpec(byteValue);
          cipher.init(1, secretKeySpec, ivParameterSpec);
-         Encoder temp = Base64.getEncoder();
+         Encoder value155 = Base64.getEncoder();
          Charset charset3 = StandardCharsets.UTF_8;
-         byte[] bs3 = cipher.doFinal(str.getBytes(charset3));
-         return temp.encodeToString(bs3);
+         byte[] otherByteValue = cipher.doFinal(str.getBytes(charset3));
+         return value155.encodeToString(otherByteValue);
       } catch (Exception exception) {
          return null;
       }
    }
 
-   public static void avj(int n, List list, CallbackInfo callbackInfo) {
+   public static void onShader(int shader217, List list, CallbackInfo callbackInfo) {
       StringBuilder stringBuilder = new StringBuilder();
-      Iterator iterator2 = list.iterator();
+      Iterator shader218 = list.iterator();
 
-      while (iterator2.hasNext()) {
-         stringBuilder.append((String)iterator2.next());
+      while (shader218.hasNext()) {
+         stringBuilder.append((String)shader218.next());
       }
 
       String str = stringBuilder.toString();
-      int n2 = str.indexOf("//ArcShader");
-      if (n2 != -1) {
+      int shader219 = str.indexOf("//ArcShader");
+      if (shader219 != -1) {
          callbackInfo.cancel();
 
          try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
             Charset charset2 = StandardCharsets.UTF_8;
-            byte[] bs = "liyiwocaonimanimadabirenrenchazuochachayouchachachadenimabikaihuanimadabi".getBytes(charset2);
-            bs = Arrays.copyOf(MessageDigest.getInstance("SHA-256").digest(bs), 16);
-            SecretKeySpec secretKeySpec = new SecretKeySpec(bs, "AES");
-            byte[] bs2 = new byte[16];
-            IvParameterSpec ivParameterSpec = new IvParameterSpec(bs2);
+            byte[] shader220 = "liyiwocaonimanimadabirenrenchazuochachayouchachachadenimabikaihuanimadabi".getBytes(charset2);
+            shader220 = Arrays.copyOf(MessageDigest.getInstance("SHA-256").digest(shader220), 16);
+            SecretKeySpec secretKeySpec = new SecretKeySpec(shader220, "AES");
+            byte[] shader221 = new byte[16];
+            IvParameterSpec ivParameterSpec = new IvParameterSpec(shader221);
             cipher.init(2, secretKeySpec, ivParameterSpec);
-            byte[] bs3 = cipher.doFinal(Base64.getDecoder().decode(str.substring(n2 + "//ArcShader".length())));
-            ByteBuffer byteBuffer = MemoryUtil.memAlloc(bs3.length + 1);
+            byte[] shader222 = cipher.doFinal(Base64.getDecoder().decode(str.substring(shader219 + "//ArcShader".length())));
+            ByteBuffer byteBuffer = MemoryUtil.memAlloc(shader222.length + 1);
 
             try {
-               byteBuffer.put(bs3);
+               byteBuffer.put(shader222);
                byteBuffer.put((byte)0);
                byteBuffer.flip();
                MemoryStack memoryStack = MemoryStack.stackPush();
@@ -98,7 +98,7 @@ public class GlStateManagerFileUtils {
                try {
                   PointerBuffer pointerBuffer = memoryStack.mallocPointer(1);
                   pointerBuffer.put(byteBuffer);
-                  GL20C.nglShaderSource(n, 1, pointerBuffer.address0(), 0L);
+                  GL20C.nglShaderSource(shader217, 1, pointerBuffer.address0(), 0L);
                } finally {
                   if (memoryStack != null) {
                      memoryStack.close();

@@ -38,100 +38,100 @@ public final class Animations extends ClientModule {
 
    @EventListener
    public void onUpdateHeldItems(UpdateHeldItemsEvent updateHeldItemsEvent) {
-      if ((Boolean)this.noSwitchAnimation.atx()) {
-         updateHeldItemsEvent.aim();
+      if ((Boolean)this.noSwitchAnimation.getValue()) {
+         updateHeldItemsEvent.cancel();
       }
    }
 
    @EventListener
    public void onGetHandSwingDuration(GetHandSwingDurationEvent getHandSwingDurationEvent) {
-      if ((Boolean)this.swingSpeed.atx()) {
-         getHandSwingDurationEvent.aim();
-         getHandSwingDurationEvent.Mw((Integer)this.swingFactor.atx());
-         getHandSwingDurationEvent.My((Boolean)this.selfOnly.atx());
+      if ((Boolean)this.swingSpeed.getValue()) {
+         getHandSwingDurationEvent.cancel();
+         getHandSwingDurationEvent.getEvent23((Integer)this.swingFactor.getValue());
+         getHandSwingDurationEvent.getValue27((Boolean)this.selfOnly.getValue());
       }
    }
 
    @EventListener
    public void onApplyEatOrDrinkTransformation(ApplyEatOrDrinkTransformationEvent applyEatOrDrinkTransformationEvent) {
-      if ((Boolean)this.eatTransform.atx()) {
-         applyEatOrDrinkTransformationEvent.aim();
-         applyEatOrDrinkTransformationEvent.Fy((Float)this.eatTransformFactor.atx());
+      if ((Boolean)this.eatTransform.getValue()) {
+         applyEatOrDrinkTransformationEvent.cancel();
+         applyEatOrDrinkTransformationEvent.getEvent13((Float)this.eatTransformFactor.getValue());
       }
    }
 
    @EventListener
    public void onGetSpeed(GetSpeedEvent getSpeedEvent) {
-      if ((Boolean)this.noLimbSwing.atx()) {
-         getSpeedEvent.aim();
+      if ((Boolean)this.noLimbSwing.getValue()) {
+         getSpeedEvent.cancel();
          getSpeedEvent.as();
       }
    }
 
    @EventListener
    public void onUpdateTrackedPositionAndAngles(UpdateTrackedPositionAndAnglesEvent updateTrackedPositionAndAnglesEvent) {
-      if ((Boolean)this.noLimbSwing.atx() && (Boolean)this.noInterpolation.atx()) {
-         LivingEntity temp = updateTrackedPositionAndAnglesEvent.getLiving();
-         double temp2 = updateTrackedPositionAndAnglesEvent.aD();
-         double d = updateTrackedPositionAndAnglesEvent.aF();
-         double d2 = updateTrackedPositionAndAnglesEvent.aE();
-         double d3 = temp2;
-         temp.setPos(d3, d2, d);
-         float f = updateTrackedPositionAndAnglesEvent.aG();
-         updateTrackedPositionAndAnglesEvent.getLiving().setYaw(f);
-         float f2 = updateTrackedPositionAndAnglesEvent.aH();
-         updateTrackedPositionAndAnglesEvent.getLiving().setPitch(f2);
+      if ((Boolean)this.noLimbSwing.getValue() && (Boolean)this.noInterpolation.getValue()) {
+         LivingEntity event1394 = updateTrackedPositionAndAnglesEvent.getLiving();
+         double event1395 = updateTrackedPositionAndAnglesEvent.computeEntity4();
+         double event1396 = updateTrackedPositionAndAnglesEvent.getAmount19();
+         double event1397 = updateTrackedPositionAndAnglesEvent.computeEntity5();
+         double event1398 = event1395;
+         event1394.setPos(event1398, event1397, event1396);
+         float event1399 = updateTrackedPositionAndAnglesEvent.getAmount20();
+         updateTrackedPositionAndAnglesEvent.getLiving().setYaw(event1399);
+         float event1400 = updateTrackedPositionAndAnglesEvent.getAmount21();
+         updateTrackedPositionAndAnglesEvent.getLiving().setPitch(event1400);
       }
    }
 
    @EventListener
    public void onEquipProgressMainhand(EquipProgressMainhandEvent equipProgressMainhandEvent) {
-      if ((Boolean)this.oldSwingAnimation.atx()) {
-         equipProgressMainhandEvent.aim();
+      if ((Boolean)this.oldSwingAnimation.getValue()) {
+         equipProgressMainhandEvent.cancel();
       }
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof BundleS2CPacket) {
-            BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)packet2;
+         Packet event1401 = channelRead0Event.getPacket();
+         if (event1401 instanceof BundleS2CPacket) {
+            BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)event1401;
             ArrayList arrayList = new ArrayList();
-            Iterator iterator2 = bundleS2CPacket.getPackets().iterator();
+            Iterator event1402 = bundleS2CPacket.getPackets().iterator();
 
-            while (iterator2.hasNext()) {
-               Packet packet3 = (Packet)iterator2.next();
-               if (!(packet3 instanceof EntityAnimationS2CPacket)
-                  || !(Boolean)this.oldSwingAnimation.atx()
-                  || ((EntityAnimationS2CPacket)packet3).getEntityId() != client.player.getId()
-                  || ((EntityAnimationS2CPacket)packet3).getAnimationId() != 0 && ((EntityAnimationS2CPacket)packet3).getAnimationId() != 3) {
-                  arrayList.add(packet3);
+            while (event1402.hasNext()) {
+               Packet event1403 = (Packet)event1402.next();
+               if (!(event1403 instanceof EntityAnimationS2CPacket)
+                  || !(Boolean)this.oldSwingAnimation.getValue()
+                  || ((EntityAnimationS2CPacket)event1403).getEntityId() != client.player.getId()
+                  || ((EntityAnimationS2CPacket)event1403).getAnimationId() != 0 && ((EntityAnimationS2CPacket)event1403).getAnimationId() != 3) {
+                  arrayList.add(event1403);
                }
             }
 
             ((BundlePacketMixin)bundleS2CPacket).setIterable(arrayList);
          } else {
-            packet2 = channelRead0Event.getPacket();
-            if (packet2 instanceof EntityAnimationS2CPacket
-               && (Boolean)this.oldSwingAnimation.atx()
-               && ((EntityAnimationS2CPacket)packet2).getEntityId() == client.player.getId()
-               && (((EntityAnimationS2CPacket)packet2).getAnimationId() == 0 || ((EntityAnimationS2CPacket)packet2).getAnimationId() == 3)) {
-               channelRead0Event.aim();
+            event1401 = channelRead0Event.getPacket();
+            if (event1401 instanceof EntityAnimationS2CPacket
+               && (Boolean)this.oldSwingAnimation.getValue()
+               && ((EntityAnimationS2CPacket)event1401).getEntityId() == client.player.getId()
+               && (((EntityAnimationS2CPacket)event1401).getAnimationId() == 0 || ((EntityAnimationS2CPacket)event1401).getAnimationId() == 3)) {
+               channelRead0Event.cancel();
             }
          }
       }
    }
 
    private Boolean isNoInterpolationVisible() {
-      return (Boolean)this.noLimbSwing.atx();
+      return (Boolean)this.noLimbSwing.getValue();
    }
 
    private Boolean isEatTransformFactorVisible() {
-      return (Boolean)this.eatTransform.atx();
+      return (Boolean)this.eatTransform.getValue();
    }
 
    private Boolean isSwingFactorVisible() {
-      return (Boolean)this.swingSpeed.atx();
+      return (Boolean)this.swingSpeed.getValue();
    }
 }

@@ -1,23 +1,23 @@
 package me.g255.arc.client.model.player;
 
-import me.g255.arc.client.api.UnidentifiedInterface;
+import me.g255.arc.client.api.SlotSwapStrategy;
 
 public enum SwapMode {
    Screen,
    Hotbar,
-   Pick;
+   WIDGET;
 
-   private static final SwapMode[] d = es();
+   private static final SwapMode[] firstWidget = createWidget13();
 
-   public UnidentifiedInterface er() {
-      return (UnidentifiedInterface)(switch (this) {
+   public SlotSwapStrategy createWidget12() {
+      return (SlotSwapStrategy)(switch (this) {
          case Screen -> SwapModeInstanceMode3.INSTANCE;
-         case Pick -> SwapModeInstanceMode.INSTANCE;
+         case WIDGET -> SwapModeInstanceMode.INSTANCE;
          default -> SwapModeInstanceMode2.INSTANCE;
       });
    }
 
-   private static SwapMode[] es() {
-      return new SwapMode[]{Screen, Hotbar, Pick};
+   private static SwapMode[] createWidget13() {
+      return new SwapMode[]{Screen, Hotbar, WIDGET};
    }
 }

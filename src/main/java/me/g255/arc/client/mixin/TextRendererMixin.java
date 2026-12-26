@@ -18,27 +18,27 @@ public interface TextRendererMixin {
    boolean hookGetValidateAdvance();
 
    @Invoker("getFontStorage")
-   FontStorage hookGetFontStorage(Identifier var1);
+   FontStorage hookGetFontStorage(Identifier glyph52);
 
    @Invoker("drawGlyph")
    void hookDrawGlyph(
-      GlyphRenderer var1,
-      boolean var2,
-      boolean var3,
-      float var4,
-      float var5,
-      float var6,
-      Matrix4f var7,
-      VertexConsumer var8,
-      float var9,
-      float var10,
-      float var11,
-      float var12,
-      int var13
+      GlyphRenderer glyph53,
+      boolean tempIsGlyph,
+      boolean newIsGlyph,
+      float glyph54,
+      float glyph55,
+      float glyph56,
+      Matrix4f glyph57,
+      VertexConsumer glyph58,
+      float glyph59,
+      float glyph60,
+      float glyph61,
+      float matrix189,
+      int matrix190
    );
 
    @Invoker("drawLayer")
    float hookDrawLayer(
-      String var1, float var2, float var3, int var4, boolean var5, Matrix4f var6, VertexConsumerProvider var7, TextLayerType var8, int var9, int var10
+      String matrix191, float matrix192, float matrix193, int matrix194, boolean isMatrix4, Matrix4f matrix195, VertexConsumerProvider matrix196, TextLayerType matrix197, int matrix198, int matrix199
    );
 }

@@ -28,68 +28,68 @@ public class Ambience extends ClientModule {
       INSTANCE = this;
    }
 
-   public static Ambience Th() {
+   public static Ambience createSetting46() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.world != null) {
          client.worldRenderer.reload();
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (client.world != null) {
          client.worldRenderer.reload();
       }
    }
 
    @EventListener
-   public void Ti(UnknownEvent3 unknownEvent3) {
-      if (client.world != null && unknownEvent3.getSetting().getConfigContainer() == this && unknownEvent3.getEventPhase() == EventPhase.POST) {
+   public void computeSetting16(UnknownEvent3 unknownEvent3) {
+      if (client.world != null && unknownEvent3.getSetting().getConfigContainer() == this && unknownEvent3.getEventPhase() == EventPhase.otherEVENT) {
          client.worldRenderer.reload();
       }
    }
 
    @EventListener
    public void onGetGrassColorAt(GetGrassColorAtEvent getGrassColorAtEvent) {
-      if ((Boolean)this.grass.atx()) {
-         getGrassColorAtEvent.aim();
-         getGrassColorAtEvent.MR((Color)this.grassColor.atx());
+      if ((Boolean)this.grass.getValue()) {
+         getGrassColorAtEvent.cancel();
+         getGrassColorAtEvent.computeEvent28((Color)this.grassColor.getValue());
       }
    }
 
    @EventListener
    public void onGetDefaultColor(GetDefaultColorEvent getDefaultColorEvent) {
-      if ((Boolean)this.foliage.atx()) {
-         getDefaultColorEvent.aim();
-         getDefaultColorEvent.MR((Color)this.foliageColor.atx());
+      if ((Boolean)this.foliage.getValue()) {
+         getDefaultColorEvent.cancel();
+         getDefaultColorEvent.computeEvent28((Color)this.foliageColor.getValue());
       }
    }
 
    @EventListener
    public void onGetWaterColor(GetWaterColorEvent getWaterColorEvent) {
-      if ((Boolean)this.water.atx()) {
-         getWaterColorEvent.aim();
-         getWaterColorEvent.MR((Color)this.waterColor.atx());
+      if ((Boolean)this.water.getValue()) {
+         getWaterColorEvent.cancel();
+         getWaterColorEvent.computeEvent28((Color)this.waterColor.getValue());
       }
    }
 
    private Boolean isWaterColorVisible() {
-      return (Boolean)this.water.atx();
+      return (Boolean)this.water.getValue();
    }
 
    private Boolean isFoliageColorVisible() {
-      return (Boolean)this.foliage.atx();
+      return (Boolean)this.foliage.getValue();
    }
 
    private Boolean isGrassColorVisible() {
-      return (Boolean)this.grass.atx();
+      return (Boolean)this.grass.getValue();
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, false, true, supplier);
+   private static ColorSetting createColorSetting(String str, String setting733, Color color, Supplier supplier) {
+      return new ColorSetting(str, setting733, color, false, true, supplier);
    }
 }

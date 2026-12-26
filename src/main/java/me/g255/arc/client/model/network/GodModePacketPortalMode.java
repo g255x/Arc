@@ -4,9 +4,9 @@ public enum GodModePacketPortalMode {
    PACKET,
    PORTAL;
 
-   private static final GodModePacketPortalMode[] c = Ou();
+   private static final GodModePacketPortalMode[] newPacket = createPacket22();
 
-   private static GodModePacketPortalMode[] Ou() {
+   private static GodModePacketPortalMode[] createPacket22() {
       return new GodModePacketPortalMode[]{PACKET, PORTAL};
    }
 }

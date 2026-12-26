@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(StatusEffectInstance.class)
 public interface StatusEffectInstanceMixin {
    @Accessor("duration")
-   void setDuration(int var1);
+   void setDuration(int entity14);
 }

@@ -9,10 +9,10 @@ public class Ping extends DrawRenderModule {
    }
 
    @Override
-   public void adb() {
-      int n = FastLatency.Ov().awg() ? (int)FastLatency.Ov().Oz() : Managers.serverManager.iS();
-      Object[] objs = new Object[]{n};
-      this.text = String.format("Ping §f%dms", objs);
-      super.adb();
+   public void onPreRender() {
+      int module334 = FastLatency.createEvent26().isEnabled() ? (int)FastLatency.createEvent26().createEvent27() : Managers.serverManager.computeFile();
+      Object[] module335 = new Object[]{module334};
+      this.text = String.format("Ping §f%dms", module335);
+      super.onPreRender();
    }
 }

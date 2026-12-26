@@ -16,60 +16,60 @@ public class PMSound extends ClientModule {
    Setting sounds;
 
    public PMSound() {
-      super("PMSound", "Plays a sound for private messages", ModuleCategory.MISC);
+      super("PMSound", "Plays a sound for private messages", ModuleCategory.MOVEMENT25);
       PMSoundTwitterIosMode pmSoundTwitterIosMode = PMSoundTwitterIosMode.TWITTER;
       EnumSetting enumSetting = new EnumSetting("Sounds", "The sound to play for PM", pmSoundTwitterIosMode, PMSoundTwitterIosMode.values());
       this.sounds = this.registerSetting(enumSetting);
       INSTANCE = this;
    }
 
-   public static PMSound atn() {
+   public static PMSound createSetting83() {
       return INSTANCE;
    }
 
    @EventListener
-   public void ato(AddMessageEvent addMessageEvent) {
+   public void createSetting84(AddMessageEvent addMessageEvent) {
       String str = addMessageEvent.getText().getString();
       if (!str.startsWith("<") && (str.contains("whispers:") || str.contains("says:"))) {
-         SoundManager temp = Managers.soundManager;
-         int n = ((PMSoundTwitterIosMode)this.sounds.atx()).ordinal();
-         SoundManager soundManager2 = temp;
+         SoundManager event1025 = Managers.soundManager;
+         int event1026 = ((PMSoundTwitterIosMode)this.sounds.getValue()).ordinal();
+         SoundManager soundManager2 = event1025;
          SoundManager soundManager3;
          SoundEvent soundEvent;
-         switch (n) {
+         switch (event1026) {
             case 0:
-               temp = soundManager2;
-               soundEvent = SoundManager.b;
-               soundManager3 = temp;
+               event1025 = soundManager2;
+               soundEvent = SoundManager.event119;
+               soundManager3 = event1025;
                break;
             case 1:
-               temp = soundManager2;
-               soundEvent = SoundManager.c;
-               soundManager3 = temp;
+               event1025 = soundManager2;
+               soundEvent = SoundManager.event120;
+               soundManager3 = event1025;
                break;
             case 2:
-               temp = soundManager2;
-               soundEvent = SoundManager.d;
-               soundManager3 = temp;
+               event1025 = soundManager2;
+               soundEvent = SoundManager.event121;
+               soundManager3 = event1025;
                break;
             case 3:
-               temp = soundManager2;
-               soundEvent = SoundManager.e;
-               soundManager3 = temp;
+               event1025 = soundManager2;
+               soundEvent = SoundManager.event122;
+               soundManager3 = event1025;
                break;
             default:
-               throw h();
+               throw createEvent3();
          }
 
-         soundManager3.jg(soundEvent);
+         soundManager3.createEvent63(soundEvent);
       }
    }
 
-   public PMSoundTwitterIosMode atp() {
-      return (PMSoundTwitterIosMode)this.sounds.atx();
+   public PMSoundTwitterIosMode createEvent51() {
+      return (PMSoundTwitterIosMode)this.sounds.getValue();
    }
 
-   private static MatchException h() {
+   private static MatchException createEvent3() {
       return new MatchException(null, null);
    }
 }

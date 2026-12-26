@@ -2,18 +2,18 @@ package me.g255.arc.client.event.player;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class ShowFloatingItemEvent extends Event {
    private final ItemStack stack;
 
-   public ShowFloatingItemEvent(ItemStack stack2) {
-      this.stack = stack2;
+   public ShowFloatingItemEvent(ItemStack event214) {
+      this.stack = event214;
    }
 
-   public Item afu() {
+   public Item computeEvent56() {
       return this.stack.getItem();
    }
 

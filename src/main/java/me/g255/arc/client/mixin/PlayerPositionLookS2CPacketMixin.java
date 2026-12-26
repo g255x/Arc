@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlayerPositionLookS2CPacketMixin {
    @Accessor("yaw")
    @Mutable
-   void setYaw(float var1);
+   void setYaw(float packet66);
 
    @Accessor("pitch")
    @Mutable
-   void setPitch(float var1);
+   void setPitch(float packet67);
 }

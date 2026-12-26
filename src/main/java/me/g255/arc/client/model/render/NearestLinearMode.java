@@ -5,9 +5,9 @@ public enum NearestLinearMode {
    Linear,
    LinearMipmapLinear;
 
-   private static final NearestLinearMode[] d = wU();
+   private static final NearestLinearMode[] value39 = createValue76();
 
-   public int wT() {
+   public int createValue75() {
       return switch (this) {
          case Nearest -> 9728;
          case Linear -> 9729;
@@ -15,11 +15,11 @@ public enum NearestLinearMode {
       };
    }
 
-   private static NearestLinearMode[] wU() {
+   private static NearestLinearMode[] createValue76() {
       return new NearestLinearMode[]{Nearest, Linear, LinearMipmapLinear};
    }
 
-   private static MatchException a() {
+   private static MatchException createChat() {
       return new MatchException(null, null);
    }
 }

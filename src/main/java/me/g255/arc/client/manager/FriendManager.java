@@ -10,78 +10,78 @@ import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import me.g255.arc.client.Mc;
-import me.g255.arc.client.model.config.UnidentifiedOption2;
+import me.g255.arc.client.model.config.FriendType;
 import me.g255.arc.client.module.ColorHelper;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class FriendManager {
    private final ConcurrentMap concurrentMap = new ConcurrentHashMap();
 
-   public boolean awp(String str, UnidentifiedOption2 unidentifiedOption2) {
-      boolean flag;
+   public boolean isFriend8(String str, FriendType unidentifiedOption2) {
+      boolean otherIsFriend;
       if (this.concurrentMap.get(str) == unidentifiedOption2) {
-         flag = true;
+         otherIsFriend = true;
       } else {
-         flag = false;
+         otherIsFriend = false;
       }
 
-      return flag;
+      return otherIsFriend;
    }
 
-   public boolean awq(String str) {
-      return !ColorHelper.wx().wz() ? false : this.awp(str, UnidentifiedOption2.a_);
+   public boolean isColor20(String str) {
+      return !ColorHelper.createFriend4().isSetting49() ? false : this.isFriend8(str, FriendType.CONFIG);
    }
 
-   public boolean awr(PlayerEntity player2) {
-      return !ColorHelper.wx().wz() ? false : this.awp(player2.getGameProfile().getName(), UnidentifiedOption2.a_);
+   public boolean isColor21(PlayerEntity color67) {
+      return !ColorHelper.createFriend4().isSetting49() ? false : this.isFriend8(color67.getGameProfile().getName(), FriendType.CONFIG);
    }
 
-   public boolean aws(String str) {
-      return this.awp(str, UnidentifiedOption2.a_);
+   public boolean isColor22(String str) {
+      return this.isFriend8(str, FriendType.CONFIG);
    }
 
-   public boolean awt(Text text2) {
-      if (!ColorHelper.wx().wz()) {
+   public boolean isColor23(Text color68) {
+      if (!ColorHelper.createFriend4().isSetting49()) {
          return false;
       }
 
-      boolean flag;
-      if (text2 != null && this.awp(text2.getString(), UnidentifiedOption2.a_)) {
-         flag = true;
+      boolean lastIsColor;
+      if (color68 != null && this.isFriend8(color68.getString(), FriendType.CONFIG)) {
+         lastIsColor = true;
       } else {
-         flag = false;
+         lastIsColor = false;
       }
 
-      return flag;
+      return lastIsColor;
    }
 
-   public void awu(String str, UnidentifiedOption2 unidentifiedOption2) {
+   public void computePlayer6(String str, FriendType unidentifiedOption2) {
       if (Mc.client.player != null) {
-         String str2 = Mc.client.player.getDisplayName().getString();
-         if (str.equals(str2)) {
+         String player6 = Mc.client.player.getDisplayName().getString();
+         if (str.equals(player6)) {
             return;
          }
       }
 
-      if ((UnidentifiedOption2)this.concurrentMap.get(str) != null) {
+      if ((FriendType)this.concurrentMap.get(str) != null) {
          this.concurrentMap.replace(str, unidentifiedOption2);
       } else {
          this.concurrentMap.put(str, unidentifiedOption2);
       }
    }
 
-   public void awv(String str) {
-      this.awu(str, UnidentifiedOption2.a_);
-      if (ColorHelper.wx().wA() && Mc.client.world != null) {
-         Iterator iterator2 = Mc.client.player.networkHandler.getPlayerList().iterator();
+   public void computeFriend7(String str) {
+      this.computePlayer6(str, FriendType.CONFIG);
+      if (ColorHelper.createFriend4().isSetting48() && Mc.client.world != null) {
+         Iterator tempFriend = Mc.client.player.networkHandler.getPlayerList().iterator();
 
-         while (iterator2.hasNext()) {
-            String[] strs = ((PlayerListEntry)iterator2.next()).getProfile().getName().split(" ");
-            int n = strs.length;
+         while (tempFriend.hasNext()) {
+            String[] newFriend = ((PlayerListEntry)tempFriend.next()).getProfile().getName().split(" ");
+            int oldFriend = newFriend.length;
 
-            for (int n2 = 0; n2 < n; n2++) {
-               if (strs[n2].equals(str)) {
-                  ChatUtils.UI("msg " + str + " I just added you as a friend on Arc!");
+            for (int index58 = 0; index58 < oldFriend; index58++) {
+               if (newFriend[index58].equals(str)) {
+                  ChatUtils.computeChat("msg " + str + " I just added you as a friend on Arc!");
                   break;
                }
             }
@@ -89,37 +89,37 @@ public class FriendManager {
       }
    }
 
-   public void aww(Text text2) {
-      this.awv(text2.getString());
+   public void computeFriend8(Text friend2) {
+      this.computeFriend7(friend2.getString());
    }
 
-   public UnidentifiedOption2 awx(String str) {
-      return (UnidentifiedOption2)this.concurrentMap.remove(str);
+   public FriendType createMovement15(String str) {
+      return (FriendType)this.concurrentMap.remove(str);
    }
 
-   public UnidentifiedOption2 awy(Text text2) {
-      ConcurrentMap temp = this.concurrentMap;
-      String str = text2.getString();
-      return (UnidentifiedOption2)temp.remove(str);
+   public FriendType createMovement16(Text movement40) {
+      ConcurrentMap movement41 = this.concurrentMap;
+      String str = movement40.getString();
+      return (FriendType)movement41.remove(str);
    }
 
-   public Collection awz(UnidentifiedOption2 unidentifiedOption2) {
+   public Collection createMovement17(FriendType unidentifiedOption2) {
       ArrayList arrayList = new ArrayList();
-      Iterator iterator2 = this.concurrentMap.entrySet().iterator();
+      Iterator movement42 = this.concurrentMap.entrySet().iterator();
 
-      while (iterator2.hasNext()) {
-         Entry entry = (Entry)iterator2.next();
+      while (movement42.hasNext()) {
+         Entry entry = (Entry)movement42.next();
          if (entry.getValue() == unidentifiedOption2) {
-            ArrayList temp = arrayList;
+            ArrayList movement43 = arrayList;
             String str = (String)entry.getKey();
-            temp.add(str);
+            movement43.add(str);
          }
       }
 
       return arrayList;
    }
 
-   public Collection awA() {
-      return this.awz(UnidentifiedOption2.a_);
+   public Collection computeEntries() {
+      return this.createMovement17(FriendType.CONFIG);
    }
 }

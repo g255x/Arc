@@ -2,13 +2,13 @@ package me.g255.arc.client.event.render;
 
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleType;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class AddParticleEvent extends Event {
    private final ParticleEffect particleEffect;
-   public static boolean hh;
+   public static boolean isEvent97;
 
    public AddParticleEvent(ParticleEffect particleEffect2) {
       this.particleEffect = particleEffect2;
@@ -18,7 +18,7 @@ public class AddParticleEvent extends Event {
       return this.particleEffect;
    }
 
-   public ParticleType Le() {
+   public ParticleType computeEvent24() {
       return this.particleEffect.getType();
    }
 }

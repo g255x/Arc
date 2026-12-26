@@ -12,39 +12,39 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class MacroCommand extends ClientCommand {
    public MacroCommand() {
-      super("Macro", "Creates a new macro preset", aep("macro"));
+      super("Macro", "Creates a new macro preset", literal("macro"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = (RequiredArgumentBuilder)aer("save/load", StringArgumentType.string())
-         .suggests(aes("save", "load"))
-         .then(aer("macro_name", StringArgumentType.string()).executes(MacroCommand::oc));
-      Command command2 = MacroCommand::ob;
-      ArgumentBuilder argumentBuilder = temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder command36 = (RequiredArgumentBuilder)argument("save/load", StringArgumentType.string())
+         .suggests(createCommand4("save", "load"))
+         .then(argument("macro_name", StringArgumentType.string()).executes(MacroCommand::executeCommand39));
+      Command command2 = MacroCommand::executeCommand38;
+      ArgumentBuilder argumentBuilder = command36.executes(command2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder);
-      command2 = this::oa;
+      command2 = this::executeCommand37;
       literalArgumentBuilder2.executes(command2);
    }
 
-   private int oa(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Invalid usage! Usage: " + this.aex());
+   private int executeCommand37(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Invalid usage! Usage: " + this.createCommand5());
       return 1;
    }
 
-   private static int ob(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide a macro to load!");
+   private static int executeCommand38(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide a macro to load!");
       return 1;
    }
 
-   private static int oc(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand39(CommandContext commandContext) throws CommandSyntaxException {
       String str = StringArgumentType.getString(commandContext, "save/load");
-      String str2 = StringArgumentType.getString(commandContext, "macro_name");
+      String command37 = StringArgumentType.getString(commandContext, "macro_name");
       if (str.equalsIgnoreCase("save")) {
-         Bootstrap.clientPaths.aoc(str2);
-         ChatUtils.UB("Saved macro: §s" + str2);
-      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.aod(str2)) {
-         ChatUtils.UB("Loaded macro: §s" + str2);
+         Bootstrap.clientPaths.createConfig20(command37);
+         ChatUtils.sendMessage("Saved macro: §s" + command37);
+      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.isConfig12(command37)) {
+         ChatUtils.sendMessage("Loaded macro: §s" + command37);
       }
 
       return 1;

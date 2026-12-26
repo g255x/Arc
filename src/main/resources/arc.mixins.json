@@ -140,8 +140,8 @@
     "WitherSkullEntityRendererMixin",
     "WorldRendererMixin",
     "WorldRendererMixin2",
-    "aS",
-    "bj"
+    "GlCapabilityTrackerMixin",
+    "TextRendererDrawerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

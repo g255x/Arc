@@ -1,17 +1,17 @@
 package me.g255.arc.client.setting;
 
 public class BooleanSetting3 extends BooleanSetting4 {
-   public BooleanSetting3(String str, String str2, Boolean flag) {
-      super(str, str2, flag);
+   public BooleanSetting3(String str, String setting876, Boolean isSetting236) {
+      super(str, setting876, isSetting236);
    }
 
    @Override
-   public String atu() {
+   public String getLocalizedName() {
       return this.getText();
    }
 
    @Override
-   public String atw() {
+   public String getLocalizedDescription() {
       return "";
    }
 }

@@ -2,12 +2,12 @@ package me.g255.arc.client.model.network;
 
 public enum DisablerDisabledGrimMode {
    Disabled,
-   Grim,
+   DISABLERDISABLEDGRIMMODE,
    GrimV3;
 
-   private static final DisablerDisabledGrimMode[] d = vd();
+   private static final DisablerDisabledGrimMode[] value23 = createValue73();
 
-   private static DisablerDisabledGrimMode[] vd() {
-      return new DisablerDisabledGrimMode[]{Disabled, Grim, GrimV3};
+   private static DisablerDisabledGrimMode[] createValue73() {
+      return new DisablerDisabledGrimMode[]{Disabled, DISABLERDISABLEDGRIMMODE, GrimV3};
    }
 }

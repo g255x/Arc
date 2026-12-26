@@ -9,30 +9,30 @@ import me.g255.arc.client.manager.Managers;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class QueueCommand extends ClientCommand {
-   public static boolean ad;
+   public static boolean newIsCommand;
 
    public QueueCommand() {
-      super("Queue", "Checks the 2b2t queue", aep("queue"));
+      super("Queue", "Checks the 2b2t queue", literal("queue"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(QueueCommand::avu);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(QueueCommand::executeCommand26);
    }
 
-   private static int avu(CommandContext commandContext) throws CommandSyntaxException {
-      ExecutorService temp = Bootstrap.executorService;
-      Runnable runnable = QueueCommand::avv;
-      temp.submit(runnable);
+   private static int executeCommand26(CommandContext commandContext) throws CommandSyntaxException {
+      ExecutorService command40 = Bootstrap.executorService;
+      Runnable runnable = QueueCommand::createCommand9;
+      command40.submit(runnable);
       return 1;
    }
 
-   private static void avv() {
-      String str = Managers.fileManager.acM();
+   private static void createCommand9() {
+      String str = Managers.fileManager.createItemStack5();
       if (str == null) {
-         ChatUtils.UL("Could not fetch 2b2t queue size!");
+         ChatUtils.sendError("Could not fetch 2b2t queue size!");
       } else {
-         ChatUtils.UB(str);
+         ChatUtils.sendMessage(str);
       }
    }
 }

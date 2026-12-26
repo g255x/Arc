@@ -43,7 +43,7 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.player.StackPlayerUtils2;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.utils.world.BlockStateUtils;
@@ -60,137 +60,137 @@ public final class Offhand extends ClientModule {
    Setting rightclickGap = this.registerSetting(new BooleanSetting("RightclickGap", "Equips a golden apple if holding down the item use button", false));
    Setting crapple = this.registerSetting(new BooleanSetting("Crapple", "Uses a normal golden apple if Absorption is present", true));
    Setting lethal = this.registerSetting(new BooleanSetting("Lethal", "Calculates lethal damage sources", false));
-   Setting fall = this.registerSetting(new BooleanSetting("Fall", "Calculates fall damage sources", false));
+   Setting lastTotem = this.registerSetting(new BooleanSetting("Fall", "Calculates fall damage sources", false));
    Setting alternative = this.registerSetting(new BooleanSetting("Alternative", "Replaces totem using the swap packet", false));
    Setting screen = this.registerSetting(new BooleanSetting("Screen", "Replace the totem in a non-inventory screen.", true));
    Setting antiMiss = this.registerSetting(new EnumSetting("AntiMiss", "Force replace totem to prevents fail", OffhandDisableAlwaysMode.Disable, OffhandDisableAlwaysMode.values()));
    Setting debug = this.registerSetting(new BooleanSetting("Debug", "Debug on death", false));
-   private boolean n;
+   private boolean prevIsTotem;
    Setting chorus;
-   private boolean p;
+   private boolean currentIsTotem;
    Setting shield;
-   private int r;
-   private int s;
-   private Item item2;
-   private Item item3;
-   private boolean v;
-   private long w;
+   private int newTotem;
+   private int oldTotem;
+   private Item firstTotem;
+   private Item tempTotem;
+   private boolean lastIsTotem;
+   private long setting47;
    private boolean x;
    private int y;
 
    public Offhand() {
       super("Offhand", "Automatically replenishes the item in your offhand", ModuleCategory.COMBAT);
-      KeybindSetting keybindSetting = new KeybindSetting("Chorus", "Swaps chorus item when click", h(this.Kn() + "-chorusswap", this::isChorusVisible));
+      KeybindSetting keybindSetting = new KeybindSetting("Chorus", "Swaps chorus item when click", createPlayer11(this.getConfigKey() + "-chorusswap", this::isChorusVisible));
       this.chorus = this.registerSetting(keybindSetting);
-      keybindSetting = new KeybindSetting("Shield", "Swaps shield item when click", h(this.Kn() + "-shieldswap", this::isShieldVisible));
+      keybindSetting = new KeybindSetting("Shield", "Swaps shield item when click", createPlayer11(this.getConfigKey() + "-shieldswap", this::isShieldVisible));
       this.shield = this.registerSetting(keybindSetting);
       this.y = -1;
       INSTANCE = this;
-      Managers.playerScreenManager.akq((UnidentifiedHelper17)this.chorus.atx(), (UnidentifiedHelper17)this.shield.atx());
+      Managers.playerScreenManager.setWidget4((KeybindAction)this.chorus.getValue(), (KeybindAction)this.shield.getValue());
    }
 
-   public static Offhand abZ() {
+   public static Offhand createSetting60() {
       return INSTANCE;
    }
 
    private void isChorusVisible() {
-      if (this.awg()) {
-         boolean flag;
-         if (!this.n) {
-            flag = true;
+      if (this.isEnabled()) {
+         boolean tempIsWidget;
+         if (!this.prevIsTotem) {
+            tempIsWidget = true;
          } else {
-            flag = false;
+            tempIsWidget = false;
          }
 
-         this.n = flag;
+         this.prevIsTotem = tempIsWidget;
       }
    }
 
    private void isShieldVisible() {
-      if (this.awg()) {
-         boolean flag;
-         if (!this.p) {
-            flag = true;
+      if (this.isEnabled()) {
+         boolean isFlag114;
+         if (!this.currentIsTotem) {
+            isFlag114 = true;
          } else {
-            flag = false;
+            isFlag114 = false;
          }
 
-         this.p = flag;
+         this.currentIsTotem = isFlag114;
       }
    }
 
    @Override
-   public String hy() {
-      if (this.p) {
-         return "Shield," + StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING);
+   public String getModuleInfo() {
+      if (this.currentIsTotem) {
+         return "Shield," + StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING);
       } else {
-         return this.n ? "Chorus, " + StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING) : String.valueOf(StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING));
+         return this.prevIsTotem ? "Chorus, " + StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING) : String.valueOf(StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING));
       }
    }
 
    @Override
-   public void awe() {
-      super.awe();
-      this.r = -1;
-      this.item2 = null;
-      this.item3 = null;
+   public void enable() {
+      super.enable();
+      this.newTotem = -1;
+      this.firstTotem = null;
+      this.tempTotem = null;
    }
 
    @EventListener
    public void onMoveToWorld(MoveToWorldEvent moveToWorldEvent) {
-      this.s = StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING);
+      this.oldTotem = StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING);
    }
 
    @EventListener(priority = 2147483646)
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (client.player != null && tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         this.item3 = ((OffhandItemOption)this.item.atx()).Xh();
-         if (!this.n) {
-            if (!this.p) {
-               if (!this.acg()) {
-                  Item item4 = client.player.getMainHandStack().getItem();
+      if (client.player != null && tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         this.tempTotem = ((OffhandItemOption)this.item.getValue()).createCrystal11();
+         if (!this.prevIsTotem) {
+            if (!this.currentIsTotem) {
+               if (!this.isTotem()) {
+                  Item totem31 = client.player.getMainHandStack().getItem();
                   if (client.options.useKey.isPressed()
                      && (
-                        (Boolean)this.swordGap.atx()
-                              && (item4 instanceof SwordItem || item4 instanceof TridentItem || item4 instanceof MaceItem || item4 instanceof AxeItem)
-                              && !SpearFix.nt(client.player.getMainHandStack())
-                           || (Boolean)this.pickaxeGap.atx() && item4 instanceof PickaxeItem
-                           || (Boolean)this.totemGap.atx() && item4 == Items.TOTEM_OF_UNDYING
-                           || (Boolean)this.rightclickGap.atx()
+                        (Boolean)this.swordGap.getValue()
+                              && (totem31 instanceof SwordItem || totem31 instanceof TridentItem || totem31 instanceof MaceItem || totem31 instanceof AxeItem)
+                              && !SpearFix.isEvent32(client.player.getMainHandStack())
+                           || (Boolean)this.pickaxeGap.getValue() && totem31 instanceof PickaxeItem
+                           || (Boolean)this.totemGap.getValue() && totem31 == Items.TOTEM_OF_UNDYING
+                           || (Boolean)this.rightclickGap.getValue()
                      )
-                     && WorldUtils.Nc() >= (Float)this.health.atx()) {
+                     && WorldUtils.createDamage() >= (Float)this.health.getValue()) {
                      HitResult hitResult = client.crosshairTarget;
                      if (!(hitResult instanceof BlockHitResult)) {
-                        this.item3 = this.acj();
+                        this.tempTotem = this.computeCrystal4();
                      } else {
-                        ClientWorld temp = client.world;
+                        ClientWorld totem32 = client.world;
                         BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-                        if (!BlockStateUtils.Ww(temp.getBlockState(pos))) {
-                           this.item3 = this.acj();
+                        if (!BlockStateUtils.isPosition32(totem32.getBlockState(pos))) {
+                           this.tempTotem = this.computeCrystal4();
                         }
                      }
                   }
                } else {
-                  this.item3 = Items.TOTEM_OF_UNDYING;
+                  this.tempTotem = Items.TOTEM_OF_UNDYING;
                }
             } else {
-               this.item3 = Items.SHIELD;
+               this.tempTotem = Items.SHIELD;
             }
          } else {
             ItemCooldownManager itemCooldownManager = client.player.getItemCooldownManager();
-            Item item5 = Items.CHORUS_FRUIT;
-            if (itemCooldownManager.isCoolingDown(item5)) {
-               this.n = false;
+            Item totem33 = Items.CHORUS_FRUIT;
+            if (itemCooldownManager.isCoolingDown(totem33)) {
+               this.prevIsTotem = false;
                this.onTickPre(tickPreEvent);
                return;
             }
 
-            this.item3 = Items.CHORUS_FRUIT;
+            this.tempTotem = Items.CHORUS_FRUIT;
          }
 
-         if (this.antiMiss.atx() != OffhandDisableAlwaysMode.Disable && this.item3 == Items.TOTEM_OF_UNDYING) {
-            if (this.x || this.antiMiss.atx() == OffhandDisableAlwaysMode.Always) {
-               for (int n2 = 0; n2 < client.player.currentScreenHandler.slots.size(); n2++) {
+         if (this.antiMiss.getValue() != OffhandDisableAlwaysMode.Disable && this.tempTotem == Items.TOTEM_OF_UNDYING) {
+            if (this.x || this.antiMiss.getValue() == OffhandDisableAlwaysMode.Always) {
+               for (int index113 = 0; index113 < client.player.currentScreenHandler.slots.size(); index113++) {
                   this.y++;
                   if (this.y == 45 && client.player.currentScreenHandler.syncId == client.player.playerScreenHandler.syncId) {
                      this.y++;
@@ -200,12 +200,12 @@ public final class Offhand extends ClientModule {
                      this.y = 0;
                   }
 
-                  int n3 = this.y;
-                  if (((Slot)client.player.currentScreenHandler.slots.get(n3)).getStack().getItem() == Items.TOTEM_OF_UNDYING) {
-                     ClientPlayerEntity player2 = client.player;
+                  int totem34 = this.y;
+                  if (((Slot)client.player.currentScreenHandler.slots.get(totem34)).getStack().getItem() == Items.TOTEM_OF_UNDYING) {
+                     ClientPlayerEntity totem35 = client.player;
                      SlotActionType slotActionType = SlotActionType.SWAP;
-                     int n4 = this.y;
-                     client.interactionManager.clickSlot(0, n4, 40, slotActionType, (PlayerEntity)player2);
+                     int totem36 = this.y;
+                     client.interactionManager.clickSlot(0, totem36, 40, slotActionType, (PlayerEntity)totem35);
                      break;
                   }
                }
@@ -214,71 +214,71 @@ public final class Offhand extends ClientModule {
             this.x = !this.x;
          }
 
-         if (client.player.getOffHandStack().getItem() != this.item3) {
+         if (client.player.getOffHandStack().getItem() != this.tempTotem) {
             if (client.player.currentScreenHandler.syncId == 0) {
-               int n5 = 35;
-               if (this.r != -1) {
-                  if (this.item2 != null) {
+               int widget186 = 35;
+               if (this.newTotem != -1) {
+                  if (this.firstTotem != null) {
                      PlayerInventory playerInventory = client.player.getInventory();
-                     int n6 = this.r;
-                     if (playerInventory.getStack(n6).getItem().equals(this.item3) && this.item2.equals(client.player.getOffHandStack().getItem())) {
-                        int n7 = this.r;
-                        this.r = -1;
-                        this.item2 = null;
-                        n5 = n7;
+                     int widget187 = this.newTotem;
+                     if (playerInventory.getStack(widget187).getItem().equals(this.tempTotem) && this.firstTotem.equals(client.player.getOffHandStack().getItem())) {
+                        int widget188 = this.newTotem;
+                        this.newTotem = -1;
+                        this.firstTotem = null;
+                        widget186 = widget188;
                      }
                   }
 
-                  if (n5 < 0) {
+                  if (widget186 < 0) {
                      return;
                   }
                }
 
                while (true) {
                   PlayerInventory playerInventory2 = client.player.getInventory();
-                  int n8 = n5;
-                  if (playerInventory2.getStack(n8).getItem() == this.item3) {
-                     if (n5 < 9) {
-                        this.item2 = this.item3;
-                        this.r = n5;
+                  int slot298 = widget186;
+                  if (playerInventory2.getStack(slot298).getItem() == this.tempTotem) {
+                     if (widget186 < 9) {
+                        this.firstTotem = this.tempTotem;
+                        this.newTotem = widget186;
                      }
 
-                     int n9 = n5 >= 9 ? n5 : n5 + 36;
-                     this.v = true;
-                     if ((Boolean)this.alternative.atx()) {
-                        ClientPlayerEntity player3 = client.player;
+                     int widget189 = widget186 >= 9 ? widget186 : widget186 + 36;
+                     this.lastIsTotem = true;
+                     if ((Boolean)this.alternative.getValue()) {
+                        ClientPlayerEntity widget190 = client.player;
                         SlotActionType slotActionType2 = SlotActionType.SWAP;
-                        int n10 = n9;
-                        client.interactionManager.clickSlot(0, n10, 40, slotActionType2, (PlayerEntity)player3);
-                        this.v = false;
+                        int widget191 = widget189;
+                        client.interactionManager.clickSlot(0, widget191, 40, slotActionType2, (PlayerEntity)widget190);
+                        this.lastIsTotem = false;
                         break;
                      }
 
-                     if (client.player.currentScreenHandler.getCursorStack().getItem() != this.item3) {
-                        ClientPlayerEntity player4 = client.player;
+                     if (client.player.currentScreenHandler.getCursorStack().getItem() != this.tempTotem) {
+                        ClientPlayerEntity totem37 = client.player;
                         SlotActionType slotActionType3 = SlotActionType.PICKUP;
-                        int n11 = n9;
-                        client.interactionManager.clickSlot(0, n11, 0, slotActionType3, (PlayerEntity)player4);
+                        int totem38 = widget189;
+                        client.interactionManager.clickSlot(0, totem38, 0, slotActionType3, (PlayerEntity)totem37);
                      }
 
-                     if (client.player.currentScreenHandler.getCursorStack().getItem() == this.item3) {
-                        ClientPlayerEntity player5 = client.player;
+                     if (client.player.currentScreenHandler.getCursorStack().getItem() == this.tempTotem) {
+                        ClientPlayerEntity totem39 = client.player;
                         SlotActionType slotActionType4 = SlotActionType.PICKUP;
-                        client.interactionManager.clickSlot(0, 45, 0, slotActionType4, (PlayerEntity)player5);
-                        this.s = StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING) + 1;
+                        client.interactionManager.clickSlot(0, 45, 0, slotActionType4, (PlayerEntity)totem39);
+                        this.oldTotem = StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING) + 1;
                      }
 
-                     this.v = false;
-                     if (!client.player.currentScreenHandler.getCursorStack().isEmpty() && client.player.getOffHandStack().getItem() == this.item3) {
-                        ClientPlayerEntity player6 = client.player;
+                     this.lastIsTotem = false;
+                     if (!client.player.currentScreenHandler.getCursorStack().isEmpty() && client.player.getOffHandStack().getItem() == this.tempTotem) {
+                        ClientPlayerEntity totem40 = client.player;
                         SlotActionType slotActionType5 = SlotActionType.PICKUP;
-                        int n12 = n9;
-                        client.interactionManager.clickSlot(0, n12, 0, slotActionType5, (PlayerEntity)player6);
+                        int totem41 = widget189;
+                        client.interactionManager.clickSlot(0, totem41, 0, slotActionType5, (PlayerEntity)totem40);
                         break;
                      }
                   }
 
-                  if (--n5 < 0) {
+                  if (--widget186 < 0) {
                      return;
                   }
                }
@@ -286,17 +286,17 @@ public final class Offhand extends ClientModule {
                return;
             }
 
-            if ((Boolean)this.screen.atx()) {
-               Iterator iterator2 = client.player.currentScreenHandler.slots.iterator();
+            if ((Boolean)this.screen.getValue()) {
+               Iterator widget192 = client.player.currentScreenHandler.slots.iterator();
 
-               while (iterator2.hasNext()) {
-                  Object obj = iterator2.next();
-                  if (((Slot)obj).getStack().getItem() == this.item3) {
-                     ClientPlayerEntity player7 = client.player;
+               while (widget192.hasNext()) {
+                  Object widget193 = widget192.next();
+                  if (((Slot)widget193).getStack().getItem() == this.tempTotem) {
+                     ClientPlayerEntity widget194 = client.player;
                      SlotActionType slotActionType6 = SlotActionType.SWAP;
-                     int n13 = ((Slot)obj).id;
-                     int n14 = client.player.currentScreenHandler.syncId;
-                     client.interactionManager.clickSlot(n14, n13, 40, slotActionType6, (PlayerEntity)player7);
+                     int event792 = ((Slot)widget193).id;
+                     int event793 = client.player.currentScreenHandler.syncId;
+                     client.interactionManager.clickSlot(event793, event792, 40, slotActionType6, (PlayerEntity)widget194);
                      break;
                   }
                }
@@ -308,35 +308,35 @@ public final class Offhand extends ClientModule {
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof HealthUpdateS2CPacket && ((HealthUpdateS2CPacket)packet2).getHealth() <= 0.0F && (Boolean)this.debug.atx()) {
-            if (this.s <= 0) {
+         Packet totem42 = channelRead0Event.getPacket();
+         if (totem42 instanceof HealthUpdateS2CPacket && ((HealthUpdateS2CPacket)totem42).getHealth() <= 0.0F && (Boolean)this.debug.getValue()) {
+            if (this.oldTotem <= 0) {
                return;
             }
 
-            Set set = this.acf();
+            Set set = this.createTotem();
             if (set.isEmpty()) {
-               long l = System.currentTimeMillis() - this.w;
-               this.hu("Failed to replace totem in %sms!", l);
+               long totem43 = System.currentTimeMillis() - this.setting47;
+               this.computeChat4("Failed to replace totem in %sms!", totem43);
             } else {
-               this.hu("Failed to replace totem! Possible reasons: %s", String.join(", ", set));
+               this.computeChat4("Failed to replace totem! Possible reasons: %s", String.join(", ", set));
             }
          }
 
-         packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof ScreenHandlerSlotUpdateS2CPacket
-            && ((ScreenHandlerSlotUpdateS2CPacket)packet2).getSlot() == 45
-            && this.item3 == Items.TOTEM_OF_UNDYING) {
-            if (client.player.getOffHandStack().getItem() != Items.TOTEM_OF_UNDYING || !((ScreenHandlerSlotUpdateS2CPacket)packet2).getStack().isEmpty()) {
+         totem42 = channelRead0Event.getPacket();
+         if (totem42 instanceof ScreenHandlerSlotUpdateS2CPacket
+            && ((ScreenHandlerSlotUpdateS2CPacket)totem42).getSlot() == 45
+            && this.tempTotem == Items.TOTEM_OF_UNDYING) {
+            if (client.player.getOffHandStack().getItem() != Items.TOTEM_OF_UNDYING || !((ScreenHandlerSlotUpdateS2CPacket)totem42).getStack().isEmpty()) {
                return;
             }
 
-            this.w = System.currentTimeMillis();
+            this.setting47 = System.currentTimeMillis();
          }
       }
    }
 
-   private Set acf() {
+   private Set createTotem() {
       LinkedHashSet linkedHashSet = new LinkedHashSet();
       if (client.player.currentScreenHandler.syncId != 0) {
          linkedHashSet.add("Current screen handler is not the player inventory");
@@ -349,28 +349,28 @@ public final class Offhand extends ClientModule {
       return linkedHashSet;
    }
 
-   private boolean acg() {
-      float f = WorldUtils.Nc();
-      boolean flag;
-      if (!(f <= (Float)this.health.atx())
-         && (!(Boolean)this.lethal.atx() || !this.aci(f))
-         && (!(WorldUtils.Nd(client.player.fallDistance, 1.0F) + 0.5F > client.player.getHealth()) || !(Boolean)this.fall.atx())) {
-         flag = false;
+   private boolean isTotem() {
+      float totem44 = WorldUtils.createDamage();
+      boolean isTotem6;
+      if (!(totem44 <= (Float)this.health.getValue())
+         && (!(Boolean)this.lethal.getValue() || !this.isCrystal14(totem44))
+         && (!(WorldUtils.computeDamage2(client.player.fallDistance, 1.0F) + 0.5F > client.player.getHealth()) || !(Boolean)this.lastTotem.getValue())) {
+         isTotem6 = false;
       } else {
-         flag = true;
+         isTotem6 = true;
       }
 
-      return flag;
+      return isTotem6;
    }
 
-   private boolean ach() {
-      Iterator iterator2 = client.world.getPlayers().iterator();
+   private boolean isDistance12() {
+      Iterator distance90 = client.world.getPlayers().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerEntity player2 = (PlayerEntity)iterator2.next();
-         double d = player2.getX() - client.player.getX();
-         double d2 = player2.getZ() - client.player.getZ();
-         if (d * d + d2 * d2 <= 100.0 && player2.getY() > client.player.getY() && !player2.isOnGround()) {
+      while (distance90.hasNext()) {
+         PlayerEntity entity37 = (PlayerEntity)distance90.next();
+         double entity38 = entity37.getX() - client.player.getX();
+         double entity39 = entity37.getZ() - client.player.getZ();
+         if (entity38 * entity38 + entity39 * entity39 <= 100.0 && entity37.getY() > client.player.getY() && !entity37.isOnGround()) {
             return true;
          }
       }
@@ -378,14 +378,14 @@ public final class Offhand extends ClientModule {
       return false;
    }
 
-   private boolean aci(float f) {
-      Iterator iterator2 = Lists.newArrayList(client.world.getEntities()).iterator();
+   private boolean isCrystal14(float crystal288) {
+      Iterator crystal289 = Lists.newArrayList(client.world.getEntities()).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2 != null && entity2.isAlive() && entity2 instanceof EndCrystalEntity && !(client.player.squaredDistanceTo(entity2) > 144.0)) {
-            double d = Vec3dEntityUtils.vK(client.player, ((EndCrystalEntity)entity2).getPos(), false);
-            if (!(f - d > ((Float)this.health.atx()).floatValue())) {
+      while (crystal289.hasNext()) {
+         Entity crystal290 = (Entity)crystal289.next();
+         if (crystal290 != null && crystal290.isAlive() && crystal290 instanceof EndCrystalEntity && !(client.player.squaredDistanceTo(crystal290) > 144.0)) {
+            double crystal291 = Vec3dEntityUtils.getConfig6(client.player, ((EndCrystalEntity)crystal290).getPos(), false);
+            if (!(crystal288 - crystal291 > ((Float)this.health.getValue()).floatValue())) {
                return true;
             }
          }
@@ -394,10 +394,10 @@ public final class Offhand extends ClientModule {
       return false;
    }
 
-   private Item acj() {
-      if ((Boolean)this.crapple.atx() && StackPlayerUtils2.abI(Items.GOLDEN_APPLE)) {
+   private Item computeCrystal4() {
+      if ((Boolean)this.crapple.getValue() && StackPlayerUtils2.isSlot8(Items.GOLDEN_APPLE)) {
          RegistryEntry registryEntry = StatusEffects.ABSORPTION;
-         if (client.player.hasStatusEffect(registryEntry) || !StackPlayerUtils2.abI(Items.ENCHANTED_GOLDEN_APPLE)) {
+         if (client.player.hasStatusEffect(registryEntry) || !StackPlayerUtils2.isSlot8(Items.ENCHANTED_GOLDEN_APPLE)) {
             return Items.GOLDEN_APPLE;
          }
       }
@@ -405,7 +405,7 @@ public final class Offhand extends ClientModule {
       return Items.ENCHANTED_GOLDEN_APPLE;
    }
 
-   private static UnidentifiedHelper17 h(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, -1, runnable);
+   private static KeybindAction createPlayer11(String str, Runnable runnable) {
+      return new KeybindAction(str, -1, runnable);
    }
 }

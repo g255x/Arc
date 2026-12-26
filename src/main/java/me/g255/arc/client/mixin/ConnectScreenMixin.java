@@ -17,6 +17,6 @@ public class ConnectScreenMixin {
    @Inject(method = "connect(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ServerAddress;Lnet/minecraft/client/network/ServerInfo;Lnet/minecraft/client/network/CookieStorage;)V", at = @At("HEAD"))
    private void onConnect(MinecraftClient client2, ServerAddress serverAddress, ServerInfo serverInfo, CookieStorage cookieStorage, CallbackInfo callbackInfo) {
       ConnectEvent connectEvent = new ConnectEvent(serverAddress, serverInfo);
-      EventBusImpl.INSTANCE.rC(connectEvent);
+      EventBusImpl.INSTANCE.computeEvent2(connectEvent);
    }
 }

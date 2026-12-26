@@ -2,13 +2,13 @@ package me.g255.arc.client.model.render;
 
 public enum TargetESPGhostTapeMode {
    Ghost,
-   Tape,
+   otherTARGET,
    Jello,
-   PVZ;
+   nextTARGET;
 
-   private static final TargetESPGhostTapeMode[] e = hJ();
+   private static final TargetESPGhostTapeMode[] currentTarget = createTarget14();
 
-   private static TargetESPGhostTapeMode[] hJ() {
-      return new TargetESPGhostTapeMode[]{Ghost, Tape, Jello, PVZ};
+   private static TargetESPGhostTapeMode[] createTarget14() {
+      return new TargetESPGhostTapeMode[]{Ghost, otherTARGET, Jello, nextTARGET};
    }
 }

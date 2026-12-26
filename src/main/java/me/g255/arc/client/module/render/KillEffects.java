@@ -42,7 +42,7 @@ public class KillEffects extends ClientModule {
    Setting firework = this.registerSetting(new BooleanSetting("Firework", "Explodes a firework at the player's death", true));
    Setting lightning = this.registerSetting(new BooleanSetting("Lightning", "Summon lightning at the player's death", true));
    Setting strikes = this.registerSetting(new NumberSetting("Strikes", "The number of lightning strikes", 1, 1, 5, this::isStrikesVisible));
-   Setting hive = this.registerSetting(new BooleanSetting("Hive", "", true));
+   Setting module115 = this.registerSetting(new BooleanSetting("Hive", "", true));
    Setting hiveColor = this.registerSetting(createColorSetting("HiveColor", "", Color.WHITE, this::isHiveColorVisible));
    Setting hiveDuration = this.registerSetting(new NumberSetting("HiveDuration", "The duration of the hive", 0.1F, 0.7F, 1.0F, this::isHiveDurationVisible));
    ConcurrentLinkedQueue concurrentLinkedQueue = new ConcurrentLinkedQueue();
@@ -52,15 +52,15 @@ public class KillEffects extends ClientModule {
    }
 
    @EventListener
-   public void auF(Render3DContext render3DContext) {
-      if ((Boolean)this.hive.atx()) {
-         Iterator iterator2 = this.concurrentLinkedQueue.iterator();
-         if (iterator2.hasNext()) {
-            while (iterator2.hasNext()) {
-               KillEffectsVec3dBoxHelper killEffectsVec3dBoxHelper = (KillEffectsVec3dBoxHelper)iterator2.next();
-               killEffectsVec3dBoxHelper.lJ(render3DContext);
-               if (killEffectsVec3dBoxHelper.lI_()) {
-                  iterator2.remove();
+   public void createSetting85(Render3DContext render3DContext) {
+      if ((Boolean)this.module115.getValue()) {
+         Iterator setting741 = this.concurrentLinkedQueue.iterator();
+         if (setting741.hasNext()) {
+            while (setting741.hasNext()) {
+               KillEffectsVec3dBoxHelper killEffectsVec3dBoxHelper = (KillEffectsVec3dBoxHelper)setting741.next();
+               killEffectsVec3dBoxHelper.createColor51(render3DContext);
+               if (killEffectsVec3dBoxHelper.isColor25()) {
+                  setting741.remove();
                }
             }
          }
@@ -68,43 +68,43 @@ public class KillEffects extends ClientModule {
    }
 
    @EventListener
-   public void auG(UpdateDeathEvent updateDeathEvent) {
-      if (!(Boolean)this.ignoreSelf.atx() || updateDeathEvent.getLiving() != client.player) {
+   public void createEvent52(UpdateDeathEvent updateDeathEvent) {
+      if (!(Boolean)this.ignoreSelf.getValue() || updateDeathEvent.getLiving() != client.player) {
          LivingEntity living = updateDeathEvent.getLiving();
-         if (living instanceof PlayerEntity && (!(Boolean)this.onlyAttacked.atx() || this.auK((PlayerEntity)living))) {
-            if ((Boolean)this.lightning.atx()) {
-               for (int n = 0; n < (Integer)this.strikes.atx(); n++) {
+         if (living instanceof PlayerEntity && (!(Boolean)this.onlyAttacked.getValue() || this.isColor18((PlayerEntity)living))) {
+            if ((Boolean)this.lightning.getValue()) {
+               for (int index214 = 0; index214 < (Integer)this.strikes.getValue(); index214++) {
                   LightningEntity lightningEntity = new LightningEntity(EntityType.LIGHTNING_BOLT, client.world);
-                  LightningEntity temp = lightningEntity;
-                  double temp2 = ((PlayerEntity)living).getX();
-                  double d = ((PlayerEntity)living).getZ();
-                  double d2 = ((PlayerEntity)living).getY();
-                  double d3 = temp2;
-                  temp.setPos(d3, d2, d);
+                  LightningEntity event1440 = lightningEntity;
+                  double event1441 = ((PlayerEntity)living).getX();
+                  double event1442 = ((PlayerEntity)living).getZ();
+                  double event1443 = ((PlayerEntity)living).getY();
+                  double event1444 = event1441;
+                  event1440.setPos(event1444, event1443, event1442);
                   client.world.addEntity((Entity)lightningEntity);
                }
             }
 
-            if ((Boolean)this.firework.atx()) {
-               this.auI(((PlayerEntity)living).getX(), ((PlayerEntity)living).getY(), ((PlayerEntity)living).getZ());
+            if ((Boolean)this.firework.getValue()) {
+               this.getTimestamp10(((PlayerEntity)living).getX(), ((PlayerEntity)living).getY(), ((PlayerEntity)living).getZ());
             }
 
-            if ((Boolean)this.hive.atx()) {
-               double d4 = ((PlayerEntity)living).getX();
-               double d5 = ((PlayerEntity)living).getY();
-               double d6 = ((PlayerEntity)living).getZ();
+            if ((Boolean)this.module115.getValue()) {
+               double setting742 = ((PlayerEntity)living).getX();
+               double setting743 = ((PlayerEntity)living).getY();
+               double setting744 = ((PlayerEntity)living).getZ();
                ConcurrentLinkedQueue concurrentLinkedQueue2 = this.concurrentLinkedQueue;
-               Vec3d vec = new Vec3d(d4, d5, d6);
-               Setting setting2 = this.hiveColor;
-               Vec3d vec2 = vec;
+               Vec3d vec = new Vec3d(setting742, setting743, setting744);
+               Setting setting745 = this.hiveColor;
+               Vec3d setting746 = vec;
                concurrentLinkedQueue2 = concurrentLinkedQueue2;
-               vec = vec2;
-               Color temp3 = (Color)setting2.atx();
-               setting2 = this.hiveDuration;
-               Color color = temp3;
-               Vec3d vec3 = vec;
+               vec = setting746;
+               Color setting747 = (Color)setting745.getValue();
+               setting745 = this.hiveDuration;
+               Color color = setting747;
+               Vec3d setting748 = vec;
                ConcurrentLinkedQueue concurrentLinkedQueue3 = concurrentLinkedQueue2;
-               KillEffectsVec3dBoxHelper killEffectsVec3dBoxHelper = (new KillEffectsVec3dBoxHelper(vec3, color, (long)(1000.0F * (Float)setting2.atx()))).lK();
+               KillEffectsVec3dBoxHelper killEffectsVec3dBoxHelper = (new KillEffectsVec3dBoxHelper(setting748, color, (long)(1000.0F * (Float)setting745.getValue()))).createColor52();
                concurrentLinkedQueue3.add(killEffectsVec3dBoxHelper);
             }
 
@@ -116,97 +116,97 @@ public class KillEffects extends ClientModule {
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.world != null && client.player != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof EntityDamageS2CPacket && ((EntityDamageS2CPacket)packet2).sourceCauseId() == client.player.getId()) {
-            Set temp = this.map.entrySet();
+         Packet event1445 = channelRead0Event.getPacket();
+         if (event1445 instanceof EntityDamageS2CPacket && ((EntityDamageS2CPacket)event1445).sourceCauseId() == client.player.getId()) {
+            Set event1446 = this.map.entrySet();
             Predicate predicate = new Predicate() {
                @Override
                public boolean test(Object channelRead0Event) {
-                  return KillEffects.auL((Entry)channelRead0Event);
+                  return KillEffects.isTimestamp6((Entry)channelRead0Event);
                }
             };
-            temp.removeIf(predicate);
+            event1446.removeIf(predicate);
             ClientWorld world2 = client.world;
-            int n = ((EntityDamageS2CPacket)packet2).entityId();
-            Entity entity2 = world2.getEntityById(n);
-            if (entity2 == null) {
+            int event1447 = ((EntityDamageS2CPacket)event1445).entityId();
+            Entity event1448 = world2.getEntityById(event1447);
+            if (event1448 == null) {
                return;
             }
 
-            Map map2 = this.map;
+            Map packet370 = this.map;
             Long longValue = System.currentTimeMillis();
-            map2.put(entity2, longValue);
+            packet370.put(event1448, longValue);
          }
       }
    }
 
-   private void auI(double d, double d2, double d3) {
-      for (int n = -4; n <= 4; n++) {
-         for (int n2 = -4; n2 <= 4; n2++) {
-            for (int n3 = -4; n3 <= 4; n3++) {
-               double d4 = n2 + (random2.nextDouble() - random2.nextDouble()) * 0.5;
-               double d5 = n + (random2.nextDouble() - random2.nextDouble()) * 0.5;
-               double d6 = n3 + (random2.nextDouble() - random2.nextDouble()) * 0.5;
-               double d7 = Math.sqrt(d4 * d4 + d5 * d5 + d6 * d6) / 0.5 + random2.nextGaussian() * 0.05;
-               this.auJ(d, d2, d3, d4 / d7, d5 / d7, d6 / d7);
-               if (n != -4 && n != 4 && n2 != -4 && n2 != 4) {
-                  n3 += 7;
+   private void getTimestamp10(double timestamp30, double timestamp31, double timestamp32) {
+      for (int timestamp33 = -4; timestamp33 <= 4; timestamp33++) {
+         for (int timestamp34 = -4; timestamp34 <= 4; timestamp34++) {
+            for (int timestamp35 = -4; timestamp35 <= 4; timestamp35++) {
+               double timestamp36 = timestamp34 + (random2.nextDouble() - random2.nextDouble()) * 0.5;
+               double entity91 = timestamp33 + (random2.nextDouble() - random2.nextDouble()) * 0.5;
+               double distance140 = timestamp35 + (random2.nextDouble() - random2.nextDouble()) * 0.5;
+               double world25 = Math.sqrt(timestamp36 * timestamp36 + entity91 * entity91 + distance140 * distance140) / 0.5 + random2.nextGaussian() * 0.05;
+               this.setColor3(timestamp30, timestamp31, timestamp32, timestamp36 / world25, entity91 / world25, distance140 / world25);
+               if (timestamp33 != -4 && timestamp33 != 4 && timestamp34 != -4 && timestamp34 != 4) {
+                  timestamp35 += 7;
                }
             }
          }
       }
    }
 
-   private void auJ(double d, double d2, double d3, double d4, double d5, double d6) {
+   private void setColor3(double color176, double color177, double color178, double color179, double color180, double color181) {
       if (client.particleManager != null && client.world != null) {
          SimpleParticleType simpleParticleType = ParticleTypes.FIREWORK;
-         Explosion explosion = (Explosion)client.particleManager.addParticle((ParticleEffect)simpleParticleType, d, d2, d3, d4, d5, d6);
+         Explosion explosion = (Explosion)client.particleManager.addParticle((ParticleEffect)simpleParticleType, color176, color177, color178, color179, color180, color181);
          if (explosion != null) {
             explosion.setTrail(false);
             explosion.setFlicker(false);
-            Explosion temp = explosion;
-            int n = ColorHelper3.auO().auX();
-            temp.setColor(n);
+            Explosion color182 = explosion;
+            int color183 = ColorHelper3.getInstance().createSetting90();
+            color182.setColor(color183);
          }
       }
    }
 
-   private boolean auK(Entity entity2) {
-      Long longValue = (Long)this.map.get(entity2);
-      boolean flag;
+   private boolean isColor18(Entity color184) {
+      Long longValue = (Long)this.map.get(color184);
+      boolean isColor29;
       if (longValue != null && System.currentTimeMillis() - longValue < 5000L) {
-         flag = true;
+         isColor29 = true;
       } else {
-         flag = false;
+         isColor29 = false;
       }
 
-      return flag;
+      return isColor29;
    }
 
-   static boolean auL(Entry entry) {
-      boolean flag;
+   static boolean isTimestamp6(Entry entry) {
+      boolean lastIsTimestamp;
       if (System.currentTimeMillis() - (Long)entry.getValue() > 5000L) {
-         flag = true;
+         lastIsTimestamp = true;
       } else {
-         flag = false;
+         lastIsTimestamp = false;
       }
 
-      return flag;
+      return lastIsTimestamp;
    }
 
    private Boolean isHiveDurationVisible() {
-      return (Boolean)this.hive.atx();
+      return (Boolean)this.module115.getValue();
    }
 
    private Boolean isHiveColorVisible() {
-      return (Boolean)this.hive.atx();
+      return (Boolean)this.module115.getValue();
    }
 
    private Boolean isStrikesVisible() {
-      return (Boolean)this.lightning.atx();
+      return (Boolean)this.lightning.getValue();
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, true, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting749, Color color, Supplier supplier) {
+      return new ColorSetting(str, setting749, color, true, false, supplier);
    }
 }

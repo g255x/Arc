@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface ChatHudLineMixin {
    @Accessor("content")
    @Mutable
-   void setContent(Text var1);
+   void setContent(Text chat27);
 }

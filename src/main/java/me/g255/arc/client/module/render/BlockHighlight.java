@@ -27,7 +27,7 @@ import me.g255.arc.client.setting.ColorSetting;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 import me.g255.arc.client.utils.render.ColorUtils;
 import me.g255.arc.client.utils.render.Render3DContext;
 import me.g255.arc.client.eventbus.annotation.EventListener;
@@ -37,45 +37,45 @@ public class BlockHighlight extends ClientModule {
    Setting shape = this.registerSetting(new EnumSetting("Shape", "Box rendering mode", ShapeMode.Lines, ShapeMode.values()));
    Setting debugEntities = this.registerSetting(new BooleanSetting("Debug-Entities", "Highlights entity bounding boxes for debug purposes", false));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the highlight", 1.0F, 1.0F, 5.0F));
-   Setting side = this.registerSetting(new ColorSetting("Side", "The color of the sides", j(60)));
-   Setting line = this.registerSetting(new ColorSetting("Line", "The color of the lines", j(255)));
-   Setting fade = this.registerSetting(new BooleanSetting("Fade", "Fades the block highlight", false));
+   Setting side = this.registerSetting(new ColorSetting("Side", "The color of the sides", createColor47(60)));
+   Setting line = this.registerSetting(new ColorSetting("Line", "The color of the lines", createColor47(255)));
+   Setting module109 = this.registerSetting(new BooleanSetting("Fade", "Fades the block highlight", false));
    Setting fadeTime = this.registerSetting(new NumberSetting("Fade-Time", "Timer for the fade", 0, 200, 1000));
-   private double i;
+   private double module110;
 
    public BlockHighlight() {
       super("BlockHighlight", "Highlights the block the player is facing", ModuleCategory.RENDER);
    }
 
    @Override
-   public String hy() {
+   public String getModuleInfo() {
       if (client.world == null) {
-         return super.hy();
+         return super.getModuleInfo();
       }
 
       HitResult hitResult = client.crosshairTarget;
       if (hitResult instanceof BlockHitResult) {
-         ClientWorld temp = client.world;
+         ClientWorld target35 = client.world;
          BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-         if (temp.getBlockState(pos).isAir()) {
-            return super.hy();
+         if (target35.getBlockState(pos).isAir()) {
+            return super.getModuleInfo();
          }
       }
 
-      DecimalFormat decimalFormat = f();
-      double d = this.i;
-      return decimalFormat.format(d);
+      DecimalFormat decimalFormat = createSetting2();
+      double event1413 = this.module110;
+      return decimalFormat.format(event1413);
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.map.clear();
    }
 
    @EventListener
-   public void bV(Render3DContext render3DContext) {
+   public void getEvent52(Render3DContext render3DContext) {
       if (client.world != null) {
-         if (!(Boolean)this.fade.atx() && !this.map.isEmpty()) {
+         if (!(Boolean)this.module109.getValue() && !this.map.isEmpty()) {
             this.map.clear();
          }
 
@@ -83,17 +83,17 @@ public class BlockHighlight extends ClientModule {
             HitResult hitResult = client.crosshairTarget;
             label49:
             if (hitResult != null) {
-               Vec3d vec = Managers.vec3dPlayerHelper.BM();
+               Vec3d vec = Managers.vec3dPlayerHelper.createVector5();
                Box box;
-               if ((Boolean)this.debugEntities.atx() && hitResult.getType() == Type.ENTITY) {
+               if ((Boolean)this.debugEntities.getValue() && hitResult.getType() == Type.ENTITY) {
                   box = ((EntityHitResult)hitResult).getEntity().getBoundingBox();
-                  Vec3d vec2 = vec;
-                  Vec3d vec3 = hitResult.getPos();
-                  this.i = vec2.distanceTo(vec3);
-                  if ((Boolean)this.fade.atx()) {
-                     Map map2 = this.map;
-                     UnidentifiedHelper7 unidentifiedHelper7 = c(((Integer)this.fadeTime.atx()).intValue());
-                     map2.put(box, unidentifiedHelper7);
+                  Vec3d distance132 = vec;
+                  Vec3d distance133 = hitResult.getPos();
+                  this.module110 = distance132.distanceTo(distance133);
+                  if ((Boolean)this.module109.getValue()) {
+                     Map distance134 = this.map;
+                     EasingAnimation unidentifiedHelper7 = createEvent55(((Integer)this.fadeTime.getValue()).intValue());
+                     distance134.put(box, unidentifiedHelper7);
                   }
                } else {
                   if (hitResult.getType() != Type.BLOCK) {
@@ -101,35 +101,35 @@ public class BlockHighlight extends ClientModule {
                   }
 
                   BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-                  BlockState temp = client.world.getBlockState(pos);
+                  BlockState position399 = client.world.getBlockState(pos);
                   ClientWorld world2 = client.world;
-                  VoxelShape voxelShape = temp.getOutlineShape((BlockView)world2, pos);
+                  VoxelShape voxelShape = position399.getOutlineShape((BlockView)world2, pos);
                   if (voxelShape.isEmpty()) {
                      return;
                   }
 
-                  Box box2 = voxelShape.getBoundingBox();
+                  Box distance135 = voxelShape.getBoundingBox();
                   box = new Box(
-                     pos.getX() + box2.minX,
-                     pos.getY() + box2.minY,
-                     pos.getZ() + box2.minZ,
-                     pos.getX() + box2.maxX,
-                     pos.getY() + box2.maxY,
-                     pos.getZ() + box2.maxZ
+                     pos.getX() + distance135.minX,
+                     pos.getY() + distance135.minY,
+                     pos.getZ() + distance135.minZ,
+                     pos.getX() + distance135.maxX,
+                     pos.getY() + distance135.maxY,
+                     pos.getZ() + distance135.maxZ
                   );
-                  Vec3d temp2 = vec;
-                  Vec3d vec4 = hitResult.getPos();
-                  this.i = temp2.distanceTo(vec4);
-                  if ((Boolean)this.fade.atx()) {
-                     Map map3 = this.map;
-                     UnidentifiedHelper7 unidentifiedHelper72 = c(((Integer)this.fadeTime.atx()).intValue());
-                     map3.put(box, unidentifiedHelper72);
+                  Vec3d distance136 = vec;
+                  Vec3d color160 = hitResult.getPos();
+                  this.module110 = distance136.distanceTo(color160);
+                  if ((Boolean)this.module109.getValue()) {
+                     Map color161 = this.map;
+                     EasingAnimation unidentifiedHelper72 = createEvent55(((Integer)this.fadeTime.getValue()).intValue());
+                     color161.put(box, unidentifiedHelper72);
                   }
                }
 
-               if (!(Boolean)this.fade.atx()) {
+               if (!(Boolean)this.module109.getValue()) {
                   if (box != null) {
-                     render3DContext.boxRenderer.Zd(box, (Color)this.side.atx(), (Color)this.line.atx(), (ShapeMode)this.shape.atx());
+                     render3DContext.boxRenderer.computeColor18(box, (Color)this.side.getValue(), (Color)this.line.getValue(), (ShapeMode)this.shape.getValue());
                   }
 
                   return;
@@ -137,23 +137,23 @@ public class BlockHighlight extends ClientModule {
                break label68;
             }
 
-            if (!(Boolean)this.fade.atx()) {
+            if (!(Boolean)this.module109.getValue()) {
                return;
             }
          }
 
-         Iterator iterator2 = this.map.entrySet().iterator();
+         Iterator color162 = this.map.entrySet().iterator();
 
-         while (iterator2.hasNext()) {
-            Entry entry = (Entry)iterator2.next();
-            Box box3 = (Box)entry.getKey();
-            ((UnidentifiedHelper7)entry.getValue()).qV(false);
-            if (!(((UnidentifiedHelper7)entry.getValue()).qW() < 0.01F)) {
-               int n = (int)(((Color)this.side.atx()).getAlpha() * ((UnidentifiedHelper7)entry.getValue()).qW());
-               int n2 = (int)(((Color)this.line.atx()).getAlpha() * ((UnidentifiedHelper7)entry.getValue()).qW());
-               Color color = ColorUtils.iE((Color)this.side.atx(), n);
-               Color color2 = ColorUtils.iE((Color)this.line.atx(), n2);
-               render3DContext.boxRenderer.Zd(box3, color, color2, (ShapeMode)this.shape.atx());
+         while (color162.hasNext()) {
+            Entry entry = (Entry)color162.next();
+            Box color163 = (Box)entry.getKey();
+            ((EasingAnimation)entry.getValue()).setReverse(false);
+            if (!(((EasingAnimation)entry.getValue()).getEasedProgress() < 0.01F)) {
+               int event1414 = (int)(((Color)this.side.getValue()).getAlpha() * ((EasingAnimation)entry.getValue()).getEasedProgress());
+               int event1415 = (int)(((Color)this.line.getValue()).getAlpha() * ((EasingAnimation)entry.getValue()).getEasedProgress());
+               Color color = ColorUtils.withAlpha((Color)this.side.getValue(), event1414);
+               Color event1416 = ColorUtils.withAlpha((Color)this.line.getValue(), event1415);
+               render3DContext.boxRenderer.computeColor18(color163, color, event1416, (ShapeMode)this.shape.getValue());
             }
          }
       }
@@ -161,18 +161,18 @@ public class BlockHighlight extends ClientModule {
 
    @EventListener
    public void onShouldRenderBlockOutline(ShouldRenderBlockOutlineEvent shouldRenderBlockOutlineEvent) {
-      shouldRenderBlockOutlineEvent.aim();
+      shouldRenderBlockOutlineEvent.cancel();
    }
 
-   private static DecimalFormat f() {
+   private static DecimalFormat createSetting2() {
       return new DecimalFormat("0.0");
    }
 
-   private static UnidentifiedHelper7 c(float f2) {
-      return new UnidentifiedHelper7(true, f2);
+   private static EasingAnimation createEvent55(float event1417) {
+      return new EasingAnimation(true, event1417);
    }
 
-   private static Color j(int n) {
-      return new Color(255, 0, 0, n);
+   private static Color createColor47(int color164) {
+      return new Color(255, 0, 0, color164);
    }
 }

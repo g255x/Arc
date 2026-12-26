@@ -10,5 +10,5 @@ public abstract class ParticleMixin {
    public abstract void markDead();
 
    @Shadow
-   public abstract void setColor(float var1, float var2, float var3);
+   public abstract void setColor(float color69, float color70, float color71);
 }

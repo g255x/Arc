@@ -25,38 +25,38 @@ public class EntityControl extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      Entity entity2 = client.player.getVehicle();
-      if (entity2 != null) {
-         Entity temp = entity2;
-         float f = client.player.getYaw();
-         temp.setYaw(f);
-         if (entity2 instanceof LlamaEntity) {
-            LlamaEntity llamaEntity = (LlamaEntity)entity2;
-            float f2 = client.player.getYaw();
-            llamaEntity.headYaw = f2;
+      Entity module333 = client.player.getVehicle();
+      if (module333 != null) {
+         Entity setting551 = module333;
+         float event1119 = client.player.getYaw();
+         setting551.setYaw(event1119);
+         if (module333 instanceof LlamaEntity) {
+            LlamaEntity llamaEntity = (LlamaEntity)module333;
+            float event1120 = client.player.getYaw();
+            llamaEntity.headYaw = event1120;
          }
       }
    }
 
    @EventListener
    public void onIsSaddled(IsSaddledEvent isSaddledEvent) {
-      isSaddledEvent.aim();
+      isSaddledEvent.cancel();
    }
 
    @EventListener
    public void onGetMountJumpStrength(GetMountJumpStrengthEvent getMountJumpStrengthEvent) {
-      getMountJumpStrengthEvent.aim();
-      getMountJumpStrengthEvent.Dd((Float)this.jumpStrength.atx());
+      getMountJumpStrengthEvent.cancel();
+      getMountJumpStrengthEvent.getEvent7((Float)this.jumpStrength.getValue());
    }
 
    @EventListener
    public void onIsAiDisabled(IsAiDisabledEvent isAiDisabledEvent) {
       if (client.player != null) {
-         if ((Boolean)this.noPigAI.atx()) {
-            List temp = isAiDisabledEvent.getPigEntity().getPassengerList();
-            ClientPlayerEntity player2 = client.player;
-            if (temp.contains(player2)) {
-               isAiDisabledEvent.aim();
+         if ((Boolean)this.noPigAI.getValue()) {
+            List event1121 = isAiDisabledEvent.getPigEntity().getPassengerList();
+            ClientPlayerEntity event1122 = client.player;
+            if (event1121.contains(event1122)) {
+               isAiDisabledEvent.cancel();
             }
          }
       }

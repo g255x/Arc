@@ -37,83 +37,83 @@ public class StackComponentTypeShulkerBoxScreen extends ShulkerBoxScreen {
    private final ItemStack[] stacks;
    private final ItemStack stack;
 
-   public StackComponentTypeShulkerBoxScreen(ItemStack stack2, ItemStack[] stacks2) {
+   public StackComponentTypeShulkerBoxScreen(ItemStack shulkerStack, ItemStack[] stacks2) {
       super(
-         new ShulkerBoxScreenHandler(Bootstrap.NW() ? 999 : 0, Mc.client.player.getInventory(), new SimpleInventory(stacks2)),
+         new ShulkerBoxScreenHandler(Bootstrap.isMouse2() ? 999 : 0, Mc.client.player.getInventory(), new SimpleInventory(stacks2)),
          Mc.client.player.getInventory(),
-         stack2.getName()
+         shulkerStack.getName()
       );
       this.stacks = stacks2;
-      this.stack = stack2;
+      this.stack = shulkerStack;
    }
 
-   public static Color YB(ItemStack stack2) {
-      Item item2 = stack2.getItem();
-      if (item2 instanceof BlockItem) {
-         Block block2 = ((BlockItem)item2).getBlock();
+   public static Color createColor21(ItemStack color42) {
+      Item color43 = color42.getItem();
+      if (color43 instanceof BlockItem) {
+         Block block2 = ((BlockItem)color43).getBlock();
          if (block2 instanceof ShulkerBoxBlock) {
             DyeColor dyeColor = ((ShulkerBoxBlock)block2).getColor();
             if (dyeColor == null) {
                return Color.WHITE;
             }
 
-            int n = dyeColor.getEntityColor();
-            return new Color(n);
+            int color44 = dyeColor.getEntityColor();
+            return new Color(color44);
          }
       }
 
       return Color.WHITE;
    }
 
-   public static boolean YC(ItemStack stack2, ItemStack[] stacks2) {
-      if (!YD(stack2)) {
-         Item item2 = stack2.getItem();
-         if (!(item2 instanceof BlockItem) || !(((BlockItem)item2).getBlock() instanceof ShulkerBoxBlock)) {
+   public static boolean isColor10(ItemStack color45, ItemStack[] stacks2) {
+      if (!isWidget4(color45)) {
+         Item color46 = color45.getItem();
+         if (!(color46 instanceof BlockItem) || !(((BlockItem)color46).getBlock() instanceof ShulkerBoxBlock)) {
             return false;
          }
       }
 
-      YE(stack2, stacks2);
-      MinecraftClient temp = Mc.client;
-      StackComponentTypeShulkerBoxScreen stackComponentTypeShulkerBoxScreen = new StackComponentTypeShulkerBoxScreen(stack2, stacks2);
-      temp.setScreen((Screen)stackComponentTypeShulkerBoxScreen);
+      computeIndex4(color45, stacks2);
+      MinecraftClient widget82 = Mc.client;
+      StackComponentTypeShulkerBoxScreen stackComponentTypeShulkerBoxScreen = new StackComponentTypeShulkerBoxScreen(color45, stacks2);
+      widget82.setScreen((Screen)stackComponentTypeShulkerBoxScreen);
       return true;
    }
 
-   public static boolean YD(ItemStack stack2) {
+   public static boolean isWidget4(ItemStack widget83) {
       ComponentType componentType = DataComponentTypes.CONTAINER;
-      ContainerComponentMixin containerComponentMixin = (ContainerComponentMixin)stack2.get(componentType);
+      ContainerComponentMixin containerComponentMixin = (ContainerComponentMixin)widget83.get(componentType);
       if (containerComponentMixin != null && !containerComponentMixin.getStacks().isEmpty()) {
          return true;
       }
 
       NbtComponent nbtComponent = NbtComponent.DEFAULT;
       ComponentType componentType2 = DataComponentTypes.BLOCK_ENTITY_DATA;
-      NbtCompound nbtCompound = ((NbtComponent)stack2.getOrDefault(componentType2, nbtComponent)).getNbt();
+      NbtCompound nbtCompound = ((NbtComponent)widget83.getOrDefault(componentType2, nbtComponent)).getNbt();
       return nbtCompound != null && nbtCompound.contains("Items", 9);
    }
 
-   public static void YE(ItemStack stack2, ItemStack[] stacks2) {
-      ItemStack stack3 = ItemStack.EMPTY;
-      Arrays.fill(stacks2, stack3);
-      ComponentMap componentMap = stack2.getComponents();
+   public static void computeIndex4(ItemStack index45, ItemStack[] stacks2) {
+      ItemStack index46 = ItemStack.EMPTY;
+      Arrays.fill(stacks2, index46);
+      ComponentMap componentMap = index45.getComponents();
       ComponentType componentType = DataComponentTypes.CONTAINER;
       if (componentMap.contains(componentType)) {
          ComponentType componentType2 = DataComponentTypes.CONTAINER;
          DefaultedList defaultedList = ((ContainerComponentMixin)componentMap.get(componentType2)).getStacks();
-         int n = 0;
+         int index47 = 0;
          if (0 < defaultedList.size()) {
             while (true) {
-               if (n < stacks2.length) {
-                  int n2 = n;
-                  stacks2[n] = (ItemStack)defaultedList.get(n2);
+               if (index47 < stacks2.length) {
+                  int index48 = index47;
+                  stacks2[index47] = (ItemStack)defaultedList.get(index48);
                }
 
                do {
-                  if (++n >= defaultedList.size()) {
+                  if (++index47 >= defaultedList.size()) {
                      return;
                   }
-               } while (n < 0);
+               } while (index47 < 0);
             }
          }
       } else {
@@ -124,14 +124,14 @@ public class StackComponentTypeShulkerBoxScreen extends ShulkerBoxScreen {
             if (nbtComponent.contains("Items")) {
                NbtList nbtList = (NbtList)nbtComponent.getNbt().get("Items");
 
-               for (int n3 = 0; n3 < nbtList.size(); n3++) {
-                  int n4 = n3;
-                  byte b = nbtList.getCompound(n4).getByte("Slot");
-                  if (b >= 0 && b < stacks2.length) {
-                     DynamicRegistryManager temp = Mc.client.player.getRegistryManager();
-                     int n5 = n3;
-                     NbtCompound nbtCompound = nbtList.getCompound(n5);
-                     stacks2[b] = ItemStack.fromNbtOrEmpty((WrapperLookup)temp, nbtCompound);
+               for (int index49 = 0; index49 < nbtList.size(); index49++) {
+                  int oldSlot = index49;
+                  byte slot2 = nbtList.getCompound(oldSlot).getByte("Slot");
+                  if (slot2 >= 0 && slot2 < stacks2.length) {
+                     DynamicRegistryManager slot3 = Mc.client.player.getRegistryManager();
+                     int widget84 = index49;
+                     NbtCompound nbtCompound = nbtList.getCompound(widget84);
+                     stacks2[slot2] = ItemStack.fromNbtOrEmpty((WrapperLookup)slot3, nbtCompound);
                   }
                }
             }
@@ -143,28 +143,28 @@ public class StackComponentTypeShulkerBoxScreen extends ShulkerBoxScreen {
       if (button == 2 && this.focusedSlot != null && !this.focusedSlot.getStack().isEmpty() && Mc.client.player.currentScreenHandler.getCursorStack().isEmpty()
          )
        {
-         ItemStack stack2 = this.focusedSlot.getStack();
-         if (YD(stack2)) {
-            return YC(this.focusedSlot.getStack(), this.stacks);
+         ItemStack widget85 = this.focusedSlot.getStack();
+         if (isWidget4(widget85)) {
+            return isColor10(this.focusedSlot.getStack(), this.stacks);
          }
 
-         Item item2 = stack2.getItem();
-         if (item2 instanceof BlockItem && ((BlockItem)item2).getBlock() instanceof ShulkerBoxBlock) {
-            return YC(this.focusedSlot.getStack(), this.stacks);
+         Item widget86 = widget85.getItem();
+         if (widget86 instanceof BlockItem && ((BlockItem)widget86).getBlock() instanceof ShulkerBoxBlock) {
+            return isColor10(this.focusedSlot.getStack(), this.stacks);
          }
 
          ComponentType componentType = DataComponentTypes.WRITTEN_BOOK_CONTENT;
-         if (stack2.get(componentType) == null) {
+         if (widget85.get(componentType) == null) {
             ComponentType componentType2 = DataComponentTypes.WRITABLE_BOOK_CONTENT;
-            if (stack2.get(componentType2) == null) {
+            if (widget85.get(componentType2) == null) {
                return true;
             }
          }
 
          this.close();
-         MinecraftClient temp = Mc.client;
-         BookScreen bookScreen = new BookScreen(Contents.create(stack2));
-         temp.setScreen((Screen)bookScreen);
+         MinecraftClient widget87 = Mc.client;
+         BookScreen bookScreen = new BookScreen(Contents.create(widget85));
+         widget87.setScreen((Screen)bookScreen);
          return true;
       } else {
          return true;
@@ -194,15 +194,15 @@ public class StackComponentTypeShulkerBoxScreen extends ShulkerBoxScreen {
    }
 
    protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
-      Color color = YB(this.stack);
+      Color color = createColor21(this.stack);
       RenderSystem.setShader(GameRenderer::getPositionTexProgram);
       RenderSystem.setShaderColor(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
-      int n = (this.width - this.backgroundWidth) / 2;
-      int n2 = (this.height - this.backgroundHeight) / 2;
-      int n3 = this.backgroundHeight;
-      int n4 = this.backgroundWidth;
-      Identifier id2 = this.id;
-      context.drawTexture(id2, n, n2, 0, 0, n4, n3);
+      int shader6 = (this.width - this.backgroundWidth) / 2;
+      int shader7 = (this.height - this.backgroundHeight) / 2;
+      int shader8 = this.backgroundHeight;
+      int shader9 = this.backgroundWidth;
+      Identifier shader10 = this.id;
+      context.drawTexture(shader10, shader6, shader7, 0, 0, shader9, shader8);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
    }
 }

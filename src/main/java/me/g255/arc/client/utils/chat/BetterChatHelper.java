@@ -4,101 +4,101 @@ import me.g255.arc.client.model.render.Easing;
 
 public class BetterChatHelper {
    private final Easing easing;
-   private double b;
-   private double c;
-   private float d;
-   private long e;
-   private boolean f;
+   private double nextChat;
+   private double targetChat;
+   private float prevChat;
+   private long currentChat;
+   private boolean otherIsChat;
 
-   public BetterChatHelper(double d2, double d3, float f2, long l) {
-      this(false, d2, d3, l, f2);
+   public BetterChatHelper(double chat82, double chat83, float chat84, long chat85) {
+      this(false, chat82, chat83, chat85, chat84);
    }
 
-   public BetterChatHelper(boolean flag, double d2, double d3, long l, float f2) {
-      this(d2, d3, f2, Easing.LINEAR);
+   public BetterChatHelper(boolean firstIsChat, double chat86, double chat87, long chat88, float chat89) {
+      this(chat86, chat87, chat89, Easing.LINEAR);
    }
 
-   public BetterChatHelper(double d2, double d3, float f2, Easing easing2) {
-      this.e = 0L;
-      this.b = d2;
-      this.c = d3;
-      this.d = f2;
-      this.f = false;
+   public BetterChatHelper(double chat90, double chat91, float chat92, Easing easing2) {
+      this.currentChat = 0L;
+      this.nextChat = chat90;
+      this.targetChat = chat91;
+      this.prevChat = chat92;
+      this.otherIsChat = false;
       this.easing = easing2;
    }
 
-   public double fV() {
-      return this.b;
+   public double getChat6() {
+      return this.nextChat;
    }
 
-   public void fW(double d2) {
-      this.b = d2;
+   public void getValue74(double amount128) {
+      this.nextChat = amount128;
    }
 
-   public double fX() {
-      return this.c;
+   public double getAmount36() {
+      return this.targetChat;
    }
 
-   public void fY(double d2) {
-      this.c = d2;
+   public void getTimestamp12(double timestamp42) {
+      this.targetChat = timestamp42;
    }
 
-   public boolean fZ() {
-      return this.f;
+   public boolean isTimestamp7() {
+      return this.otherIsChat;
    }
 
-   public void ga() {
-      double d2 = System.currentTimeMillis() - this.gb() * this.d;
-      this.e = (long)d2;
-      this.f = true;
+   public void getTimestamp13() {
+      double timestamp43 = System.currentTimeMillis() - this.getTimestamp14() * this.prevChat;
+      this.currentChat = (long)timestamp43;
+      this.otherIsChat = true;
    }
 
-   public double gb() {
-      return this.easing.Yy(this.gc());
+   public double getTimestamp14() {
+      return this.easing.ease(this.getTimestamp15());
    }
 
-   public double gc() {
-      double d2;
-      if (this.f) {
-         d2 = this.ge((float)(System.currentTimeMillis() - this.e) / this.d);
+   public double getTimestamp15() {
+      double timestamp44;
+      if (this.otherIsChat) {
+         timestamp44 = this.getTimestamp17((float)(System.currentTimeMillis() - this.currentChat) / this.prevChat);
       } else {
-         d2 = this.ge(1.0F - (float)(System.currentTimeMillis() - this.e) / this.d);
+         timestamp44 = this.getTimestamp17(1.0F - (float)(System.currentTimeMillis() - this.currentChat) / this.prevChat);
       }
 
-      return d2;
+      return timestamp44;
    }
 
-   public double gd() {
-      return this.b + (this.c - this.b) * this.gb();
+   public double getTimestamp16() {
+      return this.nextChat + (this.targetChat - this.nextChat) * this.getTimestamp14();
    }
 
-   private double ge(double d2) {
-      double d3;
-      if (d2 < 0.0) {
-         d3 = 0.0;
+   private double getTimestamp17(double timestamp45) {
+      double amount129;
+      if (timestamp45 < 0.0) {
+         amount129 = 0.0;
       } else {
-         d3 = Math.min(d2, 1.0);
+         amount129 = Math.min(timestamp45, 1.0);
       }
 
-      return d3;
+      return amount129;
    }
 
-   public double gf() {
-      return this.d;
+   public double getAmount37() {
+      return this.prevChat;
    }
 
-   public void gg(float f2) {
-      this.d = f2;
+   public void getValue78(float amount130) {
+      this.prevChat = amount130;
    }
 
-   public boolean gh() {
-      boolean flag;
-      if ((this.fZ() || this.gb() != 0.0) && (!this.fZ() || this.gb() != 1.0)) {
-         flag = false;
+   public boolean isFlag52() {
+      boolean isFlag146;
+      if ((this.isTimestamp7() || this.getTimestamp14() != 0.0) && (!this.isTimestamp7() || this.getTimestamp14() != 1.0)) {
+         isFlag146 = false;
       } else {
-         flag = true;
+         isFlag146 = true;
       }
 
-      return flag;
+      return isFlag146;
    }
 }

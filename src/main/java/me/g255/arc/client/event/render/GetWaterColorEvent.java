@@ -1,9 +1,9 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.UnknownEvent6;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetWaterColorEvent extends UnknownEvent6 {
-   public static boolean hg;
+   public static boolean isEvent111;
 }

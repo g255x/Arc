@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface CustomPayloadC2SPacketMixin {
    @Accessor("payload")
    @Mutable
-   void hookSetData(CustomPayload var1);
+   void hookSetData(CustomPayload packet56);
 }

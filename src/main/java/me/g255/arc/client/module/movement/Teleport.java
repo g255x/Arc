@@ -41,7 +41,7 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.player.StackSlotHelper;
 import me.g255.arc.client.utils.player.Vec3dPlayerUtils;
@@ -64,172 +64,172 @@ public final class Teleport extends ClientModule {
    Setting yawExtend = this.registerSetting(new NumberSetting("YawExtend", "Yaw extendw", 0.0F, 5.0F, 20.0F, this::isYawExtendVisible));
    Setting minPitch = this.registerSetting(new NumberSetting("MinPitch", "Min pitch", -90.0F, -90.0F, 90.0F, this::isMinPitchVisible));
    Setting maxPitch = this.registerSetting(new NumberSetting("MaxPitch", "Max pitch", -90.0F, 90.0F, 90.0F, this::isMaxPitchVisible));
-   Setting key = this.registerSetting(new KeybindSetting("Key", "key", k(this.Kn() + "-key", this::il), this::isKeyVisible));
-   public static boolean fc;
+   Setting key = this.registerSetting(new KeybindSetting("Key", "key", createPosition47(this.getConfigKey() + "-key", this::computeWidget14), this::isKeyVisible));
+   public static boolean isSetting77;
 
    public Teleport() {
       super("Teleport", "Teleport anyway", ModuleCategory.MOVEMENT);
       INSTANCE = this;
-      Managers.playerScreenManager.akr((UnidentifiedHelper17)this.key.atx());
+      Managers.playerScreenManager.setMovement((KeybindAction)this.key.getValue());
    }
 
-   public static Teleport ik() {
+   public static Teleport createSetting113() {
       return INSTANCE;
    }
 
-   public void il() {
-      if (client.player != null && this.mode.atx() == TeleportClickFreecamMode.Click && this.awg()) {
-         ClientPlayerEntity temp = client.player;
-         double temp2 = ((Float)this.range.atx()).floatValue();
-         boolean flag = (Boolean)this.fluids.atx();
-         double d = temp2;
-         HitResult hitResult = temp.raycast(d, 1.0F, flag);
+   public void computeWidget14() {
+      if (client.player != null && this.mode.getValue() == TeleportClickFreecamMode.Click && this.isEnabled()) {
+         ClientPlayerEntity widget306 = client.player;
+         double widget307 = ((Float)this.range.getValue()).floatValue();
+         boolean oldIsRange = (Boolean)this.fluids.getValue();
+         double range22 = widget307;
+         HitResult hitResult = widget306.raycast(range22, 1.0F, oldIsRange);
          if (hitResult instanceof BlockHitResult) {
             BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
             if (client.world.getBlockState(pos).isAir()) {
                return;
             }
 
-            BlockPos pos2 = ((BlockHitResult)hitResult).getBlockPos();
+            BlockPos range23 = ((BlockHitResult)hitResult).getBlockPos();
             Direction direction = Direction.UP;
-            this.im(pos2.offset(direction).toBottomCenterPos());
+            this.computePosition25(range23.offset(direction).toBottomCenterPos());
          }
       }
    }
 
-   public void im(Vec3d vec) {
-      int n;
-      if ((n = ((TeleportPearlSetPositionMode)this.type.atx()).ordinal()) != 0) {
-         if (n != 1) {
-            if (n != 2) {
-               if (n == 3) {
-                  Vec3dPlayerUtils.dZ(vec, SetPositionVanillaMode.Path);
+   public void computePosition25(Vec3d vec) {
+      int position321;
+      if ((position321 = ((TeleportPearlSetPositionMode)this.type.getValue()).ordinal()) != 0) {
+         if (position321 != 1) {
+            if (position321 != 2) {
+               if (position321 == 3) {
+                  Vec3dPlayerUtils.setPacket3(vec, SetPositionVanillaMode.POSITION);
                }
             } else {
-               Vec3dPlayerUtils.dZ(vec, SetPositionVanillaMode.Vanilla);
+               Vec3dPlayerUtils.setPacket3(vec, SetPositionVanillaMode.Vanilla);
             }
          } else {
-            Vec3dPlayerUtils.dZ(vec, SetPositionVanillaMode.SetPosition);
+            Vec3dPlayerUtils.setPacket3(vec, SetPositionVanillaMode.SetPosition);
          }
       } else {
-         StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.ENDER_PEARL, (SwapMode)this.swapAction.atx()).LK();
-         if (stackSlotHelper.LL()) {
-            float f = Float.NaN;
-            float f2 = 0.0F;
-            double d = 1.0E13F;
-            float f3 = RotationUtils.nN(vec);
-            float f4 = 0.0F;
+         StackSlotHelper stackSlotHelper = new StackSlotHelper(Items.ENDER_PEARL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+         if (stackSlotHelper.isSlotValid()) {
+            float slot371 = Float.NaN;
+            float slot372 = 0.0F;
+            double slot373 = 1.0E13F;
+            float slot374 = RotationUtils.createVector25(vec);
+            float slot375 = 0.0F;
             label378:
-            if (0.0F <= (Float)this.yawExtend.atx()) {
-               float[] fs;
-               int n2;
-               int n3;
-               float f5;
-               float f6;
-               Vec3d vec2;
-               Iterator iterator2;
-               double d2;
-               double d3;
-               double d4;
-               double d5;
-               double d6;
-               double d7;
+            if (0.0F <= (Float)this.yawExtend.getValue()) {
+               float[] slot376;
+               int slot377;
+               int slot378;
+               float yaw104;
+               float yaw105;
+               Vec3d yaw106;
+               Iterator yaw107;
+               double position322;
+               double position323;
+               double position324;
+               double velocity83;
+               double vector156;
+               double velocity84;
                label496: {
                   label495: {
                      label561: {
-                        fs = new float[]{1.0F, -1.0F};
-                        n2 = fs.length;
-                        n3 = 0;
-                        if (0 < n2) {
-                           float f7 = fs[0];
-                           f5 = MathHelper.wrapDegrees(f3 + 0.0F * f7);
-                           if (!Float.isNaN(Float.NaN) && Math.abs(Float.NaN - f3) < Math.abs(f5 - Float.NaN)) {
+                        slot376 = new float[]{1.0F, -1.0F};
+                        slot377 = slot376.length;
+                        slot378 = 0;
+                        if (0 < slot377) {
+                           float packet275 = slot376[0];
+                           yaw104 = MathHelper.wrapDegrees(slot374 + 0.0F * packet275);
+                           if (!Float.isNaN(Float.NaN) && Math.abs(Float.NaN - slot374) < Math.abs(yaw104 - Float.NaN)) {
                               while (true) {
-                                 if (!(++f4 <= (Float)this.yawExtend.atx())) {
+                                 if (!(++slot375 <= (Float)this.yawExtend.getValue())) {
                                     if (!Float.isNaN(Float.NaN)) {
-                                       int n4 = Managers.inventoryTracker.JS();
-                                       RotationUtils.nH(Float.NaN, 0.0F);
-                                       stackSlotHelper.LO(n4);
-                                       final float f8 = 0.0F;
-                                       final float f9 = Float.NaN;
-                                       Managers.serverManager.iQ(new SequencedPacketCreator() {
+                                       int packet276 = Managers.inventoryTracker.getSelectedSlot();
+                                       RotationUtils.getModule9(Float.NaN, 0.0F);
+                                       stackSlotHelper.swapToSlot(packet276);
+                                       final float packet277 = 0.0F;
+                                       final float packet278 = Float.NaN;
+                                       Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                                           public Packet predict(int vec) {
-                                             return Teleport.io(f9, f8, vec);
+                                             return Teleport.createPacket59(packet278, packet277, vec);
                                           }
                                        });
-                                       ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-                                       stackSlotHelper.LP(n4);
-                                       RotationUtils.nK();
+                                       ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+                                       stackSlotHelper.swapToSlotWithMode(packet276);
+                                       RotationUtils.getMovement6();
                                     }
 
                                     return;
                                  }
 
-                                 fs = new float[]{1.0F, -1.0F};
-                                 n2 = fs.length;
-                                 n3 = 0;
-                                 if (0 < n2) {
-                                    f7 = fs[0];
-                                    f5 = MathHelper.wrapDegrees(f3 + f4 * f7);
-                                    if (Float.isNaN(Float.NaN) || !(Math.abs(Float.NaN - f3) < Math.abs(f5 - Float.NaN))) {
-                                       f6 = (Float)this.minPitch.atx();
+                                 slot376 = new float[]{1.0F, -1.0F};
+                                 slot377 = slot376.length;
+                                 slot378 = 0;
+                                 if (0 < slot377) {
+                                    packet275 = slot376[0];
+                                    yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * packet275);
+                                    if (Float.isNaN(Float.NaN) || !(Math.abs(Float.NaN - slot374) < Math.abs(yaw104 - Float.NaN))) {
+                                       yaw105 = (Float)this.minPitch.getValue();
                                        break;
                                     }
                                  }
                               }
                            } else {
-                              f6 = (Float)this.minPitch.atx();
+                              yaw105 = (Float)this.minPitch.getValue();
                            }
                         } else {
                            label492:
                            while (true) {
-                              if (!(++f4 <= (Float)this.yawExtend.atx())) {
+                              if (!(++slot375 <= (Float)this.yawExtend.getValue())) {
                                  break label378;
                               }
 
-                              fs = new float[]{1.0F, -1.0F};
-                              n2 = fs.length;
-                              n3 = 0;
-                              if (0 < n2) {
-                                 float f10 = fs[0];
-                                 f5 = MathHelper.wrapDegrees(f3 + f4 * f10);
+                              slot376 = new float[]{1.0F, -1.0F};
+                              slot377 = slot376.length;
+                              slot378 = 0;
+                              if (0 < slot377) {
+                                 float lastTick = slot376[0];
+                                 yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * lastTick);
                                  Float.isNaN(Float.NaN);
-                                 f6 = (Float)this.minPitch.atx();
-                                 if (f6 <= (Float)this.maxPitch.atx()) {
-                                    float f11 = client.getRenderTickCounter().getTickDelta(true);
-                                    d2 = EntityBoxUtils.BC(client.player.prevX, client.player.getX(), f11);
-                                    d3 = EntityBoxUtils.BC(client.player.prevY, client.player.getY(), f11);
-                                    d4 = EntityBoxUtils.BC(client.player.prevZ, client.player.getZ(), f11);
-                                    ClientPlayerEntity player2 = client.player;
+                                 yaw105 = (Float)this.minPitch.getValue();
+                                 if (yaw105 <= (Float)this.maxPitch.getValue()) {
+                                    float firstTick = client.getRenderTickCounter().getTickDelta(true);
+                                    position322 = EntityBoxUtils.createVector3(client.player.prevX, client.player.getX(), firstTick);
+                                    position323 = EntityBoxUtils.createVector3(client.player.prevY, client.player.getY(), firstTick);
+                                    position324 = EntityBoxUtils.createVector3(client.player.prevZ, client.player.getZ(), firstTick);
+                                    ClientPlayerEntity tempTick = client.player;
                                     EntityPose entityPose = client.player.getPose();
-                                    d3 = d3 + player2.getEyeHeight(entityPose) - 0.1000000014901161;
-                                    d2 -= MathHelper.cos(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                                    d4 -= MathHelper.sin(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                                    d5 = -MathHelper.sin(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                    d6 = -MathHelper.sin(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                    d7 = MathHelper.cos(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                    float f12 = MathHelper.sqrt((float)(d5 * d5 + d6 * d6 + d7 * d7));
-                                    d5 /= f12;
-                                    d6 /= f12;
-                                    d7 /= f12;
-                                    d5 *= 1.5;
-                                    d6 *= 1.5;
-                                    d7 *= 1.5;
+                                    position323 = position323 + tempTick.getEyeHeight(entityPose) - 0.1000000014901161;
+                                    position322 -= MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                                    position324 -= MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                                    velocity83 = -MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                    vector156 = -MathHelper.sin(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                    velocity84 = MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                    float velocity85 = MathHelper.sqrt((float)(velocity83 * velocity83 + vector156 * vector156 + velocity84 * velocity84));
+                                    velocity83 /= velocity85;
+                                    vector156 /= velocity85;
+                                    velocity84 /= velocity85;
+                                    velocity83 *= 1.5;
+                                    vector156 *= 1.5;
+                                    velocity84 *= 1.5;
                                     if (client.player.isOnGround()) {
-                                       d5 += client.player.getVelocity().getX();
-                                       d7 += client.player.getVelocity().getZ();
-                                       vec2 = new Vec3d(d2, d3, d4);
-                                       d2 += d5;
-                                       d3 += d6;
-                                       d4 += d7;
-                                       BlockPos pos = BlockPos.ofFloored(d2, d3, d4);
+                                       velocity83 += client.player.getVelocity().getX();
+                                       velocity84 += client.player.getVelocity().getZ();
+                                       yaw106 = new Vec3d(position322, position323, position324);
+                                       position322 += velocity83;
+                                       position323 += vector156;
+                                       position324 += velocity84;
+                                       BlockPos pos = BlockPos.ofFloored(position322, position323, position324);
                                        if (client.world.getBlockState(pos).getBlock() != Blocks.WATER) {
-                                          d5 *= 0.99;
-                                          d6 *= 0.99;
-                                          d7 *= 0.99;
-                                          d6 -= 0.03F;
-                                          Box box = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                                          iterator2 = client.world.getOtherEntities((Entity)null, box).iterator();
+                                          velocity83 *= 0.99;
+                                          vector156 *= 0.99;
+                                          velocity84 *= 0.99;
+                                          vector156 -= 0.03F;
+                                          Box box = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                                          yaw107 = client.world.getOtherEntities((Entity)null, box).iterator();
                                           break label496;
                                        }
                                        break label495;
@@ -237,165 +237,165 @@ public final class Teleport extends ClientModule {
                                     break label561;
                                  }
 
-                                 while (++n3 < n2) {
-                                    f10 = fs[n3];
-                                    f5 = MathHelper.wrapDegrees(f3 + f4 * f10);
+                                 while (++slot378 < slot377) {
+                                    lastTick = slot376[slot378];
+                                    yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * lastTick);
                                     Float.isNaN(Float.NaN);
-                                    f6 = (Float)this.minPitch.atx();
-                                    if (f6 <= (Float)this.maxPitch.atx()) {
-                                       float f13 = client.getRenderTickCounter().getTickDelta(true);
-                                       d2 = EntityBoxUtils.BC(client.player.prevX, client.player.getX(), f13);
-                                       d3 = EntityBoxUtils.BC(client.player.prevY, client.player.getY(), f13);
-                                       d4 = EntityBoxUtils.BC(client.player.prevZ, client.player.getZ(), f13);
-                                       ClientPlayerEntity temp = client.player;
+                                    yaw105 = (Float)this.minPitch.getValue();
+                                    if (yaw105 <= (Float)this.maxPitch.getValue()) {
+                                       float newTick = client.getRenderTickCounter().getTickDelta(true);
+                                       position322 = EntityBoxUtils.createVector3(client.player.prevX, client.player.getX(), newTick);
+                                       position323 = EntityBoxUtils.createVector3(client.player.prevY, client.player.getY(), newTick);
+                                       position324 = EntityBoxUtils.createVector3(client.player.prevZ, client.player.getZ(), newTick);
+                                       ClientPlayerEntity oldTick = client.player;
                                        EntityPose entityPose2 = client.player.getPose();
-                                       d3 = d3 + temp.getEyeHeight(entityPose2) - 0.1000000014901161;
-                                       d2 -= MathHelper.cos(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                                       d4 -= MathHelper.sin(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                                       d5 = -MathHelper.sin(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                       d6 = -MathHelper.sin(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                       d7 = MathHelper.cos(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                                       float f14 = MathHelper.sqrt((float)(d5 * d5 + d6 * d6 + d7 * d7));
-                                       d5 /= f14;
-                                       d6 /= f14;
-                                       d7 /= f14;
-                                       d5 *= 1.5;
-                                       d6 *= 1.5;
-                                       d7 *= 1.5;
+                                       position323 = position323 + oldTick.getEyeHeight(entityPose2) - 0.1000000014901161;
+                                       position322 -= MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                                       position324 -= MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                                       velocity83 = -MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                       vector156 = -MathHelper.sin(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                       velocity84 = MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                                       float velocity86 = MathHelper.sqrt((float)(velocity83 * velocity83 + vector156 * vector156 + velocity84 * velocity84));
+                                       velocity83 /= velocity86;
+                                       vector156 /= velocity86;
+                                       velocity84 /= velocity86;
+                                       velocity83 *= 1.5;
+                                       vector156 *= 1.5;
+                                       velocity84 *= 1.5;
                                        if (!client.player.isOnGround()) {
                                           break label561;
                                        }
 
-                                       d5 += client.player.getVelocity().getX();
-                                       d7 += client.player.getVelocity().getZ();
+                                       velocity83 += client.player.getVelocity().getX();
+                                       velocity84 += client.player.getVelocity().getZ();
 
                                        while (true) {
-                                          vec2 = new Vec3d(d2, d3, d4);
-                                          d2 += d5;
-                                          d3 += d6;
-                                          d4 += d7;
-                                          BlockPos pos2 = BlockPos.ofFloored(d2, d3, d4);
-                                          if (client.world.getBlockState(pos2).getBlock() == Blocks.WATER) {
+                                          yaw106 = new Vec3d(position322, position323, position324);
+                                          position322 += velocity83;
+                                          position323 += vector156;
+                                          position324 += velocity84;
+                                          BlockPos velocity87 = BlockPos.ofFloored(position322, position323, position324);
+                                          if (client.world.getBlockState(velocity87).getBlock() == Blocks.WATER) {
                                              break label495;
                                           }
 
-                                          d5 *= 0.99;
-                                          d6 *= 0.99;
-                                          d7 *= 0.99;
-                                          d6 -= 0.03F;
-                                          Box box2 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                                          iterator2 = client.world.getOtherEntities((Entity)null, box2).iterator();
-                                          double d8;
-                                          double d9;
-                                          double d10;
-                                          if (!iterator2.hasNext()) {
-                                             Vec3d vec3 = new Vec3d(d2, d3, d4);
-                                             ClientWorld temp2 = client.world;
-                                             RaycastContext raycastContext = new RaycastContext(vec2, vec3, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
-                                             BlockHitResult blockHitResult = temp2.raycast(raycastContext);
+                                          velocity83 *= 0.99;
+                                          vector156 *= 0.99;
+                                          velocity84 *= 0.99;
+                                          vector156 -= 0.03F;
+                                          Box position325 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                                          yaw107 = client.world.getOtherEntities((Entity)null, position325).iterator();
+                                          double vector157;
+                                          double vector158;
+                                          double vector159;
+                                          if (!yaw107.hasNext()) {
+                                             Vec3d vector160 = new Vec3d(position322, position323, position324);
+                                             ClientWorld vector161 = client.world;
+                                             RaycastContext raycastContext = new RaycastContext(yaw106, vector160, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+                                             BlockHitResult blockHitResult = vector161.raycast(raycastContext);
                                              if (blockHitResult == null || blockHitResult.getType() != Type.BLOCK) {
                                                 continue;
                                              }
 
-                                             double d11 = vec2.x - vec.x;
-                                             double d12 = vec2.z - vec.z;
-                                             d8 = Math.sqrt(d11 * d11 + d12 * d12);
-                                             d9 = Math.abs(vec2.y - vec.y);
-                                             if (!(vec2.y > vec.y)) {
-                                                if (!(d9 > 0.5) && !(d8 > 5.0F * (1.0F - ((Float)this.accuracy.atx() - 1.0F) / 100.0F))) {
-                                                   int n5;
-                                                   if ((n5 = ((TeleportShortestAccurateMode)this.priority.atx()).ordinal()) == 0) {
-                                                      if (Float.isNaN(Float.NaN) || f6 > 0.0F) {
-                                                         f = f5;
-                                                         f2 = f6;
+                                             double vector162 = yaw106.x - vec.x;
+                                             double vector163 = yaw106.z - vec.z;
+                                             vector157 = Math.sqrt(vector162 * vector162 + vector163 * vector163);
+                                             vector158 = Math.abs(yaw106.y - vec.y);
+                                             if (!(yaw106.y > vec.y)) {
+                                                if (!(vector158 > 0.5) && !(vector157 > 5.0F * (1.0F - ((Float)this.accuracy.getValue() - 1.0F) / 100.0F))) {
+                                                   int index184;
+                                                   if ((index184 = ((TeleportShortestAccurateMode)this.priority.getValue()).ordinal()) == 0) {
+                                                      if (Float.isNaN(Float.NaN) || yaw105 > 0.0F) {
+                                                         slot371 = yaw104;
+                                                         slot372 = yaw105;
                                                       }
 
-                                                      f6 += 2.0F;
+                                                      yaw105 += 2.0F;
                                                       break label492;
                                                    }
 
-                                                   if (n5 == 1) {
-                                                      if (d8 < 1.0E13F) {
-                                                         f = f5;
-                                                         f2 = f6;
-                                                         d = d8;
+                                                   if (index184 == 1) {
+                                                      if (vector157 < 1.0E13F) {
+                                                         slot371 = yaw104;
+                                                         slot372 = yaw105;
+                                                         slot373 = vector157;
                                                       }
 
-                                                      f6 += 2.0F;
+                                                      yaw105 += 2.0F;
                                                       break label492;
                                                    }
 
-                                                   if (n5 == 2) {
+                                                   if (index184 == 2) {
                                                       Float.isNaN(Float.NaN);
-                                                      f = f5;
-                                                      f2 = f6;
-                                                      f6 += 2.0F;
+                                                      slot371 = yaw104;
+                                                      slot372 = yaw105;
+                                                      yaw105 += 2.0F;
                                                       break label492;
                                                    }
                                                 }
 
-                                                f6 += 2.0F;
+                                                yaw105 += 2.0F;
                                                 break label492;
                                              }
 
-                                             d10 = 2.0;
+                                             vector159 = 2.0;
                                           } else {
-                                             Object obj = iterator2.next();
-                                             if (obj == client.player || !((Entity)obj).canHit()) {
+                                             Object vector164 = yaw107.next();
+                                             if (vector164 == client.player || !((Entity)vector164).canHit()) {
                                                 break label496;
                                              }
 
-                                             Vec3d vec4 = new Vec3d(d2, d3, d4);
+                                             Vec3d vector165 = new Vec3d(position322, position323, position324);
                                              ClientWorld world2 = client.world;
-                                             RaycastContext raycastContext2 = new RaycastContext(vec2, vec4, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+                                             RaycastContext raycastContext2 = new RaycastContext(yaw106, vector165, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
                                              BlockHitResult blockHitResult2 = world2.raycast(raycastContext2);
                                              if (blockHitResult2 == null || blockHitResult2.getType() != Type.BLOCK) {
-                                                f6 += 2.0F;
+                                                yaw105 += 2.0F;
                                                 break label492;
                                              }
 
-                                             double d13 = vec2.x - vec.x;
-                                             double d14 = vec2.z - vec.z;
-                                             d8 = Math.sqrt(d13 * d13 + d14 * d14);
-                                             d9 = Math.abs(vec2.y - vec.y);
-                                             d10 = !(vec2.y > vec.y) ? 0.5 : 2.0;
+                                             double vector166 = yaw106.x - vec.x;
+                                             double vector167 = yaw106.z - vec.z;
+                                             vector157 = Math.sqrt(vector166 * vector166 + vector167 * vector167);
+                                             vector158 = Math.abs(yaw106.y - vec.y);
+                                             vector159 = !(yaw106.y > vec.y) ? 0.5 : 2.0;
                                           }
 
                                           label426:
-                                          if (!(d9 > d10) && !(d8 > 5.0F * (1.0F - ((Float)this.accuracy.atx() - 1.0F) / 100.0F))) {
-                                             int n6;
-                                             if ((n6 = ((TeleportShortestAccurateMode)this.priority.atx()).ordinal()) != 0) {
-                                                if (n6 == 1) {
-                                                   if (d8 < 1.0E13F) {
-                                                      f = f5;
-                                                      f2 = f6;
-                                                      d = d8;
+                                          if (!(vector158 > vector159) && !(vector157 > 5.0F * (1.0F - ((Float)this.accuracy.getValue() - 1.0F) / 100.0F))) {
+                                             int index185;
+                                             if ((index185 = ((TeleportShortestAccurateMode)this.priority.getValue()).ordinal()) != 0) {
+                                                if (index185 == 1) {
+                                                   if (vector157 < 1.0E13F) {
+                                                      slot371 = yaw104;
+                                                      slot372 = yaw105;
+                                                      slot373 = vector157;
                                                    }
 
-                                                   f6 += 2.0F;
+                                                   yaw105 += 2.0F;
                                                    break label492;
                                                 }
 
-                                                if (n6 != 2 || !Float.isNaN(Float.NaN) && !(f6 < 0.0F)) {
+                                                if (index185 != 2 || !Float.isNaN(Float.NaN) && !(yaw105 < 0.0F)) {
                                                    break label426;
                                                 }
 
-                                                f = f5;
-                                                f2 = f6;
-                                                f6 += 2.0F;
+                                                slot371 = yaw104;
+                                                slot372 = yaw105;
+                                                yaw105 += 2.0F;
                                                 break label492;
                                              }
 
-                                             if (Float.isNaN(Float.NaN) || f6 > 0.0F) {
-                                                f = f5;
-                                                f2 = f6;
+                                             if (Float.isNaN(Float.NaN) || yaw105 > 0.0F) {
+                                                slot371 = yaw104;
+                                                slot372 = yaw105;
                                              }
 
-                                             f6 += 2.0F;
+                                             yaw105 += 2.0F;
                                              break label492;
                                           }
 
-                                          f6 += 2.0F;
+                                          yaw105 += 2.0F;
                                           break label492;
                                        }
                                     }
@@ -405,365 +405,365 @@ public final class Teleport extends ClientModule {
                         }
 
                         label402:
-                        while (!(f6 <= (Float)this.maxPitch.atx())) {
-                           if (++n3 < n2) {
-                              float f15 = fs[n3];
-                              f5 = MathHelper.wrapDegrees(f3 + f4 * f15);
-                              if (Float.isNaN(f) || !(Math.abs(f - f3) < Math.abs(f5 - f))) {
-                                 f6 = (Float)this.minPitch.atx();
+                        while (!(yaw105 <= (Float)this.maxPitch.getValue())) {
+                           if (++slot378 < slot377) {
+                              float index186 = slot376[slot378];
+                              yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * index186);
+                              if (Float.isNaN(slot371) || !(Math.abs(slot371 - slot374) < Math.abs(yaw104 - slot371))) {
+                                 yaw105 = (Float)this.minPitch.getValue();
                                  continue;
                               }
                            }
 
-                           while (++f4 <= (Float)this.yawExtend.atx()) {
-                              fs = new float[]{1.0F, -1.0F};
-                              n2 = fs.length;
-                              n3 = 0;
-                              if (0 < n2) {
-                                 float f16 = fs[0];
-                                 f5 = MathHelper.wrapDegrees(f3 + f4 * f16);
-                                 if (Float.isNaN(f) || !(Math.abs(f - f3) < Math.abs(f5 - f))) {
-                                    f6 = (Float)this.minPitch.atx();
+                           while (++slot375 <= (Float)this.yawExtend.getValue()) {
+                              slot376 = new float[]{1.0F, -1.0F};
+                              slot377 = slot376.length;
+                              slot378 = 0;
+                              if (0 < slot377) {
+                                 float slot379 = slot376[0];
+                                 yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * slot379);
+                                 if (Float.isNaN(slot371) || !(Math.abs(slot371 - slot374) < Math.abs(yaw104 - slot371))) {
+                                    yaw105 = (Float)this.minPitch.getValue();
                                     continue label402;
                                  }
                               }
                            }
 
-                           if (!Float.isNaN(f)) {
-                              int n7 = Managers.inventoryTracker.JS();
-                              RotationUtils.nH(f, f2);
-                              stackSlotHelper.LO(n7);
-                              float f17 = f;
-                              float f18 = f2;
-                              final float f19 = f18;
-                              final float f20 = f17;
-                              Managers.serverManager.iQ(new SequencedPacketCreator() {
+                           if (!Float.isNaN(slot371)) {
+                              int packet279 = Managers.inventoryTracker.getSelectedSlot();
+                              RotationUtils.getModule9(slot371, slot372);
+                              stackSlotHelper.swapToSlot(packet279);
+                              float packet280 = slot371;
+                              float packet281 = slot372;
+                              final float packet282 = packet281;
+                              final float packet283 = packet280;
+                              Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                                  public Packet predict(int vec) {
-                                    return Teleport.io(f20, f19, vec);
+                                    return Teleport.createPacket59(packet283, packet282, vec);
                                  }
                               });
-                              ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-                              stackSlotHelper.LP(n7);
-                              RotationUtils.nK();
+                              ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+                              stackSlotHelper.swapToSlotWithMode(packet279);
+                              RotationUtils.getMovement6();
                            }
 
                            return;
                         }
 
-                        float f21 = client.getRenderTickCounter().getTickDelta(true);
-                        d2 = EntityBoxUtils.BC(client.player.prevX, client.player.getX(), f21);
-                        d3 = EntityBoxUtils.BC(client.player.prevY, client.player.getY(), f21);
-                        d4 = EntityBoxUtils.BC(client.player.prevZ, client.player.getZ(), f21);
-                        ClientPlayerEntity player3 = client.player;
+                        float slot380 = client.getRenderTickCounter().getTickDelta(true);
+                        position322 = EntityBoxUtils.createVector3(client.player.prevX, client.player.getX(), slot380);
+                        position323 = EntityBoxUtils.createVector3(client.player.prevY, client.player.getY(), slot380);
+                        position324 = EntityBoxUtils.createVector3(client.player.prevZ, client.player.getZ(), slot380);
+                        ClientPlayerEntity yaw108 = client.player;
                         EntityPose entityPose3 = client.player.getPose();
-                        d3 = d3 + player3.getEyeHeight(entityPose3) - 0.1000000014901161;
-                        d2 -= MathHelper.cos(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                        d4 -= MathHelper.sin(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                        d5 = -MathHelper.sin(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                        d6 = -MathHelper.sin(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                        d7 = MathHelper.cos(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                        float f22 = MathHelper.sqrt((float)(d5 * d5 + d6 * d6 + d7 * d7));
-                        d5 /= f22;
-                        d6 /= f22;
-                        d7 /= f22;
-                        d5 *= 1.5;
-                        d6 *= 1.5;
-                        d7 *= 1.5;
+                        position323 = position323 + yaw108.getEyeHeight(entityPose3) - 0.1000000014901161;
+                        position322 -= MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                        position324 -= MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                        velocity83 = -MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                        vector156 = -MathHelper.sin(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                        velocity84 = MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                        float velocity88 = MathHelper.sqrt((float)(velocity83 * velocity83 + vector156 * vector156 + velocity84 * velocity84));
+                        velocity83 /= velocity88;
+                        vector156 /= velocity88;
+                        velocity84 /= velocity88;
+                        velocity83 *= 1.5;
+                        vector156 *= 1.5;
+                        velocity84 *= 1.5;
                         if (client.player.isOnGround()) {
-                           d5 += client.player.getVelocity().getX();
-                           d7 += client.player.getVelocity().getZ();
-                           vec2 = new Vec3d(d2, d3, d4);
-                           d2 += d5;
-                           d3 += d6;
-                           d4 += d7;
-                           BlockPos pos3 = BlockPos.ofFloored(d2, d3, d4);
-                           if (client.world.getBlockState(pos3).getBlock() != Blocks.WATER) {
-                              d5 *= 0.99;
-                              d6 *= 0.99;
-                              d7 *= 0.99;
-                              d6 -= 0.03F;
-                              Box box3 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box3).iterator();
+                           velocity83 += client.player.getVelocity().getX();
+                           velocity84 += client.player.getVelocity().getZ();
+                           yaw106 = new Vec3d(position322, position323, position324);
+                           position322 += velocity83;
+                           position323 += vector156;
+                           position324 += velocity84;
+                           BlockPos velocity89 = BlockPos.ofFloored(position322, position323, position324);
+                           if (client.world.getBlockState(velocity89).getBlock() != Blocks.WATER) {
+                              velocity83 *= 0.99;
+                              vector156 *= 0.99;
+                              velocity84 *= 0.99;
+                              vector156 -= 0.03F;
+                              Box velocity90 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, velocity90).iterator();
                            } else {
-                              d5 *= 0.8;
-                              d6 *= 0.8;
-                              d7 *= 0.8;
-                              d6 -= 0.03F;
-                              Box box4 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box4).iterator();
+                              velocity83 *= 0.8;
+                              vector156 *= 0.8;
+                              velocity84 *= 0.8;
+                              vector156 -= 0.03F;
+                              Box velocity91 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, velocity91).iterator();
                            }
                         } else {
-                           d6 += client.player.getVelocity().getY();
-                           d5 += client.player.getVelocity().getX();
-                           d7 += client.player.getVelocity().getZ();
-                           vec2 = new Vec3d(d2, d3, d4);
-                           d2 += d5;
-                           d3 += d6;
-                           d4 += d7;
-                           BlockPos pos4 = BlockPos.ofFloored(d2, d3, d4);
-                           if (client.world.getBlockState(pos4).getBlock() != Blocks.WATER) {
-                              d5 *= 0.99;
-                              d6 *= 0.99;
-                              d7 *= 0.99;
-                              d6 -= 0.03F;
-                              Box box5 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box5).iterator();
+                           vector156 += client.player.getVelocity().getY();
+                           velocity83 += client.player.getVelocity().getX();
+                           velocity84 += client.player.getVelocity().getZ();
+                           yaw106 = new Vec3d(position322, position323, position324);
+                           position322 += velocity83;
+                           position323 += vector156;
+                           position324 += velocity84;
+                           BlockPos velocity92 = BlockPos.ofFloored(position322, position323, position324);
+                           if (client.world.getBlockState(velocity92).getBlock() != Blocks.WATER) {
+                              velocity83 *= 0.99;
+                              vector156 *= 0.99;
+                              velocity84 *= 0.99;
+                              vector156 -= 0.03F;
+                              Box position326 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, position326).iterator();
                            } else {
-                              d5 *= 0.8;
-                              d6 *= 0.8;
-                              d7 *= 0.8;
-                              d6 -= 0.03F;
-                              Box box6 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box6).iterator();
+                              velocity83 *= 0.8;
+                              vector156 *= 0.8;
+                              velocity84 *= 0.8;
+                              vector156 -= 0.03F;
+                              Box velocity93 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, velocity93).iterator();
                            }
                         }
                         break label496;
                      }
 
-                     d6 += client.player.getVelocity().getY();
-                     d5 += client.player.getVelocity().getX();
-                     d7 += client.player.getVelocity().getZ();
-                     vec2 = new Vec3d(d2, d3, d4);
-                     d2 += d5;
-                     d3 += d6;
-                     d4 += d7;
-                     BlockPos pos5 = BlockPos.ofFloored(d2, d3, d4);
-                     if (client.world.getBlockState(pos5).getBlock() != Blocks.WATER) {
-                        d5 *= 0.99;
-                        d6 *= 0.99;
-                        d7 *= 0.99;
-                        d6 -= 0.03F;
-                        Box box7 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box7).iterator();
+                     vector156 += client.player.getVelocity().getY();
+                     velocity83 += client.player.getVelocity().getX();
+                     velocity84 += client.player.getVelocity().getZ();
+                     yaw106 = new Vec3d(position322, position323, position324);
+                     position322 += velocity83;
+                     position323 += vector156;
+                     position324 += velocity84;
+                     BlockPos velocity94 = BlockPos.ofFloored(position322, position323, position324);
+                     if (client.world.getBlockState(velocity94).getBlock() != Blocks.WATER) {
+                        velocity83 *= 0.99;
+                        vector156 *= 0.99;
+                        velocity84 *= 0.99;
+                        vector156 -= 0.03F;
+                        Box position327 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, position327).iterator();
                      } else {
-                        d5 *= 0.8;
-                        d6 *= 0.8;
-                        d7 *= 0.8;
-                        d6 -= 0.03F;
-                        Box box8 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box8).iterator();
+                        velocity83 *= 0.8;
+                        vector156 *= 0.8;
+                        velocity84 *= 0.8;
+                        vector156 -= 0.03F;
+                        Box box37 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, box37).iterator();
                      }
                      break label496;
                   }
 
-                  d5 *= 0.8;
-                  d6 *= 0.8;
-                  d7 *= 0.8;
-                  d6 -= 0.03F;
-                  Box box9 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                  iterator2 = client.world.getOtherEntities((Entity)null, box9).iterator();
+                  velocity83 *= 0.8;
+                  vector156 *= 0.8;
+                  velocity84 *= 0.8;
+                  vector156 -= 0.03F;
+                  Box vector168 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                  yaw107 = client.world.getOtherEntities((Entity)null, vector168).iterator();
                }
 
                while (true) {
                   while (true) {
-                     double d15;
-                     double d16;
-                     double d17;
-                     if (!iterator2.hasNext()) {
-                        Vec3d vec5 = new Vec3d(d2, d3, d4);
+                     double vector169;
+                     double vector170;
+                     double position328;
+                     if (!yaw107.hasNext()) {
+                        Vec3d position329 = new Vec3d(position322, position323, position324);
                         ClientWorld world3 = client.world;
-                        RaycastContext raycastContext3 = new RaycastContext(vec2, vec5, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+                        RaycastContext raycastContext3 = new RaycastContext(yaw106, position329, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
                         BlockHitResult blockHitResult3 = world3.raycast(raycastContext3);
                         if (blockHitResult3 == null || blockHitResult3.getType() != Type.BLOCK) {
-                           vec2 = new Vec3d(d2, d3, d4);
-                           d2 += d5;
-                           d3 += d6;
-                           d4 += d7;
-                           BlockPos pos6 = BlockPos.ofFloored(d2, d3, d4);
-                           if (client.world.getBlockState(pos6).getBlock() != Blocks.WATER) {
-                              d5 *= 0.99;
-                              d6 *= 0.99;
-                              d7 *= 0.99;
-                              d6 -= 0.03F;
-                              Box box10 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box10).iterator();
+                           yaw106 = new Vec3d(position322, position323, position324);
+                           position322 += velocity83;
+                           position323 += vector156;
+                           position324 += velocity84;
+                           BlockPos position330 = BlockPos.ofFloored(position322, position323, position324);
+                           if (client.world.getBlockState(position330).getBlock() != Blocks.WATER) {
+                              velocity83 *= 0.99;
+                              vector156 *= 0.99;
+                              velocity84 *= 0.99;
+                              vector156 -= 0.03F;
+                              Box position331 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, position331).iterator();
                            } else {
-                              d5 *= 0.8;
-                              d6 *= 0.8;
-                              d7 *= 0.8;
-                              d6 -= 0.03F;
-                              Box box11 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                              iterator2 = client.world.getOtherEntities((Entity)null, box11).iterator();
+                              velocity83 *= 0.8;
+                              vector156 *= 0.8;
+                              velocity84 *= 0.8;
+                              vector156 -= 0.03F;
+                              Box box38 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                              yaw107 = client.world.getOtherEntities((Entity)null, box38).iterator();
                            }
                            continue;
                         }
 
-                        double d18 = vec2.x - vec.x;
-                        double d19 = vec2.z - vec.z;
-                        d15 = Math.sqrt(d18 * d18 + d19 * d19);
-                        d16 = Math.abs(vec2.y - vec.y);
-                        d17 = !(vec2.y > vec.y) ? 0.5 : 2.0;
+                        double vector171 = yaw106.x - vec.x;
+                        double vector172 = yaw106.z - vec.z;
+                        vector169 = Math.sqrt(vector171 * vector171 + vector172 * vector172);
+                        vector170 = Math.abs(yaw106.y - vec.y);
+                        position328 = !(yaw106.y > vec.y) ? 0.5 : 2.0;
                      } else {
-                        Object obj2 = iterator2.next();
-                        if (obj2 == client.player || !((Entity)obj2).canHit()) {
+                        Object vector173 = yaw107.next();
+                        if (vector173 == client.player || !((Entity)vector173).canHit()) {
                            continue;
                         }
 
-                        Vec3d vec6 = new Vec3d(d2, d3, d4);
+                        Vec3d vector174 = new Vec3d(position322, position323, position324);
                         ClientWorld world4 = client.world;
-                        RaycastContext raycastContext4 = new RaycastContext(vec2, vec6, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
+                        RaycastContext raycastContext4 = new RaycastContext(yaw106, vector174, ShapeType.COLLIDER, FluidHandling.NONE, client.player);
                         BlockHitResult blockHitResult4 = world4.raycast(raycastContext4);
                         if (blockHitResult4 == null || blockHitResult4.getType() != Type.BLOCK) {
-                           f6 += 2.0F;
+                           yaw105 += 2.0F;
                            break;
                         }
 
-                        double d20 = vec2.x - vec.x;
-                        double d21 = vec2.z - vec.z;
-                        d15 = Math.sqrt(d20 * d20 + d21 * d21);
-                        d16 = Math.abs(vec2.y - vec.y);
-                        d17 = !(vec2.y > vec.y) ? 0.5 : 2.0;
+                        double vector175 = yaw106.x - vec.x;
+                        double vector176 = yaw106.z - vec.z;
+                        vector169 = Math.sqrt(vector175 * vector175 + vector176 * vector176);
+                        vector170 = Math.abs(yaw106.y - vec.y);
+                        position328 = !(yaw106.y > vec.y) ? 0.5 : 2.0;
                      }
 
                      label355:
-                     if (!(d16 > d17) && !(d15 > 5.0F * (1.0F - ((Float)this.accuracy.atx() - 1.0F) / 100.0F))) {
-                        int n8;
-                        if ((n8 = ((TeleportShortestAccurateMode)this.priority.atx()).ordinal()) != 0) {
-                           if (n8 == 1) {
-                              if (d15 < d) {
-                                 f = f5;
-                                 f2 = f6;
-                                 d = d15;
+                     if (!(vector170 > position328) && !(vector169 > 5.0F * (1.0F - ((Float)this.accuracy.getValue() - 1.0F) / 100.0F))) {
+                        int index187;
+                        if ((index187 = ((TeleportShortestAccurateMode)this.priority.getValue()).ordinal()) != 0) {
+                           if (index187 == 1) {
+                              if (vector169 < slot373) {
+                                 slot371 = yaw104;
+                                 slot372 = yaw105;
+                                 slot373 = vector169;
                               }
 
-                              f6 += 2.0F;
+                              yaw105 += 2.0F;
                               break;
                            }
 
-                           if (n8 != 2 || !Float.isNaN(f) && !(f6 < f2)) {
+                           if (index187 != 2 || !Float.isNaN(slot371) && !(yaw105 < slot372)) {
                               break label355;
                            }
 
-                           f = f5;
-                           f2 = f6;
-                           f6 += 2.0F;
+                           slot371 = yaw104;
+                           slot372 = yaw105;
+                           yaw105 += 2.0F;
                            break;
                         }
 
-                        if (Float.isNaN(f) || f6 > f2) {
-                           f = f5;
-                           f2 = f6;
+                        if (Float.isNaN(slot371) || yaw105 > slot372) {
+                           slot371 = yaw104;
+                           slot372 = yaw105;
                         }
 
-                        f6 += 2.0F;
+                        yaw105 += 2.0F;
                         break;
                      }
 
-                     f6 += 2.0F;
+                     yaw105 += 2.0F;
                      break;
                   }
 
                   label336:
-                  while (!(f6 <= (Float)this.maxPitch.atx())) {
-                     if (++n3 < n2) {
-                        float f23 = fs[n3];
-                        f5 = MathHelper.wrapDegrees(f3 + f4 * f23);
-                        if (Float.isNaN(f) || !(Math.abs(f - f3) < Math.abs(f5 - f))) {
-                           f6 = (Float)this.minPitch.atx();
+                  while (!(yaw105 <= (Float)this.maxPitch.getValue())) {
+                     if (++slot378 < slot377) {
+                        float index188 = slot376[slot378];
+                        yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * index188);
+                        if (Float.isNaN(slot371) || !(Math.abs(slot371 - slot374) < Math.abs(yaw104 - slot371))) {
+                           yaw105 = (Float)this.minPitch.getValue();
                            continue;
                         }
                      }
 
-                     while (++f4 <= (Float)this.yawExtend.atx()) {
-                        fs = new float[]{1.0F, -1.0F};
-                        n2 = fs.length;
-                        n3 = 0;
-                        if (0 < n2) {
-                           float f24 = fs[0];
-                           f5 = MathHelper.wrapDegrees(f3 + f4 * f24);
-                           if (Float.isNaN(f) || !(Math.abs(f - f3) < Math.abs(f5 - f))) {
-                              f6 = (Float)this.minPitch.atx();
+                     while (++slot375 <= (Float)this.yawExtend.getValue()) {
+                        slot376 = new float[]{1.0F, -1.0F};
+                        slot377 = slot376.length;
+                        slot378 = 0;
+                        if (0 < slot377) {
+                           float slot381 = slot376[0];
+                           yaw104 = MathHelper.wrapDegrees(slot374 + slot375 * slot381);
+                           if (Float.isNaN(slot371) || !(Math.abs(slot371 - slot374) < Math.abs(yaw104 - slot371))) {
+                              yaw105 = (Float)this.minPitch.getValue();
                               continue label336;
                            }
                         }
                      }
 
-                     if (!Float.isNaN(f)) {
-                        int n9 = Managers.inventoryTracker.JS();
-                        RotationUtils.nH(f, f2);
-                        stackSlotHelper.LO(n9);
-                        float f25 = f;
-                        float f26 = f2;
-                        final float f27 = f26;
-                        final float f28 = f25;
-                        Managers.serverManager.iQ(new SequencedPacketCreator() {
+                     if (!Float.isNaN(slot371)) {
+                        int packet284 = Managers.inventoryTracker.getSelectedSlot();
+                        RotationUtils.getModule9(slot371, slot372);
+                        stackSlotHelper.swapToSlot(packet284);
+                        float packet285 = slot371;
+                        float packet286 = slot372;
+                        final float packet287 = packet286;
+                        final float packet288 = packet285;
+                        Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                            public Packet predict(int vec) {
-                              return Teleport.io(f28, f27, vec);
+                              return Teleport.createPacket59(packet288, packet287, vec);
                            }
                         });
-                        ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-                        stackSlotHelper.LP(n9);
-                        RotationUtils.nK();
+                        ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+                        stackSlotHelper.swapToSlotWithMode(packet284);
+                        RotationUtils.getMovement6();
                      }
 
                      return;
                   }
 
-                  float f29 = client.getRenderTickCounter().getTickDelta(true);
-                  d2 = EntityBoxUtils.BC(client.player.prevX, client.player.getX(), f29);
-                  d3 = EntityBoxUtils.BC(client.player.prevY, client.player.getY(), f29);
-                  d4 = EntityBoxUtils.BC(client.player.prevZ, client.player.getZ(), f29);
-                  ClientPlayerEntity player4 = client.player;
+                  float slot382 = client.getRenderTickCounter().getTickDelta(true);
+                  position322 = EntityBoxUtils.createVector3(client.player.prevX, client.player.getX(), slot382);
+                  position323 = EntityBoxUtils.createVector3(client.player.prevY, client.player.getY(), slot382);
+                  position324 = EntityBoxUtils.createVector3(client.player.prevZ, client.player.getZ(), slot382);
+                  ClientPlayerEntity yaw109 = client.player;
                   EntityPose entityPose4 = client.player.getPose();
-                  d3 = d3 + player4.getEyeHeight(entityPose4) - 0.1000000014901161;
-                  d2 -= MathHelper.cos(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                  d4 -= MathHelper.sin(f5 / 180.0F * (float) Math.PI) * 0.16F;
-                  d5 = -MathHelper.sin(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                  d6 = -MathHelper.sin(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                  d7 = MathHelper.cos(f5 / 180.0F * (float) Math.PI) * MathHelper.cos(f6 / 180.0F * (float) Math.PI) * 0.4F;
-                  float f30 = MathHelper.sqrt((float)(d5 * d5 + d6 * d6 + d7 * d7));
-                  d5 /= f30;
-                  d6 /= f30;
-                  d7 /= f30;
-                  d5 *= 1.5;
-                  d6 *= 1.5;
-                  d7 *= 1.5;
+                  position323 = position323 + yaw109.getEyeHeight(entityPose4) - 0.1000000014901161;
+                  position322 -= MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                  position324 -= MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * 0.16F;
+                  velocity83 = -MathHelper.sin(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                  vector156 = -MathHelper.sin(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                  velocity84 = MathHelper.cos(yaw104 / 180.0F * (float) Math.PI) * MathHelper.cos(yaw105 / 180.0F * (float) Math.PI) * 0.4F;
+                  float velocity95 = MathHelper.sqrt((float)(velocity83 * velocity83 + vector156 * vector156 + velocity84 * velocity84));
+                  velocity83 /= velocity95;
+                  vector156 /= velocity95;
+                  velocity84 /= velocity95;
+                  velocity83 *= 1.5;
+                  vector156 *= 1.5;
+                  velocity84 *= 1.5;
                   if (client.player.isOnGround()) {
-                     d5 += client.player.getVelocity().getX();
-                     d7 += client.player.getVelocity().getZ();
-                     vec2 = new Vec3d(d2, d3, d4);
-                     d2 += d5;
-                     d3 += d6;
-                     d4 += d7;
-                     BlockPos pos7 = BlockPos.ofFloored(d2, d3, d4);
-                     if (client.world.getBlockState(pos7).getBlock() != Blocks.WATER) {
-                        d5 *= 0.99;
-                        d6 *= 0.99;
-                        d7 *= 0.99;
-                        d6 -= 0.03F;
-                        Box box12 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box12).iterator();
+                     velocity83 += client.player.getVelocity().getX();
+                     velocity84 += client.player.getVelocity().getZ();
+                     yaw106 = new Vec3d(position322, position323, position324);
+                     position322 += velocity83;
+                     position323 += vector156;
+                     position324 += velocity84;
+                     BlockPos velocity96 = BlockPos.ofFloored(position322, position323, position324);
+                     if (client.world.getBlockState(velocity96).getBlock() != Blocks.WATER) {
+                        velocity83 *= 0.99;
+                        vector156 *= 0.99;
+                        velocity84 *= 0.99;
+                        vector156 -= 0.03F;
+                        Box velocity97 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, velocity97).iterator();
                      } else {
-                        d5 *= 0.8;
-                        d6 *= 0.8;
-                        d7 *= 0.8;
-                        d6 -= 0.03F;
-                        Box box13 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box13).iterator();
+                        velocity83 *= 0.8;
+                        vector156 *= 0.8;
+                        velocity84 *= 0.8;
+                        vector156 -= 0.03F;
+                        Box velocity98 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, velocity98).iterator();
                      }
                   } else {
-                     d6 += client.player.getVelocity().getY();
-                     d5 += client.player.getVelocity().getX();
-                     d7 += client.player.getVelocity().getZ();
-                     vec2 = new Vec3d(d2, d3, d4);
-                     d2 += d5;
-                     d3 += d6;
-                     d4 += d7;
-                     BlockPos pos8 = BlockPos.ofFloored(d2, d3, d4);
-                     if (client.world.getBlockState(pos8).getBlock() != Blocks.WATER) {
-                        d5 *= 0.99;
-                        d6 *= 0.99;
-                        d7 *= 0.99;
-                        d6 -= 0.03F;
-                        Box box14 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box14).iterator();
+                     vector156 += client.player.getVelocity().getY();
+                     velocity83 += client.player.getVelocity().getX();
+                     velocity84 += client.player.getVelocity().getZ();
+                     yaw106 = new Vec3d(position322, position323, position324);
+                     position322 += velocity83;
+                     position323 += vector156;
+                     position324 += velocity84;
+                     BlockPos velocity99 = BlockPos.ofFloored(position322, position323, position324);
+                     if (client.world.getBlockState(velocity99).getBlock() != Blocks.WATER) {
+                        velocity83 *= 0.99;
+                        vector156 *= 0.99;
+                        velocity84 *= 0.99;
+                        vector156 -= 0.03F;
+                        Box position332 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, position332).iterator();
                      } else {
-                        d5 *= 0.8;
-                        d6 *= 0.8;
-                        d7 *= 0.8;
-                        d6 -= 0.03F;
-                        Box box15 = new Box(d2 - 0.25, d3 - 0.25, d4 - 0.25, d2 + 0.25, d3 + 0.25, d4 + 0.25);
-                        iterator2 = client.world.getOtherEntities((Entity)null, box15).iterator();
+                        velocity83 *= 0.8;
+                        vector156 *= 0.8;
+                        velocity84 *= 0.8;
+                        vector156 -= 0.03F;
+                        Box box39 = new Box(position322 - 0.25, position323 - 0.25, position324 - 0.25, position322 + 0.25, position323 + 0.25, position324 + 0.25);
+                        yaw107 = client.world.getOtherEntities((Entity)null, box39).iterator();
                      }
                   }
                }
@@ -777,11 +777,11 @@ public final class Teleport extends ClientModule {
    @EventListener
    public void in(Render3DContext render3DContext) {
       if (client.player != null) {
-         ClientPlayerEntity temp = client.player;
-         double temp2 = ((Float)this.range.atx()).floatValue();
-         boolean flag = (Boolean)this.fluids.atx();
-         double d = temp2;
-         HitResult hitResult = temp.raycast(d, 1.0F, flag);
+         ClientPlayerEntity event1288 = client.player;
+         double event1289 = ((Float)this.range.getValue()).floatValue();
+         boolean isEvent230 = (Boolean)this.fluids.getValue();
+         double event1290 = event1289;
+         HitResult hitResult = event1288.raycast(event1290, 1.0F, isEvent230);
          if (hitResult instanceof BlockHitResult) {
             BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
             if (client.world.getBlockState(pos).isAir()) {
@@ -789,111 +789,111 @@ public final class Teleport extends ClientModule {
             }
 
             BoxRenderer boxRenderer2 = render3DContext.boxRenderer;
-            Color color = ColorHelper3.auO().auW(30);
+            Color color = ColorHelper3.getInstance().createSetting89(30);
             BoxRenderer boxRenderer3 = boxRenderer2;
-            Color color2 = color;
-            Color temp3 = ColorHelper3.auO().auW(145);
-            ShapeMode shapeMode = ShapeMode.Both;
-            Color color3 = temp3;
-            Color color4 = color2;
-            boxRenderer3.Zc(pos, color4, color3, shapeMode);
+            Color packet289 = color;
+            Color packet290 = ColorHelper3.getInstance().createSetting89(145);
+            ShapeMode shapeMode = ShapeMode.SIDE;
+            Color packet291 = packet290;
+            Color packet292 = packet289;
+            boxRenderer3.computeColor17(pos, packet292, packet291, shapeMode);
          }
       }
    }
 
-   static Packet io(float f, float f2, int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, f, f2);
+   static Packet createPacket59(float packet293, float packet294, int packet295) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet295, packet293, packet294);
    }
 
    private Boolean isKeyVisible() {
-      boolean flag;
-      if (this.mode.atx() == TeleportClickFreecamMode.Click) {
-         flag = true;
+      boolean isPacket59;
+      if (this.mode.getValue() == TeleportClickFreecamMode.Click) {
+         isPacket59 = true;
       } else {
-         flag = false;
+         isPacket59 = false;
       }
 
-      return flag;
+      return isPacket59;
    }
 
    private Boolean isMaxPitchVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isPosition87;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isPosition87 = true;
       } else {
-         flag = false;
+         isPosition87 = false;
       }
 
-      return flag;
+      return isPosition87;
    }
 
    private Boolean isMinPitchVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isPosition88;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isPosition88 = true;
       } else {
-         flag = false;
+         isPosition88 = false;
       }
 
-      return flag;
+      return isPosition88;
    }
 
    private Boolean isYawExtendVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isPosition89;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isPosition89 = true;
       } else {
-         flag = false;
+         isPosition89 = false;
       }
 
-      return flag;
+      return isPosition89;
    }
 
    private Boolean isSwingVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isSlot30;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isSlot30 = true;
       } else {
-         flag = false;
+         isSlot30 = false;
       }
 
-      return flag;
+      return isSlot30;
    }
 
    private Boolean isSwapActionVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isSlot31;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isSlot31 = true;
       } else {
-         flag = false;
+         isSlot31 = false;
       }
 
-      return flag;
+      return isSlot31;
    }
 
    private Boolean isPriorityVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isPosition90;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isPosition90 = true;
       } else {
-         flag = false;
+         isPosition90 = false;
       }
 
-      return flag;
+      return isPosition90;
    }
 
    private Boolean isAccuracyVisible() {
-      boolean flag;
-      if (this.type.atx() == TeleportPearlSetPositionMode.Pearl) {
-         flag = true;
+      boolean isPosition91;
+      if (this.type.getValue() == TeleportPearlSetPositionMode.Pearl) {
+         isPosition91 = true;
       } else {
-         flag = false;
+         isPosition91 = false;
       }
 
-      return flag;
+      return isPosition91;
    }
 
-   private static UnidentifiedHelper17 k(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, 76, runnable);
+   private static KeybindAction createPosition47(String str, Runnable runnable) {
+      return new KeybindAction(str, 76, runnable);
    }
 }

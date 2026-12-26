@@ -19,7 +19,7 @@ import me.g255.arc.client.event.network.ChannelRead0Event;
 import me.g255.arc.client.event.network.ConnectEvent;
 import me.g255.arc.client.event.network.SendImmediatelyEvent;
 import me.g255.arc.client.handler.PacketHandler;
-import me.g255.arc.client.utils.combat.UnidentifiedHelper11;
+import me.g255.arc.client.utils.combat.AttackWindowCounter;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 import net.minecraft.client.network.PendingUpdateManager;
@@ -27,14 +27,14 @@ import me.g255.arc.client.config.ConfigContainer;
 import me.g255.arc.client.mixin.ClientWorldMixin2;
 
 public class ServerManager {
-   private static final Set a_ = new HashSet();
-   private final UnidentifiedHelper11 unidentifiedHelper11 = new UnidentifiedHelper11();
-   private final UnidentifiedHelper11 unidentifiedHelper112 = new UnidentifiedHelper11();
+   private static final Set event117 = new HashSet();
+   private final AttackWindowCounter unidentifiedHelper11 = new AttackWindowCounter();
+   private final AttackWindowCounter unidentifiedHelper112 = new AttackWindowCounter();
    private ServerAddress serverAddress;
    private ServerInfo serverInfo;
 
    public ServerManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
@@ -45,58 +45,58 @@ public class ServerManager {
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      a_.clear();
+      event117.clear();
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      this.unidentifiedHelper11.Ln();
+      this.unidentifiedHelper11.createTimestamp();
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      this.unidentifiedHelper112.Ln();
+      this.unidentifiedHelper112.createTimestamp();
    }
 
-   public void iN(ServerAddress serverAddress2, ServerInfo serverInfo2) {
+   public void computeEvent73(ServerAddress serverAddress2, ServerInfo serverInfo2) {
       if (Mc.client.getNetworkHandler() != null) {
-         ClientConnection temp = Mc.client.getNetworkHandler().getConnection();
-         String temp2 = serverAddress2.getAddress();
-         int temp3 = serverAddress2.getPort();
+         ClientConnection event384 = Mc.client.getNetworkHandler().getConnection();
+         String event385 = serverAddress2.getAddress();
+         int event386 = serverAddress2.getPort();
          MinecraftClient client2 = Mc.client;
-         int n2 = temp3;
-         String str = temp2;
-         temp = temp;
-         temp2 = str;
-         ClientLoginNetworkHandler clientLoginNetworkHandler = a(client2.getNetworkHandler().getConnection(), Mc.client, serverInfo2);
-         n2 = n2;
-         str = temp2;
-         temp.connect(str, n2, (ClientLoginPacketListener)clientLoginNetworkHandler);
+         int event387 = event386;
+         String str = event385;
+         event384 = event384;
+         event385 = str;
+         ClientLoginNetworkHandler clientLoginNetworkHandler = createPacket31(client2.getNetworkHandler().getConnection(), Mc.client, serverInfo2);
+         event387 = event387;
+         str = event385;
+         event384.connect(str, event387, (ClientLoginPacketListener)clientLoginNetworkHandler);
       }
    }
 
-   public void iO(char c, Packet packet2) {
+   public void sendPacket(char packet41, Packet packet42) {
       if (Mc.client.getNetworkHandler() != null) {
-         a_.add(packet2);
-         Mc.client.getNetworkHandler().sendPacket(packet2);
+         event117.add(packet42);
+         Mc.client.getNetworkHandler().sendPacket(packet42);
       }
    }
 
-   public void iP(Packet packet2) {
+   public void computePacket7(Packet packet43) {
       if (Mc.client.getNetworkHandler() != null) {
-         a_.add(packet2);
-         ((PacketHandler)Mc.client.getNetworkHandler()).jG(packet2);
+         event117.add(packet43);
+         ((PacketHandler)Mc.client.getNetworkHandler()).createEvent4(packet43);
       }
    }
 
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void iQ(SequencedPacketCreator sequencedPacketCreator) {
+   public void sendSequencedPacket(SequencedPacketCreator sequencedPacketCreator) {
        if (Mc.client.world == null) return;
        PendingUpdateManager pendingUpdateManager = ((ClientWorldMixin2)Mc.client.world).hookGetPendingUpdateManager().incrementSequence();
        try {
-           int n = pendingUpdateManager.getSequence();
-           Packet packet = sequencedPacketCreator.predict(n);
-           this.iO('\uf560', packet);
+           int packet44 = pendingUpdateManager.getSequence();
+           Packet packet = sequencedPacketCreator.predict(packet44);
+           this.sendPacket('\uf560', packet);
            if (pendingUpdateManager == null) return;
        }
        catch (Throwable throwable) {
@@ -116,13 +116,13 @@ public class ServerManager {
    }
 
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void iR(SequencedPacketCreator sequencedPacketCreator) {
+   public void computePacket8(SequencedPacketCreator sequencedPacketCreator) {
        if (Mc.client.world == null) return;
        PendingUpdateManager pendingUpdateManager = ((ClientWorldMixin2)Mc.client.world).hookGetPendingUpdateManager().incrementSequence();
        try {
-           int n = pendingUpdateManager.getSequence();
-           Packet packet = sequencedPacketCreator.predict(n);
-           this.iP(packet);
+           int packet45 = pendingUpdateManager.getSequence();
+           Packet packet = sequencedPacketCreator.predict(packet45);
+           this.computePacket7(packet);
            if (pendingUpdateManager == null) return;
        }
        catch (Throwable throwable) {
@@ -141,11 +141,11 @@ public class ServerManager {
        pendingUpdateManager.close();
    }
 
-   public int iS() {
+   public int computeFile() {
       if (Mc.client.getNetworkHandler() != null) {
-         ClientPlayNetworkHandler temp = Mc.client.getNetworkHandler();
-         UUID uuid = Mc.client.player.getGameProfile().getId();
-         PlayerListEntry playerListEntry = temp.getPlayerListEntry(uuid);
+         ClientPlayNetworkHandler file12 = Mc.client.getNetworkHandler();
+         UUID file13 = Mc.client.player.getGameProfile().getId();
+         PlayerListEntry playerListEntry = file12.getPlayerListEntry(file13);
          if (playerListEntry != null) {
             return playerListEntry.getLatency();
          }
@@ -170,31 +170,31 @@ public class ServerManager {
       this.serverInfo = serverInfo2;
    }
 
-   public boolean iX() {
-      return this.jb().contains("9b9t.com");
+   public boolean isFlag53() {
+      return this.createPacket60().contains("9b9t.com");
    }
 
-   public boolean iY() {
-      return this.jb().contains("2b2t.org");
+   public boolean isFlag54() {
+      return this.createPacket60().contains("2b2t.org");
    }
 
-   public int iZ() {
-      return this.unidentifiedHelper11.Lo();
+   public int getPlayer5() {
+      return this.unidentifiedHelper11.createMovement2();
    }
 
-   public int ja() {
-      return this.unidentifiedHelper112.Lo();
+   public int getPacket10() {
+      return this.unidentifiedHelper112.createMovement2();
    }
 
-   public String jb() {
+   public String createPacket60() {
       return this.serverInfo != null ? this.serverInfo.address : "Singleplayer";
    }
 
-   public boolean jc(Packet packet2) {
-      return a_.contains(packet2);
+   public boolean isPacket23(Packet packet46) {
+      return event117.contains(packet46);
    }
 
-   private static ClientLoginNetworkHandler a(ClientConnection clientConnection, MinecraftClient client2, ServerInfo serverInfo2) {
+   private static ClientLoginNetworkHandler createPacket31(ClientConnection clientConnection, MinecraftClient client2, ServerInfo serverInfo2) {
       return new ClientLoginNetworkHandler(clientConnection, client2, serverInfo2, null, false, null, null, null);
    }
 }

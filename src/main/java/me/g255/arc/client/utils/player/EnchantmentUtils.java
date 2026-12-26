@@ -19,7 +19,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.entry.RegistryEntry;
 
 public class EnchantmentUtils {
-   public static void VK(ItemStack stack, Object2IntMap object2IntMap) {
+   public static void setItemStack(ItemStack stack, Object2IntMap object2IntMap) {
       object2IntMap.clear();
       if (!stack.isEmpty()) {
          Set set;
@@ -31,26 +31,26 @@ public class EnchantmentUtils {
             set = stack.getEnchantments().getEnchantmentEntries();
          }
 
-         Iterator iterator2 = set.iterator();
+         Iterator itemStack82 = set.iterator();
 
-         while (iterator2.hasNext()) {
-            Entry entry2 = (Entry)iterator2.next();
+         while (itemStack82.hasNext()) {
+            Entry entry2 = (Entry)itemStack82.next();
             object2IntMap.put((RegistryEntry)entry2.getKey(), entry2.getIntValue());
          }
       }
    }
 
-   public static int VL(ItemStack stack, RegistryKey registryKey) {
+   public static int createItemStack2(ItemStack stack, RegistryKey registryKey) {
       if (stack.isEmpty()) {
          return 0;
       }
 
       Object2IntArrayMap object2IntArrayMap = new Object2IntArrayMap();
-      VK(stack, object2IntArrayMap);
-      return VM(object2IntArrayMap, registryKey);
+      setItemStack(stack, object2IntArrayMap);
+      return createItemStack3(object2IntArrayMap, registryKey);
    }
 
-   public static int VM(Object2IntMap object2IntMap, RegistryKey registryKey) {
+   public static int createItemStack3(Object2IntMap object2IntMap, RegistryKey registryKey) {
       ObjectIterator objectIterator = Object2IntMaps.fastIterable(object2IntMap).iterator();
 
       while (objectIterator.hasNext()) {
@@ -63,19 +63,19 @@ public class EnchantmentUtils {
       return 0;
    }
 
-   public static int VN(ItemStack stack, RegistryKey registryKey) {
-      ComponentMap temp = stack.getComponents();
+   public static int computeItemStack4(ItemStack stack, RegistryKey registryKey) {
+      ComponentMap itemStack83 = stack.getComponents();
       ComponentType componentType = DataComponentTypes.ENCHANTMENTS;
-      if (!temp.contains(componentType)) {
+      if (!itemStack83.contains(componentType)) {
          return 0;
       }
 
-      temp = stack.getComponents();
+      itemStack83 = stack.getComponents();
       ComponentType componentType2 = DataComponentTypes.ENCHANTMENTS;
-      Iterator iterator2 = ((ItemEnchantmentsComponent)temp.get(componentType2)).getEnchantmentEntries().iterator();
+      Iterator itemStack84 = ((ItemEnchantmentsComponent)itemStack83.get(componentType2)).getEnchantmentEntries().iterator();
 
-      while (iterator2.hasNext()) {
-         Entry entry2 = (Entry)iterator2.next();
+      while (itemStack84.hasNext()) {
+         Entry entry2 = (Entry)itemStack84.next();
          if (((RegistryEntry)entry2.getKey()).getKey().isPresent() && ((RegistryKey)((RegistryEntry)entry2.getKey()).getKey().get()).equals(registryKey)) {
             return entry2.getIntValue();
          }
@@ -84,16 +84,16 @@ public class EnchantmentUtils {
       return 0;
    }
 
-   public static boolean VO(ItemStack stack) {
+   public static boolean isIndex(ItemStack stack) {
       Set set = EnchantmentHelper.getEnchantments(stack).getEnchantmentEntries();
       if (set.size() > 1) {
          return false;
       }
 
-      Iterator iterator2 = set.iterator();
+      Iterator index267 = set.iterator();
 
-      while (iterator2.hasNext()) {
-         Entry entry2 = (Entry)iterator2.next();
+      while (index267.hasNext()) {
+         Entry entry2 = (Entry)index267.next();
          RegistryEntry registryEntry = (RegistryEntry)entry2.getKey();
          if (entry2.getIntValue() != 0) {
             continue;

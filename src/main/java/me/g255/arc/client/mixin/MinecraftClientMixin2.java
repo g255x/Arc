@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(MinecraftClient.class)
 public interface MinecraftClientMixin2 {
    @Accessor("itemUseCooldown")
-   void hookSetItemUseCooldown(int var1);
+   void hookSetItemUseCooldown(int target6);
 
    @Accessor("itemUseCooldown")
    int hookGetItemUseCooldown();
 
    @Accessor("attackCooldown")
-   void hookSetAttackCooldown(int var1);
+   void hookSetAttackCooldown(int target7);
 
    @Invoker("doItemUse")
    void hookDoItemUse();
@@ -26,11 +26,11 @@ public interface MinecraftClientMixin2 {
    @Accessor("session")
    @Final
    @Mutable
-   void setSession(Session var1);
+   void setSession(Session target8);
 
    @Accessor("world")
-   void hookSetWorld(ClientWorld var1);
+   void hookSetWorld(ClientWorld account);
 
    @Accessor("disconnecting")
-   void hookSetDisconnecting(boolean var1);
+   void hookSetDisconnecting(boolean isAccount);
 }

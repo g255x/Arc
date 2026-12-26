@@ -1,16 +1,16 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class TickEvent5 extends Event {
-   private int a;
+   private int event11;
 
-   public int arE() {
-      return this.a;
+   public int getEvent44() {
+      return this.event11;
    }
 
-   public void arF(int n) {
-      this.a = n;
+   public void getEvent45(int event271) {
+      this.event11 = event271;
    }
 }

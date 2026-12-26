@@ -5,9 +5,9 @@ public enum FullbrightLightGammaMode {
    GAMMA,
    POTION;
 
-   private static final FullbrightLightGammaMode[] d = Dm();
+   private static final FullbrightLightGammaMode[] value32 = createValue6();
 
-   private static FullbrightLightGammaMode[] Dm() {
+   private static FullbrightLightGammaMode[] createValue6() {
       return new FullbrightLightGammaMode[]{LIGHT, GAMMA, POTION};
    }
 }

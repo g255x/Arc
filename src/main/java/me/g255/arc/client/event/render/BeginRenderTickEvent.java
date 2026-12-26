@@ -1,18 +1,18 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class BeginRenderTickEvent extends Event {
-   private float a;
-   public static boolean ew;
+   private float event49;
+   public static boolean isEvent98;
 
-   public float qS() {
-      return this.a;
+   public float getEvent64() {
+      return this.event49;
    }
 
-   public void qT(float f) {
-      this.a = f;
+   public void getEvent65(float event222) {
+      this.event49 = event222;
    }
 }

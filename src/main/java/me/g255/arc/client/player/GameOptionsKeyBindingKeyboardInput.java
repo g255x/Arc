@@ -8,7 +8,7 @@ import me.g255.arc.client.module.player.Freecam;
 public class GameOptionsKeyBindingKeyboardInput extends KeyboardInput {
    public final GameOptions gameOptions;
    final Freecam freecam;
-   public static boolean a;
+   public static boolean isModule86;
 
    public GameOptionsKeyBindingKeyboardInput(Freecam freecam2, GameOptions gameOptions2) {
       super(gameOptions2);
@@ -17,32 +17,32 @@ public class GameOptionsKeyBindingKeyboardInput extends KeyboardInput {
    }
 
    public void tick(boolean slowDown, float slowDownFactor) {
-      if (this.freecam.e) {
+      if (this.freecam.isModule72) {
          super.tick(slowDown, slowDownFactor);
       } else {
-         this.ev();
-         float f = (Float)this.freecam.speed.atx() / 10.0F;
-         float f2 = this.freecam.hc(this.gameOptions.forwardKey.isPressed(), this.gameOptions.backKey.isPressed());
-         float f3 = this.freecam.hc(this.gameOptions.leftKey.isPressed(), this.gameOptions.rightKey.isPressed());
-         Vec2f vec2f = this.freecam.hd(f, f2, f3);
-         float f4 = 0.0F;
+         this.getJump();
+         float speed32 = (Float)this.freecam.speed.getValue() / 10.0F;
+         float speed33 = this.freecam.getEvent58(this.gameOptions.forwardKey.isPressed(), this.gameOptions.backKey.isPressed());
+         float speed34 = this.freecam.getEvent58(this.gameOptions.leftKey.isPressed(), this.gameOptions.rightKey.isPressed());
+         Vec2f vec2f = this.freecam.getVec22(speed32, speed33, speed34);
+         float speed35 = 0.0F;
          if (this.gameOptions.jumpKey.isPressed()) {
-            f4 = 0.0F + f;
+            speed35 = 0.0F + speed32;
          } else if (this.gameOptions.sneakKey.isPressed()) {
-            f4 = 0.0F - f;
+            speed35 = 0.0F - speed32;
          }
 
-         this.freecam.vec2 = this.freecam.vec;
-         double temp = vec2f.x;
-         double temp2 = f4;
-         double d = vec2f.y;
-         double d2 = temp2;
-         double d3 = temp;
-         this.freecam.vec = this.freecam.vec.add(d3, d2, d);
+         this.freecam.module105 = this.freecam.vec;
+         double jump8 = vec2f.x;
+         double jump9 = speed35;
+         double jump10 = vec2f.y;
+         double jump11 = jump9;
+         double movement102 = jump8;
+         this.freecam.vec = this.freecam.vec.add(movement102, jump11, jump10);
       }
    }
 
-   public void ev() {
+   public void getJump() {
       this.pressingForward = false;
       this.pressingBack = false;
       this.pressingLeft = false;

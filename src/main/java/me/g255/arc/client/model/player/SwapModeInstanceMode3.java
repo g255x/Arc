@@ -4,37 +4,37 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.screen.slot.SlotActionType;
 import me.g255.arc.client.Mc;
-import me.g255.arc.client.api.UnidentifiedInterface;
+import me.g255.arc.client.api.SlotSwapStrategy;
 
-public enum SwapModeInstanceMode3 implements UnidentifiedInterface {
+public enum SwapModeInstanceMode3 implements SlotSwapStrategy {
    INSTANCE;
 
-   private static final SwapModeInstanceMode3[] a_ = new SwapModeInstanceMode3[]{INSTANCE};
-   private static final long a = 0L;
+   private static final SwapModeInstanceMode3[] newWidget = new SwapModeInstanceMode3[]{INSTANCE};
+   private static final long tempWidget = 0L;
 
    @Override
-   public boolean ba(int n, int n2) {
-      ClientPlayerEntity player2 = Mc.client.player;
+   public boolean canSwapSlots(int widget173, int widget174) {
+      ClientPlayerEntity widget175 = Mc.client.player;
       SlotActionType slotActionType = SlotActionType.SWAP;
-      int n3 = Mc.client.player.currentScreenHandler.syncId;
-      Mc.client.interactionManager.clickSlot(n3, n, n2, slotActionType, (PlayerEntity)player2);
+      int widget176 = Mc.client.player.currentScreenHandler.syncId;
+      Mc.client.interactionManager.clickSlot(widget176, widget173, widget174, slotActionType, (PlayerEntity)widget175);
       return true;
    }
 
    @Override
-   public boolean bc() {
+   public boolean isSwapping() {
       return false;
    }
 
    @Override
-   public void bb(int n, int n2) {
-      ClientPlayerEntity player2 = Mc.client.player;
+   public void swapSlots(int widget177, int widget178) {
+      ClientPlayerEntity widget179 = Mc.client.player;
       SlotActionType slotActionType = SlotActionType.SWAP;
-      int n3 = Mc.client.player.currentScreenHandler.syncId;
-      Mc.client.interactionManager.clickSlot(n3, n, n2, slotActionType, (PlayerEntity)player2);
+      int widget180 = Mc.client.player.currentScreenHandler.syncId;
+      Mc.client.interactionManager.clickSlot(widget180, widget177, widget178, slotActionType, (PlayerEntity)widget179);
    }
 
-   private static SwapModeInstanceMode3[] aiJ() {
+   private static SwapModeInstanceMode3[] createWidget9() {
       return new SwapModeInstanceMode3[]{INSTANCE};
    }
 }

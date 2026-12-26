@@ -1,21 +1,21 @@
 package me.g255.arc.client.event.movement;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public final class Jump_isSprintingEvent extends Event {
-   private boolean a;
+   private boolean isEvent63;
 
-   public Jump_isSprintingEvent(boolean flag) {
-      this.a = flag;
+   public Jump_isSprintingEvent(boolean isEvent164) {
+      this.isEvent63 = isEvent164;
    }
 
-   public boolean Ca() {
-      return this.a;
+   public boolean isEvent4() {
+      return this.isEvent63;
    }
 
-   public void Cb(boolean flag) {
-      this.a = flag;
+   public void getEvent5(boolean isEvent165) {
+      this.isEvent63 = isEvent165;
    }
 }

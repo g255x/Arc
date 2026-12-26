@@ -15,7 +15,7 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
 import me.g255.arc.client.utils.chat.ChatUtils;
-import me.g255.arc.client.utils.render.UnidentifiedUtils4;
+import me.g255.arc.client.utils.render.RandomHexUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 import java.io.File;
 import java.io.IOException;
@@ -34,117 +34,117 @@ public class Spammer extends ClientModule {
    Setting delay = this.registerSetting(new NumberSetting("Delay", "The chat message delay", 0.0F, 1.5F, 10.0F));
    Setting random = this.registerSetting(new BooleanSetting("Random", "Randomizes the spammed messages", false));
    Setting antiKick = this.registerSetting(new BooleanSetting("AntiKick", "Adds a random suffix to end of messages to prevent kicks", false));
-   private int f;
-   public static boolean fy;
+   private int module63;
+   public static boolean isModule44;
 
    public Spammer() {
-      super("Spammer", "Spams messages in the chat", ModuleCategory.MISC);
+      super("Spammer", "Spams messages in the chat", ModuleCategory.MOVEMENT25);
    }
 
    @Override
-   public void awd() {
-      this.qd();
-      this.f = 0;
+   public void onDisable() {
+      this.createModule23();
+      this.module63 = 0;
    }
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      this.awd();
+      this.onDisable();
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (this.stopwatch.afq((Float)this.delay.atx() * 1000.0F)) {
-            this.qf(this.qe());
-            this.stopwatch.afr(29432, 5265492, (byte)40);
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (this.stopwatch.hasElapsed((Float)this.delay.getValue() * 1000.0F)) {
+            this.computeChat5(this.computeIndex9());
+            this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          }
       }
    }
 
    // restored with Procyon (compiles, call/field/constant fingerprint equals the deobf jar)
-   private void qd() {
+   private void createModule23() {
        final File file = Bootstrap.clientPaths.getPath().resolve("spammer.txt").toFile();
        if (!file.exists()) {
-           this.ht("The spammer.txt file does not exist! Please create one to enable this module");
-           this.awc();
+           this.getChat7("The spammer.txt file does not exist! Please create one to enable this module");
+           this.disable();
            return;
        }
        this.list.clear();
-       final File file2 = file;
+       final File module303 = file;
        try {
-           final Iterator<String> iterator = Files.readAllLines(Path.of(file2.getAbsolutePath(), (String[])new String[0]), StandardCharsets.UTF_8).iterator();
+           final Iterator<String> iterator = Files.readAllLines(Path.of(module303.getAbsolutePath(), (String[])new String[0]), StandardCharsets.UTF_8).iterator();
            while (iterator.hasNext()) {
                final String[] split = iterator.next().split(",");
-               for (int length = split.length, i = 0; i < length; ++i) {
-                   this.list.add(split[i].trim());
+               for (int length = split.length, module304 = 0; module304 < length; ++module304) {
+                   this.list.add(split[module304].trim());
                }
            }
        }
-       catch (final IOException ex) {
-           ex.printStackTrace();
+       catch (final IOException prevException) {
+           prevException.printStackTrace();
        }
    }
 
-   private String qe() {
+   private String computeIndex9() {
       if (this.list.isEmpty()) {
          return "get arc.me";
       }
 
-      if ((Boolean)this.random.atx()) {
-         List temp = this.list;
-         Random temp2 = random2;
-         int n = this.list.size();
-         int n2 = temp2.nextInt(n);
-         String str = (String)temp.get(n2);
+      if ((Boolean)this.random.getValue()) {
+         List index170 = this.list;
+         Random index171 = random2;
+         int index172 = this.list.size();
+         int index173 = index171.nextInt(index172);
+         String str = (String)index170.get(index173);
          if (str != null) {
-            if ((Boolean)this.antiKick.atx()) {
-               str = str + " " + UnidentifiedUtils4.TY(2);
+            if ((Boolean)this.antiKick.getValue()) {
+               str = str + " " + RandomHexUtils.createIndex8(2);
             }
 
             return str;
          }
       } else {
-         int n3 = this.f;
-         String str2 = (String)this.list.get(n3);
-         this.f++;
-         if (this.f >= this.list.size()) {
-            this.f = 0;
+         int index174 = this.module63;
+         String index175 = (String)this.list.get(index174);
+         this.module63++;
+         if (this.module63 >= this.list.size()) {
+            this.module63 = 0;
          }
 
-         if (str2 != null) {
-            if ((Boolean)this.antiKick.atx()) {
-               str2 = str2 + " " + UnidentifiedUtils4.TY(2);
+         if (index175 != null) {
+            if ((Boolean)this.antiKick.getValue()) {
+               index175 = index175 + " " + RandomHexUtils.createIndex8(2);
             }
 
-            return str2;
+            return index175;
          }
       }
 
       return "get arc.me";
    }
 
-   private void qf(String str) {
+   private void computeChat5(String str) {
       if (str.charAt(0) == '/') {
          str = str.substring(1);
          client.player.networkHandler.sendCommand(str);
       } else {
-         String str2 = Managers.commandSourceChatScreenHelper.getText2();
-         if (str.startsWith(str2)) {
-            String str3 = str.substring(1);
+         String chat73 = Managers.commandSourceChatScreenHelper.getText2();
+         if (str.startsWith(chat73)) {
+            String chat74 = str.substring(1);
             client.inGameHud.getChatHud().addToMessageHistory(str);
 
             try {
                Managers.commandSourceChatScreenHelper
                   .getCommandDispatcher()
-                  .execute(Managers.commandSourceChatScreenHelper.getCommandDispatcher().parse(str3, Managers.commandSourceChatScreenHelper.getCommandSource()));
+                  .execute(Managers.commandSourceChatScreenHelper.getCommandDispatcher().parse(chat74, Managers.commandSourceChatScreenHelper.getCommandSource()));
             } catch (Exception exception) {
             }
          } else {
             if (client.isInSingleplayer()) {
-               ChatUtils.UE(str);
+               ChatUtils.createChat6(str);
             } else {
-               ChatUtils.UH(str);
+               ChatUtils.getChat3(str);
             }
          }
       }

@@ -9,11 +9,11 @@ import java.lang.invoke.MethodType;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.function.Consumer;
-import me.g255.arc.client.api.UnidentifiedInterface10;
-import me.g255.arc.client.api.UnidentifiedInterface4;
+import me.g255.arc.client.api.PrivateLookupFactory;
+import me.g255.arc.client.api.EventSubscriber;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
-public class EventBusImplHelper implements UnidentifiedInterface4 {
+public class EventBusImplHelper implements EventSubscriber {
    private static Method method;
 
    static {
@@ -25,14 +25,14 @@ public class EventBusImplHelper implements UnidentifiedInterface4 {
    }
 
    private final Class classValue;
-   private final boolean c;
-   private final int d;
+   private final boolean isEvent151;
+   private final int event98;
    private Consumer consumer;
 
-   public EventBusImplHelper(UnidentifiedInterface10 unidentifiedInterface10, Class classValue2, Object obj, Method method2) {
+   public EventBusImplHelper(PrivateLookupFactory unidentifiedInterface10, Class classValue2, Object event149, Method method2) {
       this.classValue = method2.getParameters()[0].getType();
-      this.c = Modifier.isStatic(method2.getModifiers());
-      this.d = method2.getAnnotation(EventListener.class).priority();
+      this.isEvent151 = Modifier.isStatic(method2.getModifiers());
+      this.event98 = method2.getAnnotation(EventListener.class).priority();
 
       try {
          String name = method2.getName();
@@ -40,7 +40,7 @@ public class EventBusImplHelper implements UnidentifiedInterface4 {
          MethodType methodType = MethodType.methodType(void.class, method2.getParameters()[0].getType());
          MethodHandle methodHandle;
          MethodType methodType2;
-         if (this.c) {
+         if (this.isEvent151) {
             methodHandle = lookup.findStatic(classValue2, name, methodType);
             methodType2 = MethodType.methodType(Consumer.class);
          } else {
@@ -50,10 +50,10 @@ public class EventBusImplHelper implements UnidentifiedInterface4 {
 
          CallSite callSite = LambdaMetafactory.metafactory(lookup, "accept", methodType2, MethodType.methodType(void.class, Object.class), methodHandle, methodType);
          MethodHandle target = callSite.getTarget();
-         if (this.c) {
+         if (this.isEvent151) {
             this.consumer = (Consumer)target.invoke();
          } else {
-            this.consumer = (Consumer)target.invoke(obj);
+            this.consumer = (Consumer)target.invoke(event149);
          }
       } catch (Throwable throwable) {
          throw new IllegalStateException(throwable);
@@ -61,22 +61,22 @@ public class EventBusImplHelper implements UnidentifiedInterface4 {
    }
 
    @Override
-   public void cv(Object obj) {
-      this.consumer.accept(obj);
+   public void createTarget(Object target3) {
+      this.consumer.accept(target3);
    }
 
    @Override
-   public Class cw() {
+   public Class createType() {
       return this.classValue;
    }
 
    @Override
-   public int cx() {
-      return this.d;
+   public int getValue2() {
+      return this.event98;
    }
 
    @Override
-   public boolean cy() {
-      return this.c;
+   public boolean isFlag() {
+      return this.isEvent151;
    }
 }

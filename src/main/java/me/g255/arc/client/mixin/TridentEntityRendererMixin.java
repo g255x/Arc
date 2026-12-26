@@ -14,10 +14,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(TridentEntityRenderer.class)
 public class TridentEntityRendererMixin {
    @Inject(method = "render(Lnet/minecraft/entity/projectile/TridentEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookRender(TridentEntity tridentEntity, float f, float f2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, CallbackInfo callbackInfo) {
+   private void hookRender(TridentEntity tridentEntity, float event701, float event702, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event703, CallbackInfo callbackInfo) {
       RenderEvent12 renderEvent12 = new RenderEvent12();
-      EventBusImpl.INSTANCE.rC(renderEvent12);
-      if (renderEvent12.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent12);
+      if (renderEvent12.isCancelled()) {
          callbackInfo.cancel();
       }
    }

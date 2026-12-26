@@ -2,12 +2,12 @@ package me.g255.arc.client.model.render;
 
 public enum HUDLegacyNormalOldMode {
    NORMAL,
-   OLD,
-   OFF;
+   HUDLEGACYNORMALOLDMODE,
+   otherHUDLEGACYNORMALOLDMODE;
 
-   private static final HUDLegacyNormalOldMode[] d = oe();
+   private static final HUDLegacyNormalOldMode[] value34 = createValue61();
 
-   private static HUDLegacyNormalOldMode[] oe() {
-      return new HUDLegacyNormalOldMode[]{NORMAL, OLD, OFF};
+   private static HUDLegacyNormalOldMode[] createValue61() {
+      return new HUDLegacyNormalOldMode[]{NORMAL, HUDLEGACYNORMALOLDMODE, otherHUDLEGACYNORMALOLDMODE};
    }
 }

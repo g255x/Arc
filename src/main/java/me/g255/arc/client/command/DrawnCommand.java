@@ -13,45 +13,45 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class DrawnCommand extends ClientCommand {
    public DrawnCommand() {
-      super("Drawn", "Toggles the drawn state of the module", aep("drawn"));
+      super("Drawn", "Toggles the drawn state of the module", literal("drawn"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = aer("module", CommandSourceHelper.Sc());
-      Command command2 = DrawnCommand::KI;
-      ArgumentBuilder argumentBuilder = temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder module207 = argument("module", CommandSourceHelper.createModule4());
+      Command command2 = DrawnCommand::executeModule4;
+      ArgumentBuilder argumentBuilder = module207.executes(command2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder);
-      command2 = DrawnCommand::KH;
+      command2 = DrawnCommand::executeModule3;
       literalArgumentBuilder2.executes(command2);
    }
 
-   private static int KH(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide module to draw!");
+   private static int executeModule3(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide module to draw!");
       return 1;
    }
 
-   private static int KI(CommandContext commandContext) throws CommandSyntaxException {
-      ModuleBase moduleBase = CommandSourceHelper.Sd(commandContext);
+   private static int executeModule4(CommandContext commandContext) throws CommandSyntaxException {
+      ModuleBase moduleBase = CommandSourceHelper.executeModule7(commandContext);
       if (moduleBase instanceof ClientModule) {
          String str;
-         String str2;
-         if (!((ClientModule)moduleBase).WS()) {
-            ((ClientModule)moduleBase).WT(true);
-            String temp = moduleBase.OO();
+         String module208;
+         if (!((ClientModule)moduleBase).isHidden()) {
+            ((ClientModule)moduleBase).setHidden(true);
+            String module209 = moduleBase.getLocalizedModuleName();
             str = "§chidden§f";
-            str2 = temp;
+            module208 = module209;
          } else {
-            ((ClientModule)moduleBase).WT(false);
-            String str3 = moduleBase.OO();
+            ((ClientModule)moduleBase).setHidden(false);
+            String module210 = moduleBase.getLocalizedModuleName();
             str = "§svisible§f";
-            str2 = str3;
+            module208 = module210;
          }
 
-         String str4 = str;
-         String str5 = String.valueOf(Formatting.RESET);
-         String str6 = str4;
-         ChatUtils.UB("§7" + str2 + "§f is now " + str6 + str5 + " in the Hud");
+         String module211 = str;
+         String module212 = String.valueOf(Formatting.RESET);
+         String module213 = module211;
+         ChatUtils.sendMessage("§7" + module208 + "§f is now " + module213 + module212 + " in the Hud");
       }
 
       return 1;

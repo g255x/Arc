@@ -2,12 +2,12 @@ package me.g255.arc.client.model.movement;
 
 public enum PacketFlyOption {
    FACTOR,
-   FAST,
+   newPACKET,
    SETBACK;
 
-   private static final PacketFlyOption[] d = Bx();
+   private static final PacketFlyOption[] firstPacket = createPacket6();
 
-   private static PacketFlyOption[] Bx() {
-      return new PacketFlyOption[]{FACTOR, FAST, SETBACK};
+   private static PacketFlyOption[] createPacket6() {
+      return new PacketFlyOption[]{FACTOR, newPACKET, SETBACK};
    }
 }

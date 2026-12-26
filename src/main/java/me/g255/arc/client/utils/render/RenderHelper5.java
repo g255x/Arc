@@ -15,95 +15,95 @@ import me.g255.arc.client.utils.StopwatchImpl;
 
 public class RenderHelper5 extends DrawBase {
    private final Stopwatch stopwatch;
-   private char[] b;
-   private boolean c;
-   private boolean d;
+   private char[] module171;
+   private boolean isModule98;
+   private boolean isSetting103;
 
-   public RenderHelper5(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper2, Setting setting2, float f, float f2) {
-      super(categoryPanel, drawMatrixHelper2, setting2, f, f2);
+   public RenderHelper5(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper2, Setting setting1069, float setting1070, float setting1071) {
+      super(categoryPanel, drawMatrixHelper2, setting1069, setting1070, setting1071);
       this.stopwatch = new StopwatchImpl();
-      this.b = ((String)setting2.atx()).toCharArray();
+      this.module171 = ((String)setting1069.getValue()).toCharArray();
    }
 
    @Override
-   public void Cs(DrawContext context, float f, float f2, int n, int n2) {
-      this.vy(RenderUtils.acG() + UI.atK().atT());
-      this.j = f;
-      this.k = f2;
-      int n3 = UI.auf() ? -16777216 : -1;
-      boolean flag = this.vC(n, n2);
-      this.vg(context, this.jj(false, flag).getRGB());
-      String str = this.c ? new String(this.b) + this.afH() : this.setting.atu() + Formatting.GRAY + " " + new String(this.b);
-      this.ve(context, str, f + 2.0F, f2 + UI.atK().atU(), n3);
+   public void drawAt(DrawContext context, float setting1072, float setting1073, int setting1074, int setting1075) {
+      this.getValue96(RenderUtils.getTextHeight() + UI.createSetting81().computeColor29());
+      this.module140 = setting1072;
+      this.module141 = setting1073;
+      int setting1076 = UI.isFlag41() ? -16777216 : -1;
+      boolean isSetting255 = this.isFlag59(setting1074, setting1075);
+      this.createIndex(context, this.createColor49(false, isSetting255).getRGB());
+      String str = this.isModule98 ? new String(this.module171) + this.getTimestamp5() : this.setting.getLocalizedName() + Formatting.GRAY + " " + new String(this.module171);
+      this.getValue95(context, str, setting1072 + 2.0F, setting1073 + UI.createSetting81().computeColor30(), setting1076);
    }
 
    @Override
-   public void UU(int n, int n2, int n3) {
-      if (this.vC(n, n2)) {
-         if (n3 == 0) {
-            if (this.c) {
-               this.setting.aty(new String(this.b));
-               this.c = false;
+   public void drawPanelHeader(int setting1077, int setting1078, int setting1079) {
+      if (this.isFlag59(setting1077, setting1078)) {
+         if (setting1079 == 0) {
+            if (this.isModule98) {
+               this.setting.setValue(new String(this.module171));
+               this.isModule98 = false;
             } else {
-               this.c = true;
+               this.isModule98 = true;
             }
 
-            if (UI.atK().auc()) {
-               Managers.soundManager.jg(SoundManager.a);
+            if (UI.createSetting81().isColor19()) {
+               Managers.soundManager.createEvent63(SoundManager.event118);
             }
          }
       } else {
-         this.afF();
+         this.getTimestamp4();
       }
    }
 
    @Override
-   public void UV() {
+   public void drawPanelFooter() {
    }
 
    @Override
-   public void UW(int n) {
-      if (this.c) {
-         switch (n) {
+   public void drawPanelButton(int setting1080) {
+      if (this.isModule98) {
+         switch (setting1080) {
             case 256:
-               this.b = ((String)this.setting.atx()).toCharArray();
-               this.c = false;
+               this.module171 = ((String)this.setting.getValue()).toCharArray();
+               this.isModule98 = false;
                break;
             case 257:
-               this.setting.aty(new String(this.b));
-               this.c = false;
+               this.setting.setValue(new String(this.module171));
+               this.isModule98 = false;
             case 258:
             default:
                break;
             case 259:
-               if (this.b.length != 0) {
-                  this.b = ArrayUtils.remove(this.b, this.b.length - 1);
+               if (this.module171.length != 0) {
+                  this.module171 = ArrayUtils.remove(this.module171, this.module171.length - 1);
                }
          }
       }
    }
 
    @Override
-   public void UX(char c2) {
-      if (this.c) {
-         this.b = ArrayUtils.add(this.b, c2);
+   public void drawPanelKey(char movement131) {
+      if (this.isModule98) {
+         this.module171 = ArrayUtils.add(this.module171, movement131);
       }
    }
 
-   public void afF() {
-      this.c = false;
+   public void getTimestamp4() {
+      this.isModule98 = false;
    }
 
-   public boolean afG() {
-      return this.c;
+   public boolean isTimestamp3() {
+      return this.isModule98;
    }
 
-   public String afH() {
-      if (this.stopwatch.afq(250)) {
-         this.d = !this.d;
-         this.stopwatch.afr(29432, 5265492, (byte)40);
+   public String getTimestamp5() {
+      if (this.stopwatch.hasElapsed(250)) {
+         this.isSetting103 = !this.isSetting103;
+         this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
       }
 
-      return this.d && this.c ? "_" : "";
+      return this.isSetting103 && this.isModule98 ? "_" : "";
    }
 }

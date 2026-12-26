@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlayerInteractEntityC2SPacketMixin {
    @Accessor("entityId")
    @Mutable
-   void hookSetEntityId(int var1);
+   void hookSetEntityId(int packet63);
 }

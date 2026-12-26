@@ -8,17 +8,17 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class SaveCommand extends ClientCommand {
    public SaveCommand() {
-      super("Save", "Saves the current config", aep("save"));
+      super("Save", "Saves the current config", literal("save"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(SaveCommand::Cz);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(SaveCommand::executeCommand3);
    }
 
-   private static int Cz(CommandContext commandContext) throws CommandSyntaxException {
-      Bootstrap.clientPaths.anY();
-      ChatUtils.UB("Saved client config!");
+   private static int executeCommand3(CommandContext commandContext) throws CommandSyntaxException {
+      Bootstrap.clientPaths.setThread();
+      ChatUtils.sendMessage("Saved client config!");
       return 1;
    }
 }

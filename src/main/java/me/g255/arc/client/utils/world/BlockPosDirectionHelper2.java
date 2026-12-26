@@ -18,41 +18,41 @@ import me.g255.arc.client.utils.world.BlockPosDirectionHelper2;
 
 public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
    public static final BlockPosDirectionHelper2 INSTANCE = new BlockPosDirectionHelper2();
-   private static final long b = 0L;
+   private static final long prevPosition = 0L;
 
    @Nullable
    @Override
-   public Direction Hs(BlockPos pos, PlayerEntity player2, long l, ClientWorld world2) {
-      BlockPos pos2 = BlockPos.ofFloored(player2.getX(), player2.getEyeY(), player2.getZ());
-      if (this.Kd(pos, pos2)) {
+   public Direction createDistance(BlockPos pos, PlayerEntity position517, long position518, ClientWorld world2) {
+      BlockPos position519 = BlockPos.ofFloored(position517.getX(), position517.getEyeY(), position517.getZ());
+      if (this.isPosition9(pos, position519)) {
          return Direction.DOWN;
       }
 
-      List list = this.Ke(pos, pos2, true);
-      if (PlacementUtils.m) {
+      List list = this.computePosition6(pos, position519, true);
+      if (PlacementUtils.lastIsPosition) {
          Direction direction = null;
-         double d = Double.MAX_VALUE;
-         Iterator iterator2 = list.iterator();
+         double distance193 = Double.MAX_VALUE;
+         Iterator distance194 = list.iterator();
 
-         while (iterator2.hasNext()) {
-            Direction direction2 = (Direction)iterator2.next();
-            Vec3d temp = player2.getEyePos();
-            Vec3d vec = pos.toCenterPos().offset(direction2, 0.5);
-            double d2 = temp.distanceTo(vec);
-            if (d2 < d && !this.Kg(pos, world2, list, direction2, true)) {
-               d = d2;
-               direction = direction2;
+         while (distance194.hasNext()) {
+            Direction distance195 = (Direction)distance194.next();
+            Vec3d distance196 = position517.getEyePos();
+            Vec3d vec = pos.toCenterPos().offset(distance195, 0.5);
+            double distance197 = distance196.distanceTo(vec);
+            if (distance197 < distance193 && !this.isPosition10(pos, world2, list, distance195, true)) {
+               distance193 = distance197;
+               direction = distance195;
             }
          }
 
          return direction;
       } else {
-         Iterator iterator3 = list.iterator();
+         Iterator distance198 = list.iterator();
 
-         while (iterator3.hasNext()) {
-            Direction direction3 = (Direction)iterator3.next();
-            if (!this.Kg(pos, world2, list, direction3, true)) {
-               return direction3;
+         while (distance198.hasNext()) {
+            Direction position520 = (Direction)distance198.next();
+            if (!this.isPosition10(pos, world2, list, position520, true)) {
+               return position520;
             }
          }
 
@@ -61,38 +61,38 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
    }
 
    @Override
-   public boolean Ht(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2) {
-      BlockPos pos2 = BlockPos.ofFloored(player2.getX(), player2.getEyeY(), player2.getZ());
-      if (this.Kd(pos, pos2)) {
+   public boolean isPosition(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position521) {
+      BlockPos position522 = BlockPos.ofFloored(position521.getX(), position521.getEyeY(), position521.getZ());
+      if (this.isPosition9(pos, position522)) {
          return true;
       }
 
-      boolean flag;
+      boolean isPosition102;
       if (world2.getBlockState(pos).getOutlineShape((BlockView)world2, pos) == VoxelShapes.fullCube()) {
-         flag = true;
+         isPosition102 = true;
       } else {
-         flag = false;
+         isPosition102 = false;
       }
 
-      boolean flag2 = flag;
-      List list = this.Ke(pos, pos2, flag2);
+      boolean isPosition103 = isPosition102;
+      List list = this.computePosition6(pos, position522, isPosition103);
       if (!list.contains(direction)) {
          return false;
       }
 
-      if (!this.Kg(pos, world2, list, direction, flag2)) {
-         flag = true;
+      if (!this.isPosition10(pos, world2, list, direction, isPosition103)) {
+         isPosition102 = true;
       } else {
-         flag = false;
+         isPosition102 = false;
       }
 
-      return flag;
+      return isPosition102;
    }
 
    @Override
-   public boolean Hu(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2, PosState posState) {
-      BlockPos pos2 = BlockPos.ofFloored(player2.getX(), player2.getEyeY(), player2.getZ());
-      if (this.Kd(pos, pos2)) {
+   public boolean isPosition2(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position523, PosState posState) {
+      BlockPos position524 = BlockPos.ofFloored(position523.getX(), position523.getEyeY(), position523.getZ());
+      if (this.isPosition9(pos, position524)) {
          return true;
       }
 
@@ -109,134 +109,134 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
          state2 = world2.getBlockState(pos);
       }
 
-      boolean flag;
+      boolean isPosition104;
       if (state2.getOutlineShape((BlockView)world2, pos) == VoxelShapes.fullCube()) {
-         flag = true;
+         isPosition104 = true;
       } else {
-         flag = false;
+         isPosition104 = false;
       }
 
-      boolean flag2 = flag;
-      List list = this.Ke(pos, pos2, flag2);
+      boolean isPosition105 = isPosition104;
+      List list = this.computePosition6(pos, position524, isPosition105);
       if (!list.contains(direction)) {
          return false;
       }
 
-      if (!this.Kh(pos, world2, list, direction, flag2, posState)) {
-         flag = true;
+      if (!this.isPosition11(pos, world2, list, direction, isPosition105, posState)) {
+         isPosition104 = true;
       } else {
-         flag = false;
+         isPosition104 = false;
       }
 
-      return flag;
+      return isPosition104;
    }
 
-   private boolean Kd(BlockPos pos, BlockPos pos2) {
-      boolean flag;
-      if (pos2.getX() == pos.getX() && pos2.getY() == pos.getY() && pos2.getZ() == pos.getZ()) {
-         flag = true;
+   private boolean isPosition9(BlockPos pos, BlockPos position525) {
+      boolean isPosition106;
+      if (position525.getX() == pos.getX() && position525.getY() == pos.getY() && position525.getZ() == pos.getZ()) {
+         isPosition106 = true;
       } else {
-         flag = false;
+         isPosition106 = false;
       }
 
-      return flag;
+      return isPosition106;
    }
 
-   private List Ke(BlockPos pos, BlockPos pos2, boolean flag) {
-      int n = pos2.getX();
-      int n2 = pos2.getY();
-      int n3 = pos2.getZ();
-      int n4 = pos.getX();
-      int n5 = pos.getY();
-      int n6 = pos.getZ();
-      return this.Kf(n - n4, n2 - n5, n3 - n6, flag);
+   private List computePosition6(BlockPos pos, BlockPos position526, boolean isPosition107) {
+      int position527 = position526.getX();
+      int position528 = position526.getY();
+      int position529 = position526.getZ();
+      int position530 = pos.getX();
+      int position531 = pos.getY();
+      int position532 = pos.getZ();
+      return this.computePosition7(position527 - position530, position528 - position531, position529 - position532, isPosition107);
    }
 
-   private List Kf(int n, int n2, int n3, boolean flag) {
-      ArrayList arrayList = a();
-      if (!flag) {
-         if (n == 0) {
-            ArrayList temp = arrayList;
+   private List computePosition7(int position533, int position534, int position535, boolean isPosition108) {
+      ArrayList arrayList = createChat();
+      if (!isPosition108) {
+         if (position533 == 0) {
+            ArrayList position536 = arrayList;
             Direction direction = Direction.EAST;
-            temp.add(direction);
-            temp = arrayList;
-            Direction direction2 = Direction.WEST;
-            temp.add(direction2);
+            position536.add(direction);
+            position536 = arrayList;
+            Direction nextDirection = Direction.WEST;
+            position536.add(nextDirection);
          }
 
-         if (n3 == 0) {
-            ArrayList arrayList2 = arrayList;
-            Direction direction3 = Direction.SOUTH;
-            arrayList2.add(direction3);
-            arrayList2 = arrayList;
-            Direction direction4 = Direction.NORTH;
-            arrayList2.add(direction4);
+         if (position535 == 0) {
+            ArrayList prevList = arrayList;
+            Direction targetDirection = Direction.SOUTH;
+            prevList.add(targetDirection);
+            prevList = arrayList;
+            Direction prevDirection = Direction.NORTH;
+            prevList.add(prevDirection);
          }
       }
 
-      if (n2 == 0) {
-         ArrayList arrayList3 = arrayList;
-         Direction direction5 = Direction.UP;
-         arrayList3.add(direction5);
-         arrayList3 = arrayList;
-         Direction direction6 = Direction.DOWN;
-         arrayList3.add(direction6);
+      if (position534 == 0) {
+         ArrayList currentList = arrayList;
+         Direction currentDirection = Direction.UP;
+         currentList.add(currentDirection);
+         currentList = arrayList;
+         Direction lastDirection = Direction.DOWN;
+         currentList.add(lastDirection);
       } else {
-         Direction direction7;
-         if (n2 > 0) {
-            direction7 = Direction.UP;
+         Direction firstDirection;
+         if (position534 > 0) {
+            firstDirection = Direction.UP;
          } else {
-            direction7 = Direction.DOWN;
+            firstDirection = Direction.DOWN;
          }
 
-         arrayList.add(direction7);
+         arrayList.add(firstDirection);
       }
 
-      if (n != 0) {
-         Direction direction8;
-         if (n > 0) {
-            direction8 = Direction.EAST;
+      if (position533 != 0) {
+         Direction tempDirection;
+         if (position533 > 0) {
+            tempDirection = Direction.EAST;
          } else {
-            direction8 = Direction.WEST;
+            tempDirection = Direction.WEST;
          }
 
-         arrayList.add(direction8);
+         arrayList.add(tempDirection);
       }
 
-      if (n3 != 0) {
-         Direction direction9;
-         if (n3 > 0) {
-            direction9 = Direction.SOUTH;
+      if (position535 != 0) {
+         Direction newDirection;
+         if (position535 > 0) {
+            newDirection = Direction.SOUTH;
          } else {
-            direction9 = Direction.NORTH;
+            newDirection = Direction.NORTH;
          }
 
-         arrayList.add(direction9);
+         arrayList.add(newDirection);
       }
 
       return arrayList;
    }
 
-   private boolean Kg(BlockPos pos, ClientWorld world2, List list, Direction direction, boolean flag) {
-      if (flag) {
-         BlockPos pos2 = pos.offset(direction);
-         BlockState state2 = world2.getBlockState(pos2);
-         boolean flag2;
-         if (state2.getOutlineShape((BlockView)world2, pos2) == VoxelShapes.fullCube() && !state2.getCollisionShape((BlockView)world2, pos2).isEmpty()) {
-            flag2 = true;
+   private boolean isPosition10(BlockPos pos, ClientWorld world2, List list, Direction direction, boolean isPosition109) {
+      if (isPosition109) {
+         BlockPos position537 = pos.offset(direction);
+         BlockState state2 = world2.getBlockState(position537);
+         boolean isPosition110;
+         if (state2.getOutlineShape((BlockView)world2, position537) == VoxelShapes.fullCube() && !state2.getCollisionShape((BlockView)world2, position537).isEmpty()) {
+            isPosition110 = true;
          } else {
-            flag2 = false;
+            isPosition110 = false;
          }
 
-         return flag2;
+         return isPosition110;
       } else {
-         Iterator iterator2 = list.iterator();
+         Iterator position538 = list.iterator();
 
-         while (iterator2.hasNext()) {
-            Direction direction2 = (Direction)iterator2.next();
-            BlockPos pos3 = pos.offset(direction2);
-            BlockState state3 = world2.getBlockState(pos3);
-            if (state3.getOutlineShape((BlockView)world2, pos3) != VoxelShapes.fullCube() || !state3.getCollisionShape((BlockView)world2, pos3).isEmpty()) {
+         while (position538.hasNext()) {
+            Direction position539 = (Direction)position538.next();
+            BlockPos position540 = pos.offset(position539);
+            BlockState state3 = world2.getBlockState(position540);
+            if (state3.getOutlineShape((BlockView)world2, position540) != VoxelShapes.fullCube() || !state3.getCollisionShape((BlockView)world2, position540).isEmpty()) {
                return false;
             }
          }
@@ -245,13 +245,13 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
       }
    }
 
-   private boolean Kh(BlockPos pos, ClientWorld world2, List list, Direction direction, boolean flag, PosState posState) {
-      if (flag) {
-         BlockPos pos2;
+   private boolean isPosition11(BlockPos pos, ClientWorld world2, List list, Direction direction, boolean isPosition111, PosState posState) {
+      if (isPosition111) {
+         BlockPos position541;
          BlockState state2;
          label35: {
-            pos2 = pos.offset(direction);
-            if (posState.getPos().equals(pos2)) {
+            position541 = pos.offset(direction);
+            if (posState.getPos().equals(position541)) {
                BlockState state3 = posState.state();
                if (state3 != null) {
                   state2 = state3;
@@ -259,27 +259,27 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
                }
             }
 
-            state2 = world2.getBlockState(pos2);
+            state2 = world2.getBlockState(position541);
          }
 
-         boolean flag2;
-         if (state2.getOutlineShape((BlockView)world2, pos2) == VoxelShapes.fullCube() && !state2.getCollisionShape((BlockView)world2, pos2).isEmpty()) {
-            flag2 = true;
+         boolean targetIsBlock;
+         if (state2.getOutlineShape((BlockView)world2, position541) == VoxelShapes.fullCube() && !state2.getCollisionShape((BlockView)world2, position541).isEmpty()) {
+            targetIsBlock = true;
          } else {
-            flag2 = false;
+            targetIsBlock = false;
          }
 
-         return flag2;
+         return targetIsBlock;
       } else {
-         Iterator iterator2 = list.iterator();
+         Iterator position542 = list.iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos3;
+         while (position542.hasNext()) {
+            BlockPos position543;
             BlockState state4;
             label42: {
-               Direction direction2 = (Direction)iterator2.next();
-               pos3 = pos.offset(direction2);
-               if (posState.getPos().equals(pos3)) {
+               Direction position544 = (Direction)position542.next();
+               position543 = pos.offset(position544);
+               if (posState.getPos().equals(position543)) {
                   BlockState state5 = posState.state();
                   if (state5 != null) {
                      state4 = state5;
@@ -287,10 +287,10 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
                   }
                }
 
-               state4 = world2.getBlockState(pos3);
+               state4 = world2.getBlockState(position543);
             }
 
-            if (state4.getOutlineShape((BlockView)world2, pos3) != VoxelShapes.fullCube() || !state4.getCollisionShape((BlockView)world2, pos3).isEmpty()) {
+            if (state4.getOutlineShape((BlockView)world2, position543) != VoxelShapes.fullCube() || !state4.getCollisionShape((BlockView)world2, position543).isEmpty()) {
                return false;
             }
          }
@@ -299,7 +299,7 @@ public class BlockPosDirectionHelper2 extends BlockPosDirectionBase {
       }
    }
 
-   private static ArrayList a() {
+   private static ArrayList createChat() {
       return new ArrayList(6);
    }
 }

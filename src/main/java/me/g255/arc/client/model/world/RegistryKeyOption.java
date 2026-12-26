@@ -8,18 +8,18 @@ public enum RegistryKeyOption {
    PROTECTION(Enchantments.PROTECTION),
    PROJECTILE_PROTECTION(Enchantments.PROJECTILE_PROTECTION);
 
-   private final RegistryKey d;
-   private static final RegistryKeyOption[] e = aS();
+   private final RegistryKey prevWorld;
+   private static final RegistryKeyOption[] value48 = createValue29();
 
    RegistryKeyOption(RegistryKey registryKey) {
-      this.d = registryKey;
+      this.prevWorld = registryKey;
    }
 
-   public RegistryKey aR() {
-      return this.d;
+   public RegistryKey createValue28() {
+      return this.prevWorld;
    }
 
-   private static RegistryKeyOption[] aS() {
+   private static RegistryKeyOption[] createValue29() {
       return new RegistryKeyOption[]{BLAST_PROTECTION, PROTECTION, PROJECTILE_PROTECTION};
    }
 }

@@ -1,5 +1,5 @@
 package me.g255.arc.client.satin.uniform;
 
 public interface Uniform4i {
-   void set(int var1, int var2, int var3, int var4);
+   void set(int shader195, int shader196, int shader197, int shader198);
 }

@@ -19,7 +19,7 @@ import me.g255.arc.client.setting.StringSetting;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoEZ extends ClientModule {
-   private static final String a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+   private static final String module52 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
    public final List list = List.of(
       new String[]{
          "呐呐~杂鱼哥哥不会这样就被捉弄的不会说话了吧♡",
@@ -37,7 +37,7 @@ public class AutoEZ extends ClientModule {
          "咱的期待就是被你这样的笨蛋破坏了~♡"
       }
    );
-   public final List list2 = List.of(
+   public final List nextIndex = List.of(
       new String[]{
          "鼠标明天到，触摸板打的",
          "转人工",
@@ -70,85 +70,85 @@ public class AutoEZ extends ClientModule {
          "扣1上车"
       }
    );
-   Setting type = this.registerSetting(new EnumSetting("Type", "Ez meesage type", AutoEZBotCustomMode.Bot, AutoEZBotCustomMode.values()));
+   Setting type = this.registerSetting(new EnumSetting("Type", "Ez meesage type", AutoEZBotCustomMode.AUTOEZBOTCUSTOMMODE, AutoEZBotCustomMode.values()));
    Setting message = this.registerSetting(createStringSetting("Message", "Custom ez message", this::isMessageVisible));
    Setting range = this.registerSetting(new NumberSetting("Range", "Ez enemies within range", 0.0F, 10.0F, 30.0F));
    Setting random = this.registerSetting(new NumberSetting("Random", "Add random characters after the message", 0, 3, 20));
    Random random2_1 = new Random();
 
    public AutoEZ() {
-      super("AutoEZ", "Say ez when enemy died", ModuleCategory.MISC);
+      super("AutoEZ", "Say ez when enemy died", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
-   public void mk(UpdateDeathEvent updateDeathEvent) {
+   public void createFriend3(UpdateDeathEvent updateDeathEvent) {
       LivingEntity living = updateDeathEvent.getLiving();
-      if (living instanceof PlayerEntity && (PlayerEntity)living != client.player && !Managers.friendManager.awr((PlayerEntity)living)) {
-         if ((Float)this.range.atx() > 0.0F && client.player.distanceTo((Entity)living) > (Float)this.range.atx()) {
+      if (living instanceof PlayerEntity && (PlayerEntity)living != client.player && !Managers.friendManager.isColor21((PlayerEntity)living)) {
+         if ((Float)this.range.getValue() > 0.0F && client.player.distanceTo((Entity)living) > (Float)this.range.getValue()) {
             return;
          }
 
-         String str = this.ml((Integer)this.random.atx());
+         String str = this.createChat14((Integer)this.random.getValue());
          if (!str.isEmpty()) {
             str = " " + str;
          }
 
-         switch ((AutoEZBotCustomMode)this.type.atx()) {
-            case Bot:
+         switch ((AutoEZBotCustomMode)this.type.getValue()) {
+            case AUTOEZBOTCUSTOMMODE:
                ClientPlayNetworkHandler network2 = client.getNetworkHandler();
-               List list3 = this.list2;
+               List chat45 = this.nextIndex;
                Random random2 = this.random2_1;
-               int n = this.list2.size() - 1;
-               int n2 = random2.nextInt(n);
-               String str2 = (String)list3.get(n2) + " " + ((PlayerEntity)living).getName().getString() + str;
-               network2.sendChatMessage(str2);
+               int chat46 = this.nextIndex.size() - 1;
+               int chat47 = random2.nextInt(chat46);
+               String chat48 = (String)chat45.get(chat47) + " " + ((PlayerEntity)living).getName().getString() + str;
+               network2.sendChatMessage(chat48);
                break;
             case Custom:
                ClientPlayNetworkHandler network3 = client.getNetworkHandler();
-               String str3 = (String)this.message.atx();
-               String str4 = ((PlayerEntity)living).getName().getString();
-               String str5 = str3.replaceAll("%player%", str4) + str;
-               network3.sendChatMessage(str5);
+               String chat49 = (String)this.message.getValue();
+               String chat50 = ((PlayerEntity)living).getName().getString();
+               String chat51 = chat49.replaceAll("%player%", chat50) + str;
+               network3.sendChatMessage(chat51);
                break;
             case Mesugaki:
-               ClientPlayNetworkHandler temp = client.getNetworkHandler();
-               List temp2 = this.list;
-               Random temp3 = this.random2_1;
-               int n3 = this.list.size() - 1;
-               int n4 = temp3.nextInt(n3);
-               String str6 = (String)temp2.get(n4) + " " + ((PlayerEntity)living).getName().getString() + str;
-               temp.sendChatMessage(str6);
+               ClientPlayNetworkHandler chat52 = client.getNetworkHandler();
+               List chat53 = this.list;
+               Random chat54 = this.random2_1;
+               int chat55 = this.list.size() - 1;
+               int chat56 = chat54.nextInt(chat55);
+               String chat57 = (String)chat53.get(chat56) + " " + ((PlayerEntity)living).getName().getString() + str;
+               chat52.sendChatMessage(chat57);
          }
       }
    }
 
-   private String ml(int n) {
-      StringBuilder stringBuilder = new StringBuilder(n);
+   private String createChat14(int chat58) {
+      StringBuilder stringBuilder = new StringBuilder(chat58);
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Random temp = this.random2_1;
-         int n3 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".length();
-         int n4 = temp.nextInt(n3);
-         StringBuilder stringBuilder2 = stringBuilder;
-         char c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".charAt(n4);
-         stringBuilder2.append(c);
+      for (int index152 = 0; index152 < chat58; index152++) {
+         Random chat59 = this.random2_1;
+         int chat60 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".length();
+         int index153 = chat59.nextInt(chat60);
+         StringBuilder index154 = stringBuilder;
+         char index155 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".charAt(index153);
+         index154.append(index155);
       }
 
       return stringBuilder.toString();
    }
 
    private Boolean isMessageVisible() {
-      boolean flag;
-      if (this.type.atx() == AutoEZBotCustomMode.Custom) {
-         flag = true;
+      boolean isSetting160;
+      if (this.type.getValue() == AutoEZBotCustomMode.Custom) {
+         isSetting160 = true;
       } else {
-         flag = false;
+         isSetting160 = false;
       }
 
-      return flag;
+      return isSetting160;
    }
 
-   private static StringSetting createStringSetting(String str, String str2, Supplier supplier) {
-      return new StringSetting(str, str2, "EZ %player%", supplier);
+   private static StringSetting createStringSetting(String str, String setting476, Supplier supplier) {
+      return new StringSetting(str, setting476, "EZ %player%", supplier);
    }
 }

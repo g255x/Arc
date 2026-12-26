@@ -35,25 +35,25 @@ public class Replenish extends ClientModule {
       INSTANCE = this;
    }
 
-   public static Replenish ajn() {
+   public static Replenish createSetting69() {
       return INSTANCE;
    }
 
-   public static boolean ajo() {
-      boolean flag;
+   public static boolean isWidget9() {
+      boolean isWidget13;
       if (!(client.currentScreen instanceof GenericContainerScreen)
          && !(client.currentScreen instanceof ShulkerBoxScreen)
          && !(client.currentScreen instanceof InventoryScreen)) {
-         flag = false;
+         isWidget13 = false;
       } else {
-         flag = true;
+         isWidget13 = true;
       }
 
-      return flag;
+      return isWidget13;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.map.clear();
    }
 
@@ -63,68 +63,68 @@ public class Replenish extends ClientModule {
    }
 
    @EventListener
-   public void ajq(UpdateDeathEvent updateDeathEvent) {
+   public void computeEvent57(UpdateDeathEvent updateDeathEvent) {
       if (updateDeathEvent.getLiving() instanceof ClientPlayerEntity) {
          this.map.clear();
       }
    }
 
    @EventListener
-   public void ajr(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void computeEvent58(TickEntitiesPreEvent tickEntitiesPreEvent) {
       if (client.options.dropKey.isPressed()) {
-         this.stopwatch.afr(29432, 5265492, (byte)40);
+         this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
       }
 
       if (client.player.currentScreenHandler.syncId == client.player.playerScreenHandler.syncId
-         && (!(client.currentScreen instanceof InventoryScreen) || !(Boolean)this.pauseInScreen.atx())) {
-         for (int n = 0; n < 9; n++) {
-            ItemStack stack = client.player.getInventory().getStack(n);
+         && (!(client.currentScreen instanceof InventoryScreen) || !(Boolean)this.pauseInScreen.getValue())) {
+         for (int index207 = 0; index207 < 9; index207++) {
+            ItemStack stack = client.player.getInventory().getStack(index207);
             if (stack.isEmpty()) {
-               ItemStack stack2 = (ItemStack)this.map.getOrDefault(n, null);
-               if (stack2 == null || stack2.isEmpty() || !this.ajs(n, stack2)) {
+               ItemStack event1389 = (ItemStack)this.map.getOrDefault(index207, null);
+               if (event1389 == null || event1389.isEmpty() || !this.isWidget10(index207, event1389)) {
                   continue;
                }
                break;
             }
 
             if (stack.isStackable()) {
-               double d = (double)stack.getCount() / (double)stack.getMaxCount() * 100.0;
-               if (!(d > ((Integer)this.percent.atx()).intValue()) && this.ajs(n, stack)) {
+               double widget380 = (double)stack.getCount() / (double)stack.getMaxCount() * 100.0;
+               if (!(widget380 > ((Integer)this.percent.getValue()).intValue()) && this.isWidget10(index207, stack)) {
                   break;
                }
             }
          }
       }
 
-      boolean flag = true;
-      if (!(client.currentScreen instanceof InventoryScreen) && this.stopwatch.afq(100)) {
-         flag = false;
+      boolean isWidget14 = true;
+      if (!(client.currentScreen instanceof InventoryScreen) && this.stopwatch.hasElapsed(100)) {
+         isWidget14 = false;
       }
 
-      for (int n2 = 0; n2 < 9; n2++) {
-         ItemStack stack3 = client.player.getInventory().getStack(n2);
-         if (!stack3.isEmpty() || flag) {
-            if (this.map.containsKey(n2)) {
-               this.map.replace(n2, stack3.copy());
+      for (int index208 = 0; index208 < 9; index208++) {
+         ItemStack widget381 = client.player.getInventory().getStack(index208);
+         if (!widget381.isEmpty() || isWidget14) {
+            if (this.map.containsKey(index208)) {
+               this.map.replace(index208, widget381.copy());
             } else {
-               this.map.put(n2, stack3.copy());
+               this.map.put(index208, widget381.copy());
             }
          }
       }
    }
 
-   private boolean ajs(int n, ItemStack stack) {
-      int n2 = 9;
+   private boolean isWidget10(int widget382, ItemStack stack) {
+      int widget383 = 9;
 
-      int n3;
+      int widget384;
       label83:
       while (true) {
-         if (n2 >= 36) {
-            for (n2 = 0; n2 < 4; n2++) {
-               int n4 = n2;
-               ItemStack stack2 = ((Slot)client.player.currentScreenHandler.slots.get(n4)).getStack();
-               if (!stack2.isEmpty() && this.ajt(stack, stack2) && stack2.isStackable()) {
-                  n3 = n2++;
+         if (widget383 >= 36) {
+            for (widget383 = 0; widget383 < 4; widget383++) {
+               int widget385 = widget383;
+               ItemStack widget386 = ((Slot)client.player.currentScreenHandler.slots.get(widget385)).getStack();
+               if (!widget386.isEmpty() && this.isSlot12(stack, widget386) && widget386.isStackable()) {
+                  widget384 = widget383++;
                   break label83;
                }
             }
@@ -132,54 +132,54 @@ public class Replenish extends ClientModule {
             return false;
          }
 
-         PlayerInventory temp = client.player.getInventory();
-         int n5 = n2;
-         ItemStack stack3 = temp.getStack(n5);
-         if (!stack3.isEmpty() && this.ajt(stack, stack3) && stack3.isStackable()) {
+         PlayerInventory widget387 = client.player.getInventory();
+         int slot515 = widget383;
+         ItemStack slot516 = widget387.getStack(slot515);
+         if (!slot516.isEmpty() && this.isSlot12(stack, slot516) && slot516.isStackable()) {
             label77:
             while (true) {
-               n3 = n2;
+               widget384 = widget383;
 
-               while (++n2 < 36) {
-                  stack3 = client.player.getInventory().getStack(n2);
-                  if (!stack3.isEmpty() && this.ajt(stack, stack3) && stack3.isStackable()) {
+               while (++widget383 < 36) {
+                  slot516 = client.player.getInventory().getStack(widget383);
+                  if (!slot516.isEmpty() && this.isSlot12(stack, slot516) && slot516.isStackable()) {
                      continue label77;
                   }
                }
 
-               n2 = 0;
+               widget383 = 0;
                break label83;
             }
          }
 
-         n2++;
+         widget383++;
       }
 
-      while (n2 < 4) {
-         int n6 = n2;
-         ItemStack stack4 = ((Slot)client.player.currentScreenHandler.slots.get(n6)).getStack();
-         if (!stack4.isEmpty() && this.ajt(stack, stack4) && stack4.isStackable()) {
-            n3 = n2++;
+      while (widget383 < 4) {
+         int widget388 = widget383;
+         ItemStack widget389 = ((Slot)client.player.currentScreenHandler.slots.get(widget388)).getStack();
+         if (!widget389.isEmpty() && this.isSlot12(stack, widget389) && widget389.isStackable()) {
+            widget384 = widget383++;
          } else {
-            n2++;
+            widget383++;
          }
       }
 
-      if (n3 != -1) {
-         ClientPlayerEntity player2 = client.player;
+      if (widget384 != -1) {
+         ClientPlayerEntity widget390 = client.player;
          SlotActionType slotActionType = SlotActionType.PICKUP;
-         int n7 = n3;
-         client.interactionManager.clickSlot(0, n7, 0, slotActionType, (PlayerEntity)player2);
-         int temp2 = n + 36;
-         ClientPlayerEntity player3 = client.player;
+         int widget391 = widget384;
+         client.interactionManager.clickSlot(0, widget391, 0, slotActionType, (PlayerEntity)widget390);
+         int widget392 = widget382 + 36;
+         ClientPlayerEntity widget393 = client.player;
          SlotActionType slotActionType2 = SlotActionType.PICKUP;
-         int n8 = temp2;
-         client.interactionManager.clickSlot(0, n8, 0, slotActionType2, (PlayerEntity)player3);
+         int widget394 = widget392;
+         client.interactionManager.clickSlot(0, widget394, 0, slotActionType2, (PlayerEntity)widget393);
          if (!client.player.currentScreenHandler.getCursorStack().isEmpty()) {
-            ClientPlayerEntity player4 = client.player;
+            ClientPlayerEntity widget395 = client.player;
             SlotActionType slotActionType3 = SlotActionType.PICKUP;
-            int n9 = n3;
-            client.interactionManager.clickSlot(0, n9, 0, slotActionType3, (PlayerEntity)player4);
+            int widget396 = widget384;
+            client.interactionManager.clickSlot(0, widget396, 0, slotActionType3, (PlayerEntity)widget395);
          }
 
          return true;
@@ -188,7 +188,7 @@ public class Replenish extends ClientModule {
       }
    }
 
-   public boolean ajt(ItemStack stack, ItemStack stack2) {
-      return ItemStack.areItemsAndComponentsEqual(stack, stack2);
+   public boolean isSlot12(ItemStack stack, ItemStack slot517) {
+      return ItemStack.areItemsAndComponentsEqual(stack, slot517);
    }
 }

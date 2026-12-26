@@ -24,8 +24,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import me.g255.arc.client.api.UnidentifiedInterface3;
-import me.g255.arc.client.api.UnidentifiedInterface6;
+import me.g255.arc.client.api.MessageIdAccess;
+import me.g255.arc.client.api.VisibleMessageIdAccess;
 import me.g255.arc.client.event.ClearEvent;
 import me.g255.arc.client.event.network.AddMessageEvent;
 import me.g255.arc.client.event.network.AddVisibleMessageEvent;
@@ -54,12 +54,12 @@ public abstract class ChatHudMixin implements TextHandler {
    public abstract int getWidth();
 
    @Shadow
-   public abstract void addMessage(Text var1, @Nullable MessageSignatureData var2, @Nullable MessageIndicator var3);
+   public abstract void addMessage(Text chat29, @Nullable MessageSignatureData chat30, @Nullable MessageIndicator chat31);
 
    @Inject(method = "render(Lnet/minecraft/client/gui/DrawContext;IIIZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/ChatHudLine$Visible;addedTime()I"))
-   private void hookTimeAdded(CallbackInfo callbackInfo, @Local(ordinal = 13) int n2) {
+   private void hookTimeAdded(CallbackInfo callbackInfo, @Local(ordinal = 13) int chat32) {
       try {
-         this.j = (Visible)this.visibleMessages.get(n2);
+         this.j = (Visible)this.visibleMessages.get(chat32);
       } catch (Exception exception) {
       }
    }
@@ -68,53 +68,53 @@ public abstract class ChatHudMixin implements TextHandler {
       method = "render(Lnet/minecraft/client/gui/DrawContext;IIIZ)V",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/OrderedText;III)I")
    )
-   private int drawTextWithShadowHook(DrawContext context, TextRenderer textRenderer, OrderedText orderedText, int n2, int n3, int n4, Operation operation) {
+   private int drawTextWithShadowHook(DrawContext context, TextRenderer textRenderer, OrderedText orderedText, int event432, int event433, int event434, Operation operation) {
       DrawTextWithShadowHookEvent2 drawTextWithShadowHookEvent2 = new DrawTextWithShadowHookEvent2(this.j);
-      EventBusImpl.INSTANCE.rC(drawTextWithShadowHookEvent2);
+      EventBusImpl.INSTANCE.computeEvent2(drawTextWithShadowHookEvent2);
       DrawTextWithShadowHookEvent drawTextWithShadowHookEvent = new DrawTextWithShadowHookEvent();
-      EventBusImpl.INSTANCE.rC(drawTextWithShadowHookEvent);
-      if (drawTextWithShadowHookEvent2.aik()) {
-         if (drawTextWithShadowHookEvent2.Ho()) {
-            if (drawTextWithShadowHookEvent.aik()) {
-               RenderUtils.acE(context, StyleFormattingUtils.Es(orderedText), (int)drawTextWithShadowHookEvent2.Hk(), n3, n4);
-               return RenderUtils.acF(StyleFormattingUtils.Es(orderedText));
+      EventBusImpl.INSTANCE.computeEvent2(drawTextWithShadowHookEvent);
+      if (drawTextWithShadowHookEvent2.isCancelled()) {
+         if (drawTextWithShadowHookEvent2.isFlag20()) {
+            if (drawTextWithShadowHookEvent.isCancelled()) {
+               RenderUtils.computeGlyph3(context, StyleFormattingUtils.createText3(orderedText), (int)drawTextWithShadowHookEvent2.getEvent17(), event433, event434);
+               return RenderUtils.getTextWidth(StyleFormattingUtils.createText3(orderedText));
             } else {
-               return context.drawTextWithShadow(textRenderer, orderedText, (int)drawTextWithShadowHookEvent2.Hk(), n3, n4);
+               return context.drawTextWithShadow(textRenderer, orderedText, (int)drawTextWithShadowHookEvent2.getEvent17(), event433, event434);
             }
          } else {
-            float f = (float)MathHelper.clamp(drawTextWithShadowHookEvent2.Hk(), 0.0, 1.0);
-            float f2 = n4 >> 24 & 0xFF;
-            f = Math.clamp(f, 0.0F, 1.0F);
-            int n5 = Math.max(10, (int)(f2 * f));
-            int n6 = f == 1.0F ? n4 : n5 << 24 | n4 & 16777215;
-            if (drawTextWithShadowHookEvent.aik()) {
-               RenderUtils.acE(context, StyleFormattingUtils.Es(orderedText), 0.0F, n3, n6);
-               return RenderUtils.acF(StyleFormattingUtils.Es(orderedText));
+            float event435 = (float)MathHelper.clamp(drawTextWithShadowHookEvent2.getEvent17(), 0.0, 1.0);
+            float event436 = event434 >> 24 & 0xFF;
+            event435 = Math.clamp(event435, 0.0F, 1.0F);
+            int event437 = Math.max(10, (int)(event436 * event435));
+            int event438 = event435 == 1.0F ? event434 : event437 << 24 | event434 & 16777215;
+            if (drawTextWithShadowHookEvent.isCancelled()) {
+               RenderUtils.computeGlyph3(context, StyleFormattingUtils.createText3(orderedText), 0.0F, event433, event438);
+               return RenderUtils.getTextWidth(StyleFormattingUtils.createText3(orderedText));
             } else {
-               return context.drawTextWithShadow(textRenderer, orderedText, 0, n3, n6);
+               return context.drawTextWithShadow(textRenderer, orderedText, 0, event433, event438);
             }
          }
-      } else if (drawTextWithShadowHookEvent.aik()) {
-         RenderUtils.acE(context, StyleFormattingUtils.Es(orderedText), 0.0F, n3, n4);
-         return RenderUtils.acF(StyleFormattingUtils.Es(orderedText));
+      } else if (drawTextWithShadowHookEvent.isCancelled()) {
+         RenderUtils.computeGlyph3(context, StyleFormattingUtils.createText3(orderedText), 0.0F, event433, event434);
+         return RenderUtils.getTextWidth(StyleFormattingUtils.createText3(orderedText));
       } else {
-         return (Integer)operation.call(new Object[]{context, textRenderer, orderedText, n2, n3, n4});
+         return (Integer)operation.call(new Object[]{context, textRenderer, orderedText, event432, event433, event434});
       }
    }
 
    @WrapOperation(method = "render(Lnet/minecraft/client/gui/DrawContext;IIIZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/ChatHudLine$Visible;indicator()Lnet/minecraft/client/gui/hud/MessageIndicator;"))
    private MessageIndicator hookRender(Visible visible, Operation operation) {
       RenderEvent13 renderEvent13 = new RenderEvent13();
-      EventBusImpl.INSTANCE.rC(renderEvent13);
-      return renderEvent13.aik() ? null : (MessageIndicator)operation.call(new Object[]{visible});
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent13);
+      return renderEvent13.isCancelled() ? null : (MessageIndicator)operation.call(new Object[]{visible});
    }
 
    @Inject(method = "clear(Z)V", at = @At("HEAD"), cancellable = true)
-   private void onClear(boolean flag, CallbackInfo callbackInfo) {
-      if (flag) {
+   private void onClear(boolean isEvent176, CallbackInfo callbackInfo) {
+      if (isEvent176) {
          ClearEvent clearEvent = new ClearEvent();
-         EventBusImpl.INSTANCE.rC(clearEvent);
-         if (clearEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(clearEvent);
+         if (clearEvent.isCancelled()) {
             callbackInfo.cancel();
          }
       }
@@ -123,18 +123,18 @@ public abstract class ChatHudMixin implements TextHandler {
    @Inject(method = "restoreChatState(Lnet/minecraft/client/gui/hud/ChatHud$ChatState;)V", at = @At("HEAD"), cancellable = true)
    private void onRestore(ChatState chatState, CallbackInfo callbackInfo) {
       ClearEvent clearEvent = new ClearEvent();
-      EventBusImpl.INSTANCE.rC(clearEvent);
-      if (clearEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(clearEvent);
+      if (clearEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
 
    @Inject(method = "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V", at = @At("HEAD"))
-   private void addMessage$Head(Text text2, MessageSignatureData messageSignatureData, MessageIndicator messageIndicator, CallbackInfo callbackInfo) {
+   private void addMessage$Head(Text event439, MessageSignatureData messageSignatureData, MessageIndicator messageIndicator, CallbackInfo callbackInfo) {
       if (this.n != 0) {
          try {
-            this.visibleMessages.removeIf(visible -> ((UnidentifiedInterface6)(Object)visible).Dh() == this.n);
-            this.messages.removeIf(chatHudLine -> ((UnidentifiedInterface3)(Object)chatHudLine).et() == this.n);
+            this.visibleMessages.removeIf(visible -> ((VisibleMessageIdAccess)(Object)visible).createEvent() == this.n);
+            this.messages.removeIf(chatHudLine -> ((MessageIdAccess)(Object)chatHudLine).getChat() == this.n);
          } catch (Exception exception) {
             exception.printStackTrace();
          }
@@ -144,37 +144,37 @@ public abstract class ChatHudMixin implements TextHandler {
    @WrapOperation(method = "addVisibleMessage(Lnet/minecraft/client/gui/hud/ChatHudLine;)V", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I", ordinal = 2))
    public int addVisibleMessage$size(List list, Operation operation) {
       AddVisibleMessageEvent addVisibleMessageEvent = new AddVisibleMessageEvent();
-      EventBusImpl.INSTANCE.rC(addVisibleMessageEvent);
-      boolean flag = addVisibleMessageEvent.aik();
-      return flag ? -2147483647 : (Integer)operation.call(new Object[]{list});
+      EventBusImpl.INSTANCE.computeEvent2(addVisibleMessageEvent);
+      boolean isEvent177 = addVisibleMessageEvent.isCancelled();
+      return isEvent177 ? -2147483647 : (Integer)operation.call(new Object[]{list});
    }
 
    @WrapOperation(method = "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V", at = @At(value = "NEW", target = "Lnet/minecraft/client/gui/hud/ChatHudLine;"))
-   private ChatHudLine addMessage$new(int n2, Text text2, MessageSignatureData messageSignatureData, MessageIndicator messageIndicator, Operation operation) {
-      AddMessageEvent addMessageEvent = new AddMessageEvent(text2);
-      EventBusImpl.INSTANCE.rC(addMessageEvent);
-      return (ChatHudLine)operation.call(new Object[]{n2, addMessageEvent.getText(), messageSignatureData, messageIndicator});
+   private ChatHudLine addMessage$new(int event440, Text event441, MessageSignatureData messageSignatureData, MessageIndicator messageIndicator, Operation operation) {
+      AddMessageEvent addMessageEvent = new AddMessageEvent(event441);
+      EventBusImpl.INSTANCE.computeEvent2(addMessageEvent);
+      return (ChatHudLine)operation.call(new Object[]{event440, addMessageEvent.getText(), messageSignatureData, messageIndicator});
    }
 
    @WrapOperation(method = "addMessage(Lnet/minecraft/client/gui/hud/ChatHudLine;)V", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I"))
    public int addMessage$size(List list, Operation operation) {
       AddVisibleMessageEvent addVisibleMessageEvent = new AddVisibleMessageEvent();
-      EventBusImpl.INSTANCE.rC(addVisibleMessageEvent);
-      boolean flag = addVisibleMessageEvent.aik();
-      return flag ? -2147483647 : (Integer)operation.call(new Object[]{list});
+      EventBusImpl.INSTANCE.computeEvent2(addVisibleMessageEvent);
+      boolean isEvent178 = addVisibleMessageEvent.isCancelled();
+      return isEvent178 ? -2147483647 : (Integer)operation.call(new Object[]{list});
    }
 
    @WrapOperation(method = "addVisibleMessage(Lnet/minecraft/client/gui/hud/ChatHudLine;)V", at = @At(value = "NEW", target = "Lnet/minecraft/client/gui/hud/ChatHudLine$Visible;"))
-   private Visible addVisibleMessage$addChatLine(int n2, OrderedText orderedText, MessageIndicator messageIndicator, boolean flag, Operation operation) {
-      Visible visible = (Visible)operation.call(new Object[]{n2, orderedText, messageIndicator, flag});
-      ((UnidentifiedInterface6)(Object)visible).Di(this.n);
+   private Visible addVisibleMessage$addChatLine(int event442, OrderedText orderedText, MessageIndicator messageIndicator, boolean isEvent179, Operation operation) {
+      Visible visible = (Visible)operation.call(new Object[]{event442, orderedText, messageIndicator, isEvent179});
+      ((VisibleMessageIdAccess)(Object)visible).createEvent2(this.n);
       return visible;
    }
 
    @Override
-   public void Rn(Text text2, MessageIndicator messageIndicator, int n2) {
-      this.n = n2;
-      this.addMessage(text2, null, messageIndicator);
+   public void createChat2(Text chat33, MessageIndicator messageIndicator, int chat34) {
+      this.n = chat34;
+      this.addMessage(chat33, null, messageIndicator);
       this.n = 0;
    }
 }

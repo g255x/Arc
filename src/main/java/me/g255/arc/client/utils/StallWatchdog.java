@@ -28,7 +28,7 @@ public final class StallWatchdog {
    }
 
    /** 每个游戏刻调用一次 */
-   public static void beat() {
+   public static void setTimestamp() {
       lastBeat = System.currentTimeMillis();
    }
 
@@ -38,12 +38,12 @@ public final class StallWatchdog {
       }
 
       started = true;
-      Thread thread = new Thread(StallWatchdog::loop, "Arc-StallWatchdog");
+      Thread thread = new Thread(StallWatchdog::setTimestamp2, "Arc-StallWatchdog");
       thread.setDaemon(true);
       thread.start();
    }
 
-   private static void loop() {
+   private static void setTimestamp2() {
       while (true) {
          try {
             Thread.sleep(CHECK_INTERVAL);
@@ -62,29 +62,29 @@ public final class StallWatchdog {
             continue;
          }
 
-         dump(stall);
+         createTimestamp5(stall);
          lastBeat = System.currentTimeMillis();
       }
    }
 
-   private static void dump(long stall) {
+   private static void createTimestamp5(long stall) {
       try {
-         StringBuilder sb = new StringBuilder(16384);
-         sb.append("=== Arc stall ").append(stall).append("ms ===").append('\n');
+         StringBuilder timestamp61 = new StringBuilder(16384);
+         timestamp61.append("=== Arc stall ").append(stall).append("ms ===").append('\n');
          for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
             Thread thread = entry.getKey();
-            sb.append('\n').append('"').append(thread.getName()).append("\" state=")
+            timestamp61.append('\n').append('"').append(thread.getName()).append("\" state=")
                .append(thread.getState()).append('\n');
             for (StackTraceElement element : entry.getValue()) {
-               sb.append("    at ").append(element).append('\n');
+               timestamp61.append("    at ").append(element).append('\n');
             }
          }
 
          Path dir = Path.of("logs");
          Files.createDirectories(dir);
          Path file = dir.resolve("arc-stall-" + System.currentTimeMillis() + ".txt");
-         Files.writeString(file, sb.toString(), StandardCharsets.UTF_8);
-         Bootstrap.Ob("Stall " + stall + "ms detected, stack dump: " + file.toAbsolutePath());
+         Files.writeString(file, timestamp61.toString(), StandardCharsets.UTF_8);
+         Bootstrap.logError("Stall " + stall + "ms detected, stack dump: " + file.toAbsolutePath());
       } catch (Throwable throwable) {
          // 看门狗自身绝不能影响游戏
       }

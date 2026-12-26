@@ -17,56 +17,56 @@ import me.g255.arc.client.utils.world.BoxBlockPosHelper;
 
 public class BoxBlockPosHelper extends BlockPosDirectionBase {
    public static final BoxBlockPosHelper INSTANCE = new BoxBlockPosHelper();
-   private static final double a = 0.4;
-   private static final double b_ = 1.62;
-   private static final double c = 2.0E-4;
-   private static final long b = 0L;
+   private static final double position4 = 0.4;
+   private static final double position6 = 1.62;
+   private static final double position7 = 2.0E-4;
+   private static final long position5 = 0L;
 
-   private static boolean alj(Box box, Box box2) {
-      boolean flag;
-      if (box2.maxX - 1.0E-7 > box.minX
-         && box2.minX + 1.0E-7 < box.maxX
-         && box2.maxY - 1.0E-7 > box.minY
-         && box2.minY + 1.0E-7 < box.maxY
-         && box2.maxZ - 1.0E-7 > box.minZ
-         && box2.minZ + 1.0E-7 < box.maxZ) {
-         flag = true;
+   private static boolean isPosition45(Box box, Box position568) {
+      boolean isPosition114;
+      if (position568.maxX - 1.0E-7 > box.minX
+         && position568.minX + 1.0E-7 < box.maxX
+         && position568.maxY - 1.0E-7 > box.minY
+         && position568.minY + 1.0E-7 < box.maxY
+         && position568.maxZ - 1.0E-7 > box.minZ
+         && position568.minZ + 1.0E-7 < box.maxZ) {
+         isPosition114 = true;
       } else {
-         flag = false;
+         isPosition114 = false;
       }
 
-      return flag;
+      return isPosition114;
    }
 
    @Nullable
    @Override
-   public Direction Hs(BlockPos pos, PlayerEntity player2, long l, ClientWorld world2) {
-      if (PlacementUtils.m) {
+   public Direction createDistance(BlockPos pos, PlayerEntity distance199, long distance200, ClientWorld world2) {
+      if (PlacementUtils.lastIsPosition) {
          Direction direction = null;
-         double d = Double.MAX_VALUE;
+         double distance201 = Double.MAX_VALUE;
          Direction[] directions = Direction.values();
-         int n = directions.length;
+         int distance202 = directions.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            Direction direction2 = directions[n2];
-            Vec3d temp = player2.getEyePos();
-            Vec3d vec = pos.toCenterPos().offset(direction2, 0.5);
-            double d2 = temp.distanceTo(vec);
-            if (d2 < d && this.Ht(pos, direction2, world2, player2)) {
-               d = d2;
-               direction = direction2;
+         for (int index298 = 0; index298 < distance202; index298++) {
+            Direction distance203 = directions[index298];
+            Vec3d distance204 = distance199.getEyePos();
+            Vec3d vec = pos.toCenterPos().offset(distance203, 0.5);
+            double distance205 = distance204.distanceTo(vec);
+            if (distance205 < distance201 && this.isPosition(pos, distance203, world2, distance199)) {
+               distance201 = distance205;
+               direction = distance203;
             }
          }
 
          return direction;
       } else {
          Direction[] directions2 = Direction.values();
-         int n3 = directions2.length;
+         int distance206 = directions2.length;
 
-         for (int n4 = 0; n4 < n3; n4++) {
-            Direction direction3 = directions2[n4];
-            if (this.Ht(pos, direction3, world2, player2)) {
-               return direction3;
+         for (int index299 = 0; index299 < distance206; index299++) {
+            Direction position569 = directions2[index299];
+            if (this.isPosition(pos, position569, world2, distance199)) {
+               return position569;
             }
          }
 
@@ -77,46 +77,46 @@ public class BoxBlockPosHelper extends BlockPosDirectionBase {
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @Override
-   public boolean Ht(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2) {
-      Box box = this.alk(pos, world2);
-      Box box2 = (new Box(player2.getX(), player2.getY() + 0.4, player2.getZ(), player2.getX(), player2.getY() + 1.62, player2.getZ())).expand(2.0E-4);
-      if (alj(box2, box)) {
+   public boolean isPosition(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position570) {
+      Box box = this.createPosition21(pos, world2);
+      Box position571 = (new Box(position570.getX(), position570.getY() + 0.4, position570.getZ(), position570.getX(), position570.getY() + 1.62, position570.getZ())).expand(2.0E-4);
+      if (isPosition45(position571, box)) {
          return true;
       }
 
-      switch (UnidentifiedHelper4.a[direction.ordinal()]) {
+      switch (DirectionSwitchMap.index7[direction.ordinal()]) {
          case 1:
-            if (box2.minZ > box.minZ) {
+            if (position571.minZ > box.minZ) {
                return false;
             }
             break;
          case 2:
-            if (box2.maxZ < box.maxZ) {
+            if (position571.maxZ < box.maxZ) {
                return false;
             }
             break;
          case 3:
-            if (box2.maxX < box.maxX) {
+            if (position571.maxX < box.maxX) {
                return false;
             }
             break;
          case 4:
-            if (box2.minX > box.minX) {
+            if (position571.minX > box.minX) {
                return false;
             }
             break;
          case 5:
-            if (box2.maxY < box.maxY) {
+            if (position571.maxY < box.maxY) {
                return false;
             }
             break;
          case 6:
-            if (box2.minY > box.minY) {
+            if (position571.minY > box.minY) {
                return false;
             }
             break;
          default:
-            throw a();
+            throw createChat();
       }
 
       return true;
@@ -125,111 +125,111 @@ public class BoxBlockPosHelper extends BlockPosDirectionBase {
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @Override
-   public boolean Hu(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity player2, PosState posState) {
-      Box box = this.all(pos, world2, posState);
-      Box box2 = (new Box(player2.getX(), player2.getY() + 0.4, player2.getZ(), player2.getX(), player2.getY() + 1.62, player2.getZ())).expand(2.0E-4);
-      if (alj(box2, box)) {
+   public boolean isPosition2(BlockPos pos, Direction direction, ClientWorld world2, PlayerEntity position572, PosState posState) {
+      Box box = this.createPosition22(pos, world2, posState);
+      Box position573 = (new Box(position572.getX(), position572.getY() + 0.4, position572.getZ(), position572.getX(), position572.getY() + 1.62, position572.getZ())).expand(2.0E-4);
+      if (isPosition45(position573, box)) {
          return true;
       }
 
-      switch (UnidentifiedHelper4.a[direction.ordinal()]) {
+      switch (DirectionSwitchMap.index7[direction.ordinal()]) {
          case 1:
-            if (box2.minZ > box.minZ) {
+            if (position573.minZ > box.minZ) {
                return false;
             }
             break;
          case 2:
-            if (box2.maxZ < box.maxZ) {
+            if (position573.maxZ < box.maxZ) {
                return false;
             }
             break;
          case 3:
-            if (box2.maxX < box.maxX) {
+            if (position573.maxX < box.maxX) {
                return false;
             }
             break;
          case 4:
-            if (box2.minX > box.minX) {
+            if (position573.minX > box.minX) {
                return false;
             }
             break;
          case 5:
-            if (box2.maxY < box.maxY) {
+            if (position573.maxY < box.maxY) {
                return false;
             }
             break;
          case 6:
-            if (box2.minY > box.minY) {
+            if (position573.minY > box.minY) {
                return false;
             }
             break;
          default:
-            throw a();
+            throw createChat();
       }
 
       return true;
    }
 
-   private Box alk(BlockPos pos, World world2) {
-      VoxelShape temp = world2.getBlockState(pos).getCollisionShape((BlockView)world2, pos);
-      double temp2 = pos.getX();
-      double d = pos.getZ();
-      double d2 = pos.getY();
-      double d3 = temp2;
-      VoxelShape voxelShape = temp.offset(d3, d2, d);
+   private Box createPosition21(BlockPos pos, World world2) {
+      VoxelShape position574 = world2.getBlockState(pos).getCollisionShape((BlockView)world2, pos);
+      double position575 = pos.getX();
+      double position576 = pos.getZ();
+      double position577 = pos.getY();
+      double position578 = position575;
+      VoxelShape voxelShape = position574.offset(position578, position577, position576);
       Box box = new Box(pos);
-      Iterator iterator2 = voxelShape.getBoundingBoxes().iterator();
+      Iterator position579 = voxelShape.getBoundingBoxes().iterator();
 
-      while (iterator2.hasNext()) {
-         Box box2 = (Box)iterator2.next();
-         double d4 = Math.max(box2.minX, box.minX);
-         double d5 = Math.max(box2.minY, box.minY);
-         double d6 = Math.max(box2.minZ, box.minZ);
-         double d7 = Math.min(box2.maxX, box.maxX);
-         double d8 = Math.min(box2.maxY, box.maxY);
-         double d9 = Math.min(box2.maxZ, box.maxZ);
-         box = new Box(d4, d5, d6, d7, d8, d9);
+      while (position579.hasNext()) {
+         Box position580 = (Box)position579.next();
+         double position581 = Math.max(position580.minX, box.minX);
+         double position582 = Math.max(position580.minY, box.minY);
+         double position583 = Math.max(position580.minZ, box.minZ);
+         double position584 = Math.min(position580.maxX, box.maxX);
+         double position585 = Math.min(position580.maxY, box.maxY);
+         double position586 = Math.min(position580.maxZ, box.maxZ);
+         box = new Box(position581, position582, position583, position584, position585, position586);
       }
 
       return box;
    }
 
-   private Box all(BlockPos pos, World world2, PosState posState) {
+   private Box createPosition22(BlockPos pos, World world2, PosState posState) {
       VoxelShape voxelShape;
       if (posState.getPos().equals(pos)) {
-         VoxelShape temp = posState.state().getCollisionShape((BlockView)world2, pos);
-         double temp2 = pos.getX();
-         double d = pos.getZ();
-         double d2 = pos.getY();
-         double d3 = temp2;
-         voxelShape = temp.offset(d3, d2, d);
+         VoxelShape position587 = posState.state().getCollisionShape((BlockView)world2, pos);
+         double position588 = pos.getX();
+         double position589 = pos.getZ();
+         double position590 = pos.getY();
+         double position591 = position588;
+         voxelShape = position587.offset(position591, position590, position589);
       } else {
          VoxelShape voxelShape2 = world2.getBlockState(pos).getCollisionShape((BlockView)world2, pos);
-         double d4 = pos.getX();
-         double d5 = pos.getZ();
-         double d6 = pos.getY();
-         double d7 = d4;
-         voxelShape = voxelShape2.offset(d7, d6, d5);
+         double position592 = pos.getX();
+         double position593 = pos.getZ();
+         double position594 = pos.getY();
+         double position595 = position592;
+         voxelShape = voxelShape2.offset(position595, position594, position593);
       }
 
       Box box = new Box(pos);
-      Iterator iterator2 = voxelShape.getBoundingBoxes().iterator();
+      Iterator position596 = voxelShape.getBoundingBoxes().iterator();
 
-      while (iterator2.hasNext()) {
-         Box box2 = (Box)iterator2.next();
-         double d8 = Math.max(box2.minX, box.minX);
-         double d9 = Math.max(box2.minY, box.minY);
-         double d10 = Math.max(box2.minZ, box.minZ);
-         double d11 = Math.min(box2.maxX, box.maxX);
-         double d12 = Math.min(box2.maxY, box.maxY);
-         double d13 = Math.min(box2.maxZ, box.maxZ);
-         box = new Box(d8, d9, d10, d11, d12, d13);
+      while (position596.hasNext()) {
+         Box position597 = (Box)position596.next();
+         double position598 = Math.max(position597.minX, box.minX);
+         double position599 = Math.max(position597.minY, box.minY);
+         double position600 = Math.max(position597.minZ, box.minZ);
+         double position601 = Math.min(position597.maxX, box.maxX);
+         double position602 = Math.min(position597.maxY, box.maxY);
+         double position603 = Math.min(position597.maxZ, box.maxZ);
+         box = new Box(position598, position599, position600, position601, position602, position603);
       }
 
       return box;
    }
 
-   private static MatchException a() {
+   private static MatchException createChat() {
       return new MatchException(null, null);
    }
 }

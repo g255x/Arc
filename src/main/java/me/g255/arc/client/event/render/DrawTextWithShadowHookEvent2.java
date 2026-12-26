@@ -1,37 +1,37 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.client.gui.hud.ChatHudLine.Visible;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class DrawTextWithShadowHookEvent2 extends Event {
    private final Visible visible;
-   private double b;
-   private boolean c;
-   public static boolean cc;
+   private double event52;
+   private boolean isEvent102;
+   public static boolean isEvent103;
 
    public DrawTextWithShadowHookEvent2(Visible visible2) {
       this.visible = visible2;
    }
 
-   public double Hk() {
-      return this.b;
+   public double getEvent17() {
+      return this.event52;
    }
 
-   public void Hl(double d) {
-      this.b = d;
+   public void computeEvent18(double event225) {
+      this.event52 = event225;
    }
 
-   public void Hm(boolean flag) {
-      this.c = flag;
+   public void computeValue(boolean isFlag82) {
+      this.isEvent102 = isFlag82;
    }
 
    public Visible getVisible() {
       return this.visible;
    }
 
-   public boolean Ho() {
-      return this.c;
+   public boolean isFlag20() {
+      return this.isEvent102;
    }
 }

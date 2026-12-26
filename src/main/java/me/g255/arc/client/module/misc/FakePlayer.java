@@ -38,80 +38,80 @@ public class FakePlayer extends ClientModule {
    Setting damage = this.registerSetting(new BooleanSetting("Damage", "Allow you damage fakeplayer", true));
    Setting assumeBestArmor = this.registerSetting(new BooleanSetting("AssumeBestArmor", "Assumes Prot 0 armor is max armor", false));
    Setting recordSetting = this.registerSetting(new BooleanSetting("Record", "Record your movement", false));
-   Setting play = this.registerSetting(new BooleanSetting("Play", "Play the saved movement", false));
+   Setting module54 = this.registerSetting(new BooleanSetting("Play", "Play the saved movement", false));
    final List list = new ArrayList();
-   int g;
-   boolean h = false;
+   int module53;
+   boolean isModule42 = false;
    private PlayerWorldOtherClientPlayerEntity playerWorldOtherClientPlayerEntity;
-   public static boolean be;
+   public static boolean isModule41;
 
    public FakePlayer() {
-      super("FakePlayer", "Spawns an indestructible client-side player", ModuleCategory.MISC);
+      super("FakePlayer", "Spawns an indestructible client-side player", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if ((Boolean)this.recordSetting.atx() != this.h && (Boolean)this.recordSetting.atx()) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if ((Boolean)this.recordSetting.getValue() != this.isModule42 && (Boolean)this.recordSetting.getValue()) {
             this.list.clear();
          }
 
-         this.h = (Boolean)this.recordSetting.atx();
-         if ((Boolean)this.recordSetting.atx()) {
-            List temp = this.list;
+         this.isModule42 = (Boolean)this.recordSetting.getValue();
+         if ((Boolean)this.recordSetting.getValue()) {
+            List setting479 = this.list;
             YawPitch yawPitch = new YawPitch(client.player.getX(), client.player.getY(), client.player.getZ(), client.player.getYaw(), client.player.getPitch());
-            temp.add(yawPitch);
+            setting479.add(yawPitch);
          }
 
-         if ((Boolean)this.play.atx() && !this.list.isEmpty()) {
-            this.g++;
-            if (this.g >= this.list.size()) {
-               this.g = 0;
+         if ((Boolean)this.module54.getValue() && !this.list.isEmpty()) {
+            this.module53++;
+            if (this.module53 >= this.list.size()) {
+               this.module53 = 0;
             }
 
-            int n = this.g;
-            YawPitch yawPitch2 = (YawPitch)this.list.get(n);
+            int otherPitch = this.module53;
+            YawPitch yawPitch2 = (YawPitch)this.list.get(otherPitch);
             PlayerWorldOtherClientPlayerEntity playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-            float f = yawPitch2.getYaw();
-            playerWorldOtherClientPlayerEntity2.setYaw(f);
+            float nextPitch = yawPitch2.getYaw();
+            playerWorldOtherClientPlayerEntity2.setYaw(nextPitch);
             playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-            float f2 = yawPitch2.pitch();
-            playerWorldOtherClientPlayerEntity2.setPitch(f2);
+            float targetPitch = yawPitch2.pitch();
+            playerWorldOtherClientPlayerEntity2.setPitch(targetPitch);
             playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-            float f3 = yawPitch2.getYaw();
-            playerWorldOtherClientPlayerEntity2.setHeadYaw(f3);
+            float currentPitch = yawPitch2.getYaw();
+            playerWorldOtherClientPlayerEntity2.setHeadYaw(currentPitch);
             playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-            double temp2 = yawPitch2.x();
-            double d = yawPitch2.z();
-            double d2 = yawPitch2.y();
-            double d3 = temp2;
-            playerWorldOtherClientPlayerEntity2.updateTrackedPosition(d3, d2, d);
+            double firstPitch = yawPitch2.x();
+            double tempPitch = yawPitch2.z();
+            double newPitch = yawPitch2.y();
+            double oldPitch = firstPitch;
+            playerWorldOtherClientPlayerEntity2.updateTrackedPosition(oldPitch, newPitch, tempPitch);
             playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-            temp2 = yawPitch2.x();
-            double temp3 = yawPitch2.y();
-            double temp4 = yawPitch2.z();
-            float f4 = yawPitch2.pitch();
-            float f5 = yawPitch2.getYaw();
-            double d4 = temp4;
-            double d5 = temp3;
-            double d6 = temp2;
-            playerWorldOtherClientPlayerEntity2.updateTrackedPositionAndAngles(d6, d5, d4, f5, f4, 3);
+            firstPitch = yawPitch2.x();
+            double pitch2 = yawPitch2.y();
+            double pitch3 = yawPitch2.z();
+            float pitch4 = yawPitch2.pitch();
+            float pitch5 = yawPitch2.getYaw();
+            double pitch6 = pitch3;
+            double pitch7 = pitch2;
+            double pitch8 = firstPitch;
+            playerWorldOtherClientPlayerEntity2.updateTrackedPositionAndAngles(pitch8, pitch7, pitch6, pitch5, pitch4, 3);
          }
       }
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null && client.world != null) {
-         this.playerWorldOtherClientPlayerEntity = a(client.player, (String)this.name.atx());
-         this.playerWorldOtherClientPlayerEntity.Cp();
+         this.playerWorldOtherClientPlayerEntity = createSetting54(client.player, (String)this.name.getValue());
+         this.playerWorldOtherClientPlayerEntity.setEntity();
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (this.playerWorldOtherClientPlayerEntity != null) {
-         this.playerWorldOtherClientPlayerEntity.Cq();
+         this.playerWorldOtherClientPlayerEntity.setEntity2();
          this.playerWorldOtherClientPlayerEntity = null;
       }
    }
@@ -119,60 +119,60 @@ public class FakePlayer extends ClientModule {
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
       this.playerWorldOtherClientPlayerEntity = null;
-      this.awc();
+      this.disable();
    }
 
    @EventListener
    public void onPushAwayFrom(PushAwayFromEvent pushAwayFromEvent) {
-      Entity temp = pushAwayFromEvent.getEntity();
-      ClientPlayerEntity player2 = client.player;
-      if (temp.equals(player2)) {
-         temp = pushAwayFromEvent.getEntity2();
+      Entity event978 = pushAwayFromEvent.getEntity();
+      ClientPlayerEntity event979 = client.player;
+      if (event978.equals(event979)) {
+         event978 = pushAwayFromEvent.getEntity2();
          PlayerWorldOtherClientPlayerEntity playerWorldOtherClientPlayerEntity2 = this.playerWorldOtherClientPlayerEntity;
-         if (temp.equals(playerWorldOtherClientPlayerEntity2)) {
-            pushAwayFromEvent.ail(true);
+         if (event978.equals(playerWorldOtherClientPlayerEntity2)) {
+            pushAwayFromEvent.setCancelled(true);
          }
       }
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      if ((Boolean)this.damage.atx() && this.playerWorldOtherClientPlayerEntity != null && this.playerWorldOtherClientPlayerEntity.hurtTime <= 0) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof ExplosionS2CPacket) {
-            Vec3d temp = new Vec3d(((ExplosionS2CPacket)packet2).getX(), ((ExplosionS2CPacket)packet2).getY(), ((ExplosionS2CPacket)packet2).getZ());
+      if ((Boolean)this.damage.getValue() && this.playerWorldOtherClientPlayerEntity != null && this.playerWorldOtherClientPlayerEntity.hurtTime <= 0) {
+         Packet anchor51 = channelRead0Event.getPacket();
+         if (anchor51 instanceof ExplosionS2CPacket) {
+            Vec3d anchor52 = new Vec3d(((ExplosionS2CPacket)anchor51).getX(), ((ExplosionS2CPacket)anchor51).getY(), ((ExplosionS2CPacket)anchor51).getZ());
             Vec3d vec = this.playerWorldOtherClientPlayerEntity.getPos();
-            if (Math.sqrt(temp.squaredDistanceTo(vec)) > 10.0) {
+            if (Math.sqrt(anchor52.squaredDistanceTo(vec)) > 10.0) {
                return;
             }
 
             ClientWorld world2 = client.world;
-            Mutable mutable = new Mutable(((ExplosionS2CPacket)packet2).getX(), ((ExplosionS2CPacket)packet2).getY(), ((ExplosionS2CPacket)packet2).getZ());
-            double d;
+            Mutable mutable = new Mutable(((ExplosionS2CPacket)anchor51).getX(), ((ExplosionS2CPacket)anchor51).getY(), ((ExplosionS2CPacket)anchor51).getZ());
+            double anchor53;
             if (world2.getBlockState((BlockPos)mutable).getBlock() == Blocks.RESPAWN_ANCHOR) {
-               d = Vec3dEntityUtils.vX(
+               anchor53 = Vec3dEntityUtils.createDistance18(
                   this.playerWorldOtherClientPlayerEntity,
-                  new Vec3d(((ExplosionS2CPacket)packet2).getX(), ((ExplosionS2CPacket)packet2).getY(), ((ExplosionS2CPacket)packet2).getZ()),
+                  new Vec3d(((ExplosionS2CPacket)anchor51).getX(), ((ExplosionS2CPacket)anchor51).getY(), ((ExplosionS2CPacket)anchor51).getZ()),
                   false,
                   10.0F,
                   0,
-                  (Boolean)this.assumeBestArmor.atx()
+                  (Boolean)this.assumeBestArmor.getValue()
                );
             } else {
-               d = Vec3dEntityUtils.vK(
+               anchor53 = Vec3dEntityUtils.getConfig6(
                   this.playerWorldOtherClientPlayerEntity,
-                  new Vec3d(((ExplosionS2CPacket)packet2).getX(), ((ExplosionS2CPacket)packet2).getY(), ((ExplosionS2CPacket)packet2).getZ()),
-                  (Boolean)this.assumeBestArmor.atx()
+                  new Vec3d(((ExplosionS2CPacket)anchor51).getX(), ((ExplosionS2CPacket)anchor51).getY(), ((ExplosionS2CPacket)anchor51).getZ()),
+                  (Boolean)this.assumeBestArmor.getValue()
                );
             }
 
             MinecraftClient client2 = client;
-            final double d2 = d;
+            final double packet200 = anchor53;
             final FakePlayer fakePlayer = this;
             Runnable runnable = new Runnable() {
                @Override
                public void run() {
-                  fakePlayer.GE(d2);
+                  fakePlayer.setEvent3(packet200);
                }
             };
             client2.execute(runnable);
@@ -180,19 +180,19 @@ public class FakePlayer extends ClientModule {
       }
    }
 
-   void GE(double d) {
-      PlayerWorldOtherClientPlayerEntity temp = this.playerWorldOtherClientPlayerEntity;
+   void setEvent3(double event980) {
+      PlayerWorldOtherClientPlayerEntity event981 = this.playerWorldOtherClientPlayerEntity;
       DamageSource damageSource = client.world.getDamageSources().generic();
-      temp.onDamaged(damageSource);
-      if (this.playerWorldOtherClientPlayerEntity.getHealth() > d) {
-         temp = this.playerWorldOtherClientPlayerEntity;
-         float f = (float)(this.playerWorldOtherClientPlayerEntity.getHealth() - d);
-         temp.setHealth(f);
+      event981.onDamaged(damageSource);
+      if (this.playerWorldOtherClientPlayerEntity.getHealth() > event980) {
+         event981 = this.playerWorldOtherClientPlayerEntity;
+         float event982 = (float)(this.playerWorldOtherClientPlayerEntity.getHealth() - event980);
+         event981.setHealth(event982);
       } else {
-         EntityStatusS2CPacket entityStatusS2CPacket = a(this.playerWorldOtherClientPlayerEntity);
+         EntityStatusS2CPacket entityStatusS2CPacket = createSetting52(this.playerWorldOtherClientPlayerEntity);
          ChannelRead0Event channelRead0Event = new ChannelRead0Event(client.getNetworkHandler(), entityStatusS2CPacket);
-         EventBusImpl.INSTANCE.rC(channelRead0Event);
-         if (!channelRead0Event.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(channelRead0Event);
+         if (!channelRead0Event.isCancelled()) {
             EntityStatusS2CPacket entityStatusS2CPacket2 = entityStatusS2CPacket;
             ClientPlayNetworkHandler network2 = client.getNetworkHandler();
             entityStatusS2CPacket2.apply((ClientPlayPacketListener)network2);
@@ -200,15 +200,15 @@ public class FakePlayer extends ClientModule {
       }
    }
 
-   private static PlayerWorldOtherClientPlayerEntity a(PlayerEntity player2, String str) {
-      return new PlayerWorldOtherClientPlayerEntity(player2, str, true);
+   private static PlayerWorldOtherClientPlayerEntity createSetting54(PlayerEntity setting480, String str) {
+      return new PlayerWorldOtherClientPlayerEntity(setting480, str, true);
    }
 
-   private static StringSetting createStringSetting(String str, String str2) {
-      return new StringSetting(str, str2, "FakePlayer");
+   private static StringSetting createStringSetting(String str, String setting481) {
+      return new StringSetting(str, setting481, "FakePlayer");
    }
 
-   private static EntityStatusS2CPacket a(Entity entity2) {
-      return new EntityStatusS2CPacket(entity2, (byte)35);
+   private static EntityStatusS2CPacket createSetting52(Entity setting482) {
+      return new EntityStatusS2CPacket(setting482, (byte)35);
    }
 }

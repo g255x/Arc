@@ -29,7 +29,7 @@ public class BlockCollisionSpliteratorMixin {
       }
 
       GetCollisionShapeEvent getCollisionShapeEvent = new GetCollisionShapeEvent(voxelShape, pos, state);
-      EventBusImpl.INSTANCE.rC(getCollisionShapeEvent);
-      return getCollisionShapeEvent.aik() ? getCollisionShapeEvent.getVoxelShape() : voxelShape;
+      EventBusImpl.INSTANCE.computeEvent2(getCollisionShapeEvent);
+      return getCollisionShapeEvent.isCancelled() ? getCollisionShapeEvent.getVoxelShape() : voxelShape;
    }
 }

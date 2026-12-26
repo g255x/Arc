@@ -1,16 +1,16 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.entity.Entity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class HasOutlineEvent extends Event {
    private final Entity entity;
-   public static boolean fu;
+   public static boolean isEvent112;
 
-   public HasOutlineEvent(Entity entity2) {
-      this.entity = entity2;
+   public HasOutlineEvent(Entity event230) {
+      this.entity = event230;
    }
 
    public Entity getEntity() {

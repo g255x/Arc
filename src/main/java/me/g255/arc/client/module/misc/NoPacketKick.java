@@ -6,14 +6,14 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class NoPacketKick extends ClientModule {
-   public static boolean ca;
+   public static boolean isModule43;
 
    public NoPacketKick() {
-      super("NoPacketKick", "Prevents getting kicked by packets", ModuleCategory.MISC);
+      super("NoPacketKick", "Prevents getting kicked by packets", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onDecode(DecodeEvent decodeEvent) {
-      decodeEvent.aim();
+      decodeEvent.cancel();
    }
 }

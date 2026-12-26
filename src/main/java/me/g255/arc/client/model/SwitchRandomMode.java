@@ -5,9 +5,9 @@ public enum SwitchRandomMode {
    Random,
    Multi;
 
-   private static final SwitchRandomMode[] d = Yt();
+   private static final SwitchRandomMode[] firstValue = createValue25();
 
-   private static SwitchRandomMode[] Yt() {
+   private static SwitchRandomMode[] createValue25() {
       return new SwitchRandomMode[]{Switch, Random, Multi};
    }
 }

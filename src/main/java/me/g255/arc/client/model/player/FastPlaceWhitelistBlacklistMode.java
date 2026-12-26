@@ -3,11 +3,11 @@ package me.g255.arc.client.model.player;
 public enum FastPlaceWhitelistBlacklistMode {
    WHITELIST,
    BLACKLIST,
-   ALL;
+   targetPLAYER;
 
-   private static final FastPlaceWhitelistBlacklistMode[] d = lO();
+   private static final FastPlaceWhitelistBlacklistMode[] targetPlayer = createPlayer12();
 
-   private static FastPlaceWhitelistBlacklistMode[] lO() {
-      return new FastPlaceWhitelistBlacklistMode[]{WHITELIST, BLACKLIST, ALL};
+   private static FastPlaceWhitelistBlacklistMode[] createPlayer12() {
+      return new FastPlaceWhitelistBlacklistMode[]{WHITELIST, BLACKLIST, targetPLAYER};
    }
 }

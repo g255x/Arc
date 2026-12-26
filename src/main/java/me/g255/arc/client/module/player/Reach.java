@@ -20,24 +20,24 @@ public class Reach extends ClientModule {
    }
 
    @Override
-   public String hy() {
-      return Float.toString((Float)this.entityReach.atx());
+   public String getModuleInfo() {
+      return Float.toString((Float)this.entityReach.getValue());
    }
 
    @EventListener
    public void onGetEntityInteractionRange(GetEntityInteractionRangeEvent getEntityInteractionRangeEvent) {
-      getEntityInteractionRangeEvent.aim();
-      getEntityInteractionRangeEvent.ME(((Float)this.entityReach.atx()).floatValue());
+      getEntityInteractionRangeEvent.cancel();
+      getEntityInteractionRangeEvent.getEvent21(((Float)this.entityReach.getValue()).floatValue());
    }
 
    @EventListener
    public void onGetBlockInteractionRange(GetBlockInteractionRangeEvent getBlockInteractionRangeEvent) {
-      getBlockInteractionRangeEvent.aim();
-      getBlockInteractionRangeEvent.ME(((Float)this.blockReach.atx()).floatValue());
+      getBlockInteractionRangeEvent.cancel();
+      getBlockInteractionRangeEvent.getEvent21(((Float)this.blockReach.getValue()).floatValue());
    }
 
    @EventListener
    public void onUpdateTargetedEntity_2(UpdateTargetedEntity_2Event updateTargetedEntity2Event) {
-      updateTargetedEntity2Event.ail((Boolean)this.noHitbox.atx());
+      updateTargetedEntity2Event.setCancelled((Boolean)this.noHitbox.getValue());
    }
 }

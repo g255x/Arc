@@ -7,20 +7,20 @@ import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class LoadCommand extends ClientCommand {
-   public static boolean d;
+   public static boolean lastIsCommand;
 
    public LoadCommand() {
-      super("Load", "Loads the current config", aep("load"));
+      super("Load", "Loads the current config", literal("load"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(LoadCommand::HB);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(LoadCommand::executeCommand6);
    }
 
-   private static int HB(CommandContext commandContext) throws CommandSyntaxException {
-      Bootstrap.clientPaths.anZ();
-      ChatUtils.UB("Loaded client config!");
+   private static int executeCommand6(CommandContext commandContext) throws CommandSyntaxException {
+      Bootstrap.clientPaths.createConfig17();
+      ChatUtils.sendMessage("Loaded client config!");
       return 1;
    }
 }

@@ -28,7 +28,7 @@ import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
@@ -37,7 +37,7 @@ public class AutoPotion extends Module5 {
    public static AutoPotion INSTANCE;
    Setting delay = this.registerSetting(new NumberSetting("Delay", "Interval between throwing potions (seconds)", 0.0F, 2.0F, 10.0F));
    Setting swapAlternative = this.registerSetting(new BooleanSetting("SwapAlternative", "Uses inventory swap for swapping to potions", true));
-   Setting always = this.registerSetting(new BooleanSetting("Always", "Always inventory swap", false, this.swapAlternative::atx));
+   Setting always = this.registerSetting(new BooleanSetting("Always", "Always inventory swap", false, this.swapAlternative::getValue));
    Setting swingMode = this.registerSetting(new EnumSetting("Swing", "Swing side for throw", SwingMode.Normal, SwingMode.values()));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("Speed", "Throw out the Speed potion", false));
    Setting booleanSetting2_1 = this.registerSetting(new BooleanSetting("Resistance", "Throw out the Resistance potion", false));
@@ -49,64 +49,64 @@ public class AutoPotion extends Module5 {
    public AutoPotion() {
       super("AutoPotion", "Automatically throws pot silently.", ModuleCategory.COMBAT, 900);
       INSTANCE = this;
-      Setting setting2 = this.registerSetting(new KeybindSetting("ResistanceKey", "Press to throw out the Resistance potion", g(this.Kn() + "-resistance", this::AU)));
-      Setting setting3 = this.registerSetting(new KeybindSetting("StrengthKey", "Press to throw out the Strength potion", g(this.Kn() + "-strength", this::AT)));
-      Setting setting4 = this.registerSetting(new KeybindSetting("SpeedKey", "Press to throw out the Speed potion", g(this.Kn() + "-speed", this::AS)));
-      Managers.playerScreenManager.akq((UnidentifiedHelper17)setting4.atx(), (UnidentifiedHelper17)setting3.atx(), (UnidentifiedHelper17)setting2.atx());
+      Setting setting302 = this.registerSetting(new KeybindSetting("ResistanceKey", "Press to throw out the Resistance potion", createPacket58(this.getConfigKey() + "-resistance", this::createPacket5)));
+      Setting setting303 = this.registerSetting(new KeybindSetting("StrengthKey", "Press to throw out the Strength potion", createPacket58(this.getConfigKey() + "-strength", this::createPacket4)));
+      Setting setting304 = this.registerSetting(new KeybindSetting("SpeedKey", "Press to throw out the Speed potion", createPacket58(this.getConfigKey() + "-speed", this::getPacket3)));
+      Managers.playerScreenManager.setWidget4((KeybindAction)setting304.getValue(), (KeybindAction)setting303.getValue(), (KeybindAction)setting302.getValue());
    }
 
-   public int AO(RegistryEntry registryEntry) {
-      int n = 0;
-      if ((Boolean)this.swapAlternative.atx()) {
+   public int createSetting9(RegistryEntry registryEntry) {
+      int setting305 = 0;
+      if ((Boolean)this.swapAlternative.getValue()) {
       }
 
-      int n2;
+      int setting306;
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n;
-         ItemStack stack = temp.getStack(n3);
+         PlayerInventory setting307 = client.player.getInventory();
+         int slot284 = setting305;
+         ItemStack stack = setting307.getStack(slot284);
          if (stack.getItem() == Items.SPLASH_POTION) {
-            ItemStack stack2 = stack;
+            ItemStack slot285 = stack;
             PotionContentsComponent potionContentsComponent = PotionContentsComponent.DEFAULT;
             ComponentType componentType = DataComponentTypes.POTION_CONTENTS;
-            Iterator iterator2 = ((PotionContentsComponent)stack2.getOrDefault(componentType, potionContentsComponent)).getEffects().iterator();
+            Iterator slot286 = ((PotionContentsComponent)slot285.getOrDefault(componentType, potionContentsComponent)).getEffects().iterator();
 
-            while (iterator2.hasNext()) {
-               if (((StatusEffectInstance)iterator2.next()).getEffectType() == registryEntry) {
-                  if (n < 9) {
-                     n2 = n + 36;
+            while (slot286.hasNext()) {
+               if (((StatusEffectInstance)slot286.next()).getEffectType() == registryEntry) {
+                  if (setting305 < 9) {
+                     setting306 = setting305 + 36;
                   } else {
-                     n2 = n;
+                     setting306 = setting305;
                   }
 
-                  return n2;
+                  return setting306;
                }
             }
          }
 
-         n++;
-         if ((Boolean)this.swapAlternative.atx()) {
-            n2 = 45;
+         setting305++;
+         if ((Boolean)this.swapAlternative.getValue()) {
+            setting306 = 45;
          } else {
-            n2 = 9;
+            setting306 = 9;
          }
-      } while (n < n2);
+      } while (setting305 < setting306);
 
       return -1;
    }
 
    @EventListener
-   public void AP(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (this.stopwatchImpl.afq((Float)this.delay.atx() * 1000.0F)
-         && ((Boolean)this.booleanSetting4.atx() || !client.player.isUsingItem())
-         && !Blink.bm()
+   public void createSetting10(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (this.stopwatchImpl.hasElapsed((Float)this.delay.getValue() * 1000.0F)
+         && ((Boolean)this.booleanSetting4.getValue() || !client.player.isUsingItem())
+         && !Blink.isSetting41()
          && (
-            !(Boolean)this.booleanSetting5.atx()
+            !(Boolean)this.booleanSetting5.getValue()
                || client.player.isOnGround()
-               || WorldUtils.Ng(1.0) && Velocity.amZ(client.player, new Box(client.player.getBlockPos().down()))
+               || WorldUtils.isKey(1.0) && Velocity.isVelocity3(client.player, new Box(client.player.getBlockPos().down()))
          )) {
          label49:
-         if ((Boolean)this.booleanSetting2_1.atx()) {
+         if ((Boolean)this.booleanSetting2_1.getValue()) {
             RegistryEntry registryEntry = StatusEffects.RESISTANCE;
             if (client.player.hasStatusEffect(registryEntry)) {
                RegistryEntry registryEntry2 = StatusEffects.RESISTANCE;
@@ -115,94 +115,94 @@ public class AutoPotion extends Module5 {
                }
             }
 
-            if (this.AQ(StatusEffects.RESISTANCE)) {
-               this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+            if (this.isSetting(StatusEffects.RESISTANCE)) {
+               this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
          }
 
-         if ((Boolean)this.booleanSetting1_1.atx()) {
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
             RegistryEntry registryEntry3 = StatusEffects.SPEED;
-            if (!client.player.hasStatusEffect(registryEntry3) && this.AQ(StatusEffects.SPEED)) {
-               this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+            if (!client.player.hasStatusEffect(registryEntry3) && this.isSetting(StatusEffects.SPEED)) {
+               this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
          }
 
-         if ((Boolean)this.booleanSetting3.atx()) {
+         if ((Boolean)this.booleanSetting3.getValue()) {
             RegistryEntry registryEntry4 = StatusEffects.STRENGTH;
-            if (!client.player.hasStatusEffect(registryEntry4) && this.AQ(StatusEffects.STRENGTH)) {
-               this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+            if (!client.player.hasStatusEffect(registryEntry4) && this.isSetting(StatusEffects.STRENGTH)) {
+               this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
             }
          }
       }
    }
 
-   public boolean AQ(RegistryEntry registryEntry) {
-      if (!(Boolean)this.booleanSetting4.atx() && client.player.isUsingItem()) {
+   public boolean isSetting(RegistryEntry registryEntry) {
+      if (!(Boolean)this.booleanSetting4.getValue() && client.player.isUsingItem()) {
          return false;
       }
 
-      int n = this.AO(registryEntry);
-      if (n == -1) {
+      int setting308 = this.createSetting9(registryEntry);
+      if (setting308 == -1) {
          return false;
       }
 
-      int n2 = Managers.inventoryTracker.JS();
-      float f2 = client.player.getYaw();
-      if ((Boolean)this.swapAlternative.atx() && (Boolean)this.always.atx()) {
-         Managers.inventoryTracker.JK(n, Managers.inventoryTracker.JS());
-      } else if (n >= 9) {
-         if ((Boolean)this.swapAlternative.atx()) {
-            Managers.inventoryTracker.JK(n, Managers.inventoryTracker.JS());
+      int setting309 = Managers.inventoryTracker.getSelectedSlot();
+      float setting310 = client.player.getYaw();
+      if ((Boolean)this.swapAlternative.getValue() && (Boolean)this.always.getValue()) {
+         Managers.inventoryTracker.computeSlot6(setting308, Managers.inventoryTracker.getSelectedSlot());
+      } else if (setting308 >= 9) {
+         if ((Boolean)this.swapAlternative.getValue()) {
+            Managers.inventoryTracker.computeSlot6(setting308, Managers.inventoryTracker.getSelectedSlot());
          }
       } else {
-         Managers.inventoryTracker.JF(n);
+         Managers.inventoryTracker.createEvent22(setting308);
       }
 
-      RotationUtils.nH(f2, 90.0F);
-      final float f3 = f2;
-      Managers.serverManager.iQ(new SequencedPacketCreator() {
+      RotationUtils.getModule9(setting310, 90.0F);
+      final float packet101 = setting310;
+      Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
          public Packet predict(int registryEntry) {
-            return AutoPotion.AR(f3, registryEntry);
+            return AutoPotion.getPacket2(packet101, registryEntry);
          }
       });
-      ((SwingMode)this.swingMode.atx()).avX(Hand.MAIN_HAND);
-      if ((Boolean)this.swapAlternative.atx() && (Boolean)this.always.atx()) {
-         Managers.inventoryTracker.JK(n, Managers.inventoryTracker.JS());
-      } else if (n >= 9) {
-         if ((Boolean)this.swapAlternative.atx()) {
-            Managers.inventoryTracker.JK(n, Managers.inventoryTracker.JS());
+      ((SwingMode)this.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+      if ((Boolean)this.swapAlternative.getValue() && (Boolean)this.always.getValue()) {
+         Managers.inventoryTracker.computeSlot6(setting308, Managers.inventoryTracker.getSelectedSlot());
+      } else if (setting308 >= 9) {
+         if ((Boolean)this.swapAlternative.getValue()) {
+            Managers.inventoryTracker.computeSlot6(setting308, Managers.inventoryTracker.getSelectedSlot());
          }
       } else {
-         Managers.inventoryTracker.JF(n2);
+         Managers.inventoryTracker.createEvent22(setting309);
       }
 
-      RotationUtils.nK();
+      RotationUtils.getMovement6();
       return true;
    }
 
-   static Packet AR(float f2, int n) {
-      return f(Hand.MAIN_HAND, n, f2);
+   static Packet getPacket2(float packet102, int packet103) {
+      return createPacket57(Hand.MAIN_HAND, packet103, packet102);
    }
 
-   private void AS() {
-      this.AQ(StatusEffects.SPEED);
+   private void getPacket3() {
+      this.isSetting(StatusEffects.SPEED);
    }
 
-   private void AT() {
-      this.AQ(StatusEffects.STRENGTH);
+   private void createPacket4() {
+      this.isSetting(StatusEffects.STRENGTH);
    }
 
-   private void AU() {
-      this.AQ(StatusEffects.RESISTANCE);
+   private void createPacket5() {
+      this.isSetting(StatusEffects.RESISTANCE);
    }
 
-   private static UnidentifiedHelper17 g(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, -1, runnable);
+   private static KeybindAction createPacket58(String str, Runnable runnable) {
+      return new KeybindAction(str, -1, runnable);
    }
 
-   private static PlayerInteractItemC2SPacket f(Hand hand, int n, float f2) {
-      return new PlayerInteractItemC2SPacket(hand, n, f2, 90.0F);
+   private static PlayerInteractItemC2SPacket createPacket57(Hand hand, int packet104, float packet105) {
+      return new PlayerInteractItemC2SPacket(hand, packet104, packet105, 90.0F);
    }
 }

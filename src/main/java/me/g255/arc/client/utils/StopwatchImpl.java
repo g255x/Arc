@@ -3,79 +3,79 @@ package me.g255.arc.client.utils;
 import java.util.concurrent.TimeUnit;
 
 public class StopwatchImpl implements Stopwatch {
-   private long a = System.nanoTime();
-   private long b;
+   private long timestamp3 = System.nanoTime();
+   private long timestamp4;
 
    @Override
-   public boolean afq(Number number) {
-      return this.afs() > number.longValue();
+   public boolean hasElapsed(Number number) {
+      return this.getElapsedTime() > number.longValue();
    }
 
-   public boolean afO(Number number, TimeUnit timeUnit) {
-      long l = number.longValue();
-      return this.afq(timeUnit.toMillis(l));
-   }
-
-   @Override
-   public long afs() {
-      return this.afS(System.nanoTime() - this.a);
+   public boolean isTimestamp4(Number number, TimeUnit timeUnit) {
+      long timestamp67 = number.longValue();
+      return this.hasElapsed(timeUnit.toMillis(timestamp67));
    }
 
    @Override
-   public void aft(Number number) {
-      long l;
+   public long getElapsedTime() {
+      return this.getTimestamp9(System.nanoTime() - this.timestamp3);
+   }
+
+   @Override
+   public void resetTo(Number number) {
+      long timestamp68;
       if (number.longValue() == -255L) {
-         l = 0L;
+         timestamp68 = 0L;
       } else {
-         l = System.nanoTime() - number.longValue();
+         timestamp68 = System.nanoTime() - number.longValue();
       }
 
-      this.a = l;
+      this.timestamp3 = timestamp68;
    }
 
-   public void afP(Number number) {
-      this.a = this.a + number.longValue();
+   public void getTimestamp6(Number number) {
+      this.timestamp3 = this.timestamp3 + number.longValue();
    }
 
-   public long afQ(TimeUnit timeUnit) {
-      long temp = this.afs();
+   public long getTimestamp7(TimeUnit timeUnit) {
+      long timestamp69 = this.getElapsedTime();
       TimeUnit timeUnit2 = TimeUnit.MILLISECONDS;
-      long l = temp;
-      return timeUnit.convert(l, timeUnit2);
+      long timestamp70 = timestamp69;
+      return timeUnit.convert(timestamp70, timeUnit2);
    }
 
-   public long afR() {
-      return this.b;
+   public long getTimestamp8() {
+      return this.timestamp4;
    }
 
    @Override
-   public void afr(int n, int n2, byte b2) {
-      if (n > 0) {
+   public void resetStopwatch(int timestamp71, int timestamp72, byte timestamp73) {
+      if (timestamp71 > 0) {
          label59:
-         while (b2 >= 0) {
-            if (n > 0) {
-               long l = System.nanoTime();
-               if (n2 <= 0) {
+         while (timestamp73 >= 0) {
+            if (timestamp71 > 0) {
+               long timestamp74 = System.nanoTime();
+               if (timestamp72 <= 0) {
                   return;
                }
 
                do {
-                  if (n > 0) {
-                     this.b = l - this.a;
-                     if (n <= 0) {
+                  if (timestamp71 > 0) {
+                     this.timestamp4 = timestamp74 - this.timestamp3;
+                     if (timestamp71 <= 0) {
                         return;
                      }
 
-                     while (n <= 0) {
-                        if (b2 < 0) {
+                     while (timestamp71 <= 0) {
+                        if (timestamp73 < 0) {
                            break label59;
                         }
                      }
 
-                     this.a = l;
-                     if (n >= 0 || n > 0) {
-                        while (n <= 0) {
-                           if (b2 < 0) {
+                     this.timestamp3 = timestamp74;
+                     if (timestamp71 >= 0 || timestamp71 > 0) {
+                        while (timestamp71 <= 0) {
+                           if (timestamp73 < 0) {
                               break label59;
                            }
                         }
@@ -84,19 +84,19 @@ public class StopwatchImpl implements Stopwatch {
                      }
                      break label59;
                   }
-               } while (b2 >= 0);
+               } while (timestamp73 >= 0);
                break;
             }
          }
 
-         while (n <= 0) {
-            if (b2 >= 0) {
+         while (timestamp71 <= 0) {
+            if (timestamp73 >= 0) {
             }
          }
       }
    }
 
-   private long afS(long l) {
-      return l / 1000000L;
+   private long getTimestamp9(long timestamp75) {
+      return timestamp75 / 1000000L;
    }
 }

@@ -80,24 +80,24 @@ public class Shaders extends ClientModule {
    public Setting fastOutline = this.registerSetting(new BooleanSetting("FastOutline", "Faster outline calculations", false, this::isFastOutlineVisible));
    public Setting quality = this.registerSetting(new NumberSetting("Quality", "The outline pixel quality", 2, 10, 32, this::isQualityVisible));
    public Setting steps = this.registerSetting(new NumberSetting("Steps", "The number of steps for finding edges", 2, 4, 32, this::isStepsVisible));
-   public Setting glow = this.registerSetting(new BooleanSetting("Glow", "Glow outline", false, this::isGlowVisible));
+   public Setting module127 = this.registerSetting(new BooleanSetting("Glow", "Glow outline", false, this::isGlowVisible));
    public Setting inner = this.registerSetting(new BooleanSetting("Inner", "Inner glow", false, this::isInnerVisible));
    public Setting glowFactor = this.registerSetting(new NumberSetting("GlowFactor", "The glow radius", 0.1F, 1.0F, 3.0F, this::isGlowFactorVisible));
-   Setting fill = this.registerSetting(new EnumSetting("Fill", "The shader mode", ShadersDefaultGradientMode.DEFAULT, ShadersDefaultGradientMode.values()));
+   Setting setting96 = this.registerSetting(new EnumSetting("Fill", "The shader mode", ShadersDefaultGradientMode.DEFAULT, ShadersDefaultGradientMode.values()));
    Setting speed = this.registerSetting(new NumberSetting("Speed", "The gradient speed factor", 0.01F, 1.5F, 10.0F));
-   Setting dots = this.registerSetting(new BooleanSetting("Dots", "Hacker esp", false));
+   Setting setting95 = this.registerSetting(new BooleanSetting("Dots", "Hacker esp", false));
    Setting dotRadius = this.registerSetting(new NumberSetting("DotRadius", "Width between the dots", 5, 8, 16, this::isDotRadiusVisible));
-   Setting fillColor = this.registerSetting(createColorSetting("FillColor", "The gradient color of the shader", b_1(), true, this::isFillColorVisible));
+   Setting fillColor = this.registerSetting(createColorSetting("FillColor", "The gradient color of the shader", createSetting(), true, this::isFillColorVisible));
    Setting factor = this.registerSetting(new NumberSetting("Factor", "The gradient factor", 0.1F, 1.0F, 2.0F, this::isFactorVisible));
    Setting saturation = this.registerSetting(new NumberSetting("Saturation", "Rainbow saturation", 0.0F, 1.0F, 1.0F, this::isSaturationVisible));
    Setting brightness = this.registerSetting(new NumberSetting("Brightness", "Rainbow brightness", 0.0F, 1.0F, 1.0F, this::isBrightnessVisible));
    Setting image = this.registerSetting(new BooleanSetting("Image", "Image shader", false));
-   Setting mix = this.registerSetting(new BooleanSetting("Mix", "Mixes the image with the shader colors", true, this::isMixVisible));
+   Setting prevFriend = this.registerSetting(new BooleanSetting("Mix", "Mixes the image with the shader colors", true, this::isMixVisible));
    Setting mixFactor = this.registerSetting(new NumberSetting("MixFactor", "The mix image factor", 0.0F, 0.5F, 1.0F, this::isMixFactorVisible));
    Setting opacity = this.registerSetting(new NumberSetting("Opacity", "The transparency of the fill", 0.0F, 0.35F, 1.0F));
    Setting hands = this.registerSetting(new BooleanSetting("Hands", "Render shaders on first-person hands", true));
    Setting handsColor = this.registerSetting(createColorSetting("HandsColor", "The color of the shader", new Color(0, 100, 255), this::isHandsColorVisible));
-   Setting self = this.registerSetting(new BooleanSetting("Self", "Render shaders on the player", true));
+   Setting crystal76 = this.registerSetting(new BooleanSetting("Self", "Render shaders on the player", true));
    Setting selfColor = this.registerSetting(createColorSetting("SelfColor", "The render color for self", new Color(200, 60, 60), this::isSelfColorVisible));
    Setting players = this.registerSetting(new BooleanSetting("Players", "Render shaders on other players", true));
    Setting friendsColor = this.registerSetting(new BooleanSetting("FriendsColor", "Render shaders on friends", true));
@@ -119,71 +119,71 @@ public class Shaders extends ClientModule {
    Setting shulkers = this.registerSetting(new BooleanSetting("Shulkers", "Render shulkers through walls", false));
    Setting shulkersColor = this.registerSetting(createColorSetting("ShulkersColor", "The render color for shulkers", new Color(200, 0, 106), false, this::isShulkersColorVisible));
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   private float Z;
-   private int aa;
-   public static boolean ab;
+   private float crystal75;
+   private int setting94;
+   public static boolean isCrystal43;
 
    public Shaders() {
       super("Shaders", "Renders shaders over entities", ModuleCategory.RENDER);
       INSTANCE = this;
    }
 
-   public static Shaders agJ() {
+   public static Shaders createShader19() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
-      if ((Boolean)this.image.atx()) {
-         this.agV();
+   public void onDisable() {
+      if ((Boolean)this.image.getValue()) {
+         this.createSetting66();
       }
 
-      ab = false;
+      isCrystal43 = false;
    }
 
    @Override
-   public void awe() {
-      ab = false;
+   public void enable() {
+      isCrystal43 = false;
    }
 
    @EventListener
-   public void agK(UnknownEvent3 unknownEvent3) {
+   public void computeSetting23(UnknownEvent3 unknownEvent3) {
       if (client.player != null) {
-         if (unknownEvent3.getSetting() == this.image && (Boolean)this.image.atx() && unknownEvent3.getEventPhase() == EventPhase.POST) {
-            this.agV();
+         if (unknownEvent3.getSetting() == this.image && (Boolean)this.image.getValue() && unknownEvent3.getEventPhase() == EventPhase.otherEVENT) {
+            this.createSetting66();
          }
       }
    }
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      if ((Boolean)this.image.atx()) {
-         this.agV();
+      if ((Boolean)this.image.getValue()) {
+         this.createSetting66();
       }
    }
 
    @EventListener
    public void onRenderWorld(RenderWorldEvent renderWorldEvent) {
-      if (!((Float)this.renderDistance.atx() <= 0.0F)) {
+      if (!((Float)this.renderDistance.getValue() <= 0.0F)) {
          ManagedShaderEffect managedShaderEffect = Managers.framebufferBuilderHelper.getManagedShaderEffect();
-         FramebufferBuilderHelper temp = Managers.framebufferBuilderHelper;
-         ManagedShaderEffect temp2 = managedShaderEffect;
-         ManagedShaderEffect temp3 = managedShaderEffect;
+         FramebufferBuilderHelper event1505 = Managers.framebufferBuilderHelper;
+         ManagedShaderEffect event1506 = managedShaderEffect;
+         ManagedShaderEffect event1507 = managedShaderEffect;
          final RenderWorldEvent renderWorldEvent2 = renderWorldEvent;
-         final ManagedShaderEffect managedShaderEffect2 = temp3;
+         final ManagedShaderEffect managedShaderEffect2 = event1507;
          final Shaders shaders2 = this;
-         Runnable temp4 = new Runnable() {
+         Runnable event1508 = new Runnable() {
             @Override
             public void run() {
-               shaders2.ahd(managedShaderEffect2, renderWorldEvent2);
+               shaders2.setEvent13(managedShaderEffect2, renderWorldEvent2);
             }
          };
          final RenderWorldEvent renderWorldEvent3 = renderWorldEvent;
          final Shaders shaders3 = this;
-         temp.VY(temp2, temp4, new Runnable() {
+         event1505.createShader14(event1506, event1508, new Runnable() {
             @Override
             public void run() {
-               shaders3.ahc(renderWorldEvent3);
+               shaders3.setEvent12(renderWorldEvent3);
             }
          });
       }
@@ -191,144 +191,144 @@ public class Shaders extends ClientModule {
 
    @EventListener
    public void onRenderWorld_2(RenderWorld_2Event renderWorld2Event) {
-      if ((Boolean)this.hands.atx()) {
+      if ((Boolean)this.hands.getValue()) {
          ManagedShaderEffect managedShaderEffect = Managers.framebufferBuilderHelper.getManagedShaderEffect();
-         FramebufferBuilderHelper temp = Managers.framebufferBuilderHelper;
-         ManagedShaderEffect temp2 = managedShaderEffect;
-         ManagedShaderEffect temp3 = managedShaderEffect;
+         FramebufferBuilderHelper event1509 = Managers.framebufferBuilderHelper;
+         ManagedShaderEffect event1510 = managedShaderEffect;
+         ManagedShaderEffect event1511 = managedShaderEffect;
          final RenderWorld_2Event renderWorld2Event2 = renderWorld2Event;
-         final ManagedShaderEffect managedShaderEffect2 = temp3;
+         final ManagedShaderEffect managedShaderEffect2 = event1511;
          final Shaders shaders2 = this;
-         Runnable temp4 = new Runnable() {
+         Runnable event1512 = new Runnable() {
             @Override
             public void run() {
-               shaders2.ahb(managedShaderEffect2, renderWorld2Event2);
+               shaders2.setEvent11(managedShaderEffect2, renderWorld2Event2);
             }
          };
          final RenderWorld_2Event renderWorld2Event3 = renderWorld2Event;
-         temp.VY(temp2, temp4, new Runnable() {
+         event1509.createShader14(event1510, event1512, new Runnable() {
             @Override
             public void run() {
-               Shaders.aha(renderWorld2Event3);
+               Shaders.setEvent10(renderWorld2Event3);
             }
          });
       }
    }
 
-   private void agO(float f, ManagedShaderEffect managedShaderEffect) {
+   private void setEvent9(float event1513, ManagedShaderEffect managedShaderEffect) {
       GlStateManager._activeTexture(33985);
-      GlStateManager._bindTexture(this.aa);
+      GlStateManager._bindTexture(this.setting94);
       managedShaderEffect.setUniformValue("resolution", client.getWindow().getScaledWidth(), client.getWindow().getScaledHeight());
       managedShaderEffect.setUniformValue("texelSize", 1.0F / client.getWindow().getScaledWidth(), 1.0F / client.getWindow().getScaledHeight());
-      managedShaderEffect.setUniformValue("samples", ((ShadersCustomBloomMode)this.outline.atx()).gs());
-      managedShaderEffect.setUniformValue("steps", ((ShadersCustomBloomMode)this.outline.atx()).gt());
-      byte b;
-      if (((ShadersCustomBloomMode)this.outline.atx()).gr()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("samples", ((ShadersCustomBloomMode)this.outline.getValue()).getShader2());
+      managedShaderEffect.setUniformValue("steps", ((ShadersCustomBloomMode)this.outline.getValue()).createShader2());
+      byte shader59;
+      if (((ShadersCustomBloomMode)this.outline.getValue()).isModule2()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("fastOutline", b);
-      float f2;
-      if (((ShadersCustomBloomMode)this.outline.atx()).gq()) {
-         if (((ShadersCustomBloomMode)this.outline.atx()).gr()) {
-            f2 = 0.3F;
+      managedShaderEffect.setUniformValue("fastOutline", shader59);
+      float shader60;
+      if (((ShadersCustomBloomMode)this.outline.getValue()).isModule()) {
+         if (((ShadersCustomBloomMode)this.outline.getValue()).isModule2()) {
+            shader60 = 0.3F;
          } else {
-            f2 = 1.0F;
+            shader60 = 1.0F;
          }
 
-         f2 = Math.max(f2, ((ShadersCustomBloomMode)this.outline.atx()).gx());
+         shader60 = Math.max(shader60, ((ShadersCustomBloomMode)this.outline.getValue()).createShader4());
       } else {
-         f2 = 0.0F;
+         shader60 = 0.0F;
       }
 
-      managedShaderEffect.setUniformValue("radius", f2);
-      if (((ShadersCustomBloomMode)this.outline.atx()).gu()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("radius", shader60);
+      if (((ShadersCustomBloomMode)this.outline.getValue()).isShader()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("glow", b);
-      if (((ShadersCustomBloomMode)this.outline.atx()).gv()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("glow", shader59);
+      if (((ShadersCustomBloomMode)this.outline.getValue()).isShader2()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("inner", b);
-      managedShaderEffect.setUniformValue("glowRadius", ((ShadersCustomBloomMode)this.outline.atx()).gw());
-      managedShaderEffect.setUniformValue("time", this.Z);
-      managedShaderEffect.setUniformValue("mode", ((ShadersDefaultGradientMode)this.fill.atx()).ZZ());
-      if ((Boolean)this.image.atx()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("inner", shader59);
+      managedShaderEffect.setUniformValue("glowRadius", ((ShadersCustomBloomMode)this.outline.getValue()).createShader3());
+      managedShaderEffect.setUniformValue("time", this.crystal75);
+      managedShaderEffect.setUniformValue("mode", ((ShadersDefaultGradientMode)this.setting96.getValue()).createShader());
+      if ((Boolean)this.image.getValue()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("image", b);
-      if ((Boolean)this.syncColor.atx()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("image", shader59);
+      if ((Boolean)this.syncColor.getValue()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("syncColor", b);
-      if ((Boolean)this.dots.atx()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("syncColor", shader59);
+      if ((Boolean)this.setting95.getValue()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("dots", b);
-      managedShaderEffect.setUniformValue("dotRadius", (Integer)this.dotRadius.atx());
+      managedShaderEffect.setUniformValue("dots", shader59);
+      managedShaderEffect.setUniformValue("dotRadius", (Integer)this.dotRadius.getValue());
       managedShaderEffect.setUniformValue("imageTexture", 1);
       managedShaderEffect.setUniformValue(
          "color2",
-         ((Color)this.fillColor.atx()).getRed() / 255.0F,
-         ((Color)this.fillColor.atx()).getGreen() / 255.0F,
-         ((Color)this.fillColor.atx()).getBlue() / 255.0F,
-         ((Color)this.fillColor.atx()).getAlpha() / 255.0F
+         ((Color)this.fillColor.getValue()).getRed() / 255.0F,
+         ((Color)this.fillColor.getValue()).getGreen() / 255.0F,
+         ((Color)this.fillColor.getValue()).getBlue() / 255.0F,
+         ((Color)this.fillColor.getValue()).getAlpha() / 255.0F
       );
-      managedShaderEffect.setUniformValue("factor", (Float)this.factor.atx());
-      if ((Boolean)this.mix.atx()) {
-         b = 1;
+      managedShaderEffect.setUniformValue("factor", (Float)this.factor.getValue());
+      if ((Boolean)this.prevFriend.getValue()) {
+         shader59 = 1;
       } else {
-         b = 0;
+         shader59 = 0;
       }
 
-      managedShaderEffect.setUniformValue("mixColor", b);
-      managedShaderEffect.setUniformValue("mixFactor", (Float)this.mixFactor.atx());
-      managedShaderEffect.setUniformValue("saturation", (Float)this.saturation.atx());
-      managedShaderEffect.setUniformValue("brightness", (Float)this.brightness.atx());
-      managedShaderEffect.render(f);
-      this.Z = (float)this.stopwatchImpl.afs() / 5.0F * (Float)this.speed.atx();
+      managedShaderEffect.setUniformValue("mixColor", shader59);
+      managedShaderEffect.setUniformValue("mixFactor", (Float)this.mixFactor.getValue());
+      managedShaderEffect.setUniformValue("saturation", (Float)this.saturation.getValue());
+      managedShaderEffect.setUniformValue("brightness", (Float)this.brightness.getValue());
+      managedShaderEffect.render(event1513);
+      this.crystal75 = (float)this.stopwatchImpl.getElapsedTime() / 5.0F * (Float)this.speed.getValue();
    }
 
    @EventListener
    public void onRenderLabelIfPresent(RenderLabelIfPresentEvent renderLabelIfPresentEvent) {
-      if (renderLabelIfPresentEvent.getEntity() instanceof PlayerEntity && ab) {
-         renderLabelIfPresentEvent.aim();
+      if (renderLabelIfPresentEvent.getEntity() instanceof PlayerEntity && isCrystal43) {
+         renderLabelIfPresentEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderEvent3(RenderEvent3 renderEvent3) {
-      if (client.player != null && !(Boolean)this.texture.atx() && (Boolean)this.crystals.atx() && !Chams.s && !ab) {
+      if (client.player != null && !(Boolean)this.texture.getValue() && (Boolean)this.crystals.getValue() && !Chams.isCrystal41 && !isCrystal43) {
          EndCrystalEntity endCrystalEntity2 = renderEvent3.endCrystalEntity;
-         if (client.player.squaredDistanceTo((Entity)endCrystalEntity2) <= ((NumberSetting)this.renderDistance).abq()) {
-            renderEvent3.aim();
+         if (client.player.squaredDistanceTo((Entity)endCrystalEntity2) <= ((NumberSetting)this.renderDistance).computeConfig9()) {
+            renderEvent3.cancel();
          }
       }
    }
 
    @EventListener
    public void onRenderPre(RenderPreEvent renderPreEvent) {
-      if (client.player != null && !(Boolean)this.texture.atx() && this.agY(renderPreEvent.living) && !Chams.s && !ab) {
+      if (client.player != null && !(Boolean)this.texture.getValue() && this.isColor15(renderPreEvent.living) && !Chams.isCrystal41 && !isCrystal43) {
          LivingEntity living2 = renderPreEvent.living;
-         if (!(client.player.squaredDistanceTo((Entity)living2) > ((NumberSetting)this.renderDistance).abq())) {
-            renderPreEvent.aim();
+         if (!(client.player.squaredDistanceTo((Entity)living2) > ((NumberSetting)this.renderDistance).computeConfig9())) {
+            renderPreEvent.cancel();
             return;
          }
       }
@@ -336,41 +336,41 @@ public class Shaders extends ClientModule {
 
    @EventListener
    public void onRenderEvent7(RenderEvent7 renderEvent7) {
-      if (client.player != null && !(Boolean)this.texture.atx() && (Boolean)this.items.atx() && !Chams.s && !ab) {
-         ClientPlayerEntity temp = client.player;
+      if (client.player != null && !(Boolean)this.texture.getValue() && (Boolean)this.items.getValue() && !Chams.isCrystal41 && !isCrystal43) {
+         ClientPlayerEntity setting771 = client.player;
          ItemEntity itemEntity = renderEvent7.getItemEntity();
-         if (temp.squaredDistanceTo((Entity)itemEntity) <= ((NumberSetting)this.renderDistance).abq()) {
-            renderEvent7.aim();
+         if (setting771.squaredDistanceTo((Entity)itemEntity) <= ((NumberSetting)this.renderDistance).computeConfig9()) {
+            renderEvent7.cancel();
          }
       }
    }
 
    @EventListener
    public void onRenderFirstPersonItem_2(RenderFirstPersonItem_2Event renderFirstPersonItem2Event) {
-      if (client.player != null && !(Boolean)this.texture.atx() && (Boolean)this.hands.atx() && !Chams.s && !ab) {
-         renderFirstPersonItem2Event.aim();
+      if (client.player != null && !(Boolean)this.texture.getValue() && (Boolean)this.hands.getValue() && !Chams.isCrystal41 && !isCrystal43) {
+         renderFirstPersonItem2Event.cancel();
       }
    }
 
    @EventListener
    public void onHasOutline(HasOutlineEvent hasOutlineEvent) {
-      if (client.player != null && this.agY(hasOutlineEvent.getEntity())) {
-         ClientPlayerEntity temp = client.player;
-         Entity entity2 = hasOutlineEvent.getEntity();
-         if (temp.squaredDistanceTo(entity2) > ((NumberSetting)this.renderDistance).abq()) {
+      if (client.player != null && this.isColor15(hasOutlineEvent.getEntity())) {
+         ClientPlayerEntity setting772 = client.player;
+         Entity setting773 = hasOutlineEvent.getEntity();
+         if (setting772.squaredDistanceTo(setting773) > ((NumberSetting)this.renderDistance).computeConfig9()) {
             return;
          }
 
-         hasOutlineEvent.aim();
+         hasOutlineEvent.cancel();
       }
    }
 
-   private void agV() {
+   private void createSetting66() {
       try {
          ByteBuffer byteBuffer = null;
-         String[] strs = new String[]{"png", "jpg"};
+         String[] event1514 = new String[]{"png", "jpg"};
 
-         for (String str : strs) {
+         for (String str : event1514) {
             File file = Bootstrap.clientPaths.getPath().resolve("shader." + str).toFile();
             if (file.exists()) {
                byteBuffer = TextureUtil.readResource(new FileInputStream(file));
@@ -400,9 +400,9 @@ public class Shaders extends ClientModule {
                return;
             }
 
-            this.aa = GlStateManager._genTexture();
+            this.setting94 = GlStateManager._genTexture();
             GlStateManager._activeTexture(33984);
-            GlStateManager._bindTexture(this.aa);
+            GlStateManager._bindTexture(this.setting94);
             GlStateManager._pixelStore(3312, 0);
             GlStateManager._pixelStore(3313, 0);
             GlStateManager._pixelStore(3314, 0);
@@ -425,389 +425,389 @@ public class Shaders extends ClientModule {
       }
    }
 
-   public Color agW(Entity entity2) {
-      if (entity2 instanceof PlayerEntity) {
-         if (entity2 == client.player) {
-            return (Color)this.selfColor.atx();
+   public Color computeFriend4(Entity crystal428) {
+      if (crystal428 instanceof PlayerEntity) {
+         if (crystal428 == client.player) {
+            return (Color)this.selfColor.getValue();
          } else {
-            return (Boolean)this.friendsColor.atx() && Managers.friendManager.awt(((PlayerEntity)entity2).getName())
-               ? ColorHelper.wx().wB()
-               : (Color)this.playersColor.atx();
+            return (Boolean)this.friendsColor.getValue() && Managers.friendManager.isColor23(((PlayerEntity)crystal428).getName())
+               ? ColorHelper.createFriend4().computeSetting34()
+               : (Color)this.playersColor.getValue();
          }
-      } else if (BoxEntityUtils.kF(entity2)) {
-         return (Color)this.monstersColor.atx();
-      } else if (BoxEntityUtils.kH(entity2) || BoxEntityUtils.kI(entity2)) {
-         return (Color)this.animalsColor.atx();
-      } else if (entity2 instanceof EndCrystalEntity) {
-         return (Color)this.crystalsColor.atx();
-      } else if (entity2 instanceof ItemEntity) {
-         return (Color)this.itemsColor.atx();
+      } else if (BoxEntityUtils.isDamage8(crystal428)) {
+         return (Color)this.monstersColor.getValue();
+      } else if (BoxEntityUtils.isTarget7(crystal428) || BoxEntityUtils.isEntity18(crystal428)) {
+         return (Color)this.animalsColor.getValue();
+      } else if (crystal428 instanceof EndCrystalEntity) {
+         return (Color)this.crystalsColor.getValue();
+      } else if (crystal428 instanceof ItemEntity) {
+         return (Color)this.itemsColor.getValue();
       } else {
-         return !(entity2 instanceof ExperienceBottleEntity) && !(entity2 instanceof EnderPearlEntity) ? null : (Color)this.projectilesColor.atx();
+         return !(crystal428 instanceof ExperienceBottleEntity) && !(crystal428 instanceof EnderPearlEntity) ? null : (Color)this.projectilesColor.getValue();
       }
    }
 
-   public Color agX(BlockEntity blockEntity) {
+   public Color getCrystal(BlockEntity blockEntity) {
       if (blockEntity instanceof ChestBlockEntity) {
-         return (Color)this.chestsColor.atx();
+         return (Color)this.chestsColor.getValue();
       } else if (blockEntity instanceof EnderChestBlockEntity) {
-         return (Color)this.enderChestsColor.atx();
+         return (Color)this.enderChestsColor.getValue();
       } else {
-         return blockEntity instanceof ShulkerBoxBlockEntity ? (Color)this.shulkersColor.atx() : null;
+         return blockEntity instanceof ShulkerBoxBlockEntity ? (Color)this.shulkersColor.getValue() : null;
       }
    }
 
-   public boolean agY(Entity entity2) {
-      if (entity2 instanceof PlayerEntity && (Boolean)this.players.atx()) {
-         boolean flag;
-         if ((!(Boolean)this.self.atx() || client.options.getPerspective().isFirstPerson() && !Freecam.gP().awg()) && entity2 == client.player) {
-            flag = false;
+   public boolean isColor15(Entity crystal429) {
+      if (crystal429 instanceof PlayerEntity && (Boolean)this.players.getValue()) {
+         boolean isColor30;
+         if ((!(Boolean)this.crystal76.getValue() || client.options.getPerspective().isFirstPerson() && !Freecam.createSetting110().isEnabled()) && crystal429 == client.player) {
+            isColor30 = false;
          } else {
-            flag = true;
+            isColor30 = true;
          }
 
-         return flag;
+         return isColor30;
       } else {
-         boolean flag2;
-         if ((!BoxEntityUtils.kF(entity2) || !(Boolean)this.monsters.atx())
-            && (!BoxEntityUtils.kI(entity2) || !(Boolean)this.animals.atx())
-            && (!(entity2 instanceof EndCrystalEntity) || !(Boolean)this.crystals.atx())
-            && (!(entity2 instanceof ItemEntity) || !(Boolean)this.items.atx())
-            && (!(entity2 instanceof ExperienceBottleEntity) || !(Boolean)this.projectiles.atx())
-            && (!(entity2 instanceof EnderPearlEntity) || !(Boolean)this.projectiles.atx())) {
-            flag2 = false;
+         boolean isCrystal123;
+         if ((!BoxEntityUtils.isDamage8(crystal429) || !(Boolean)this.monsters.getValue())
+            && (!BoxEntityUtils.isEntity18(crystal429) || !(Boolean)this.animals.getValue())
+            && (!(crystal429 instanceof EndCrystalEntity) || !(Boolean)this.crystals.getValue())
+            && (!(crystal429 instanceof ItemEntity) || !(Boolean)this.items.getValue())
+            && (!(crystal429 instanceof ExperienceBottleEntity) || !(Boolean)this.projectiles.getValue())
+            && (!(crystal429 instanceof EnderPearlEntity) || !(Boolean)this.projectiles.getValue())) {
+            isCrystal123 = false;
          } else {
-            flag2 = true;
+            isCrystal123 = true;
          }
 
-         return flag2;
+         return isCrystal123;
       }
    }
 
-   private boolean agZ(BlockEntity blockEntity) {
-      boolean flag;
-      if ((!(blockEntity instanceof ChestBlockEntity) || !(Boolean)this.chests.atx())
-         && (!(blockEntity instanceof EnderChestBlockEntity) || !(Boolean)this.enderChests.atx())
-         && (!(blockEntity instanceof ShulkerBoxBlockEntity) || !(Boolean)this.shulkers.atx())) {
-         flag = false;
+   private boolean isEntity6(BlockEntity blockEntity) {
+      boolean tempIsEntity;
+      if ((!(blockEntity instanceof ChestBlockEntity) || !(Boolean)this.chests.getValue())
+         && (!(blockEntity instanceof EnderChestBlockEntity) || !(Boolean)this.enderChests.getValue())
+         && (!(blockEntity instanceof ShulkerBoxBlockEntity) || !(Boolean)this.shulkers.getValue())) {
+         tempIsEntity = false;
       } else {
-         flag = true;
+         tempIsEntity = true;
       }
 
-      return flag;
+      return tempIsEntity;
    }
 
-   static void aha(RenderWorld_2Event renderWorld2Event) {
-      ab = true;
-      ((GameRendererMixin)client.gameRenderer).hookRenderHand(client.gameRenderer.getCamera(), renderWorld2Event.acs(), renderWorld2Event.getMatrices().peek().getPositionMatrix());
-      ab = false;
+   static void setEvent10(RenderWorld_2Event renderWorld2Event) {
+      isCrystal43 = true;
+      ((GameRendererMixin)client.gameRenderer).hookRenderHand(client.gameRenderer.getCamera(), renderWorld2Event.computeEvent52(), renderWorld2Event.getMatrices().peek().getPositionMatrix());
+      isCrystal43 = false;
    }
 
-   void ahb(ManagedShaderEffect managedShaderEffect, RenderWorld_2Event renderWorld2Event) {
+   void setEvent11(ManagedShaderEffect managedShaderEffect, RenderWorld_2Event renderWorld2Event) {
       GlStateManager._activeTexture(33985);
-      GlStateManager._bindTexture(this.aa);
+      GlStateManager._bindTexture(this.setting94);
       managedShaderEffect.setUniformValue("sobel", 0);
       managedShaderEffect.setUniformValue(
          "color",
-         ((Color)this.handsColor.atx()).getRed() / 255.0F,
-         ((Color)this.handsColor.atx()).getGreen() / 255.0F,
-         ((Color)this.handsColor.atx()).getBlue() / 255.0F,
-         (Float)this.opacity.atx()
+         ((Color)this.handsColor.getValue()).getRed() / 255.0F,
+         ((Color)this.handsColor.getValue()).getGreen() / 255.0F,
+         ((Color)this.handsColor.getValue()).getBlue() / 255.0F,
+         (Float)this.opacity.getValue()
       );
-      this.agO(renderWorld2Event.acs(), managedShaderEffect);
+      this.setEvent9(renderWorld2Event.computeEvent52(), managedShaderEffect);
    }
 
-   void ahc(RenderWorldEvent renderWorldEvent) {
+   void setEvent12(RenderWorldEvent renderWorldEvent) {
       renderWorldEvent.getMatrices().push();
-      ab = true;
-      Iterator iterator2 = client.world.getEntities().iterator();
+      isCrystal43 = true;
+      Iterator event1515 = client.world.getEntities().iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if ((!NoRender.ff().awg() || !NoRender.ff().fM(entity2)) && RenderUtils.acy(entity2.getBoundingBox()) && this.agY(entity2)) {
+      while (event1515.hasNext()) {
+         Entity setting774 = (Entity)event1515.next();
+         if ((!NoRender.createSetting109().isEnabled() || !NoRender.createSetting109().isEvent24(setting774)) && RenderUtils.isBoxVisible(setting774.getBoundingBox()) && this.isColor15(setting774)) {
             Vec3d vec;
-            if (Freecam.gP().awg()) {
-               vec = Freecam.gP().getVec();
+            if (Freecam.createSetting110().isEnabled()) {
+               vec = Freecam.createSetting110().getVec();
             } else {
                vec = client.player.getPos();
             }
 
-            Vec3d temp = vec;
-            Vec3d vec2 = entity2.getPos();
-            if (!(temp.squaredDistanceTo(vec2) > ((NumberSetting)this.renderDistance).abq())) {
+            Vec3d setting775 = vec;
+            Vec3d setting776 = setting774.getPos();
+            if (!(setting775.squaredDistanceTo(setting776) > ((NumberSetting)this.renderDistance).computeConfig9())) {
                renderWorldEvent.getMatrices().push();
                VertexConsumerProvider vertexConsumerProvider = Managers.framebufferBuilderHelper
-                  .Wa(((WorldRendererMixin)client.worldRenderer).hookGetBufferBuilders().getEntityVertexConsumers(), this.agW(entity2));
-               Vec3d vec3 = client.gameRenderer.getCamera().getPos();
-               double d = MathHelper.lerp(renderWorldEvent.ll(), entity2.lastRenderX, entity2.getX());
-               double d2 = MathHelper.lerp(renderWorldEvent.ll(), entity2.lastRenderY, entity2.getY());
-               double d3 = MathHelper.lerp(renderWorldEvent.ll(), entity2.lastRenderZ, entity2.getZ());
-               float f = MathHelper.lerp(renderWorldEvent.ll(), entity2.prevYaw, entity2.getYaw());
-               EntityRenderer entityRenderer = client.getEntityRenderDispatcher().getRenderer(entity2);
+                  .createFramebuffer3(((WorldRendererMixin)client.worldRenderer).hookGetBufferBuilders().getEntityVertexConsumers(), this.computeFriend4(setting774));
+               Vec3d setting777 = client.gameRenderer.getCamera().getPos();
+               double setting778 = MathHelper.lerp(renderWorldEvent.computeEvent81(), setting774.lastRenderX, setting774.getX());
+               double setting779 = MathHelper.lerp(renderWorldEvent.computeEvent81(), setting774.lastRenderY, setting774.getY());
+               double setting780 = MathHelper.lerp(renderWorldEvent.computeEvent81(), setting774.lastRenderZ, setting774.getZ());
+               float setting781 = MathHelper.lerp(renderWorldEvent.computeEvent81(), setting774.prevYaw, setting774.getYaw());
+               EntityRenderer entityRenderer = client.getEntityRenderDispatcher().getRenderer(setting774);
                EntityRenderDispatcher entityRenderDispatcher = client.getEntityRenderDispatcher();
-               float f2 = renderWorldEvent.ll();
-               int n = entityRenderDispatcher.getLight(entity2, f2);
+               float event1516 = renderWorldEvent.computeEvent81();
+               int event1517 = entityRenderDispatcher.getLight(setting774, event1516);
                EntityRenderer entityRenderer2 = entityRenderer;
-               float f3 = renderWorldEvent.ll();
-               Vec3d vec4 = entityRenderer2.getPositionOffset(entity2, f3);
-               double d4 = d - vec3.x + vec4.x;
-               double d5 = d2 - vec3.y + vec4.y;
-               double d6 = d3 - vec3.z + vec4.z;
-               renderWorldEvent.getMatrices().translate(d4, d5, d6);
+               float event1518 = renderWorldEvent.computeEvent81();
+               Vec3d event1519 = entityRenderer2.getPositionOffset(setting774, event1518);
+               double event1520 = setting778 - setting777.x + event1519.x;
+               double event1521 = setting779 - setting777.y + event1519.y;
+               double event1522 = setting780 - setting777.z + event1519.z;
+               renderWorldEvent.getMatrices().translate(event1520, event1521, event1522);
                EntityRenderer entityRenderer3 = entityRenderer;
                MatrixStack matrices = renderWorldEvent.getMatrices();
-               float f4 = renderWorldEvent.ll();
-               entityRenderer3.render(entity2, f, f4, matrices, vertexConsumerProvider, n);
+               float event1523 = renderWorldEvent.computeEvent81();
+               entityRenderer3.render(setting774, setting781, event1523, matrices, vertexConsumerProvider, event1517);
                renderWorldEvent.getMatrices().pop();
             }
          }
       }
 
-      if ((Boolean)this.enderChests.atx() || (Boolean)this.chests.atx() || (Boolean)this.shulkers.atx()) {
-         iterator2 = CollisionUtils.aiv().iterator();
+      if ((Boolean)this.enderChests.getValue() || (Boolean)this.chests.getValue() || (Boolean)this.shulkers.getValue()) {
+         event1515 = CollisionUtils.getPosition9().iterator();
 
-         while (iterator2.hasNext()) {
-            BlockEntity blockEntity = (BlockEntity)iterator2.next();
-            if (this.agZ(blockEntity)) {
-               Color color3 = this.agX(blockEntity);
-               VertexConsumerProvider vertexConsumerProvider2 = Managers.framebufferBuilderHelper.Wa(client.getBufferBuilders().getEntityVertexConsumers(), color3);
-               Vec3d vec5 = client.gameRenderer.getCamera().getPos();
-               double d7 = vec5.getX();
-               double d8 = vec5.getY();
-               double d9 = vec5.getZ();
+         while (event1515.hasNext()) {
+            BlockEntity blockEntity = (BlockEntity)event1515.next();
+            if (this.isEntity6(blockEntity)) {
+               Color event1524 = this.getCrystal(blockEntity);
+               VertexConsumerProvider vertexConsumerProvider2 = Managers.framebufferBuilderHelper.createFramebuffer3(client.getBufferBuilders().getEntityVertexConsumers(), event1524);
+               Vec3d event1525 = client.gameRenderer.getCamera().getPos();
+               double event1526 = event1525.getX();
+               double event1527 = event1525.getY();
+               double event1528 = event1525.getZ();
                BlockPos pos = blockEntity.getPos();
                renderWorldEvent.getMatrices().push();
                MatrixStack matrices2 = renderWorldEvent.getMatrices();
-               double temp2 = pos.getX() - d7;
-               double temp3 = pos.getY() - d8;
-               double d10 = pos.getZ() - d9;
-               double d11 = temp3;
-               double d12 = temp2;
-               matrices2.translate(d12, d11, d10);
+               double event1529 = pos.getX() - event1526;
+               double event1530 = pos.getY() - event1527;
+               double event1531 = pos.getZ() - event1528;
+               double event1532 = event1530;
+               double event1533 = event1529;
+               matrices2.translate(event1533, event1532, event1531);
                BlockEntityRenderDispatcher blockEntityRenderDispatcher = client.getBlockEntityRenderDispatcher();
                MatrixStack matrices3 = renderWorldEvent.getMatrices();
-               float f5 = renderWorldEvent.ll();
-               blockEntityRenderDispatcher.render(blockEntity, f5, matrices3, vertexConsumerProvider2);
+               float event1534 = renderWorldEvent.computeEvent81();
+               blockEntityRenderDispatcher.render(blockEntity, event1534, matrices3, vertexConsumerProvider2);
                renderWorldEvent.getMatrices().pop();
             }
          }
       }
 
       Managers.framebufferBuilderHelper.getOutlineVertexConsumerProvider().draw();
-      ab = false;
+      isCrystal43 = false;
       renderWorldEvent.getMatrices().pop();
    }
 
-   void ahd(ManagedShaderEffect managedShaderEffect, RenderWorldEvent renderWorldEvent) {
+   void setEvent13(ManagedShaderEffect managedShaderEffect, RenderWorldEvent renderWorldEvent) {
       managedShaderEffect.setUniformValue("sobel", 1);
-      managedShaderEffect.setUniformValue("color", 1.0F, 1.0F, 1.0F, (Float)this.opacity.atx());
-      this.agO(renderWorldEvent.ll(), managedShaderEffect);
+      managedShaderEffect.setUniformValue("color", 1.0F, 1.0F, 1.0F, (Float)this.opacity.getValue());
+      this.setEvent9(renderWorldEvent.computeEvent81(), managedShaderEffect);
    }
 
    private Boolean isShulkersColorVisible() {
-      return (Boolean)this.shulkers.atx();
+      return (Boolean)this.shulkers.getValue();
    }
 
    private Boolean isEnderChestsColorVisible() {
-      return (Boolean)this.enderChests.atx();
+      return (Boolean)this.enderChests.getValue();
    }
 
    private Boolean isChestsColorVisible() {
-      return (Boolean)this.chests.atx();
+      return (Boolean)this.chests.getValue();
    }
 
    private Boolean isProjectilesColorVisible() {
-      return (Boolean)this.projectiles.atx();
+      return (Boolean)this.projectiles.getValue();
    }
 
    private Boolean isCrystalsColorVisible() {
-      return (Boolean)this.crystals.atx();
+      return (Boolean)this.crystals.getValue();
    }
 
    private Boolean isItemsColorVisible() {
-      return (Boolean)this.items.atx();
+      return (Boolean)this.items.getValue();
    }
 
    private Boolean isAnimalsColorVisible() {
-      return (Boolean)this.animals.atx();
+      return (Boolean)this.animals.getValue();
    }
 
    private Boolean isMonstersColorVisible() {
-      return (Boolean)this.monsters.atx();
+      return (Boolean)this.monsters.getValue();
    }
 
    private Boolean isPlayersColorVisible() {
-      return (Boolean)this.players.atx();
+      return (Boolean)this.players.getValue();
    }
 
    private Boolean isSelfColorVisible() {
-      return (Boolean)this.self.atx();
+      return (Boolean)this.crystal76.getValue();
    }
 
    private Boolean isHandsColorVisible() {
-      return (Boolean)this.hands.atx();
+      return (Boolean)this.hands.getValue();
    }
 
    private Boolean isMixFactorVisible() {
-      boolean flag;
-      if ((Boolean)this.mix.atx() && (Boolean)this.image.atx()) {
-         flag = true;
+      boolean isColor31;
+      if ((Boolean)this.prevFriend.getValue() && (Boolean)this.image.getValue()) {
+         isColor31 = true;
       } else {
-         flag = false;
+         isColor31 = false;
       }
 
-      return flag;
+      return isColor31;
    }
 
    private Boolean isMixVisible() {
-      return (Boolean)this.image.atx();
+      return (Boolean)this.image.getValue();
    }
 
    private Boolean isBrightnessVisible() {
-      boolean flag;
-      if (this.fill.atx() == ShadersDefaultGradientMode.RAINBOW) {
-         flag = true;
+      boolean currentIsShader;
+      if (this.setting96.getValue() == ShadersDefaultGradientMode.RAINBOW) {
+         currentIsShader = true;
       } else {
-         flag = false;
+         currentIsShader = false;
       }
 
-      return flag;
+      return currentIsShader;
    }
 
    private Boolean isSaturationVisible() {
-      boolean flag;
-      if (this.fill.atx() == ShadersDefaultGradientMode.RAINBOW) {
-         flag = true;
+      boolean lastIsShader;
+      if (this.setting96.getValue() == ShadersDefaultGradientMode.RAINBOW) {
+         lastIsShader = true;
       } else {
-         flag = false;
+         lastIsShader = false;
       }
 
-      return flag;
+      return lastIsShader;
    }
 
    private Boolean isFactorVisible() {
-      boolean flag;
-      if (this.fill.atx() != ShadersDefaultGradientMode.GRADIENT && this.fill.atx() != ShadersDefaultGradientMode.RAINBOW) {
-         flag = false;
+      boolean firstIsShader;
+      if (this.setting96.getValue() != ShadersDefaultGradientMode.GRADIENT && this.setting96.getValue() != ShadersDefaultGradientMode.RAINBOW) {
+         firstIsShader = false;
       } else {
-         flag = true;
+         firstIsShader = true;
       }
 
-      return flag;
+      return firstIsShader;
    }
 
    private Boolean isFillColorVisible() {
-      boolean flag;
-      if (this.fill.atx() == ShadersDefaultGradientMode.GRADIENT) {
-         flag = true;
+      boolean tempIsShader;
+      if (this.setting96.getValue() == ShadersDefaultGradientMode.GRADIENT) {
+         tempIsShader = true;
       } else {
-         flag = false;
+         tempIsShader = false;
       }
 
-      return flag;
+      return tempIsShader;
    }
 
    private Boolean isDotRadiusVisible() {
-      return (Boolean)this.dots.atx();
+      return (Boolean)this.setting95.getValue();
    }
 
    private Boolean isGlowFactorVisible() {
-      boolean flag;
-      if ((Boolean)this.glow.atx() && this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean newIsShader;
+      if ((Boolean)this.module127.getValue() && this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         newIsShader = true;
       } else {
-         flag = false;
+         newIsShader = false;
       }
 
-      return flag;
+      return newIsShader;
    }
 
    private Boolean isInnerVisible() {
-      boolean flag;
-      if ((Boolean)this.glow.atx() && this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean oldIsShader;
+      if ((Boolean)this.module127.getValue() && this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         oldIsShader = true;
       } else {
-         flag = false;
+         oldIsShader = false;
       }
 
-      return flag;
+      return oldIsShader;
    }
 
    private Boolean isGlowVisible() {
-      boolean flag;
-      if (this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean isShader3;
+      if (this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         isShader3 = true;
       } else {
-         flag = false;
+         isShader3 = false;
       }
 
-      return flag;
+      return isShader3;
    }
 
    private Boolean isStepsVisible() {
-      boolean flag;
-      if ((Boolean)this.fastOutline.atx() && this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean isShader4;
+      if ((Boolean)this.fastOutline.getValue() && this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         isShader4 = true;
       } else {
-         flag = false;
+         isShader4 = false;
       }
 
-      return flag;
+      return isShader4;
    }
 
    private Boolean isQualityVisible() {
-      boolean flag;
-      if ((Boolean)this.fastOutline.atx() && this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean isShader5;
+      if ((Boolean)this.fastOutline.getValue() && this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         isShader5 = true;
       } else {
-         flag = false;
+         isShader5 = false;
       }
 
-      return flag;
+      return isShader5;
    }
 
    private Boolean isFastOutlineVisible() {
-      boolean flag;
-      if (this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean isShader6;
+      if (this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         isShader6 = true;
       } else {
-         flag = false;
+         isShader6 = false;
       }
 
-      return flag;
+      return isShader6;
    }
 
    private Boolean isWidthVisible() {
-      boolean flag;
-      if (this.outline.atx() == ShadersCustomBloomMode.Custom) {
-         flag = true;
+      boolean isShader7;
+      if (this.outline.getValue() == ShadersCustomBloomMode.Custom) {
+         isShader7 = true;
       } else {
-         flag = false;
+         isShader7 = false;
       }
 
-      return flag;
+      return isShader7;
    }
 
    private Boolean isSyncColorVisible() {
-      boolean flag;
-      if (this.outline.atx() != ShadersCustomBloomMode.Off) {
-         flag = true;
+      boolean isShader8;
+      if (this.outline.getValue() != ShadersCustomBloomMode.SHADER) {
+         isShader8 = true;
       } else {
-         flag = false;
+         isShader8 = false;
       }
 
-      return flag;
+      return isShader8;
    }
 
-   private static Color b_1() {
+   private static Color createSetting() {
       return new Color(1.0F, 1.0F, 1.0F);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color3, Supplier supplier) {
-      return new ColorSetting(str, str2, color3, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting782, Color setting783, Supplier supplier) {
+      return new ColorSetting(str, setting782, setting783, false, supplier);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color3, boolean flag, Supplier supplier) {
-      return new ColorSetting(str, str2, color3, flag, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting784, Color setting785, boolean isSetting228, Supplier supplier) {
+      return new ColorSetting(str, setting784, setting785, isSetting228, false, supplier);
    }
 }

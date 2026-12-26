@@ -13,11 +13,11 @@ import me.g255.arc.client.utils.world.BlockPosDirectionHelper2;
 import me.g255.arc.client.utils.world.BoxBlockPosHelper;
 
 public abstract class BlockPosDirectionBase {
-   public static BlockPosDirectionBase Hp(VanillaNcpMode vanillaNcpMode) {
+   public static BlockPosDirectionBase getPosition5(VanillaNcpMode vanillaNcpMode) {
       switch ((VanillaNcpMode)vanillaNcpMode) {
-         case NCP:
+         case prevWORLD:
             return BlockPosDirectionHelper2.INSTANCE;
-         case Grim:
+         case currentWORLD:
             return BoxBlockPosHelper.INSTANCE;
          default:
             return DirectionPlayerHelper.INSTANCE;
@@ -25,18 +25,18 @@ public abstract class BlockPosDirectionBase {
    }
 
    @Nullable
-   public Direction Hq(BlockPos pos, long l) {
-      return this.Hs(pos, Mc.client.player, 110176316437589L, Mc.client.world);
+   public Direction getPosition6(BlockPos pos, long position738) {
+      return this.createDistance(pos, Mc.client.player, 110176316437589L, Mc.client.world);
    }
 
-   public boolean Hr(BlockPos pos, Direction direction) {
-      return this.Ht(pos, direction, Mc.client.world, Mc.client.player);
+   public boolean isPosition8(BlockPos pos, Direction direction) {
+      return this.isPosition(pos, direction, Mc.client.world, Mc.client.player);
    }
 
    @Nullable
-   public abstract Direction Hs(BlockPos var1, PlayerEntity var2, long var3, ClientWorld var5);
+   public abstract Direction createDistance(BlockPos position739, PlayerEntity position740, long position741, ClientWorld position742);
 
-   public abstract boolean Ht(BlockPos var1, Direction var2, ClientWorld var3, PlayerEntity var4);
+   public abstract boolean isPosition(BlockPos position743, Direction position744, ClientWorld position745, PlayerEntity position746);
 
-   public abstract boolean Hu(BlockPos var1, Direction var2, ClientWorld var3, PlayerEntity var4, PosState var5);
+   public abstract boolean isPosition2(BlockPos position747, Direction position748, ClientWorld position749, PlayerEntity position750, PosState position751);
 }

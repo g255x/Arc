@@ -26,7 +26,7 @@ public class FastSwim extends ClientModule {
    Setting elytra = this.registerSetting(new BooleanSetting("Elytra", "Applies elytra speed when moving through liquids", false));
    Setting elytraSpeed = this.registerSetting(new NumberSetting("ElytraSpeed", "Base speed for moving through lava", 0.1F, 1.0F, 10.0F, this::isElytraSpeedVisible));
    Setting depthStrider = this.registerSetting(new BooleanSetting("DepthStrider", "Prefers depth strider", false));
-   public static boolean db;
+   public static boolean isModule53;
 
    public FastSwim() {
       super("FastSwim", "Move faster in liquids", ModuleCategory.MOVEMENT);
@@ -34,9 +34,9 @@ public class FastSwim extends ClientModule {
 
    @EventListener
    public void onMove(MoveEvent moveEvent) {
-      if (!(Boolean)this.depthStrider.atx()) {
+      if (!(Boolean)this.depthStrider.getValue()) {
          EquipmentSlot equipmentSlot = EquipmentSlot.FEET;
-         if (EnchantmentUtils.VN(client.player.getEquippedStack(equipmentSlot), Enchantments.DEPTH_STRIDER) > 0) {
+         if (EnchantmentUtils.computeItemStack4(client.player.getEquippedStack(equipmentSlot), Enchantments.DEPTH_STRIDER) > 0) {
             return;
          }
       }
@@ -49,54 +49,54 @@ public class FastSwim extends ClientModule {
          }
       }
 
-      moveEvent.aim();
+      moveEvent.cancel();
       EquipmentSlot equipmentSlot2 = EquipmentSlot.CHEST;
-      if (client.player.getEquippedStack(equipmentSlot2).getItem() instanceof ElytraItem && (Boolean)this.elytra.atx()) {
-         moveEvent.ym(moveEvent.yl() * ((Float)this.elytraSpeed.atx()).floatValue());
-         moveEvent.yq(moveEvent.yp() * ((Float)this.elytraSpeed.atx()).floatValue());
-         if ((Boolean)this.vertical.atx()) {
+      if (client.player.getEquippedStack(equipmentSlot2).getItem() instanceof ElytraItem && (Boolean)this.elytra.getValue()) {
+         moveEvent.createVector42(moveEvent.createMovement32() * ((Float)this.elytraSpeed.getValue()).floatValue());
+         moveEvent.getValue99(moveEvent.getAmount49() * ((Float)this.elytraSpeed.getValue()).floatValue());
+         if ((Boolean)this.vertical.getValue()) {
             if (client.options.jumpKey.isPressed()) {
-               moveEvent.yo(moveEvent.yn() + 0.16);
-               Managers.playerStateManager.rJ(moveEvent.yn() + 0.16);
+               moveEvent.getValue98(moveEvent.getAmount48() + 0.16);
+               Managers.playerStateManager.setEvent22(moveEvent.getAmount48() + 0.16);
             } else if (client.options.sneakKey.isPressed()) {
-               moveEvent.yo(moveEvent.yn() - 0.12);
-               Managers.playerStateManager.rJ(moveEvent.yn() - 0.12);
+               moveEvent.getValue98(moveEvent.getAmount48() - 0.12);
+               Managers.playerStateManager.setEvent22(moveEvent.getAmount48() - 0.12);
             }
          }
       } else {
          TagKey tagKey3 = FluidTags.WATER;
          Float floatValue2;
          if (client.player.isSubmergedIn(tagKey3)) {
-            floatValue2 = (Float)this.waterSpeed.atx();
+            floatValue2 = (Float)this.waterSpeed.getValue();
          } else {
-            floatValue2 = (Float)this.lavaSpeed.atx();
+            floatValue2 = (Float)this.lavaSpeed.getValue();
          }
 
-         float f = floatValue2;
-         switch ((FastSwimVanillaNormalMode)this.mode.atx()) {
+         float event1139 = floatValue2;
+         switch ((FastSwimVanillaNormalMode)this.mode.getValue()) {
             case VANILLA:
-               moveEvent.ym(moveEvent.yl() * f);
-               moveEvent.yq(moveEvent.yp() * f);
+               moveEvent.createVector42(moveEvent.createMovement32() * event1139);
+               moveEvent.getValue99(moveEvent.getAmount49() * event1139);
                break;
             case NORMAL:
-               Vec2f vec2f = Speed.lq().lu(f / 10.0F);
-               moveEvent.ym(vec2f.x);
-               moveEvent.yq(vec2f.y);
+               Vec2f vec2f = Speed.getSpeed3().computeEvent82(event1139 / 10.0F);
+               moveEvent.createVector42(vec2f.x);
+               moveEvent.getValue99(vec2f.y);
          }
 
-         if ((Boolean)this.vertical.atx()) {
+         if ((Boolean)this.vertical.getValue()) {
             if (client.options.jumpKey.isPressed()) {
-               moveEvent.yo(moveEvent.yn() + 0.16);
-               Managers.playerStateManager.rJ(moveEvent.yn() + 0.16);
+               moveEvent.getValue98(moveEvent.getAmount48() + 0.16);
+               Managers.playerStateManager.setEvent22(moveEvent.getAmount48() + 0.16);
             } else if (client.options.sneakKey.isPressed()) {
-               moveEvent.yo(moveEvent.yn() - 0.12);
-               Managers.playerStateManager.rJ(moveEvent.yn() - 0.12);
+               moveEvent.getValue98(moveEvent.getAmount48() - 0.12);
+               Managers.playerStateManager.setEvent22(moveEvent.getAmount48() - 0.12);
             }
          }
       }
    }
 
    private Boolean isElytraSpeedVisible() {
-      return (Boolean)this.elytra.atx();
+      return (Boolean)this.elytra.getValue();
    }
 }

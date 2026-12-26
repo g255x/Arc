@@ -8,7 +8,7 @@ package me.g255.arc.client.satin;
  * 避免与 Arc 的发行方式冲突、阻塞启动。
  */
 public class Checks {
-    public static void warn() {
+    public static void getValue97() {
     }
 
     public static void check() {

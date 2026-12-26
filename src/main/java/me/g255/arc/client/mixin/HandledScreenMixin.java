@@ -38,29 +38,29 @@ public abstract class HandledScreenMixin extends Screen {
    @Shadow
    private boolean doubleClicking;
 
-   protected HandledScreenMixin(Text text2) {
-      super(text2);
+   protected HandledScreenMixin(Text widget137) {
+      super(widget137);
    }
 
    @Shadow
    @Nullable
-   protected abstract Slot getSlotAt(double var1, double var3);
+   protected abstract Slot getSlotAt(double widget138, double widget139);
 
    @Shadow
-   protected abstract void onMouseClick(Slot var1, int var2, int var3, SlotActionType var4);
+   protected abstract void onMouseClick(Slot widget140, int widget141, int widget142, SlotActionType widget143);
 
    @Inject(method = "mouseClicked(DDI)Z", at = @At("HEAD"), cancellable = true)
-   private void mouseClicked(double d, double d2, int n, CallbackInfoReturnable callbackInfoReturnable) {
-      if (Tooltips.aez().awg()
-         && Tooltips.aez().aeC()
-         && n == 2
+   private void mouseClicked(double widget144, double widget145, int widget146, CallbackInfoReturnable callbackInfoReturnable) {
+      if (Tooltips.createColor26().isEnabled()
+         && Tooltips.createColor26().isItemStack5()
+         && widget146 == 2
          && this.focusedSlot != null
          && !this.focusedSlot.getStack().isEmpty()
          && this.client.player.currentScreenHandler.getCursorStack().isEmpty()) {
          ItemStack stack = this.focusedSlot.getStack();
-         if (!StackComponentTypeShulkerBoxScreen.YD(stack)) {
-            Item item2 = stack.getItem();
-            if (!(item2 instanceof BlockItem) || !(((BlockItem)item2).getBlock() instanceof ShulkerBoxBlock)) {
+         if (!StackComponentTypeShulkerBoxScreen.isWidget4(stack)) {
+            Item widget147 = stack.getItem();
+            if (!(widget147 instanceof BlockItem) || !(((BlockItem)widget147).getBlock() instanceof ShulkerBoxBlock)) {
                if (stack.get(DataComponentTypes.WRITTEN_BOOK_CONTENT) != null || stack.get(DataComponentTypes.WRITABLE_BOOK_CONTENT) != null) {
                   this.close();
                   Mc.client.setScreen(new BookScreen(Contents.create(stack)));
@@ -71,54 +71,54 @@ public abstract class HandledScreenMixin extends Screen {
             }
          }
 
-         callbackInfoReturnable.setReturnValue(StackComponentTypeShulkerBoxScreen.YC(this.focusedSlot.getStack(), h));
+         callbackInfoReturnable.setReturnValue(StackComponentTypeShulkerBoxScreen.isColor10(this.focusedSlot.getStack(), h));
       }
    }
 
    @Inject(method = "mouseDragged(DDIDD)Z", at = @At("TAIL"))
-   private void hookMouseDragged(double d, double d2, int n, double d3, double d4, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookMouseDragged(double event558, double event559, int event560, double event561, double event562, CallbackInfoReturnable callbackInfoReturnable) {
       MouseDraggedEvent mouseDraggedEvent = new MouseDraggedEvent();
-      EventBusImpl.INSTANCE.rC(mouseDraggedEvent);
-      if (n == 0 && !this.doubleClicking && mouseDraggedEvent.aik()) {
-         Slot slot2 = this.getSlotAt(d, d2);
-         if (slot2 != null && slot2.hasStack() && hasShiftDown()) {
-            this.onMouseClick(slot2, slot2.id, n, SlotActionType.QUICK_MOVE);
+      EventBusImpl.INSTANCE.computeEvent2(mouseDraggedEvent);
+      if (event560 == 0 && !this.doubleClicking && mouseDraggedEvent.isCancelled()) {
+         Slot event563 = this.getSlotAt(event558, event559);
+         if (event563 != null && event563.hasStack() && hasShiftDown()) {
+            this.onMouseClick(event563, event563.id, event560, SlotActionType.QUICK_MOVE);
          }
       }
    }
 
    @Inject(method = "tick()V", at = @At("HEAD"))
    private void tick(CallbackInfo callbackInfo) {
-      if (Tooltips.aez().aeA()) {
-         Tooltips.aez().aeQ();
+      if (Tooltips.createColor26().isWidget5()) {
+         Tooltips.createColor26().computeWidget9();
       }
    }
 
    @Inject(method = "drawMouseoverTooltip(Lnet/minecraft/client/gui/DrawContext;II)V", at = @At("HEAD"), cancellable = true)
-   private void renderHook(DrawContext context, int n, int n2, CallbackInfo callbackInfo) {
-      if (Tooltips.aez().aeA()) {
-         Tooltips.aez().aeF(context, n, n2);
+   private void renderHook(DrawContext context, int event564, int event565, CallbackInfo callbackInfo) {
+      if (Tooltips.createColor26().isWidget5()) {
+         Tooltips.createColor26().computeEvent54(context, event564, event565);
       }
 
       if (this.focusedSlot != null) {
-         RenderHookEvent renderHookEvent = new RenderHookEvent(context, this.focusedSlot.getStack(), n, n2);
-         EventBusImpl.INSTANCE.rC(renderHookEvent);
-         if (renderHookEvent.aik()) {
+         RenderHookEvent renderHookEvent = new RenderHookEvent(context, this.focusedSlot.getStack(), event564, event565);
+         EventBusImpl.INSTANCE.computeEvent2(renderHookEvent);
+         if (renderHookEvent.isCancelled()) {
             callbackInfo.cancel();
          }
       }
    }
 
    @Inject(method = "mouseClicked(DDI)Z", at = @At("HEAD"))
-   private void mouseClickedHook(double d, double d2, int n, CallbackInfoReturnable callbackInfoReturnable) {
-      if (Tooltips.aez().aeA()) {
-         Tooltips.aez().aeH(d, d2, n);
+   private void mouseClickedHook(double event566, double event567, int event568, CallbackInfoReturnable callbackInfoReturnable) {
+      if (Tooltips.createColor26().isWidget5()) {
+         Tooltips.createColor26().setSlot(event566, event567, event568);
       }
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-      if (Tooltips.aez().aeA()) {
-         Tooltips.aez().aeI(this.focusedSlot, verticalAmount);
+      if (Tooltips.createColor26().isWidget5()) {
+         Tooltips.createColor26().setSlot2(this.focusedSlot, verticalAmount);
       }
 
       return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);

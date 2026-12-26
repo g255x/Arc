@@ -2,9 +2,9 @@ package me.g255.arc.client.event;
 
 import net.minecraft.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class UnknownEvent10 extends Event {
    private final String text;
 
@@ -12,11 +12,11 @@ public class UnknownEvent10 extends Event {
       this.text = str;
    }
 
-   public String auZ() {
-      return this.ava(this.text);
+   public String getEvent48() {
+      return this.getEvent49(this.text);
    }
 
-   private String ava(String str) {
+   private String getEvent49(String str) {
       return StringHelper.truncateChat(StringUtils.normalizeSpace(str.trim()));
    }
 }

@@ -16,50 +16,50 @@ import me.g255.arc.client.event.UnknownEvent3;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 public class EntityTypeSetting extends Setting {
-   public EntityTypeSetting(String str, String str2, EntityType... value2) {
-      super(str, str2, new ArrayList<>(Arrays.asList(value2)));
+   public EntityTypeSetting(String str, String setting885, EntityType... value2) {
+      super(str, setting885, new ArrayList<>(Arrays.asList(value2)));
    }
 
-   public void mf(EntityType entityType) {
+   public void createSetting124(EntityType entityType) {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).add(entityType);
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).add(entityType);
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public void mg(EntityType entityType) {
+   public void createEvent71(EntityType entityType) {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).remove(entityType);
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).remove(entityType);
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public void mh() {
+   public void createEvent72() {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).clear();
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).clear();
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public boolean mi(Object obj) {
-      return obj instanceof EntityType && ((List)this.atx()).contains(obj);
+   public boolean isEvent31(Object event1576) {
+      return event1576 instanceof EntityType && ((List)this.getValue()).contains(event1576);
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '\u218e');
+   public JsonObject encodeConfigValue(int event1577, int event1578, char event1579) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '\u218e');
       JsonArray jsonArray = new JsonArray();
-      Iterator iterator2 = ((List)this.atx()).iterator();
+      Iterator config108 = ((List)this.getValue()).iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj = iterator2.next();
-         Identifier id = Registries.ENTITY_TYPE.getId((EntityType<?>)obj);
+      while (config108.hasNext()) {
+         Object config109 = config108.next();
+         Identifier id = Registries.ENTITY_TYPE.getId((EntityType<?>)config109);
          jsonArray.add(id.toString());
       }
 
@@ -67,28 +67,28 @@ public class EntityTypeSetting extends Setting {
       return jsonObject;
    }
 
-   public List mj(JsonObject jsonObject) {
+   public List createConfig22(JsonObject jsonObject) {
       if (!jsonObject.has("value")) {
          return null;
       }
 
       JsonElement jsonElement = jsonObject.get("value");
       ArrayList arrayList = new ArrayList();
-      Iterator iterator2 = jsonElement.getAsJsonArray().iterator();
+      Iterator config110 = jsonElement.getAsJsonArray().iterator();
 
-      while (iterator2.hasNext()) {
-         String str = ((JsonElement)iterator2.next()).getAsString();
-         DefaultedRegistry temp = Registries.ENTITY_TYPE;
+      while (config110.hasNext()) {
+         String str = ((JsonElement)config110.next()).getAsString();
+         DefaultedRegistry config111 = Registries.ENTITY_TYPE;
          Identifier id = Identifier.of(str);
-         Object obj = temp.get(id);
-         arrayList.add(obj);
+         Object config112 = config111.get(id);
+         arrayList.add(config112);
       }
 
       return arrayList;
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.mj(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.createConfig22(jsonObject);
    }
 }

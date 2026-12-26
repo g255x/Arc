@@ -38,11 +38,11 @@ public abstract class RedstoneWireBlockMixin extends Block implements BlockHandl
    }
 
    @Shadow
-   protected abstract BlockState getPlacementState(BlockView var1, BlockState var2, BlockPos var3);
+   protected abstract BlockState getPlacementState(BlockView position58, BlockState position59, BlockPos position60);
 
    @Override
-   public boolean jo(BlockState state2, World world2, BlockPos pos, PlayerEntity player2) {
-      if (player2.getAbilities().allowModifyWorld && (isFullyConnected(state2) || isNotConnected(state2))) {
+   public boolean isPosition3(BlockState state2, World world2, BlockPos pos, PlayerEntity position61) {
+      if (position61.getAbilities().allowModifyWorld && (isFullyConnected(state2) || isNotConnected(state2))) {
          BlockState state3 = isFullyConnected(state2) ? this.getDefaultState() : this.dotState;
          state3 = (BlockState)state3.with(POWER, (Integer)state2.get(POWER));
          state3 = this.getPlacementState(world2, state3, pos);

@@ -35,117 +35,117 @@ import me.g255.arc.client.mixin.SimpleEntityLookupMixin;
 import me.g255.arc.client.mixin.WorldMixin;
 
 public class BoxEntityUtils {
-   public static float kE(Entity entity2) {
-      return entity2 instanceof LivingEntity ? ((LivingEntity)entity2).getHealth() + ((LivingEntity)entity2).getAbsorptionAmount() : 0.0F;
+   public static float findDamage(Entity damage43) {
+      return damage43 instanceof LivingEntity ? ((LivingEntity)damage43).getHealth() + ((LivingEntity)damage43).getAbsorptionAmount() : 0.0F;
    }
 
-   public static boolean kF(Entity entity2) {
-      boolean flag;
-      if (entity2 instanceof Monster && !kG(entity2)) {
-         flag = true;
+   public static boolean isDamage8(Entity damage44) {
+      boolean isDamage15;
+      if (damage44 instanceof Monster && !isTarget6(damage44)) {
+         isDamage15 = true;
       } else {
-         flag = false;
+         isDamage15 = false;
       }
 
-      return flag;
+      return isDamage15;
    }
 
-   private static boolean kG(Entity entity2) {
-      boolean flag;
-      if ((!(entity2 instanceof EndermanEntity) || ((EndermanEntity)entity2).isAttacking())
-         && (!(entity2 instanceof ZombifiedPiglinEntity) || ((ZombifiedPiglinEntity)entity2).isAttacking())
-         && (!(entity2 instanceof WolfEntity) || ((WolfEntity)entity2).isAttacking())
-         && (!(entity2 instanceof IronGolemEntity) || ((IronGolemEntity)entity2).isAttacking())
-         && (!(entity2 instanceof BeeEntity) || ((BeeEntity)entity2).isAttacking())) {
-         flag = false;
+   private static boolean isTarget6(Entity target50) {
+      boolean tempIsTarget;
+      if ((!(target50 instanceof EndermanEntity) || ((EndermanEntity)target50).isAttacking())
+         && (!(target50 instanceof ZombifiedPiglinEntity) || ((ZombifiedPiglinEntity)target50).isAttacking())
+         && (!(target50 instanceof WolfEntity) || ((WolfEntity)target50).isAttacking())
+         && (!(target50 instanceof IronGolemEntity) || ((IronGolemEntity)target50).isAttacking())
+         && (!(target50 instanceof BeeEntity) || ((BeeEntity)target50).isAttacking())) {
+         tempIsTarget = false;
       } else {
-         flag = true;
+         tempIsTarget = true;
       }
 
-      return flag;
+      return tempIsTarget;
    }
 
-   public static boolean kH(Entity entity2) {
-      boolean flag;
-      if (!(entity2 instanceof EndermanEntity) && !(entity2 instanceof ZombifiedPiglinEntity) && !(entity2 instanceof WolfEntity) && !(entity2 instanceof IronGolemEntity)) {
-         flag = false;
+   public static boolean isTarget7(Entity target51) {
+      boolean newIsTarget;
+      if (!(target51 instanceof EndermanEntity) && !(target51 instanceof ZombifiedPiglinEntity) && !(target51 instanceof WolfEntity) && !(target51 instanceof IronGolemEntity)) {
+         newIsTarget = false;
       } else {
-         flag = true;
+         newIsTarget = true;
       }
 
-      return flag;
+      return newIsTarget;
    }
 
-   public static boolean kI(Entity entity2) {
-      boolean flag;
-      if (!(entity2 instanceof PassiveEntity) && !(entity2 instanceof AmbientEntity) && !(entity2 instanceof SquidEntity)) {
-         flag = false;
+   public static boolean isEntity18(Entity entity148) {
+      boolean oldIsEntity;
+      if (!(entity148 instanceof PassiveEntity) && !(entity148 instanceof AmbientEntity) && !(entity148 instanceof SquidEntity)) {
+         oldIsEntity = false;
       } else {
-         flag = true;
+         oldIsEntity = true;
       }
 
-      return flag;
+      return oldIsEntity;
    }
 
-   public static boolean kJ(Entity entity2) {
-      boolean flag;
-      if (!(entity2 instanceof BoatEntity)
-         && !(entity2 instanceof MinecartEntity)
-         && !(entity2 instanceof FurnaceMinecartEntity)
-         && !(entity2 instanceof ChestMinecartEntity)) {
-         flag = false;
+   public static boolean isEntity19(Entity entity149) {
+      boolean isEntity26;
+      if (!(entity149 instanceof BoatEntity)
+         && !(entity149 instanceof MinecartEntity)
+         && !(entity149 instanceof FurnaceMinecartEntity)
+         && !(entity149 instanceof ChestMinecartEntity)) {
+         isEntity26 = false;
       } else {
-         flag = true;
+         isEntity26 = true;
       }
 
-      return flag;
+      return isEntity26;
    }
 
-   public static boolean kK(Box box, Predicate predicate) {
+   public static boolean isBox8(Box box, Predicate predicate) {
       EntityLookup entityLookup = ((WorldMixin)Mc.client.world).getEntityLookup();
       if (!(entityLookup instanceof SimpleEntityLookup)) {
-         AtomicBoolean atomicBoolean = a();
-         EntityLookup temp = entityLookup;
-         AtomicBoolean temp2 = atomicBoolean;
+         AtomicBoolean atomicBoolean = createChat();
+         EntityLookup box67 = entityLookup;
+         AtomicBoolean box68 = atomicBoolean;
          final Predicate predicate2 = predicate;
-         final AtomicBoolean atomicBoolean2 = temp2;
+         final AtomicBoolean atomicBoolean2 = box68;
          Consumer consumer = new Consumer() {
             @Override
             public void accept(Object predicate) {
-               BoxEntityUtils.kL(atomicBoolean2, predicate2, (Entity)predicate);
+               BoxEntityUtils.setEntity4(atomicBoolean2, predicate2, (Entity)predicate);
             }
          };
-         temp.forEachIntersects(box, consumer);
+         box67.forEachIntersects(box, consumer);
          return atomicBoolean.get();
       }
 
       SectionedEntityCache sectionedEntityCache = ((SimpleEntityLookupMixin)((SimpleEntityLookup)entityLookup)).getCache();
       LongSortedSet longSortedSet = ((SectionedEntityCacheMixin)sectionedEntityCache).getTrackedPositions();
       Long2ObjectMap long2ObjectMap = ((SectionedEntityCacheMixin)sectionedEntityCache).getTrackingSections();
-      int n = ChunkSectionPos.getSectionCoord(box.minX - 2.0);
-      int n2 = ChunkSectionPos.getSectionCoord(box.minY - 2.0);
-      int n3 = ChunkSectionPos.getSectionCoord(box.minZ - 2.0);
-      int n4 = ChunkSectionPos.getSectionCoord(box.maxX + 2.0);
-      int n5 = ChunkSectionPos.getSectionCoord(box.maxY + 2.0);
-      int n6 = ChunkSectionPos.getSectionCoord(box.maxZ + 2.0);
+      int position604 = ChunkSectionPos.getSectionCoord(box.minX - 2.0);
+      int position605 = ChunkSectionPos.getSectionCoord(box.minY - 2.0);
+      int position606 = ChunkSectionPos.getSectionCoord(box.minZ - 2.0);
+      int position607 = ChunkSectionPos.getSectionCoord(box.maxX + 2.0);
+      int position608 = ChunkSectionPos.getSectionCoord(box.maxY + 2.0);
+      int position609 = ChunkSectionPos.getSectionCoord(box.maxZ + 2.0);
 
-      for (int n7 = n; n7 <= n4; n7++) {
-         long l = ChunkSectionPos.asLong(n7, 0, 0);
-         long l2 = ChunkSectionPos.asLong(n7, -1, -1);
-         LongBidirectionalIterator longBidirectionalIterator = longSortedSet.subSet(l, l2 + 1L).iterator();
+      for (int position610 = position604; position610 <= position607; position610++) {
+         long position611 = ChunkSectionPos.asLong(position610, 0, 0);
+         long box69 = ChunkSectionPos.asLong(position610, -1, -1);
+         LongBidirectionalIterator longBidirectionalIterator = longSortedSet.subSet(position611, box69 + 1L).iterator();
 
          while (longBidirectionalIterator.hasNext()) {
-            long l3 = longBidirectionalIterator.nextLong();
-            int n8 = ChunkSectionPos.unpackY(l3);
-            int n9 = ChunkSectionPos.unpackZ(l3);
-            if (n8 >= n2 && n8 <= n5 && n9 >= n3 && n9 <= n6) {
-               EntityTrackingSection entityTrackingSection = (EntityTrackingSection)long2ObjectMap.get(l3);
+            long box70 = longBidirectionalIterator.nextLong();
+            int box71 = ChunkSectionPos.unpackY(box70);
+            int box72 = ChunkSectionPos.unpackZ(box70);
+            if (box71 >= position605 && box71 <= position608 && box72 >= position606 && box72 <= position609) {
+               EntityTrackingSection entityTrackingSection = (EntityTrackingSection)long2ObjectMap.get(box70);
                if (entityTrackingSection != null && entityTrackingSection.getStatus().shouldTrack()) {
-                  Iterator iterator2 = ((EntityTrackingSectionMixin)entityTrackingSection).getCollection().iterator();
+                  Iterator box73 = ((EntityTrackingSectionMixin)entityTrackingSection).getCollection().iterator();
 
-                  while (iterator2.hasNext()) {
-                     Entity entity2 = (Entity)iterator2.next();
-                     if (entity2.getBoundingBox().intersects(box) && predicate.test(entity2)) {
+                  while (box73.hasNext()) {
+                     Entity box74 = (Entity)box73.next();
+                     if (box74.getBoundingBox().intersects(box) && predicate.test(box74)) {
                         return true;
                      }
                   }
@@ -157,13 +157,13 @@ public class BoxEntityUtils {
       return false;
    }
 
-   static void kL(AtomicBoolean atomicBoolean, Predicate predicate, Entity entity2) {
-      if (!atomicBoolean.get() && predicate.test(entity2)) {
+   static void setEntity4(AtomicBoolean atomicBoolean, Predicate predicate, Entity entity150) {
+      if (!atomicBoolean.get() && predicate.test(entity150)) {
          atomicBoolean.set(true);
       }
    }
 
-   private static AtomicBoolean a() {
+   private static AtomicBoolean createChat() {
       return new AtomicBoolean(false);
    }
 }

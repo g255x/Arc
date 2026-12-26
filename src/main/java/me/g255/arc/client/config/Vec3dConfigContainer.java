@@ -7,25 +7,25 @@ import me.g255.arc.client.utils.StopwatchImpl;
 
 public class Vec3dConfigContainer extends ConfigContainer {
    private final String text;
-   private final int b;
+   private final int targetConfig;
    private final Stopwatch stopwatch;
-   double d;
-   double e;
-   double f;
-   public static boolean fz;
+   double prevConfig;
+   double currentConfig;
+   double lastConfig;
+   public static boolean otherIsConfig;
 
-   public Vec3dConfigContainer(String str, String str2, int n, double d2, double d3, short s, int n2, int n3, double d4) {
+   public Vec3dConfigContainer(String str, String config31, int config32, double config33, double config34, short config35, int config36, int config37, double config38) {
       super(str);
-      this.b = n;
-      this.text = str2;
-      this.d = d2;
-      this.e = d3;
-      this.f = d4;
+      this.targetConfig = config32;
+      this.text = config31;
+      this.prevConfig = config33;
+      this.currentConfig = config34;
+      this.lastConfig = config38;
       this.stopwatch = new StopwatchImpl();
    }
 
-   private boolean xL(long l) {
-      return this.stopwatch.afq(l);
+   private boolean isConfig14(long config39) {
+      return this.stopwatch.hasElapsed(config39);
    }
 
    public String getText() {
@@ -33,34 +33,34 @@ public class Vec3dConfigContainer extends ConfigContainer {
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
+   public JsonObject encodeConfigValue(int config40, int config41, char config42) {
       JsonObject jsonObject = new JsonObject();
       jsonObject.addProperty("tag", this.getText2());
       jsonObject.addProperty("ip", this.getText());
-      jsonObject.addProperty("dimension", this.xR());
-      jsonObject.addProperty("x", this.xN());
-      jsonObject.addProperty("y", this.xO());
-      jsonObject.addProperty("z", this.xP());
+      jsonObject.addProperty("dimension", this.createVector41());
+      jsonObject.addProperty("x", this.createConfig26());
+      jsonObject.addProperty("y", this.createConfig27());
+      jsonObject.addProperty("z", this.createVector39());
       return jsonObject;
    }
 
-   public double xN() {
-      return this.d;
+   public double createConfig26() {
+      return this.prevConfig;
    }
 
-   public double xO() {
-      return this.e;
+   public double createConfig27() {
+      return this.currentConfig;
    }
 
-   public double xP() {
-      return this.f;
+   public double createVector39() {
+      return this.lastConfig;
    }
 
-   public Vec3d xQ() {
-      return new Vec3d(this.xN(), this.xO(), this.xP());
+   public Vec3d createVector40() {
+      return new Vec3d(this.createConfig26(), this.createConfig27(), this.createVector39());
    }
 
-   public int xR() {
-      return this.b;
+   public int createVector41() {
+      return this.targetConfig;
    }
 }

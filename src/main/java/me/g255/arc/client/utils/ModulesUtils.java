@@ -6,37 +6,37 @@ import java.util.stream.Stream;
 import me.g255.arc.client.model.config.ValueKey;
 
 public class ModulesUtils {
-   public static boolean a;
+   public static boolean prevIsConfig;
 
-   public static Stream NP(Stream stream2, Function function2) {
+   public static Stream createConfig(Stream stream2, Function function2) {
       final Function function3 = function2;
       Function function4 = new Function() {
          @Override
          public Object apply(Object function2) {
-            return ModulesUtils.NQ(function3, function2);
+            return ModulesUtils.createValue14(function3, function2);
          }
       };
-      Stream temp = stream2.map(function4);
+      Stream value156 = stream2.map(function4);
       function4 = new Function() {
          @Override
          public Object apply(Object function2) {
             return ((ValueKey)function2).getKey();
          }
       };
-      temp = temp;
+      value156 = value156;
       Comparator comparator = Comparator.comparing(function4);
-      temp = temp.sorted(comparator);
+      value156 = value156.sorted(comparator);
       function4 = new Function() {
          @Override
          public Object apply(Object function2) {
             return ((ValueKey)function2).value();
          }
       };
-      return temp.map(function4);
+      return value156.map(function4);
    }
 
-   static ValueKey NQ(Function function2, Object obj) {
-      Comparable comparable = (Comparable)function2.apply(obj);
-      return new ValueKey(obj, comparable);
+   static ValueKey createValue14(Function function2, Object value157) {
+      Comparable comparable = (Comparable)function2.apply(value157);
+      return new ValueKey(value157, comparable);
    }
 }

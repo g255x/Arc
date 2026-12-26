@@ -3,19 +3,19 @@ package me.g255.arc.client.event.combat;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class AttackBlockEvent extends Event {
    private final BlockPos pos;
    private final BlockState state;
    private final Direction direction;
 
-   public AttackBlockEvent(BlockPos pos2, BlockState state2, Direction direction2) {
-      this.pos = pos2;
+   public AttackBlockEvent(BlockPos event152, BlockState state2, Direction event153) {
+      this.pos = event152;
       this.state = state2;
-      this.direction = direction2;
+      this.direction = event153;
    }
 
    public BlockPos getPos() {

@@ -3,5 +3,5 @@ package me.g255.arc.client.handler;
 import net.minecraft.client.gui.DrawContext;
 
 public interface RenderHandler {
-   void aeU(DrawContext var1, int var2, int var3);
+   void renderAt(DrawContext widget112, int widget113, int widget114);
 }

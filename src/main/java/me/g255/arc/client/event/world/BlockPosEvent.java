@@ -2,18 +2,18 @@ package me.g255.arc.client.event.world;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.UnknownEvent8;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class BlockPosEvent extends UnknownEvent8 {
    private final BlockPos pos;
    private final Direction direction;
-   public static boolean bo;
+   public static boolean isEvent138;
 
-   public BlockPosEvent(BlockPos pos2, Direction direction2) {
-      this.pos = pos2;
-      this.direction = direction2;
+   public BlockPosEvent(BlockPos event281, Direction event282) {
+      this.pos = event281;
+      this.direction = event282;
    }
 
    public BlockPos getPos() {

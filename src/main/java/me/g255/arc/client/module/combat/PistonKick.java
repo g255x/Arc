@@ -35,7 +35,7 @@ import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper22;
+import me.g255.arc.client.utils.TickStopwatch;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.utils.world.BlockPosBlockItemHelper;
@@ -45,7 +45,7 @@ import me.g255.arc.client.utils.world.PlacementUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class PistonKick extends Multitask {
-   private final Vec3d[] vecs = new Vec3d[]{q(0.3, 0.3), q(0.3, -0.3), q(-0.3, 0.3), q(-0.3, -0.3)};
+   private final Vec3d[] crystal40 = new Vec3d[]{createVector32(0.3, 0.3), createVector32(0.3, -0.3), createVector32(-0.3, 0.3), createVector32(-0.3, -0.3)};
    Setting multitask = this.registerSetting(new NumberSetting("Delay", "Delay between place", 0, 2, 20));
    Setting delay = this.registerSetting(new BooleanSetting("1.12", "Use 1.12 placement", false));
    Setting targetRange = this.registerSetting(new NumberSetting("TargetRange", "Range of target", 0.0F, 6.0F, 12.0F));
@@ -57,246 +57,246 @@ public class PistonKick extends Multitask {
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting airPlace = this.registerSetting(new BooleanSetting("AirPlace", "Replace block exploit allow you place block at air", false));
    Setting outOfBlock = this.registerSetting(new BooleanSetting("OutOfBlock", "Push the enemy out of the burrow", true));
-   Setting consecutive = this.registerSetting(new BooleanSetting("Consecutive", "Allow multiple pushes", true, this.outOfBlock::atx));
+   Setting consecutive = this.registerSetting(new BooleanSetting("Consecutive", "Allow multiple pushes", true, this.outOfBlock::getValue));
    Setting merge = this.registerSetting(new BooleanSetting("Merge", "Push enemies from multiple squares into one square", false));
    Setting ignoreNakeds = this.registerSetting(new BooleanSetting("IgnoreNakeds", "Ignore players with no items", false));
-   UnidentifiedHelper22 unidentifiedHelper22 = new UnidentifiedHelper22();
-   public static boolean cv;
+   TickStopwatch unidentifiedHelper22 = new TickStopwatch();
+   public static boolean newIsCrystal;
 
    public PistonKick() {
       super("PistonKick", "Use pistons to push enemies out of their comfort zone", ModuleCategory.COMBAT);
    }
 
    @EventListener
-   public void Aq(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (this.unidentifiedHelper22.afq((Number)this.multitask.atx()) && !Blink.bm() && ((Boolean)this.breakSetting.atx() || !this.RG())) {
-         Iterator iterator2 = client.world.getPlayers().iterator();
+   public void createFriend(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (this.unidentifiedHelper22.hasElapsed((Number)this.multitask.getValue()) && !Blink.isSetting41() && ((Boolean)this.breakSetting.getValue() || !this.isDistance6())) {
+         Iterator friend29 = client.world.getPlayers().iterator();
 
          label270:
-         while (iterator2.hasNext()) {
-            Object obj = iterator2.next();
-            if (!((AbstractClientPlayerEntity)obj).getAbilities().creativeMode
-               && obj != client.player
-               && (!(Boolean)this.ignoreNakeds.atx() || !WorldUtils.NO((LivingEntity)obj))
-               && ((AbstractClientPlayerEntity)obj).isAlive()
-               && !Managers.friendManager.awt(((AbstractClientPlayerEntity)obj).getName())) {
-               ClientPlayerEntity player2 = client.player;
-               if (!(((AbstractClientPlayerEntity)obj).squaredDistanceTo((Entity)player2) > (Float)this.targetRange.atx() * (Float)this.targetRange.atx())
-                  && ((Boolean)this.inAirTarget.atx() || ((AbstractClientPlayerEntity)obj).isOnGround())) {
-                  Box box = ((AbstractClientPlayerEntity)obj).getBoundingBox().contract(0.07);
-                  boolean flag = CollisionUtils.aiy((Entity)obj, box);
-                  if (flag && (Boolean)this.outOfBlock.atx()) {
-                     Vec3d[] vecs2 = this.vecs;
-                     int n2 = vecs2.length;
-                     int n3 = 0;
-                     if (0 < n2) {
-                        Vec3d vec = vecs2[0];
-                        Vec3d vec2 = ((AbstractClientPlayerEntity)obj).getPos().add(vec);
-                        Mutable mutable = new Mutable(vec2.x, vec2.y, vec2.z);
-                        Direction[] directions = BoxUtils.b;
-                        int temp = directions.length;
-                        int n4 = 0;
+         while (friend29.hasNext()) {
+            Object friend30 = friend29.next();
+            if (!((AbstractClientPlayerEntity)friend30).getAbilities().creativeMode
+               && friend30 != client.player
+               && (!(Boolean)this.ignoreNakeds.getValue() || !WorldUtils.isEntity2((LivingEntity)friend30))
+               && ((AbstractClientPlayerEntity)friend30).isAlive()
+               && !Managers.friendManager.isColor23(((AbstractClientPlayerEntity)friend30).getName())) {
+               ClientPlayerEntity friend31 = client.player;
+               if (!(((AbstractClientPlayerEntity)friend30).squaredDistanceTo((Entity)friend31) > (Float)this.targetRange.getValue() * (Float)this.targetRange.getValue())
+                  && ((Boolean)this.inAirTarget.getValue() || ((AbstractClientPlayerEntity)friend30).isOnGround())) {
+                  Box box = ((AbstractClientPlayerEntity)friend30).getBoundingBox().contract(0.07);
+                  boolean newIsFriend = CollisionUtils.isBox4((Entity)friend30, box);
+                  if (newIsFriend && (Boolean)this.outOfBlock.getValue()) {
+                     Vec3d[] friend32 = this.crystal40;
+                     int friend33 = friend32.length;
+                     int friend34 = 0;
+                     if (0 < friend33) {
+                        Vec3d vec = friend32[0];
+                        Vec3d distance97 = ((AbstractClientPlayerEntity)friend30).getPos().add(vec);
+                        Mutable mutable = new Mutable(distance97.x, distance97.y, distance97.z);
+                        Direction[] directions = BoxUtils.position9;
+                        int position189 = directions.length;
+                        int position190 = 0;
 
                         label209:
                         while (true) {
-                           Direction direction3 = directions[n4];
-                           double d = direction3.getAxis() != Axis.X
-                              ? ((AbstractClientPlayerEntity)obj).getX()
-                              : ((BlockPos)mutable).getX() + 0.5 + direction3.getOffsetX() * 0.8;
-                           double d2 = direction3.getAxis() != Axis.Z
-                              ? ((AbstractClientPlayerEntity)obj).getZ()
-                              : ((BlockPos)mutable).getZ() + 0.5 + direction3.getOffsetZ() * 0.8;
-                           if (!CollisionUtils.aiy(
+                           Direction crystal366 = directions[position190];
+                           double position191 = crystal366.getAxis() != Axis.X
+                              ? ((AbstractClientPlayerEntity)friend30).getX()
+                              : ((BlockPos)mutable).getX() + 0.5 + crystal366.getOffsetX() * 0.8;
+                           double position192 = crystal366.getAxis() != Axis.Z
+                              ? ((AbstractClientPlayerEntity)friend30).getZ()
+                              : ((BlockPos)mutable).getZ() + 0.5 + crystal366.getOffsetZ() * 0.8;
+                           if (!CollisionUtils.isBox4(
                               client.player,
                               new Box(
-                                 d - 0.3,
-                                 ((AbstractClientPlayerEntity)obj).getY(),
-                                 d2 - 0.3,
-                                 d + 0.3,
-                                 ((AbstractClientPlayerEntity)obj).getY() + (!((AbstractClientPlayerEntity)obj).isCrawling() ? 1.8 : 0.6),
-                                 d2 + 0.3
+                                 position191 - 0.3,
+                                 ((AbstractClientPlayerEntity)friend30).getY(),
+                                 position192 - 0.3,
+                                 position191 + 0.3,
+                                 ((AbstractClientPlayerEntity)friend30).getY() + (!((AbstractClientPlayerEntity)friend30).isCrawling() ? 1.8 : 0.6),
+                                 position192 + 0.3
                               )
                            )) {
-                              Direction direction4 = direction3.getOpposite();
-                              if (this.Ar(((BlockPos)mutable).offset(direction4), direction3, (Boolean)this.breakCrystal.atx())) {
-                                 this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                              Direction crystal367 = crystal366.getOpposite();
+                              if (this.isPosition4(((BlockPos)mutable).offset(crystal367), crystal366, (Boolean)this.breakCrystal.getValue())) {
+                                 this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                  return;
                               }
 
-                              if (!((AbstractClientPlayerEntity)obj).isCrawling()) {
-                                 Direction direction5 = direction3.getOpposite();
-                                 if (this.Ar(((BlockPos)mutable).offset(direction5).up(), direction3, (Boolean)this.breakCrystal.atx())) {
-                                    this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                              if (!((AbstractClientPlayerEntity)friend30).isCrawling()) {
+                                 Direction crystal368 = crystal366.getOpposite();
+                                 if (this.isPosition4(((BlockPos)mutable).offset(crystal368).up(), crystal366, (Boolean)this.breakCrystal.getValue())) {
+                                    this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                     return;
                                  }
                               }
                            }
 
-                           n4++;
+                           position190++;
 
-                           while (n4 >= 4) {
-                              if (++n3 >= n2) {
+                           while (position190 >= 4) {
+                              if (++friend34 >= friend33) {
                                  break label209;
                               }
 
-                              vec = vecs2[n3];
-                              vec2 = ((AbstractClientPlayerEntity)obj).getPos().add(vec);
-                              mutable = new Mutable(vec2.x, vec2.y, vec2.z);
-                              directions = BoxUtils.b;
-                              temp = directions.length;
-                              n4 = 0;
+                              vec = friend32[friend34];
+                              distance97 = ((AbstractClientPlayerEntity)friend30).getPos().add(vec);
+                              mutable = new Mutable(distance97.x, distance97.y, distance97.z);
+                              directions = BoxUtils.position9;
+                              position189 = directions.length;
+                              position190 = 0;
                            }
                         }
                      }
                   }
 
-                  if (flag && (Boolean)this.outOfBlock.atx() && (Boolean)this.consecutive.atx()) {
-                     Vec3d[] vecs3 = this.vecs;
-                     int n5 = vecs3.length;
-                     int n6 = 0;
-                     if (0 < n5) {
-                        Vec3d vec3 = vecs3[0];
-                        Vec3d vec4 = ((AbstractClientPlayerEntity)obj).getPos().add(vec3);
-                        Mutable mutable2 = new Mutable(vec4.x, vec4.y, vec4.z);
-                        Direction[] directions2 = BoxUtils.b;
-                        int n7 = directions2.length;
-                        int n8 = 0;
+                  if (newIsFriend && (Boolean)this.outOfBlock.getValue() && (Boolean)this.consecutive.getValue()) {
+                     Vec3d[] vector65 = this.crystal40;
+                     int vector66 = vector65.length;
+                     int vector67 = 0;
+                     if (0 < vector66) {
+                        Vec3d vector68 = vector65[0];
+                        Vec3d position193 = ((AbstractClientPlayerEntity)friend30).getPos().add(vector68);
+                        Mutable mutable2 = new Mutable(position193.x, position193.y, position193.z);
+                        Direction[] directions2 = BoxUtils.position9;
+                        int position194 = directions2.length;
+                        int position195 = 0;
 
                         label245:
                         while (true) {
-                           Direction direction6 = directions2[n8];
-                           double d3 = direction6.getAxis() != Axis.X
-                              ? ((AbstractClientPlayerEntity)obj).getX()
-                              : ((BlockPos)mutable2).getX() + 0.5 + direction6.getOffsetX() * 0.8;
-                           double d4 = direction6.getAxis() != Axis.Z
-                              ? ((AbstractClientPlayerEntity)obj).getZ()
-                              : ((BlockPos)mutable2).getZ() + 0.5 + direction6.getOffsetZ() * 0.8;
-                           Mutable mutable3 = new Mutable(d3, ((BlockPos)mutable2).getY(), d4);
-                           Box box2 = new Box(mutable3);
-                           Box box3 = ((AbstractClientPlayerEntity)obj).getBoundingBox().contract(0.07);
+                           Direction crystal369 = directions2[position195];
+                           double position196 = crystal369.getAxis() != Axis.X
+                              ? ((AbstractClientPlayerEntity)friend30).getX()
+                              : ((BlockPos)mutable2).getX() + 0.5 + crystal369.getOffsetX() * 0.8;
+                           double position197 = crystal369.getAxis() != Axis.Z
+                              ? ((AbstractClientPlayerEntity)friend30).getZ()
+                              : ((BlockPos)mutable2).getZ() + 0.5 + crystal369.getOffsetZ() * 0.8;
+                           Mutable mutable3 = new Mutable(position196, ((BlockPos)mutable2).getY(), position197);
+                           Box position198 = new Box(mutable3);
+                           Box position199 = ((AbstractClientPlayerEntity)friend30).getBoundingBox().contract(0.07);
                            label236:
-                           if (box2.intersects(box3)) {
+                           if (position198.intersects(position199)) {
                               if (client.world.getBlockState((BlockPos)mutable3).getPistonBehavior() != PistonBehavior.DESTROY
                                  && !client.world.isAir((BlockPos)mutable3)) {
                                  ClientWorld world2 = client.world;
-                                 BlockPos pos2 = ((BlockPos)mutable3).up();
-                                 if (world2.getBlockState(pos2).getPistonBehavior() != PistonBehavior.DESTROY) {
+                                 BlockPos position200 = ((BlockPos)mutable3).up();
+                                 if (world2.getBlockState(position200).getPistonBehavior() != PistonBehavior.DESTROY) {
                                     ClientWorld world3 = client.world;
-                                    BlockPos pos3 = ((BlockPos)mutable3).up();
-                                    if (!world3.isAir(pos3)) {
+                                    BlockPos position201 = ((BlockPos)mutable3).up();
+                                    if (!world3.isAir(position201)) {
                                        break label236;
                                     }
                                  }
                               }
 
-                              Direction[] directions3 = BoxUtils.b;
-                              n7 = directions3.length;
-                              int n9 = 0;
+                              Direction[] directions3 = BoxUtils.position9;
+                              position194 = directions3.length;
+                              int position202 = 0;
 
                               do {
-                                 Direction direction7 = directions3[n9];
-                                 if (direction7 != direction6.getOpposite()) {
-                                    double d5 = direction7.getAxis() != Axis.X ? d3 : ((BlockPos)mutable3).getX() + 0.5 + direction7.getOffsetX() * 0.8;
-                                    double d6 = direction7.getAxis() != Axis.Z ? d4 : ((BlockPos)mutable3).getZ() + 0.5 + direction7.getOffsetZ() * 0.8;
-                                    if (!CollisionUtils.aiy(
+                                 Direction position203 = directions3[position202];
+                                 if (position203 != crystal369.getOpposite()) {
+                                    double position204 = position203.getAxis() != Axis.X ? position196 : ((BlockPos)mutable3).getX() + 0.5 + position203.getOffsetX() * 0.8;
+                                    double position205 = position203.getAxis() != Axis.Z ? position197 : ((BlockPos)mutable3).getZ() + 0.5 + position203.getOffsetZ() * 0.8;
+                                    if (!CollisionUtils.isBox4(
                                        client.player,
                                        new Box(
-                                          d5 - 0.3,
-                                          ((AbstractClientPlayerEntity)obj).getY(),
-                                          d6 - 0.3,
-                                          d5 + 0.3,
-                                          ((AbstractClientPlayerEntity)obj).getY() + (!((AbstractClientPlayerEntity)obj).isCrawling() ? 1.8 : 0.6),
-                                          d6 + 0.3
+                                          position204 - 0.3,
+                                          ((AbstractClientPlayerEntity)friend30).getY(),
+                                          position205 - 0.3,
+                                          position204 + 0.3,
+                                          ((AbstractClientPlayerEntity)friend30).getY() + (!((AbstractClientPlayerEntity)friend30).isCrawling() ? 1.8 : 0.6),
+                                          position205 + 0.3
                                        )
                                     )) {
-                                       Direction direction8 = direction6.getOpposite();
-                                       if (this.Ar(((BlockPos)mutable2).offset(direction8), direction6, (Boolean)this.breakCrystal.atx())) {
-                                          this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                                       Direction crystal370 = crystal369.getOpposite();
+                                       if (this.isPosition4(((BlockPos)mutable2).offset(crystal370), crystal369, (Boolean)this.breakCrystal.getValue())) {
+                                          this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                           return;
                                        }
 
-                                       if (!((AbstractClientPlayerEntity)obj).isCrawling()) {
-                                          Direction direction9 = direction6.getOpposite();
-                                          if (this.Ar(((BlockPos)mutable2).offset(direction9).up(), direction6, (Boolean)this.breakCrystal.atx())) {
-                                             this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                                       if (!((AbstractClientPlayerEntity)friend30).isCrawling()) {
+                                          Direction crystal371 = crystal369.getOpposite();
+                                          if (this.isPosition4(((BlockPos)mutable2).offset(crystal371).up(), crystal369, (Boolean)this.breakCrystal.getValue())) {
+                                             this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                              return;
                                           }
                                        }
                                        break;
                                     }
                                  }
-                              } while (++n9 < 4);
+                              } while (++position202 < 4);
                            }
 
-                           n8++;
+                           position195++;
 
-                           while (n8 >= 4) {
-                              if (++n6 >= n5) {
+                           while (position195 >= 4) {
+                              if (++vector67 >= vector66) {
                                  break label245;
                               }
 
-                              vec3 = vecs3[n6];
-                              vec4 = ((AbstractClientPlayerEntity)obj).getPos().add(vec3);
-                              mutable2 = new Mutable(vec4.x, vec4.y, vec4.z);
-                              directions2 = BoxUtils.b;
-                              n7 = directions2.length;
-                              n8 = 0;
+                              vector68 = vector65[vector67];
+                              position193 = ((AbstractClientPlayerEntity)friend30).getPos().add(vector68);
+                              mutable2 = new Mutable(position193.x, position193.y, position193.z);
+                              directions2 = BoxUtils.position9;
+                              position194 = directions2.length;
+                              position195 = 0;
                            }
                         }
                      }
                   }
 
-                  if (flag && (Boolean)this.merge.atx()) {
-                     Vec3d[] vecs4 = this.vecs;
-                     int n10 = vecs4.length;
-                     int n11 = 0;
-                     if (0 < n10) {
-                        Vec3d vec5 = vecs4[0];
-                        Vec3d vec6 = ((AbstractClientPlayerEntity)obj).getPos().add(vec5);
-                        Mutable mutable4 = new Mutable(vec6.x, vec6.y, vec6.z);
-                        Direction[] directions4 = BoxUtils.b;
-                        int n12 = directions4.length;
-                        int n13 = 0;
+                  if (newIsFriend && (Boolean)this.merge.getValue()) {
+                     Vec3d[] vector69 = this.crystal40;
+                     int vector70 = vector69.length;
+                     int vector71 = 0;
+                     if (0 < vector70) {
+                        Vec3d position206 = vector69[0];
+                        Vec3d position207 = ((AbstractClientPlayerEntity)friend30).getPos().add(position206);
+                        Mutable mutable4 = new Mutable(position207.x, position207.y, position207.z);
+                        Direction[] directions4 = BoxUtils.position9;
+                        int position208 = directions4.length;
+                        int position209 = 0;
 
                         while (true) {
-                           Direction direction10 = directions4[n13];
-                           double d7 = direction10.getAxis() != Axis.X
-                              ? ((AbstractClientPlayerEntity)obj).getX()
-                              : ((BlockPos)mutable4).getX() + 0.5 + direction10.getOffsetX() * 0.8;
-                           double d8 = direction10.getAxis() != Axis.Z
-                              ? ((AbstractClientPlayerEntity)obj).getZ()
-                              : ((BlockPos)mutable4).getZ() + 0.5 + direction10.getOffsetZ() * 0.8;
-                           Box box4 = new Box(new Mutable(d7, ((AbstractClientPlayerEntity)obj).getY(), d8));
-                           Box box5 = ((AbstractClientPlayerEntity)obj).getBoundingBox().contract(0.07);
-                           if (box4.intersects(box5)) {
-                              Direction direction11 = direction10.getOpposite();
-                              if (this.Ar(((BlockPos)mutable4).offset(direction11), direction10, (Boolean)this.breakCrystal.atx())) {
-                                 this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                           Direction crystal372 = directions4[position209];
+                           double crystal373 = crystal372.getAxis() != Axis.X
+                              ? ((AbstractClientPlayerEntity)friend30).getX()
+                              : ((BlockPos)mutable4).getX() + 0.5 + crystal372.getOffsetX() * 0.8;
+                           double crystal374 = crystal372.getAxis() != Axis.Z
+                              ? ((AbstractClientPlayerEntity)friend30).getZ()
+                              : ((BlockPos)mutable4).getZ() + 0.5 + crystal372.getOffsetZ() * 0.8;
+                           Box crystal375 = new Box(new Mutable(crystal373, ((AbstractClientPlayerEntity)friend30).getY(), crystal374));
+                           Box crystal376 = ((AbstractClientPlayerEntity)friend30).getBoundingBox().contract(0.07);
+                           if (crystal375.intersects(crystal376)) {
+                              Direction crystal377 = crystal372.getOpposite();
+                              if (this.isPosition4(((BlockPos)mutable4).offset(crystal377), crystal372, (Boolean)this.breakCrystal.getValue())) {
+                                 this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                  return;
                               }
 
-                              if (!((AbstractClientPlayerEntity)obj).isCrawling()) {
-                                 Direction direction12 = direction10.getOpposite();
-                                 if (this.Ar(((BlockPos)mutable4).offset(direction12).up(), direction10, (Boolean)this.breakCrystal.atx())) {
-                                    this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                              if (!((AbstractClientPlayerEntity)friend30).isCrawling()) {
+                                 Direction crystal378 = crystal372.getOpposite();
+                                 if (this.isPosition4(((BlockPos)mutable4).offset(crystal378).up(), crystal372, (Boolean)this.breakCrystal.getValue())) {
+                                    this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                                     return;
                                  }
                               }
                            }
 
-                           n13++;
+                           position209++;
 
-                           while (n13 >= 4) {
-                              if (++n11 >= n10) {
+                           while (position209 >= 4) {
+                              if (++vector71 >= vector70) {
                                  continue label270;
                               }
 
-                              vec5 = vecs4[n11];
-                              vec6 = ((AbstractClientPlayerEntity)obj).getPos().add(vec5);
-                              mutable4 = new Mutable(vec6.x, vec6.y, vec6.z);
-                              directions4 = BoxUtils.b;
-                              n12 = directions4.length;
-                              n13 = 0;
+                              position206 = vector69[vector71];
+                              position207 = ((AbstractClientPlayerEntity)friend30).getPos().add(position206);
+                              mutable4 = new Mutable(position207.x, position207.y, position207.z);
+                              directions4 = BoxUtils.position9;
+                              position208 = directions4.length;
+                              position209 = 0;
                            }
                         }
                      }
@@ -307,119 +307,119 @@ public class PistonKick extends Multitask {
       }
    }
 
-   private boolean Ar(BlockPos pos2, Direction direction3, boolean flag) {
-      ClientWorld temp = client.world;
-      BlockPos pos3 = pos2.offset(direction3);
-      if (temp.getBlockState(pos3).getPistonBehavior() != PistonBehavior.DESTROY) {
-         temp = client.world;
-         BlockPos pos4 = pos2.offset(direction3);
-         if (!temp.isAir(pos4)) {
+   private boolean isPosition4(BlockPos setting349, Direction position210, boolean isSlot24) {
+      ClientWorld position211 = client.world;
+      BlockPos position212 = setting349.offset(position210);
+      if (position211.getBlockState(position212).getPistonBehavior() != PistonBehavior.DESTROY) {
+         position211 = client.world;
+         BlockPos position213 = setting349.offset(position210);
+         if (!position211.isAir(position213)) {
             return false;
          }
       }
 
-      Direction[] directions = BoxUtils.a_;
-      int n2 = directions.length;
-      int n3 = 0;
+      Direction[] directions = BoxUtils.position8;
+      int position214 = directions.length;
+      int position215 = 0;
 
       while (true) {
          label243: {
-            boolean flag2;
+            boolean isSlot25;
             BlockPosBlockItemHelper blockPosBlockItemHelper;
-            if (n3 < n2) {
-               Direction direction4 = directions[n3];
-               if (direction4 == direction3) {
+            if (position215 < position214) {
+               Direction position216 = directions[position215];
+               if (position216 == position210) {
                   break label243;
                }
 
-               temp = client.world;
-               BlockPos pos5 = pos2.offset(direction4);
-               Block block2 = temp.getBlockState(pos5).getBlock();
+               position211 = client.world;
+               BlockPos position217 = setting349.offset(position216);
+               Block block2 = position211.getBlockState(position217).getBlock();
                if (block2 != Blocks.REDSTONE_BLOCK && block2 != Blocks.REDSTONE_TORCH) {
                   break label243;
                }
 
-               if (client.world.getBlockState(pos2).getBlock() instanceof PistonBlock) {
+               if (client.world.getBlockState(setting349).getBlock() instanceof PistonBlock) {
                   return false;
                }
 
-               if ((Boolean)this.delay.atx()) {
-                  Direction direction5 = BoxUtils.jC(pos2, client.player);
-                  if (direction5 == Direction.UP || direction5 == Direction.DOWN) {
+               if ((Boolean)this.delay.getValue()) {
+                  Direction targetDelay = BoxUtils.createPosition43(setting349, client.player);
+                  if (targetDelay == Direction.UP || targetDelay == Direction.DOWN) {
                      return false;
                   }
                }
 
                Predicate predicate = new Predicate() {
                   @Override
-                  public boolean test(Object pos2) {
-                     return PistonKick.At((ItemStack)pos2);
+                  public boolean test(Object setting350) {
+                     return PistonKick.isYaw((ItemStack)setting350);
                   }
                };
-               Setting setting2 = this.airPlace;
+               Setting setting351 = this.airPlace;
                Predicate predicate2 = predicate;
-               boolean temp2 = (Boolean)setting2.atx();
-               setting2 = this.swapAction;
-               boolean flag3 = temp2;
+               boolean isSetting137 = (Boolean)setting351.getValue();
+               setting351 = this.swapAction;
+               boolean isSetting138 = isSetting137;
                Predicate predicate3 = predicate2;
-               blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos2, predicate3, flag3, (SwapMode)setting2.atx());
-               blockPosBlockItemHelper.avK((Double)this.placeRange.atx(), flag);
-               if (blockPosBlockItemHelper.m && blockPosBlockItemHelper.n && (flag || blockPosBlockItemHelper.o) && blockPosBlockItemHelper.stackSlotHelper.LL()) {
-                  flag3 = true;
+               blockPosBlockItemHelper = new BlockPosBlockItemHelper(setting349, predicate3, isSetting138, (SwapMode)setting351.getValue());
+               blockPosBlockItemHelper.isSurroundBlock8((Double)this.placeRange.getValue(), isSlot24);
+               if (blockPosBlockItemHelper.lastIsSlot && blockPosBlockItemHelper.currentIsSurroundBlock && (isSlot24 || blockPosBlockItemHelper.lastIsSurroundBlock) && blockPosBlockItemHelper.stackSlotHelper.isSlotValid()) {
+                  isSetting138 = true;
                } else {
-                  flag3 = false;
+                  isSetting138 = false;
                }
 
-               if (!flag3) {
+               if (!isSetting138) {
                   return false;
                }
 
-               if (blockPosBlockItemHelper.direction == null && blockPosBlockItemHelper.direction2 == null) {
-                  flag3 = false;
+               if (blockPosBlockItemHelper.direction == null && blockPosBlockItemHelper.firstSlot == null) {
+                  isSetting138 = false;
                } else {
-                  flag3 = true;
+                  isSetting138 = true;
                }
 
-               flag2 = flag3;
-               if (flag2) {
-                  if ((Boolean)this.rotate.atx()) {
-                     if (blockPosBlockItemHelper.direction2 != null) {
-                        Direction direction6 = blockPosBlockItemHelper.direction2;
-                        RotationUtils.nJ(pos2.offset(direction6), blockPosBlockItemHelper.direction2.getOpposite());
+               isSlot25 = isSetting138;
+               if (isSlot25) {
+                  if ((Boolean)this.rotate.getValue()) {
+                     if (blockPosBlockItemHelper.firstSlot != null) {
+                        Direction yaw50 = blockPosBlockItemHelper.firstSlot;
+                        RotationUtils.getYaw2(setting349.offset(yaw50), blockPosBlockItemHelper.firstSlot.getOpposite());
                      } else {
-                        RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                        RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                      }
                   }
 
-                  this.As(direction3);
-                  blockPosBlockItemHelper.avM((Double)this.placeRange.atx(), false, flag, (Double)this.breakRange.atx());
-                  if ((Boolean)this.rotate.atx()) {
-                     if (blockPosBlockItemHelper.direction2 != null) {
-                        Direction direction7 = blockPosBlockItemHelper.direction2;
-                        RotationUtils.nJ(pos2.offset(direction7), blockPosBlockItemHelper.direction2.getOpposite());
+                  this.computeYaw(position210);
+                  blockPosBlockItemHelper.isSlot15((Double)this.placeRange.getValue(), false, isSlot24, (Double)this.breakRange.getValue());
+                  if ((Boolean)this.rotate.getValue()) {
+                     if (blockPosBlockItemHelper.firstSlot != null) {
+                        Direction yaw51 = blockPosBlockItemHelper.firstSlot;
+                        RotationUtils.getYaw2(setting349.offset(yaw51), blockPosBlockItemHelper.firstSlot.getOpposite());
                      } else if (blockPosBlockItemHelper.direction != null) {
-                        RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                        RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                      }
                   }
 
                   return true;
                }
             } else {
-               BlockState state2 = client.world.getBlockState(pos2);
+               BlockState state2 = client.world.getBlockState(setting349);
                if (state2.getBlock() instanceof PistonBlock) {
                   BlockState state3 = state2;
                   DirectionProperty directionProperty = FacingBlock.FACING;
-                  if (state3.get((Property)directionProperty) == direction3) {
-                     Direction[] directions2 = BoxUtils.a_;
-                     n3 = directions2.length;
+                  if (state3.get((Property)directionProperty) == position210) {
+                     Direction[] directions2 = BoxUtils.position8;
+                     position215 = directions2.length;
 
-                     for (int n4 = 0; n4 < n3; n4++) {
-                        Direction direction8 = directions2[n4];
-                        if (direction8 != direction3
+                     for (int index125 = 0; index125 < position215; index125++) {
+                        Direction slot315 = directions2[index125];
+                        if (slot315 != position210
                            && (new BlockPosBlockItemHelper(
-                                 pos2.offset(direction8), Items.REDSTONE_BLOCK, (Boolean)this.airPlace.atx(), (SwapMode)this.swapAction.atx()
+                                 setting349.offset(slot315), Items.REDSTONE_BLOCK, (Boolean)this.airPlace.getValue(), (SwapMode)this.swapAction.getValue()
                               ))
-                              .avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), flag, (Double)this.breakRange.atx())) {
+                              .isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), isSlot24, (Double)this.breakRange.getValue())) {
                            return true;
                         }
                      }
@@ -430,113 +430,113 @@ public class PistonKick extends Multitask {
                   return false;
                }
 
-               if ((Boolean)this.delay.atx()) {
-                  Direction direction9 = BoxUtils.jC(pos2, client.player);
-                  if (direction9 == Direction.UP || direction9 == Direction.DOWN) {
+               if ((Boolean)this.delay.getValue()) {
+                  Direction prevDelay = BoxUtils.createPosition43(setting349, client.player);
+                  if (prevDelay == Direction.UP || prevDelay == Direction.DOWN) {
                      return false;
                   }
                }
 
                Predicate predicate4 = new Predicate() {
                   @Override
-                  public boolean test(Object pos2) {
-                     return PistonKick.At((ItemStack)pos2);
+                  public boolean test(Object setting352) {
+                     return PistonKick.isYaw((ItemStack)setting352);
                   }
                };
-               Setting setting3 = this.airPlace;
+               Setting setting353 = this.airPlace;
                Predicate predicate5 = predicate4;
-               boolean flag4 = (Boolean)setting3.atx();
-               setting3 = this.swapAction;
-               boolean flag5 = flag4;
+               boolean isSetting139 = (Boolean)setting353.getValue();
+               setting353 = this.swapAction;
+               boolean isSetting140 = isSetting139;
                Predicate predicate6 = predicate5;
-               blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos2, predicate6, flag5, (SwapMode)setting3.atx());
-               blockPosBlockItemHelper.avK((Double)this.placeRange.atx(), flag);
-               if (blockPosBlockItemHelper.m && blockPosBlockItemHelper.n && (flag || blockPosBlockItemHelper.o) && blockPosBlockItemHelper.stackSlotHelper.LL()) {
-                  flag5 = true;
+               blockPosBlockItemHelper = new BlockPosBlockItemHelper(setting349, predicate6, isSetting140, (SwapMode)setting353.getValue());
+               blockPosBlockItemHelper.isSurroundBlock8((Double)this.placeRange.getValue(), isSlot24);
+               if (blockPosBlockItemHelper.lastIsSlot && blockPosBlockItemHelper.currentIsSurroundBlock && (isSlot24 || blockPosBlockItemHelper.lastIsSurroundBlock) && blockPosBlockItemHelper.stackSlotHelper.isSlotValid()) {
+                  isSetting140 = true;
                } else {
-                  flag5 = false;
+                  isSetting140 = false;
                }
 
-               if (!flag5) {
+               if (!isSetting140) {
                   return false;
                }
 
-               if (blockPosBlockItemHelper.direction == null && blockPosBlockItemHelper.direction2 == null) {
-                  flag5 = false;
+               if (blockPosBlockItemHelper.direction == null && blockPosBlockItemHelper.firstSlot == null) {
+                  isSetting140 = false;
                } else {
-                  flag5 = true;
+                  isSetting140 = true;
                }
 
-               flag2 = flag5;
+               isSlot25 = isSetting140;
             }
 
-            Direction[] directions3 = BoxUtils.a_;
-            int n5 = directions3.length;
+            Direction[] directions3 = BoxUtils.position8;
+            int setting354 = directions3.length;
 
-            for (int n6 = 0; n6 < n5; n6++) {
-               Direction direction10 = directions3[n6];
-               if (direction10 != direction3) {
-                  BlockPos temp3 = pos2.offset(direction10);
-                  Setting setting4 = this.airPlace;
-                  Item item2 = Items.REDSTONE_BLOCK;
-                  temp3 = temp3;
-                  Item temp4 = item2;
-                  boolean temp5 = (Boolean)setting4.atx();
-                  setting4 = this.swapAction;
-                  boolean flag6 = temp5;
-                  item2 = temp4;
-                  BlockPosBlockItemHelper blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(temp3, item2, flag6, (SwapMode)setting4.atx());
-                  if (blockPosBlockItemHelper2.avK((Double)this.placeRange.atx(), flag)
-                     ? flag2 || PlacementUtils.Fr(pos2, direction10)
-                     : blockPosBlockItemHelper2.m && blockPosBlockItemHelper2.n && (flag || blockPosBlockItemHelper2.o) && blockPosBlockItemHelper2.stackSlotHelper.LL() && PlacementUtils.Fr(blockPosBlockItemHelper2.pos, direction10.getOpposite()) && flag2) {
+            for (int index126 = 0; index126 < setting354; index126++) {
+               Direction setting355 = directions3[index126];
+               if (setting355 != position210) {
+                  BlockPos setting356 = setting349.offset(setting355);
+                  Setting setting357 = this.airPlace;
+                  Item setting358 = Items.REDSTONE_BLOCK;
+                  setting356 = setting356;
+                  Item setting359 = setting358;
+                  boolean isSetting141 = (Boolean)setting357.getValue();
+                  setting357 = this.swapAction;
+                  boolean isSetting142 = isSetting141;
+                  setting358 = setting359;
+                  BlockPosBlockItemHelper blockPosBlockItemHelper2 = new BlockPosBlockItemHelper(setting356, setting358, isSetting142, (SwapMode)setting357.getValue());
+                  if (blockPosBlockItemHelper2.isSurroundBlock8((Double)this.placeRange.getValue(), isSlot24)
+                     ? isSlot25 || PlacementUtils.isCrystal4(setting349, setting355)
+                     : blockPosBlockItemHelper2.lastIsSlot && blockPosBlockItemHelper2.currentIsSurroundBlock && (isSlot24 || blockPosBlockItemHelper2.lastIsSurroundBlock) && blockPosBlockItemHelper2.stackSlotHelper.isSlotValid() && PlacementUtils.isCrystal4(blockPosBlockItemHelper2.pos, setting355.getOpposite()) && isSlot25) {
                      if (blockPosBlockItemHelper2 != null) {
-                        if (!flag2) {
-                           blockPosBlockItemHelper2.avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), flag, (Double)this.breakRange.atx());
-                           if (!blockPosBlockItemHelper.avK((Double)this.placeRange.atx(), flag)) {
+                        if (!isSlot25) {
+                           blockPosBlockItemHelper2.isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), isSlot24, (Double)this.breakRange.getValue());
+                           if (!blockPosBlockItemHelper.isSurroundBlock8((Double)this.placeRange.getValue(), isSlot24)) {
                               return true;
                            }
 
-                           if ((Boolean)this.rotate.atx()) {
-                              if (blockPosBlockItemHelper.direction2 != null) {
-                                 Direction direction11 = blockPosBlockItemHelper.direction2;
-                                 RotationUtils.nJ(pos2.offset(direction11), blockPosBlockItemHelper.direction2.getOpposite());
+                           if ((Boolean)this.rotate.getValue()) {
+                              if (blockPosBlockItemHelper.firstSlot != null) {
+                                 Direction slot316 = blockPosBlockItemHelper.firstSlot;
+                                 RotationUtils.getYaw2(setting349.offset(slot316), blockPosBlockItemHelper.firstSlot.getOpposite());
                               } else if (blockPosBlockItemHelper.direction != null) {
-                                 RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                                 RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                               }
                            }
 
-                           this.As(direction3);
-                           blockPosBlockItemHelper.avN(false, flag, (Double)this.breakRange.atx());
-                           if ((Boolean)this.rotate.atx()) {
-                              if (blockPosBlockItemHelper.direction2 != null) {
-                                 Direction direction12 = blockPosBlockItemHelper.direction2;
-                                 RotationUtils.nJ(pos2.offset(direction12), blockPosBlockItemHelper.direction2.getOpposite());
+                           this.computeYaw(position210);
+                           blockPosBlockItemHelper.computeSlot22(false, isSlot24, (Double)this.breakRange.getValue());
+                           if ((Boolean)this.rotate.getValue()) {
+                              if (blockPosBlockItemHelper.firstSlot != null) {
+                                 Direction yaw52 = blockPosBlockItemHelper.firstSlot;
+                                 RotationUtils.getYaw2(setting349.offset(yaw52), blockPosBlockItemHelper.firstSlot.getOpposite());
                               } else if (blockPosBlockItemHelper.direction != null) {
-                                 RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                                 RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                               }
                            }
                         } else {
-                           if ((Boolean)this.rotate.atx()) {
-                              if (blockPosBlockItemHelper.direction2 != null) {
-                                 Direction direction13 = blockPosBlockItemHelper.direction2;
-                                 RotationUtils.nJ(pos2.offset(direction13), blockPosBlockItemHelper.direction2.getOpposite());
+                           if ((Boolean)this.rotate.getValue()) {
+                              if (blockPosBlockItemHelper.firstSlot != null) {
+                                 Direction yaw53 = blockPosBlockItemHelper.firstSlot;
+                                 RotationUtils.getYaw2(setting349.offset(yaw53), blockPosBlockItemHelper.firstSlot.getOpposite());
                               } else {
-                                 RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                                 RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                               }
                            }
 
-                           this.As(direction3);
-                           blockPosBlockItemHelper.avN(false, flag, (Double)this.breakRange.atx());
-                           if ((Boolean)this.rotate.atx()) {
-                              if (blockPosBlockItemHelper.direction2 != null) {
-                                 Direction direction14 = blockPosBlockItemHelper.direction2;
-                                 RotationUtils.nJ(pos2.offset(direction14), blockPosBlockItemHelper.direction2.getOpposite());
+                           this.computeYaw(position210);
+                           blockPosBlockItemHelper.computeSlot22(false, isSlot24, (Double)this.breakRange.getValue());
+                           if ((Boolean)this.rotate.getValue()) {
+                              if (blockPosBlockItemHelper.firstSlot != null) {
+                                 Direction yaw54 = blockPosBlockItemHelper.firstSlot;
+                                 RotationUtils.getYaw2(setting349.offset(yaw54), blockPosBlockItemHelper.firstSlot.getOpposite());
                               } else {
-                                 RotationUtils.nJ(pos2, blockPosBlockItemHelper.direction);
+                                 RotationUtils.getYaw2(setting349, blockPosBlockItemHelper.direction);
                               }
                            }
 
-                           blockPosBlockItemHelper2.avM((Double)this.placeRange.atx(), (Boolean)this.rotate.atx(), flag, (Double)this.breakRange.atx());
+                           blockPosBlockItemHelper2.isSlot15((Double)this.placeRange.getValue(), (Boolean)this.rotate.getValue(), isSlot24, (Double)this.breakRange.getValue());
                         }
 
                         return true;
@@ -549,36 +549,36 @@ public class PistonKick extends Multitask {
             return false;
          }
 
-         n3++;
+         position215++;
       }
    }
 
-   private void As(Direction direction3) {
-      Direction direction4 = direction3.getOpposite();
-      if (direction4 == Direction.EAST) {
-         RotationUtils.nH(-90.0F, 5.0F);
-      } else if (direction4 == Direction.WEST) {
-         RotationUtils.nH(90.0F, 5.0F);
-      } else if (direction4 == Direction.NORTH) {
-         RotationUtils.nH(180.0F, 5.0F);
-      } else if (direction4 == Direction.SOUTH) {
-         RotationUtils.nH(0.0F, 5.0F);
+   private void computeYaw(Direction yaw55) {
+      Direction yaw56 = yaw55.getOpposite();
+      if (yaw56 == Direction.EAST) {
+         RotationUtils.getModule9(-90.0F, 5.0F);
+      } else if (yaw56 == Direction.WEST) {
+         RotationUtils.getModule9(90.0F, 5.0F);
+      } else if (yaw56 == Direction.NORTH) {
+         RotationUtils.getModule9(180.0F, 5.0F);
+      } else if (yaw56 == Direction.SOUTH) {
+         RotationUtils.getModule9(0.0F, 5.0F);
       }
    }
 
-   static boolean At(ItemStack stack) {
-      Item item2 = stack.getItem();
-      boolean flag;
-      if (item2 instanceof BlockItem && ((BlockItem)item2).getBlock() instanceof PistonBlock) {
-         flag = true;
+   static boolean isYaw(ItemStack stack) {
+      Item yaw57 = stack.getItem();
+      boolean prevIsYaw;
+      if (yaw57 instanceof BlockItem && ((BlockItem)yaw57).getBlock() instanceof PistonBlock) {
+         prevIsYaw = true;
       } else {
-         flag = false;
+         prevIsYaw = false;
       }
 
-      return flag;
+      return prevIsYaw;
    }
 
-   private static Vec3d q(double d, double d2) {
-      return new Vec3d(d, 0.0, d2);
+   private static Vec3d createVector32(double vector72, double vector73) {
+      return new Vec3d(vector72, 0.0, vector73);
    }
 }

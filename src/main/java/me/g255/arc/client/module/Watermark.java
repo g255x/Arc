@@ -11,62 +11,62 @@ import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 
 public class Watermark extends RenderModule {
-   private static final Identifier a = Identifier.of("arc", "textures/logo.png");
+   private static final Identifier module16 = Identifier.of("arc", "textures/logo.png");
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("Logo", "Replace watermark with logo", false));
    Setting numberSetting1_1 = this.registerSetting(new NumberSetting("Scale", "", 0.1F, 1.0F, 3.0F, this::isNumberSetting1Visible));
    public String text;
 
    public Watermark() {
       super("Watermark", "");
-      Object[] objs = new Object[]{"Arc", "1.1.1"};
-      this.text = String.format("%s §fv%s", objs);
-      this.awb();
-      this.numberSetting1_1.aty(0.0F);
-      this.numberSetting2.aty(0.0F);
+      Object[] setting844 = new Object[]{"Arc", "1.1.1"};
+      this.text = String.format("%s §fv%s", setting844);
+      this.computeSetting();
+      this.numberSetting1_1.setValue(0.0F);
+      this.numberSetting2.setValue(0.0F);
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
-      if ((Boolean)this.booleanSetting1_1.atx()) {
-         int n = HUD.zg().zo((this.ade() + 18.0) / RenderUtils.acG());
-         RenderSystem.setShaderColor((n >> 16 & 0xFF) / 255.0F, (n >> 8 & 0xFF) / 255.0F, (n & 0xFF) / 255.0F, 1.0F);
+   public void render(DrawContext context) {
+      if ((Boolean)this.booleanSetting1_1.getValue()) {
+         int setting845 = HUD.createSetting137().computeEvent100((this.computeSetting21() + 18.0) / RenderUtils.getTextHeight());
+         RenderSystem.setShaderColor((setting845 >> 16 & 0xFF) / 255.0F, (setting845 >> 8 & 0xFF) / 255.0F, (setting845 & 0xFF) / 255.0F, 1.0F);
          RenderSystem.enableBlend();
-         Identifier temp = a;
-         int temp2 = (int)this.add();
-         int temp3 = (int)this.ade();
-         int temp4 = (int)(75.0F * (Float)this.numberSetting1_1.atx());
-         int temp5 = (int)(27.0F * (Float)this.numberSetting1_1.atx());
-         int temp6 = (int)(75.0F * (Float)this.numberSetting1_1.atx());
-         int n2 = (int)(27.0F * (Float)this.numberSetting1_1.atx());
-         int n3 = temp6;
-         int n4 = temp5;
-         int n5 = temp4;
-         int n6 = temp3;
-         int n7 = temp2;
-         Identifier id = temp;
-         context.drawTexture(id, n7, n6, 0.0F, 0.0F, n5, n4, n3, n2);
+         Identifier setting846 = module16;
+         int setting847 = (int)this.add();
+         int setting848 = (int)this.computeSetting21();
+         int setting849 = (int)(75.0F * (Float)this.numberSetting1_1.getValue());
+         int setting850 = (int)(27.0F * (Float)this.numberSetting1_1.getValue());
+         int setting851 = (int)(75.0F * (Float)this.numberSetting1_1.getValue());
+         int setting852 = (int)(27.0F * (Float)this.numberSetting1_1.getValue());
+         int setting853 = setting851;
+         int setting854 = setting850;
+         int setting855 = setting849;
+         int setting856 = setting848;
+         int setting857 = setting847;
+         Identifier id = setting846;
+         context.drawTexture(id, setting857, setting856, 0.0F, 0.0F, setting855, setting854, setting853, setting852);
          RenderSystem.disableBlend();
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       } else {
-         this.adq(context, this.text, this.add(), this.ade());
+         this.createColor25(context, this.text, this.add(), this.computeSetting21());
       }
    }
 
    @Override
-   public float adl() {
-      return super.adl() + ((Boolean)this.booleanSetting1_1.atx() ? 75.0F * (Float)this.numberSetting1_1.atx() : RenderUtils.acF(this.text));
+   public float getCornerOffsetX() {
+      return super.getCornerOffsetX() + ((Boolean)this.booleanSetting1_1.getValue() ? 75.0F * (Float)this.numberSetting1_1.getValue() : RenderUtils.getTextWidth(this.text));
    }
 
    @Override
-   public float adm() {
-      return super.adm() + ((Boolean)this.booleanSetting1_1.atx() ? 27.0F * (Float)this.numberSetting1_1.atx() : RenderUtils.acG());
+   public float getCornerOffsetY() {
+      return super.getCornerOffsetY() + ((Boolean)this.booleanSetting1_1.getValue() ? 27.0F * (Float)this.numberSetting1_1.getValue() : RenderUtils.getTextHeight());
    }
 
    private Boolean isNumberSetting1Visible() {
-      return (Boolean)this.booleanSetting1_1.atx();
+      return (Boolean)this.booleanSetting1_1.getValue();
    }
 }

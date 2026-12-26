@@ -16,10 +16,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(SlimeBlock.class)
 public class SlimeBlockMixin {
    @Inject(method = "onSteppedOn(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/entity/Entity;)V", at = @At("HEAD"), cancellable = true)
-   private void hookOnSteppedOn(World world2, BlockPos pos, BlockState state, Entity entity2, CallbackInfo callbackInfo) {
+   private void hookOnSteppedOn(World world2, BlockPos pos, BlockState state, Entity event693, CallbackInfo callbackInfo) {
       OnSteppedOnEvent onSteppedOnEvent = new OnSteppedOnEvent();
-      EventBusImpl.INSTANCE.rC(onSteppedOnEvent);
-      if (onSteppedOnEvent.aik() && entity2 == Mc.client.player) {
+      EventBusImpl.INSTANCE.computeEvent2(onSteppedOnEvent);
+      if (onSteppedOnEvent.isCancelled() && event693 == Mc.client.player) {
          callbackInfo.cancel();
       }
    }

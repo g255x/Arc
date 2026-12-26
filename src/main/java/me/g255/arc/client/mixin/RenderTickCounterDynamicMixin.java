@@ -23,16 +23,16 @@ public class RenderTickCounterDynamicMixin {
    private float tickTime;
 
    @Inject(method = "beginRenderTick(J)I", at = @At("HEAD"), cancellable = true)
-   private void hookBeginRenderTick(long l, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookBeginRenderTick(long event688, CallbackInfoReturnable callbackInfoReturnable) {
       BeginRenderTickEvent beginRenderTickEvent = new BeginRenderTickEvent();
-      EventBusImpl.INSTANCE.rC(beginRenderTickEvent);
-      if (beginRenderTickEvent.aik()) {
-         this.lastFrameDuration = (float)(l - this.prevTimeMillis) / this.tickTime * beginRenderTickEvent.qS();
-         this.prevTimeMillis = l;
+      EventBusImpl.INSTANCE.computeEvent2(beginRenderTickEvent);
+      if (beginRenderTickEvent.isCancelled()) {
+         this.lastFrameDuration = (float)(event688 - this.prevTimeMillis) / this.tickTime * beginRenderTickEvent.getEvent64();
+         this.prevTimeMillis = event688;
          this.tickDelta = this.tickDelta + this.lastFrameDuration;
-         int n = (int)this.tickDelta;
-         this.tickDelta -= n;
-         callbackInfoReturnable.setReturnValue(n);
+         int event689 = (int)this.tickDelta;
+         this.tickDelta -= event689;
+         callbackInfoReturnable.setReturnValue(event689);
       }
    }
 }

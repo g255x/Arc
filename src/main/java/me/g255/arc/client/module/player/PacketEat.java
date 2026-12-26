@@ -16,7 +16,7 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper22;
+import me.g255.arc.client.utils.TickStopwatch;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class PacketEat extends ClientModule {
@@ -24,43 +24,43 @@ public class PacketEat extends ClientModule {
    Setting eatDesync = this.registerSetting(new BooleanSetting("EatDesync", "Spam send use packet", true));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "The delay of packet", 0, 3, 10));
    Setting silentEat = this.registerSetting(new BooleanSetting("SilentEat", "Cancel the RELEASE_USE_ITEM Packet", false));
-   UnidentifiedHelper22 unidentifiedHelper22 = new UnidentifiedHelper22();
-   public static boolean cs;
+   TickStopwatch unidentifiedHelper22 = new TickStopwatch();
+   public static boolean isModule75;
 
    public PacketEat() {
       super("PacketEat", "Send eat packet", ModuleCategory.PLAYER);
       INSTANCE = this;
    }
 
-   public static PacketEat PN() {
+   public static PacketEat createSetting39() {
       return INSTANCE;
    }
 
    @EventListener
-   public void PO(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.eatDesync.atx() && this.unidentifiedHelper22.afq((Number)this.delay.atx())) {
+   public void computeEvent37(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.eatDesync.getValue() && this.unidentifiedHelper22.hasElapsed((Number)this.delay.getValue())) {
          if (client.player.isUsingItem()) {
-            ComponentMap temp = client.player.getActiveItem().getItem().getComponents();
+            ComponentMap event1385 = client.player.getActiveItem().getItem().getComponents();
             ComponentType componentType = DataComponentTypes.FOOD;
-            if (temp.contains(componentType)) {
-               Managers.serverManager.iQ(PacketEat::PT);
-               this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+            if (event1385.contains(componentType)) {
+               Managers.serverManager.sendSequencedPacket(PacketEat::createPacket24);
+               this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
          }
 
          if (client.options.useKey.isPressed()) {
-            ComponentMap componentMap = Managers.inventoryTracker.JW().getItem().getComponents();
+            ComponentMap componentMap = Managers.inventoryTracker.computeSlot12().getItem().getComponents();
             ComponentType componentType2 = DataComponentTypes.FOOD;
             if (componentMap.contains(componentType2)) {
-               Managers.serverManager.iQ(PacketEat::PS);
-               this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+               Managers.serverManager.sendSequencedPacket(PacketEat::createPacket23);
+               this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
             } else {
                componentMap = client.player.getOffHandStack().getItem().getComponents();
                ComponentType componentType3 = DataComponentTypes.FOOD;
                if (componentMap.contains(componentType3)) {
-                  Managers.serverManager.iQ(PacketEat::PR);
-                  this.unidentifiedHelper22.afr(29432, 5265492, (byte)40);
+                  Managers.serverManager.sendSequencedPacket(PacketEat::createEvent28);
+                  this.unidentifiedHelper22.resetStopwatch(29432, 5265492, (byte)40);
                }
             }
          }
@@ -69,31 +69,31 @@ public class PacketEat extends ClientModule {
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      if ((Boolean)this.silentEat.atx()) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerActionC2SPacket && ((PlayerActionC2SPacket)packet2).getAction() == Action.RELEASE_USE_ITEM) {
-            ComponentMap temp = client.player.getActiveItem().getItem().getComponents();
+      if ((Boolean)this.silentEat.getValue()) {
+         Packet event1386 = sendImmediatelyEvent.getPacket();
+         if (event1386 instanceof PlayerActionC2SPacket && ((PlayerActionC2SPacket)event1386).getAction() == Action.RELEASE_USE_ITEM) {
+            ComponentMap event1387 = client.player.getActiveItem().getItem().getComponents();
             ComponentType componentType = DataComponentTypes.FOOD;
-            if (temp.contains(componentType)) {
-               sendImmediatelyEvent.aim();
+            if (event1387.contains(componentType)) {
+               sendImmediatelyEvent.cancel();
             }
          }
       }
    }
 
-   public boolean PQ() {
-      return (Boolean)this.eatDesync.atx();
+   public boolean isEvent8() {
+      return (Boolean)this.eatDesync.getValue();
    }
 
-   private static Packet PR(int n) {
-      return new PlayerInteractItemC2SPacket(Hand.OFF_HAND, n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createEvent28(int event1388) {
+      return new PlayerInteractItemC2SPacket(Hand.OFF_HAND, event1388, client.player.getYaw(), client.player.getPitch());
    }
 
-   private static Packet PS(int n) {
-      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket23(int packet353) {
+      return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, packet353, client.player.getYaw(), client.player.getPitch());
    }
 
-   private static Packet PT(int n) {
-      return new PlayerInteractItemC2SPacket(client.player.getActiveHand(), n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createPacket24(int packet354) {
+      return new PlayerInteractItemC2SPacket(client.player.getActiveHand(), packet354, client.player.getYaw(), client.player.getPitch());
    }
 }

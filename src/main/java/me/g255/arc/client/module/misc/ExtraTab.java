@@ -16,39 +16,39 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class ExtraTab extends ClientModule {
    Setting size = this.registerSetting(new NumberSetting("Size", "The number of players to show", 80, 200, 1000));
    Setting columns = this.registerSetting(new NumberSetting("Columns", "The number columns to show.", 1, 20, 100));
-   Setting self = this.registerSetting(new BooleanSetting("Self", "Highlights yourself in the tab list.", false));
+   Setting targetFriend = this.registerSetting(new BooleanSetting("Self", "Highlights yourself in the tab list.", false));
    Setting friends = this.registerSetting(new BooleanSetting("Friends", "Highlights friends in the tab list.", true));
 
    public ExtraTab() {
-      super("ExtraTab", "Expands the tab list size to allow for more players", ModuleCategory.MISC);
+      super("ExtraTab", "Expands the tab list size to allow for more players", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onGetPlayerName(GetPlayerNameEvent getPlayerNameEvent) {
-      String[] strs = getPlayerNameEvent.getText().getString().split(" ");
-      if ((Boolean)this.self.atx()) {
-         int n = strs.length;
+      String[] friend61 = getPlayerNameEvent.getText().getString().split(" ");
+      if ((Boolean)this.targetFriend.getValue()) {
+         int friend62 = friend61.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            String str = strs[n2];
-            String temp = this.gO(str);
-            String str2 = client.getGameProfile().getName();
-            if (temp.equals(str2)) {
-               getPlayerNameEvent.aim();
+         for (int index156 = 0; index156 < friend62; index156++) {
+            String str = friend61[index156];
+            String friend63 = this.createEvent59(str);
+            String friend64 = client.getGameProfile().getName();
+            if (friend63.equals(friend64)) {
+               getPlayerNameEvent.cancel();
                getPlayerNameEvent.setText(Text.of("§s" + getPlayerNameEvent.getText().getString()));
                return;
             }
          }
       }
 
-      if ((Boolean)this.friends.atx() && ColorHelper.wx().wz()) {
-         int n3 = strs.length;
+      if ((Boolean)this.friends.getValue() && ColorHelper.createFriend4().isSetting49()) {
+         int friend65 = friend61.length;
 
-         for (int n4 = 0; n4 < n3; n4++) {
-            String str3 = strs[n4];
-            String str4 = this.gO(str3);
-            if (Managers.friendManager.awq(str4)) {
-               getPlayerNameEvent.aim();
+         for (int index157 = 0; index157 < friend65; index157++) {
+            String friend66 = friend61[index157];
+            String friend67 = this.createEvent59(friend66);
+            if (Managers.friendManager.isColor20(friend67)) {
+               getPlayerNameEvent.cancel();
                getPlayerNameEvent.setText(Text.of("§g" + getPlayerNameEvent.getText().getString()));
                break;
             }
@@ -58,33 +58,33 @@ public class ExtraTab extends ClientModule {
 
    @EventListener
    public void onCollectPlayerEntries(CollectPlayerEntriesEvent collectPlayerEntriesEvent) {
-      collectPlayerEntriesEvent.aim();
-      collectPlayerEntriesEvent.Av((Integer)this.size.atx());
+      collectPlayerEntriesEvent.cancel();
+      collectPlayerEntriesEvent.getEvent4((Integer)this.size.getValue());
    }
 
    @EventListener
    public void onRenderEvent2(RenderEvent2 renderEvent2) {
-      renderEvent2.aim();
-      renderEvent2.gJ((Integer)this.columns.atx());
+      renderEvent2.cancel();
+      renderEvent2.getEvent57((Integer)this.columns.getValue());
    }
 
-   private String gO(String str) {
+   private String createEvent59(String str) {
       StringBuilder stringBuilder = new StringBuilder();
-      char[] cs = str.toCharArray();
-      int n = cs.length;
+      char[] event975 = str.toCharArray();
+      int event976 = event975.length;
 
       label23:
-      for (int n2 = 0; n2 < n; n2++) {
-         char c = cs[n2];
-         if (c == 167) {
-            while (++n2 < n) {
-               if (cs[n2] != 167) {
+      for (int index158 = 0; index158 < event976; index158++) {
+         char event977 = event975[index158];
+         if (event977 == 167) {
+            while (++index158 < event976) {
+               if (event975[index158] != 167) {
                   continue label23;
                }
             }
             break;
          } else {
-            stringBuilder.append(c);
+            stringBuilder.append(event977);
          }
       }
 

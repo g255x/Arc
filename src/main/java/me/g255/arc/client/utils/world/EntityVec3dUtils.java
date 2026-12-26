@@ -11,31 +11,31 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class EntityVec3dUtils {
    public static List list = new CopyOnWriteArrayList();
-   private static final long a = 0L;
+   private static final long otherRange = 0L;
 
-   public static Vec3d nT(Entity entity2, int n) {
-      return nU(entity2, n, null);
+   public static Vec3d createRange4(Entity range32, int range33) {
+      return createRange5(range32, range33, null);
    }
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   public static Vec3d nU(Entity entity2, int n, List list2) {
-      if (n > 0) {
-         Entity temp = entity2;
+   public static Vec3d createRange5(Entity range34, int range35, List range36) {
+      if (range35 > 0) {
+         Entity range37 = range34;
 
          try {
-            if (!(temp instanceof LivingEntity)) {
+            if (!(range37 instanceof LivingEntity)) {
                return Vec3d.ZERO;
             }
 
-            Iterator iterator2 = list.iterator();
+            Iterator vector274 = list.iterator();
 
-            while (iterator2.hasNext()) {
-               EntityTicks entityTicks = (EntityTicks)iterator2.next();
-               if (entityTicks.entity().equals(entity2) && entityTicks.ticks() == n) {
+            while (vector274.hasNext()) {
+               EntityTicks entityTicks = (EntityTicks)vector274.next();
+               if (entityTicks.entity().equals(range34) && entityTicks.ticks() == range35) {
                   Vec3d vec = entityTicks.playerPos();
-                  Vec3d vec2 = entity2.getPos();
-                  if (vec.equals(vec2)) {
+                  Vec3d vector275 = range34.getPos();
+                  if (vec.equals(vector275)) {
                      return entityTicks.offset();
                   }
                }
@@ -45,16 +45,16 @@ public class EntityVec3dUtils {
             return Vec3d.ZERO;
          }
 
-         temp = entity2;
+         range37 = range34;
 
-         double d;
-         double d2;
-         double d3;
+         double velocity111;
+         double velocity112;
+         double velocity113;
          try {
-            d = temp.getX() - entity2.prevX;
-            d2 = entity2.getY() - entity2.prevY;
-            d3 = entity2.getZ() - entity2.prevZ;
-            if (d == 0.0 && d2 == 0.0 && d3 == 0.0) {
+            velocity111 = range37.getX() - range34.prevX;
+            velocity112 = range34.getY() - range34.prevY;
+            velocity113 = range34.getZ() - range34.prevZ;
+            if (velocity111 == 0.0 && velocity112 == 0.0 && velocity113 == 0.0) {
                return Vec3d.ZERO;
             }
          } catch (Exception exception3) {
@@ -62,22 +62,22 @@ public class EntityVec3dUtils {
             return Vec3d.ZERO;
          }
 
-         double d4 = d * d + d3 * d3;
+         double vector276 = velocity111 * velocity111 + velocity113 * velocity113;
 
-         double d5;
+         double vector277;
          Vec3dLivingLivingEntity vec3dLivingLivingEntity;
          label114: {
             try {
-               d5 = Math.sqrt(d4);
-               vec3dLivingLivingEntity = new Vec3dLivingLivingEntity((LivingEntity)entity2);
-               if (entity2.isOnGround() || d2 >= 1.0) {
+               vector277 = Math.sqrt(vector276);
+               vec3dLivingLivingEntity = new Vec3dLivingLivingEntity((LivingEntity)range34);
+               if (range34.isOnGround() || velocity112 >= 1.0) {
                   Vec3dLivingLivingEntity vec3dLivingLivingEntity2 = vec3dLivingLivingEntity;
-                  double temp2 = entity2.getX();
-                  double d6 = entity2.getZ();
-                  double d7 = entity2.getY();
-                  double d8 = temp2;
-                  vec3dLivingLivingEntity2.setPosition(d8, d7, d6);
-                  vec3dLivingLivingEntity.setVelocity(d, 0.0, d3);
+                  double velocity114 = range34.getX();
+                  double velocity115 = range34.getZ();
+                  double velocity116 = range34.getY();
+                  double velocity117 = velocity114;
+                  vec3dLivingLivingEntity2.setPosition(velocity117, velocity116, velocity115);
+                  vec3dLivingLivingEntity.setVelocity(velocity111, 0.0, velocity113);
                   break label114;
                }
             } catch (Exception exception4) {
@@ -89,38 +89,38 @@ public class EntityVec3dUtils {
 
             try {
                Vec3dLivingLivingEntity vec3dLivingLivingEntity4 = vec3dLivingLivingEntity3;
-               double d9 = entity2.prevZ;
-               double d10 = entity2.prevY;
-               double d11 = entity2.prevX;
-               vec3dLivingLivingEntity4.setPosition(d11, d10, d9);
-               vec3dLivingLivingEntity.setVelocity(d, d2, d3);
+               double velocity118 = range34.prevZ;
+               double velocity119 = range34.prevY;
+               double velocity120 = range34.prevX;
+               vec3dLivingLivingEntity4.setPosition(velocity120, velocity119, velocity118);
+               vec3dLivingLivingEntity.setVelocity(velocity111, velocity112, velocity113);
             } catch (Exception exception5) {
                exception5.printStackTrace();
                return Vec3d.ZERO;
             }
          }
 
-         double d12;
-         double d13;
-         double d14;
+         double velocity121;
+         double velocity122;
+         double velocity123;
          label67: {
-            double d15;
+            double vector278;
             try {
-               vec3dLivingLivingEntity.a = true;
+               vec3dLivingLivingEntity.nextIsYaw = true;
 
-               for (int n2 = 0; n2 < n + 1; n2++) {
-                  vec3dLivingLivingEntity.Sl();
-                  if (list2 != null) {
-                     Vec3d vec3 = vec3dLivingLivingEntity.getPos();
-                     list2.add(vec3);
+               for (int index316 = 0; index316 < range35 + 1; index316++) {
+                  vec3dLivingLivingEntity.setSpeed2();
+                  if (range36 != null) {
+                     Vec3d vector279 = vec3dLivingLivingEntity.getPos();
+                     range36.add(vector279);
                   }
                }
 
-               d13 = vec3dLivingLivingEntity.getX() - entity2.getX();
-               d15 = vec3dLivingLivingEntity.getY() - entity2.getY();
-               d12 = vec3dLivingLivingEntity.getZ() - entity2.getZ();
-               if (d2 == 0.0 && !entity2.isOnGround()) {
-                  d14 = 0.0;
+               velocity122 = vec3dLivingLivingEntity.getX() - range34.getX();
+               vector278 = vec3dLivingLivingEntity.getY() - range34.getY();
+               velocity121 = vec3dLivingLivingEntity.getZ() - range34.getZ();
+               if (velocity112 == 0.0 && !range34.isOnGround()) {
+                  velocity123 = 0.0;
                   break label67;
                }
             } catch (Exception exception6) {
@@ -128,21 +128,21 @@ public class EntityVec3dUtils {
                return Vec3d.ZERO;
             }
 
-            d14 = d15;
+            velocity123 = vector278;
          }
 
-         Vec3d vec4;
+         Vec3d vector280;
          try {
-            vec4 = new Vec3d(d13, d14, d12);
-            List list3 = list;
-            EntityTicks entityTicks2 = new EntityTicks(entity2, n, entity2.getPos(), vec4, d5);
-            list3.add(entityTicks2);
+            vector280 = new Vec3d(velocity122, velocity123, velocity121);
+            List vector281 = list;
+            EntityTicks entityTicks2 = new EntityTicks(range34, range35, range34.getPos(), vector280, vector277);
+            vector281.add(entityTicks2);
          } catch (Exception exception7) {
             exception7.printStackTrace();
             return Vec3d.ZERO;
          }
 
-         return vec4;
+         return vector280;
       } else {
          return Vec3d.ZERO;
       }

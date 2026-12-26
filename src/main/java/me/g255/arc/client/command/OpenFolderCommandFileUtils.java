@@ -9,110 +9,110 @@ import java.util.ArrayList;
 import me.g255.arc.client.model.WindowsLinuxMode;
 
 public class OpenFolderCommandFileUtils {
-   public static boolean Dn(URI uri) {
-      return Dq(uri.toString()) ? true : Dr(uri);
+   public static boolean isFile2(URI newFile) {
+      return isFlag11(newFile.toString()) ? true : isFlag12(newFile);
    }
 
-   public static boolean Do(File file) {
-      return Dq(file.getPath()) ? true : Ds(file);
+   public static boolean isFile3(File file) {
+      return isFlag11(file.getPath()) ? true : isFile5(file);
    }
 
-   public static boolean Dp(long l, int n, File file) {
+   public static boolean isFile4(long oldFile, int file3, File file) {
       label41: {
-         boolean temp = false;
-         if (n >= 0) {
-            if (l <= 0L) {
+         boolean otherIsFile = false;
+         if (file3 >= 0) {
+            if (oldFile <= 0L) {
                return false;
             }
 
-            if (Dq(file.getPath())) {
-               if (l >= 0L) {
-                  if (l > 0L) {
+            if (isFlag11(file.getPath())) {
+               if (oldFile >= 0L) {
+                  if (oldFile > 0L) {
                      return true;
                   }
 
                   return false;
                }
 
-               temp = false;
+               otherIsFile = false;
                break label41;
             }
 
-            temp = false;
-            if (l >= 0L) {
-               temp = false;
-               if (l > 0L) {
-                  temp = Dt(file);
+            otherIsFile = false;
+            if (oldFile >= 0L) {
+               otherIsFile = false;
+               if (oldFile > 0L) {
+                  otherIsFile = isFile6(file);
                }
 
-               return temp;
+               return otherIsFile;
             }
          }
 
-         if (l >= 0L) {
+         if (oldFile >= 0L) {
             return false;
          }
       }
 
       do {
-         if (l < 0L) {
+         if (oldFile < 0L) {
             ;
          }
-      } while (l < 0L);
+      } while (oldFile < 0L);
 
       return false;
    }
 
-   private static boolean Dq(String str) {
-      WindowsLinuxMode windowsLinuxMode = Dw();
-      if (windowsLinuxMode.fb()) {
-         if (Du("kde-open", str)) {
+   private static boolean isFlag11(String str) {
+      WindowsLinuxMode windowsLinuxMode = createValue7();
+      if (windowsLinuxMode.isFlag49()) {
+         if (isFile7("kde-open", str)) {
             return true;
          }
 
-         if (Du("gnome-open", str)) {
+         if (isFile7("gnome-open", str)) {
             return true;
          }
 
-         if (Du("xdg-open", str)) {
+         if (isFile7("xdg-open", str)) {
             return true;
          }
       }
 
-      if (windowsLinuxMode.fc() && Du("open", str)) {
+      if (windowsLinuxMode.isFlag50() && isFile7("open", str)) {
          return true;
       } else {
-         return windowsLinuxMode.fd() ? Du("explorer", str) : false;
+         return windowsLinuxMode.isFlag51() ? isFile7("explorer", str) : false;
       }
    }
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   private static boolean Dr(URI uri) {
-      boolean temp;
+   private static boolean isFlag12(URI value65) {
+      boolean isFlag79;
       try {
-         temp = Desktop.isDesktopSupported();
+         isFlag79 = Desktop.isDesktopSupported();
       } catch (Throwable error) {
          return false;
       }
 
-      if (!temp) {
+      if (!isFlag79) {
          return false;
       }
 
       try {
          Desktop desktop = Desktop.getDesktop();
          Action action = Action.BROWSE;
-         temp = desktop.isSupported(action);
+         isFlag79 = desktop.isSupported(action);
       } catch (Throwable error2) {
          return false;
       }
 
-      if (!temp) {
+      if (!isFlag79) {
          return false;
       }
 
       try {
-         Desktop.getDesktop().browse(uri);
+         Desktop.getDesktop().browse(value65);
          return true;
       } catch (Throwable error3) {
          return false;
@@ -120,27 +120,27 @@ public class OpenFolderCommandFileUtils {
    }
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   private static boolean Ds(File file) {
-      boolean temp;
+   private static boolean isFile5(File file) {
+      boolean nextIsFile;
       try {
-         temp = Desktop.isDesktopSupported();
+         nextIsFile = Desktop.isDesktopSupported();
       } catch (Throwable error) {
          return false;
       }
 
-      if (!temp) {
+      if (!nextIsFile) {
          return false;
       }
 
       try {
          Desktop desktop = Desktop.getDesktop();
          Action action = Action.OPEN;
-         temp = desktop.isSupported(action);
+         nextIsFile = desktop.isSupported(action);
       } catch (Throwable error2) {
          return false;
       }
 
-      if (!temp) {
+      if (!nextIsFile) {
          return false;
       }
 
@@ -153,29 +153,29 @@ public class OpenFolderCommandFileUtils {
    }
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   private static boolean Dt(File file) {
-      boolean temp;
+   private static boolean isFile6(File file) {
+      boolean targetIsFile;
       try {
-         temp = Desktop.isDesktopSupported();
+         targetIsFile = Desktop.isDesktopSupported();
       } catch (Throwable error) {
          error.printStackTrace();
          return false;
       }
 
-      if (!temp) {
+      if (!targetIsFile) {
          return false;
       }
 
       try {
          Desktop desktop = Desktop.getDesktop();
          Action action = Action.EDIT;
-         temp = desktop.isSupported(action);
+         targetIsFile = desktop.isSupported(action);
       } catch (Throwable error2) {
          error2.printStackTrace();
          return false;
       }
 
-      if (!temp) {
+      if (!targetIsFile) {
          return false;
       }
 
@@ -188,11 +188,11 @@ public class OpenFolderCommandFileUtils {
       }
    }
 
-   private static boolean Du(String str, String str2) {
-      String[] strs = Dv(str, str2);
+   private static boolean isFile7(String str, String file4) {
+      String[] prevThread = createIndex2(str, file4);
 
       try {
-         Process process = Runtime.getRuntime().exec(strs);
+         Process process = Runtime.getRuntime().exec(prevThread);
          if (process == null) {
             return false;
          }
@@ -208,27 +208,27 @@ public class OpenFolderCommandFileUtils {
       }
    }
 
-   private static String[] Dv(String str, String str2) {
+   private static String[] createIndex2(String str, String index13) {
       ArrayList arrayList = new ArrayList();
       arrayList.add(str);
-      String[] strs = "%s".split(" ");
-      int n = strs.length;
+      String[] index14 = "%s".split(" ");
+      int index15 = index14.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         String temp = strs[n2];
-         Object[] objs = new Object[]{str2};
-         String str3 = String.format(temp, objs);
-         ArrayList arrayList2 = arrayList;
-         String str4 = str3.trim();
-         arrayList2.add(str4);
+      for (int index16 = 0; index16 < index15; index16++) {
+         String index17 = index14[index16];
+         Object[] index18 = new Object[]{index13};
+         String index19 = String.format(index17, index18);
+         ArrayList index20 = arrayList;
+         String index21 = index19.trim();
+         index20.add(index21);
       }
 
-      ArrayList arrayList3 = arrayList;
-      String[] strs2 = new String[0];
-      return (String[])arrayList3.toArray(strs2);
+      ArrayList otherList = arrayList;
+      String[] otherText = new String[0];
+      return (String[])otherList.toArray(otherText);
    }
 
-   public static WindowsLinuxMode Dw() {
+   public static WindowsLinuxMode createValue7() {
       String str = System.getProperty("os.name").toLowerCase();
       if (str.contains("win")) {
          return WindowsLinuxMode.WINDOWS;

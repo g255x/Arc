@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(GameRenderer.class)
 public interface GameRendererMixin {
    @Invoker("renderHand")
-   void hookRenderHand(Camera var1, float var2, Matrix4f var3);
+   void hookRenderHand(Camera matrix152, float matrix153, Matrix4f matrix154);
 }

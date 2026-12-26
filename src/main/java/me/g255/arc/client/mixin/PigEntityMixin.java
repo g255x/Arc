@@ -13,8 +13,8 @@ public class PigEntityMixin {
    @Inject(method = "isSaddled()Z", at = @At("HEAD"), cancellable = true)
    private void hookIsSaddled(CallbackInfoReturnable callbackInfoReturnable) {
       IsSaddledEvent isSaddledEvent = new IsSaddledEvent();
-      EventBusImpl.INSTANCE.rC(isSaddledEvent);
-      if (isSaddledEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(isSaddledEvent);
+      if (isSaddledEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(true);
       }

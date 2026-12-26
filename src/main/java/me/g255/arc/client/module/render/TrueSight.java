@@ -10,7 +10,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public final class TrueSight extends ClientModule {
    Setting onlyPlayers = this.registerSetting(new BooleanSetting("OnlyPlayers", "Only reveal invisible players", true));
-   public static boolean eq;
+   public static boolean isModule79;
 
    public TrueSight() {
       super("TrueSight", "Allows you to see invisible entities", ModuleCategory.RENDER);
@@ -18,8 +18,8 @@ public final class TrueSight extends ClientModule {
 
    @EventListener
    public void onRender_isInvisibleTo(Render_isInvisibleToEvent renderisInvisibleToEvent) {
-      if (renderisInvisibleToEvent.getLiving().isInvisible() && (!(Boolean)this.onlyPlayers.atx() || renderisInvisibleToEvent.getLiving() instanceof PlayerEntity)) {
-         renderisInvisibleToEvent.aim();
+      if (renderisInvisibleToEvent.getLiving().isInvisible() && (!(Boolean)this.onlyPlayers.getValue() || renderisInvisibleToEvent.getLiving() instanceof PlayerEntity)) {
+         renderisInvisibleToEvent.cancel();
       }
    }
 }

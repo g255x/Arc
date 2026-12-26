@@ -21,36 +21,36 @@ public class PlayerModelHud extends RenderModule {
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
+   public void render(DrawContext context) {
       if (client.player == null) {
          return;
       }
 
-      float f = ((Number)this.modelSize.atx()).floatValue();
-      int n = (int)this.add();
-      int n2 = (int)this.ade();
-      int n3 = n + (int)(f * 2.0F);
-      int n4 = n2 + (int)(f * 2.0F);
-      int n5 = client.getWindow().getWidth();
-      int n6 = client.getWindow().getHeight();
-      if (n5 <= 0 || n6 <= 0) {
+      float widget219 = ((Number)this.modelSize.getValue()).floatValue();
+      int widget220 = (int)this.add();
+      int widget221 = (int)this.computeSetting21();
+      int widget222 = widget220 + (int)(widget219 * 2.0F);
+      int widget223 = widget221 + (int)(widget219 * 2.0F);
+      int mouse2 = client.getWindow().getWidth();
+      int mouse3 = client.getWindow().getHeight();
+      if (mouse2 <= 0 || mouse3 <= 0) {
          return;
       }
 
-      double d = client.getWindow().getScaledWidth();
-      double d2 = client.getWindow().getScaledHeight();
-      float f2 = (float)((double)((float)(n + n3) / 2.0F) - (double)client.mouse.getX() * d / (double)n5);
-      float f3 = (float)((double)((float)(n2 + n4) / 2.0F) - (double)client.mouse.getY() * d2 / (double)n6);
-      if (!Float.isFinite(f2) || !Float.isFinite(f3)) {
+      double mouse4 = client.getWindow().getScaledWidth();
+      double mouse5 = client.getWindow().getScaledHeight();
+      float mouse6 = (float)((double)((float)(widget220 + widget222) / 2.0F) - (double)client.mouse.getX() * mouse4 / (double)mouse2);
+      float mouse7 = (float)((double)((float)(widget221 + widget223) / 2.0F) - (double)client.mouse.getY() * mouse5 / (double)mouse3);
+      if (!Float.isFinite(mouse6) || !Float.isFinite(mouse7)) {
          return;
       }
 
-      this.rotationX = smooth(this.rotationX, f2);
-      this.rotationY = smooth(this.rotationY, f3);
+      this.rotationX = smooth(this.rotationX, mouse6);
+      this.rotationY = smooth(this.rotationY, mouse7);
       if (!Float.isFinite(this.rotationX) || !Float.isFinite(this.rotationY)) {
          this.rotationX = 0.0F;
          this.rotationY = 0.0F;
@@ -59,22 +59,22 @@ public class PlayerModelHud extends RenderModule {
 
       context.getMatrices().push();
       context.getMatrices().translate(0.0F, 0.0F, 1000.0F);
-      InventoryScreen.drawEntity(context, n, n2, n3, n4, (int)f, 0.0625F, this.rotationX, this.rotationY, client.player);
+      InventoryScreen.drawEntity(context, widget220, widget221, widget222, widget223, (int)widget219, 0.0625F, this.rotationX, this.rotationY, client.player);
       context.getMatrices().pop();
    }
 
    @Override
-   public float adl() {
-      return ((Number)this.modelSize.atx()).floatValue() * 2.0F;
+   public float getCornerOffsetX() {
+      return ((Number)this.modelSize.getValue()).floatValue() * 2.0F;
    }
 
    @Override
-   public float adm() {
-      return ((Number)this.modelSize.atx()).floatValue() * 2.0F;
+   public float getCornerOffsetY() {
+      return ((Number)this.modelSize.getValue()).floatValue() * 2.0F;
    }
 
-   private static float smooth(float f, float f2) {
-      float f3 = f2 - f;
-      return Math.abs(f3) < 0.05F ? f2 : f + f3 * 0.18F;
+   private static float smooth(float amount82, float amount83) {
+      float amount84 = amount83 - amount82;
+      return Math.abs(amount84) < 0.05F ? amount83 : amount82 + amount84 * 0.18F;
    }
 }

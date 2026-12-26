@@ -1,23 +1,23 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class MouseButtonEvent extends Event {
-   private final int a;
-   private final int b;
-   public static boolean cg;
+   private final int oldEvent;
+   private final int event3;
+   public static boolean isEvent44;
 
-   public MouseButtonEvent(int n, int n2) {
-      this.a = n;
-      this.b = n2;
+   public MouseButtonEvent(int event165, int event166) {
+      this.oldEvent = event165;
+      this.event3 = event166;
    }
 
-   public int WC() {
-      return this.a;
+   public int getEvent29() {
+      return this.oldEvent;
    }
 
-   public int WD() {
-      return this.b;
+   public int getEvent30() {
+      return this.event3;
    }
 }

@@ -5,9 +5,9 @@ import net.minecraft.world.World;
 import me.g255.arc.client.Mc;
 
 public class RegistryKeyWorldUtils {
-   public static boolean a;
+   public static boolean otherIsWorld;
 
-   public static int OS() {
+   public static int computeWorld() {
       RegistryKey registryKey = Mc.client.world.getRegistryKey();
       if (registryKey == World.OVERWORLD) {
          return 1;

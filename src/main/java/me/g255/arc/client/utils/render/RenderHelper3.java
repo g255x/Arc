@@ -14,45 +14,45 @@ import me.g255.arc.client.setting.BlockListSetting;
 import me.g255.arc.client.setting.Setting;
 
 public class RenderHelper3 extends DrawBase {
-   public RenderHelper3(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper, Setting setting2, float f, float f2) {
-      super(categoryPanel, drawMatrixHelper, setting2, f, f2);
+   public RenderHelper3(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper, Setting module408, float module409, float module410) {
+      super(categoryPanel, drawMatrixHelper, module408, module409, module410);
    }
 
    @Override
-   public void Cs(DrawContext context, float f, float f2, int n, int n2) {
-      this.vy(RenderUtils.acG() + UI.atK().atT());
-      this.j = f;
-      this.k = f2;
-      boolean flag = this.vC(n, n2);
-      this.vg(context, this.jj(true, flag).getRGB());
-      int n3 = UI.auf() ? -16777216 : -1;
-      String str = vf(this.setting.atu());
-      this.ve(context, str, f + 2.0F, f2 + UI.atK().atU(), n3);
-      this.ve(context, "§7[edit]", f + this.l - 2.0F - RenderUtils.acF("[edit]"), f2 + UI.atK().atU(), n3);
+   public void drawAt(DrawContext context, float setting1059, float setting1060, int setting1061, int setting1062) {
+      this.getValue96(RenderUtils.getTextHeight() + UI.createSetting81().computeColor29());
+      this.module140 = setting1059;
+      this.module141 = setting1060;
+      boolean isSetting254 = this.isFlag59(setting1061, setting1062);
+      this.createIndex(context, this.createColor49(true, isSetting254).getRGB());
+      int setting1063 = UI.isFlag41() ? -16777216 : -1;
+      String str = getIndex4(this.setting.getLocalizedName());
+      this.getValue95(context, str, setting1059 + 2.0F, setting1060 + UI.createSetting81().computeColor30(), setting1063);
+      this.getValue95(context, "§7[edit]", setting1059 + this.module142 - 2.0F - RenderUtils.getTextWidth("[edit]"), setting1060 + UI.createSetting81().computeColor30(), setting1063);
    }
 
    @Override
-   public void UU(int n, int n2, int n3) {
-      if (this.vC(n, n2) && n3 == 0) {
-         if (UI.atK().auc()) {
-            Managers.soundManager.jg(SoundManager.a);
+   public void drawPanelHeader(int setting1064, int setting1065, int setting1066) {
+      if (this.isFlag59(setting1064, setting1065) && setting1066 == 0) {
+         if (UI.createSetting81().isColor19()) {
+            Managers.soundManager.createEvent63(SoundManager.event118);
          }
 
-         MinecraftClient temp = client;
-         ScreenDrawScreen screenDrawScreen = new ScreenDrawScreen(new DrawBufferHelper((List)this.setting.atx(), this.setting instanceof BlockListSetting));
-         temp.setScreen(screenDrawScreen);
+         MinecraftClient setting1067 = client;
+         ScreenDrawScreen screenDrawScreen = new ScreenDrawScreen(new DrawBufferHelper((List)this.setting.getValue(), this.setting instanceof BlockListSetting));
+         setting1067.setScreen(screenDrawScreen);
       }
    }
 
    @Override
-   public void UV() {
+   public void drawPanelFooter() {
    }
 
    @Override
-   public void UW(int n) {
+   public void drawPanelButton(int setting1068) {
    }
 
    @Override
-   public void UX(char c) {
+   public void drawPanelKey(char character7) {
    }
 }

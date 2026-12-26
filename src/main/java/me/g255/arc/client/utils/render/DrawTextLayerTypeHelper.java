@@ -6,7 +6,7 @@ import net.minecraft.client.gui.DrawContext;
 import me.g255.arc.client.Mc;
 import me.g255.arc.client.mixin.TextRendererMixin;
 import me.g255.arc.client.model.render.LinesTrianglesMode;
-import me.g255.arc.client.model.render.UnidentifiedOption;
+import me.g255.arc.client.model.render.ShaderUniformType;
 import me.g255.arc.client.module.client.Font;
 import me.g255.arc.client.render.ColorManager;
 
@@ -16,49 +16,49 @@ public class DrawTextLayerTypeHelper {
    public final Vec3dGameRendererHelper vec3dGameRendererHelper;
    public final Vec3dGameRendererHelper vec3dGameRendererHelper2;
 
-   public DrawTextLayerTypeHelper(boolean flag) {
-      ColorManager temp = flag ? UnidentifiedUtils10.colorManager2 : UnidentifiedUtils10.colorManager;
-      UnidentifiedOption[] unidentifiedOptions = flag
-         ? new UnidentifiedOption[]{UnidentifiedOption.Vec2, UnidentifiedOption.Vec2, UnidentifiedOption.Color}
-         : new UnidentifiedOption[]{UnidentifiedOption.Vec2, UnidentifiedOption.Color};
-      this.vec3dGameRendererHelper = new UnidentifiedHelper16(temp, LinesTrianglesMode.Triangles, unidentifiedOptions);
-      this.vec3dGameRendererHelper2 = new UnidentifiedHelper16(UnidentifiedUtils10.colorManager, LinesTrianglesMode.Lines, UnidentifiedOption.Vec2, UnidentifiedOption.Color);
+   public DrawTextLayerTypeHelper(boolean isModule120) {
+      ColorManager module399 = isModule120 ? ColorManagerHolder.colorManager2 : ColorManagerHolder.colorManager;
+      ShaderUniformType[] unidentifiedOptions = isModule120
+         ? new ShaderUniformType[]{ShaderUniformType.tempCOLOR, ShaderUniformType.tempCOLOR, ShaderUniformType.Color}
+         : new ShaderUniformType[]{ShaderUniformType.tempCOLOR, ShaderUniformType.Color};
+      this.vec3dGameRendererHelper = new ColorManagerRenderHook(module399, LinesTrianglesMode.Triangles, unidentifiedOptions);
+      this.vec3dGameRendererHelper2 = new ColorManagerRenderHook(ColorManagerHolder.colorManager, LinesTrianglesMode.Lines, ShaderUniformType.tempCOLOR, ShaderUniformType.Color);
    }
 
-   public static void wV() {
+   public static void createColor57() {
       drawTextLayerTypeHelper = new DrawTextLayerTypeHelper(false);
       drawTextLayerTypeHelper2 = new DrawTextLayerTypeHelper(true);
    }
 
-   public void wW(double d2) {
-      this.vec3dGameRendererHelper.d = d2;
+   public void createGlyph9(double glyph169) {
+      this.vec3dGameRendererHelper.color11 = glyph169;
    }
 
-   public void wX() {
-      UnidentifiedUtils8.alt();
-      this.vec3dGameRendererHelper.px();
-      this.vec3dGameRendererHelper2.px();
-      FontLoader.fontRenderer.aaY();
+   public void createGlyph10() {
+      VertexSorterState.getValue54();
+      this.vec3dGameRendererHelper.createVector31();
+      this.vec3dGameRendererHelper2.createVector31();
+      FontLoader.fontRenderer.computeMatrix10();
    }
 
-   public void wY(DrawContext context) {
-      this.vec3dGameRendererHelper.pI(context.getMatrices());
-      this.vec3dGameRendererHelper2.pI(context.getMatrices());
+   public void computeGlyph6(DrawContext context) {
+      this.vec3dGameRendererHelper.renderMatrix40(context.getMatrices());
+      this.vec3dGameRendererHelper2.renderMatrix40(context.getMatrices());
       context.getVertexConsumers().draw();
-      FontLoader.fontRenderer.aba();
-      UnidentifiedUtils8.b = true;
+      FontLoader.fontRenderer.setModule();
+      VertexSorterState.isFlag75 = true;
    }
 
-   public void wZ(DrawContext context, String str, float f, float f2, int n) {
-      if (Font.kT().awg()) {
-         FontLoader.fontRenderer.aaR(context.getMatrices(), str, f, f2, n);
+   public void computeGlyph7(DrawContext context, String str, float glyph170, float glyph171, int glyph172) {
+      if (Font.createSetting116().isEnabled()) {
+         FontLoader.fontRenderer.renderMatrix14(context.getMatrices(), str, glyph170, glyph171, glyph172);
       } else {
          ((TextRendererMixin)Mc.client.textRenderer)
             .hookDrawLayer(
                str,
-               f,
-               f2,
-               xj(n),
+               glyph170,
+               glyph171,
+               getColor35(glyph172),
                true,
                context.getMatrices().peek().getPositionMatrix(),
                context.getVertexConsumers(),
@@ -69,9 +69,9 @@ public class DrawTextLayerTypeHelper {
          ((TextRendererMixin)Mc.client.textRenderer)
             .hookDrawLayer(
                str,
-               f,
-               f2,
-               xj(n),
+               glyph170,
+               glyph171,
+               getColor35(glyph172),
                false,
                context.getMatrices().peek().getPositionMatrix(),
                context.getVertexConsumers(),
@@ -82,90 +82,90 @@ public class DrawTextLayerTypeHelper {
       }
    }
 
-   public void xa(double d2, double d3, double d4, double d5, double d6, double d7, Color color) {
+   public void computeColor38(double color773, double color774, double color775, double color776, double color777, double color778, Color color) {
       this.vec3dGameRendererHelper
-         .pE(
-            this.vec3dGameRendererHelper.pz(d2, d3).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d4, d5).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d6, d7).pA(color).pB()
+         .getValue92(
+            this.vec3dGameRendererHelper.putTexture(color773, color774).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color775, color776).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color777, color778).computeColor35(color).nextVertexIndex()
          );
    }
 
-   public void xb(double d2, double d3, double d4, double d5, Color color) {
-      this.vec3dGameRendererHelper2.pC(this.vec3dGameRendererHelper2.pz(d2, d3).pA(color).pB(), this.vec3dGameRendererHelper2.pz(d4, d5).pA(color).pB());
+   public void getColor27(double color779, double color780, double color781, double color782, Color color) {
+      this.vec3dGameRendererHelper2.putIndex(this.vec3dGameRendererHelper2.putTexture(color779, color780).computeColor35(color).nextVertexIndex(), this.vec3dGameRendererHelper2.putTexture(color781, color782).computeColor35(color).nextVertexIndex());
    }
 
-   public void xc(double d2, double d3, double d4, double d5, Color color) {
-      int n = this.vec3dGameRendererHelper2.pz(d2, d3).pA(color).pB();
-      int n2 = this.vec3dGameRendererHelper2.pz(d2, d3 + d5).pA(color).pB();
-      int n3 = this.vec3dGameRendererHelper2.pz(d2 + d4, d3 + d5).pA(color).pB();
-      int n4 = this.vec3dGameRendererHelper2.pz(d2 + d4, d3).pA(color).pB();
-      this.vec3dGameRendererHelper2.pC(n, n2);
-      this.vec3dGameRendererHelper2.pC(n2, n3);
-      this.vec3dGameRendererHelper2.pC(n3, n4);
-      this.vec3dGameRendererHelper2.pC(n4, n);
+   public void getColor28(double color783, double color784, double color785, double color786, Color color) {
+      int color787 = this.vec3dGameRendererHelper2.putTexture(color783, color784).computeColor35(color).nextVertexIndex();
+      int color788 = this.vec3dGameRendererHelper2.putTexture(color783, color784 + color786).computeColor35(color).nextVertexIndex();
+      int color789 = this.vec3dGameRendererHelper2.putTexture(color783 + color785, color784 + color786).computeColor35(color).nextVertexIndex();
+      int color790 = this.vec3dGameRendererHelper2.putTexture(color783 + color785, color784).computeColor35(color).nextVertexIndex();
+      this.vec3dGameRendererHelper2.putIndex(color787, color788);
+      this.vec3dGameRendererHelper2.putIndex(color788, color789);
+      this.vec3dGameRendererHelper2.putIndex(color789, color790);
+      this.vec3dGameRendererHelper2.putIndex(color790, color787);
    }
 
-   public void xd(double d2, double d3, double d4, double d5, Color color, Color color2, Color color3, Color color4) {
+   public void getColor29(double color791, double color792, double color793, double color794, Color color, Color color795, Color color796, Color color797) {
       this.vec3dGameRendererHelper
-         .pD(
-            this.vec3dGameRendererHelper.pz(d2, d3).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2, d3 + d5).pA(color4).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3 + d5).pA(color3).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3).pA(color2).pB()
+         .getValue91(
+            this.vec3dGameRendererHelper.putTexture(color791, color792).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color791, color792 + color794).computeColor35(color797).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color791 + color793, color792 + color794).computeColor35(color796).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color791 + color793, color792).computeColor35(color795).nextVertexIndex()
          );
    }
 
-   public void xe(double d2, double d3, double d4, double d5, Color color) {
-      this.xd(d2, d3, d4, d5, color, color, color, color);
+   public void getColor30(double color798, double color799, double color800, double color801, Color color) {
+      this.getColor29(color798, color799, color800, color801, color, color, color, color);
    }
 
-   public void xf(double d2, double d3, double d4, double d5, Color color) {
+   public void getColor31(double color802, double color803, double color804, double color805, Color color) {
       this.vec3dGameRendererHelper
-         .pD(
-            this.vec3dGameRendererHelper.pz(d2, d3).pz(0.0, 0.0).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2, d3 + d5).pz(0.0, 1.0).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3 + d5).pz(1.0, 1.0).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3).pz(1.0, 0.0).pA(color).pB()
+         .getValue91(
+            this.vec3dGameRendererHelper.putTexture(color802, color803).putTexture(0.0, 0.0).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color802, color803 + color805).putTexture(0.0, 1.0).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color802 + color804, color803 + color805).putTexture(1.0, 1.0).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color802 + color804, color803).putTexture(1.0, 0.0).computeColor35(color).nextVertexIndex()
          );
    }
 
-   public void xg(double d2, double d3, double d4, double d5, UnidentifiedUtils9 unidentifiedUtils9, Color color) {
+   public void getColor32(double color806, double color807, double color808, double color809, BoundingVector2D unidentifiedUtils9, Color color) {
       this.vec3dGameRendererHelper
-         .pD(
-            this.vec3dGameRendererHelper.pz(d2, d3).pz(unidentifiedUtils9.a_, unidentifiedUtils9.b).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2, d3 + d5).pz(unidentifiedUtils9.a_, unidentifiedUtils9.d).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3 + d5).pz(unidentifiedUtils9.c, unidentifiedUtils9.d).pA(color).pB(),
-            this.vec3dGameRendererHelper.pz(d2 + d4, d3).pz(unidentifiedUtils9.c, unidentifiedUtils9.b).pA(color).pB()
+         .getValue91(
+            this.vec3dGameRendererHelper.putTexture(color806, color807).putTexture(unidentifiedUtils9.nextDistance, unidentifiedUtils9.targetDistance).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color806, color807 + color809).putTexture(unidentifiedUtils9.nextDistance, unidentifiedUtils9.currentDistance).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color806 + color808, color807 + color809).putTexture(unidentifiedUtils9.prevDistance, unidentifiedUtils9.currentDistance).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper.putTexture(color806 + color808, color807).putTexture(unidentifiedUtils9.prevDistance, unidentifiedUtils9.targetDistance).computeColor35(color).nextVertexIndex()
          );
    }
 
-   public void xh(double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9, double d10, Color color) {
-      double d11 = Math.toRadians(d6);
-      double d12 = Math.cos(d11);
-      double d13 = Math.sin(d11);
-      double d14 = d2 + d4 / 2.0;
-      double d15 = d3 + d5 / 2.0;
-      double d16 = (d2 - d14) * d12 - (d3 - d15) * d13 + d14;
-      double d17 = (d3 - d15) * d12 + (d2 - d14) * d13 + d15;
-      int n = this.vec3dGameRendererHelper.pz(d16, d17).pz(d7, d8).pA(color).pB();
-      double d18 = (d2 - d14) * d12 - (d3 + d5 - d15) * d13 + d14;
-      double d19 = (d3 + d5 - d15) * d12 + (d2 - d14) * d13 + d15;
-      int n2 = this.vec3dGameRendererHelper.pz(d18, d19).pz(d7, d10).pA(color).pB();
-      double d20 = (d2 + d4 - d14) * d12 - (d3 + d5 - d15) * d13 + d14;
-      double d21 = (d3 + d5 - d15) * d12 + (d2 + d4 - d14) * d13 + d15;
-      int n3 = this.vec3dGameRendererHelper.pz(d20, d21).pz(d9, d10).pA(color).pB();
-      double d22 = (d2 + d4 - d14) * d12 - (d3 - d15) * d13 + d14;
-      double d23 = (d3 - d15) * d12 + (d2 + d4 - d14) * d13 + d15;
-      int n4 = this.vec3dGameRendererHelper.pz(d22, d23).pz(d9, d8).pA(color).pB();
-      this.vec3dGameRendererHelper.pD(n, n2, n3, n4);
+   public void getColor33(double color810, double color811, double color812, double color813, double color814, double color815, double color816, double color817, double color818, Color color) {
+      double color819 = Math.toRadians(color814);
+      double color820 = Math.cos(color819);
+      double color821 = Math.sin(color819);
+      double color822 = color810 + color812 / 2.0;
+      double color823 = color811 + color813 / 2.0;
+      double color824 = (color810 - color822) * color820 - (color811 - color823) * color821 + color822;
+      double color825 = (color811 - color823) * color820 + (color810 - color822) * color821 + color823;
+      int color826 = this.vec3dGameRendererHelper.putTexture(color824, color825).putTexture(color815, color816).computeColor35(color).nextVertexIndex();
+      double color827 = (color810 - color822) * color820 - (color811 + color813 - color823) * color821 + color822;
+      double color828 = (color811 + color813 - color823) * color820 + (color810 - color822) * color821 + color823;
+      int color829 = this.vec3dGameRendererHelper.putTexture(color827, color828).putTexture(color815, color818).computeColor35(color).nextVertexIndex();
+      double color830 = (color810 + color812 - color822) * color820 - (color811 + color813 - color823) * color821 + color822;
+      double color831 = (color811 + color813 - color823) * color820 + (color810 + color812 - color822) * color821 + color823;
+      int color832 = this.vec3dGameRendererHelper.putTexture(color830, color831).putTexture(color817, color818).computeColor35(color).nextVertexIndex();
+      double color833 = (color810 + color812 - color822) * color820 - (color811 - color823) * color821 + color822;
+      double color834 = (color811 - color823) * color820 + (color810 + color812 - color822) * color821 + color823;
+      int color835 = this.vec3dGameRendererHelper.putTexture(color833, color834).putTexture(color817, color816).computeColor35(color).nextVertexIndex();
+      this.vec3dGameRendererHelper.getValue91(color826, color829, color832, color835);
    }
 
-   public void xi(double d2, double d3, double d4, double d5, double d6, UnidentifiedUtils9 unidentifiedUtils9, Color color) {
-      this.xh(d2, d3, d4, d5, d6, unidentifiedUtils9.a_, unidentifiedUtils9.b, unidentifiedUtils9.c, unidentifiedUtils9.d, color);
+   public void getColor34(double color836, double color837, double color838, double color839, double color840, BoundingVector2D unidentifiedUtils9, Color color) {
+      this.getColor33(color836, color837, color838, color839, color840, unidentifiedUtils9.nextDistance, unidentifiedUtils9.targetDistance, unidentifiedUtils9.prevDistance, unidentifiedUtils9.currentDistance, color);
    }
 
-   public static int xj(int n) {
-      return (n & -67108864) == 0 ? n & 16777215 | 83886080 : n;
+   public static int getColor35(int color841) {
+      return (color841 & -67108864) == 0 ? color841 & 16777215 | 83886080 : color841;
    }
 }

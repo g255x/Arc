@@ -3,14 +3,14 @@ package me.g255.arc.client.utils;
 import me.g255.arc.client.model.render.OffGradientMode;
 
 public class UIHelper {
-   public static final int[] a = new int[OffGradientMode.values().length];
+   public static final int[] targetIndex = new int[OffGradientMode.values().length];
 
    static {
-      a[OffGradientMode.OFF.ordinal()] = 1;
-      a[OffGradientMode.STATIC.ordinal()] = 2;
-      a[OffGradientMode.HUE.ordinal()] = 3;
-      a[OffGradientMode.GRADIENT.ordinal()] = 4;
-      a[OffGradientMode.ASTOLFO.ordinal()] = 5;
-      a[OffGradientMode.GAY.ordinal()] = 6;
+      targetIndex[OffGradientMode.OFFGRADIENTMODE.ordinal()] = 1;
+      targetIndex[OffGradientMode.STATIC.ordinal()] = 2;
+      targetIndex[OffGradientMode.otherOFFGRADIENTMODE.ordinal()] = 3;
+      targetIndex[OffGradientMode.GRADIENT.ordinal()] = 4;
+      targetIndex[OffGradientMode.ASTOLFO.ordinal()] = 5;
+      targetIndex[OffGradientMode.nextOFFGRADIENTMODE.ordinal()] = 6;
    }
 }

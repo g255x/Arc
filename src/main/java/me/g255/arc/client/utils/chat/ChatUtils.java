@@ -11,99 +11,99 @@ import me.g255.arc.client.module.ColorHelper3;
 import me.g255.arc.client.module.Notification;
 
 public class ChatUtils {
-   public static final String a = "§s[Arc] §r";
+   public static final String module151 = "§s[Arc] §r";
 
-   public static void UB(String str) {
-      UC(str, 0);
+   public static void sendMessage(String str) {
+      sendMessageWithId(str, 0);
    }
 
-   public static void UC(String str, int n) {
-      MinecraftClient temp = Mc.client;
-      final int n2 = n;
-      final String str2 = str;
+   public static void sendMessageWithId(String str, int module349) {
+      MinecraftClient module350 = Mc.client;
+      final int chat93 = module349;
+      final String chat94 = str;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            ChatUtils.UO(str2, n2);
+            ChatUtils.createColor19(chat94, chat93);
          }
       };
-      temp.executeSync(runnable);
+      module350.executeSync(runnable);
    }
 
-   public static void UD(String str, Object... value) {
-      UB(String.format(str, value));
+   public static void createChat5(String str, Object... value) {
+      sendMessage(String.format(str, value));
    }
 
-   public static void UE(String str) {
-      UF(str, 0);
+   public static void createChat6(String str) {
+      createChat7(str, 0);
    }
 
-   public static void UF(String str, int n) {
-      MinecraftClient temp = Mc.client;
-      final int n2 = n;
-      final String str2 = str;
+   public static void createChat7(String str, int chat95) {
+      MinecraftClient chat96 = Mc.client;
+      final int chat97 = chat95;
+      final String chat98 = str;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            ChatUtils.UN(str2, n2);
+            ChatUtils.computeColor8(chat98, chat97);
          }
       };
-      temp.executeSync(runnable);
+      chat96.executeSync(runnable);
    }
 
-   public static void UG(String str, Object... value) {
-      UE(String.format(str, value));
+   public static void createChat8(String str, Object... value) {
+      createChat6(String.format(str, value));
    }
 
-   public static void UH(String str) {
+   public static void getChat3(String str) {
       if (Mc.client.player != null) {
          Mc.client.player.networkHandler.sendChatMessage(str);
       }
    }
 
-   public static void UI(String str) {
+   public static void computeChat(String str) {
       if (Mc.client.player != null) {
          Mc.client.player.networkHandler.sendChatCommand(str);
       }
    }
 
-   public static void UJ(PlayerEntity player2, String str) {
+   public static void computeChat2(PlayerEntity chat99, String str) {
       if (Mc.client.player != null) {
-         String str2 = "/msg " + player2.getName().getString() + " ";
-         String str3 = str2 + str;
-         Mc.client.player.networkHandler.sendChatMessage(str3);
+         String chat100 = "/msg " + chat99.getName().getString() + " ";
+         String chat101 = chat100 + str;
+         Mc.client.player.networkHandler.sendChatMessage(chat101);
       }
    }
 
-   public static void UK(PlayerEntity player2, String str, Object... value) {
-      UJ(player2, String.format(str, value));
+   public static void computeChat3(PlayerEntity chat102, String str, Object... value) {
+      computeChat2(chat102, String.format(str, value));
    }
 
-   public static void UL(String str) {
-      UB(Formatting.RED + str);
+   public static void sendError(String str) {
+      sendMessage(Formatting.RED + str);
    }
 
-   public static void UM(String str, Object... value) {
-      UD(Formatting.RED + str, value);
+   public static void computeColor7(String str, Object... value) {
+      createChat5(Formatting.RED + str, value);
    }
 
-   static void UN(String str, int n) {
-      Notification.INSTANCE.ZS(str, n);
-      if (Notification.INSTANCE.ZT()) {
-         MessageIndicator messageIndicator = a(ColorHelper3.auO().auX(), Text.empty());
-         ((TextHandler)Mc.client.inGameHud.getChatHud()).Rn(Text.of(str), messageIndicator, n);
+   static void computeColor8(String str, int color669) {
+      Notification.INSTANCE.getSetting21(str, color669);
+      if (Notification.INSTANCE.isSetting19()) {
+         MessageIndicator messageIndicator = createColor23(ColorHelper3.getInstance().createSetting90(), Text.empty());
+         ((TextHandler)Mc.client.inGameHud.getChatHud()).createChat2(Text.of(str), messageIndicator, color669);
       }
    }
 
-   static void UO(String str, int n) {
-      Notification.INSTANCE.ZS(str, n);
-      if (Notification.INSTANCE.ZT()) {
-         MessageIndicator messageIndicator = a(ColorHelper3.auO().auX(), Text.empty());
-         ((TextHandler)Mc.client.inGameHud.getChatHud()).Rn(Text.of("§s[Arc] §r" + str), messageIndicator, n);
+   static void createColor19(String str, int color670) {
+      Notification.INSTANCE.getSetting21(str, color670);
+      if (Notification.INSTANCE.isSetting19()) {
+         MessageIndicator messageIndicator = createColor23(ColorHelper3.getInstance().createSetting90(), Text.empty());
+         ((TextHandler)Mc.client.inGameHud.getChatHud()).createChat2(Text.of("§s[Arc] §r" + str), messageIndicator, color670);
       }
    }
 
-   private static MessageIndicator a(int n, Text text2) {
-      return new MessageIndicator(n, null, text2, null);
+   private static MessageIndicator createColor23(int color671, Text color672) {
+      return new MessageIndicator(color671, null, color672, null);
    }
 }

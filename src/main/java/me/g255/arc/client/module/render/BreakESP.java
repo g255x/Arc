@@ -25,108 +25,108 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class BreakESP extends ClientModule {
    final Color color = new Color(255, 6, 6);
-   final Color color2 = new Color(0, 255, 12);
-   final Color color3 = new Color(255, 179, 96);
+   final Color firstMineTarget = new Color(0, 255, 12);
+   final Color tempMineTarget = new Color(255, 179, 96);
    Setting range = this.registerSetting(new NumberSetting("Range", "The range to render breaking blocks", 5.0F, 10.0F, 50.0F));
    Setting progress = this.registerSetting(new BooleanSetting("Progress", "Show mining progress", true));
    Setting name = this.registerSetting(new BooleanSetting("Name", "Show miner name", true));
-   Setting shape = this.registerSetting(new EnumSetting("Shape", "How the shapes are rendered.", ShapeMode.Both, ShapeMode.values()));
-   Setting side = this.registerSetting(new ColorSetting("Side", "Color of side", a(70)));
-   Setting line = this.registerSetting(new ColorSetting("Line", "Color of line", a(100)));
+   Setting shape = this.registerSetting(new EnumSetting("Shape", "How the shapes are rendered.", ShapeMode.SIDE, ShapeMode.values()));
+   Setting side = this.registerSetting(new ColorSetting("Side", "Color of side", colorFromInt(70)));
+   Setting line = this.registerSetting(new ColorSetting("Line", "Color of line", colorFromInt(100)));
    Setting easing = this.registerSetting(new EnumSetting("Easing", "Animation easing", Easing.CUBIC_IN_OUT, Easing.values()));
    Setting extraMine = this.registerSetting(new BooleanSetting("ExtraMine", "", true));
-   Setting extraBox = this.registerSetting(new ColorSetting("ExtraBox", "", a(100)));
-   Setting extraFill = this.registerSetting(new ColorSetting("ExtraFill", "", a(70)));
-   public static boolean d;
+   Setting extraBox = this.registerSetting(new ColorSetting("ExtraBox", "", colorFromInt(100)));
+   Setting extraFill = this.registerSetting(new ColorSetting("ExtraFill", "", colorFromInt(70)));
+   public static boolean tempIsMineTarget;
 
    public BreakESP() {
       super("BreakESP", "Highlights blocks that are being broken", ModuleCategory.RENDER);
    }
 
    @EventListener
-   public void Ro(Render3DContext render3DContext) {
-      Iterator iterator2 = Managers.breakManager.concurrentHashMap.values().iterator();
-      while (iterator2.hasNext()) {
-         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)iterator2.next();
-         PlayerEntity player = playerBlockPosHelper.MT();
+   public void createMineTarget(Render3DContext render3DContext) {
+      Iterator setting734 = Managers.breakManager.concurrentHashMap.values().iterator();
+      while (setting734.hasNext()) {
+         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)setting734.next();
+         PlayerEntity player = playerBlockPosHelper.createPosition7();
          if (player == null) {
             continue;
          }
 
          BlockPos pos = playerBlockPosHelper.pos;
-         if (WorldUtils.Ny(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > ((Float)this.range.atx()).floatValue()) {
+         if (WorldUtils.computeVector4(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > ((Float)this.range.getValue()).floatValue()) {
             continue;
          }
 
-         double d = 0.5 * ((Easing)this.easing.atx()).Yy(1.0 - Math.min(playerBlockPosHelper.stopwatchImpl.afs() / playerBlockPosHelper.d, 1.0));
-         Box box = new Box(pos).shrink(d, d, d).shrink(-d, -d, -d);
-         render3DContext.boxRenderer.Zd(box, (Color)this.side.atx(), (Color)this.line.atx(), (ShapeMode)this.shape.atx());
-         boolean flag = (Boolean)this.name.atx();
-         boolean flag2 = (Boolean)this.progress.atx();
-         if (flag) {
-            RenderUtils.acv(render3DContext.matrices, player.getGameProfile().getName(), pos.toCenterPos().add(0.0, flag2 ? 0.15 : 0.0, 0.0), -1);
+         double color168 = 0.5 * ((Easing)this.easing.getValue()).ease(1.0 - Math.min(playerBlockPosHelper.stopwatchImpl.getElapsedTime() / playerBlockPosHelper.position13, 1.0));
+         Box box = new Box(pos).shrink(color168, color168, color168).shrink(-color168, -color168, -color168);
+         render3DContext.boxRenderer.computeColor18(box, (Color)this.side.getValue(), (Color)this.line.getValue(), (ShapeMode)this.shape.getValue());
+         boolean oldIsColor = (Boolean)this.name.getValue();
+         boolean isColor26 = (Boolean)this.progress.getValue();
+         if (oldIsColor) {
+            RenderUtils.renderMatrix26(render3DContext.matrices, player.getGameProfile().getName(), pos.toCenterPos().add(0.0, isColor26 ? 0.15 : 0.0, 0.0), -1);
          }
 
-         if (flag2) {
+         if (isColor26) {
             String string;
-            if (playerBlockPosHelper.e) {
+            if (playerBlockPosHelper.isPosition65) {
                string = "§4Failed";
-            } else if (playerBlockPosHelper.f) {
+            } else if (playerBlockPosHelper.isPosition66) {
                string = "Broke";
             } else {
-               string = bo.format(Math.min(1.0, playerBlockPosHelper.stopwatchImpl.afs() / playerBlockPosHelper.d) * 100.0);
+               string = module12.format(Math.min(1.0, playerBlockPosHelper.stopwatchImpl.getElapsedTime() / playerBlockPosHelper.position13) * 100.0);
             }
 
-            Vec3d vec = pos.toCenterPos().add(0.0, flag ? -0.15 : 0.0, 0.0);
-            int n;
-            if (playerBlockPosHelper.f) {
-               n = (client.world.isAir(pos) ? this.color2 : this.color).getRGB();
+            Vec3d vec = pos.toCenterPos().add(0.0, oldIsColor ? -0.15 : 0.0, 0.0);
+            int mineTarget66;
+            if (playerBlockPosHelper.isPosition66) {
+               mineTarget66 = (client.world.isAir(pos) ? this.firstMineTarget : this.color).getRGB();
             } else {
-               n = ColorUtils.iD(this.color, this.color2, (double)playerBlockPosHelper.stopwatchImpl.afs() / playerBlockPosHelper.d).getRGB();
+               mineTarget66 = ColorUtils.createColor41(this.color, this.firstMineTarget, (double)playerBlockPosHelper.stopwatchImpl.getElapsedTime() / playerBlockPosHelper.position13).getRGB();
             }
 
-            RenderUtils.acv(render3DContext.matrices, string, vec, n);
+            RenderUtils.renderMatrix26(render3DContext.matrices, string, vec, mineTarget66);
          }
       }
 
-      if (!(Boolean)this.extraMine.atx()) {
+      if (!(Boolean)this.extraMine.getValue()) {
          return;
       }
 
-      Iterator iterator3 = Managers.breakManager.concurrentHashMap2.values().iterator();
-      while (iterator3.hasNext()) {
-         PlayerBlockPosHelper playerBlockPosHelper2 = (PlayerBlockPosHelper)iterator3.next();
-         PlayerEntity player2 = playerBlockPosHelper2.MT();
-         if (player2 == null) {
+      Iterator mineTarget67 = Managers.breakManager.concurrentHashMap2.values().iterator();
+      while (mineTarget67.hasNext()) {
+         PlayerBlockPosHelper playerBlockPosHelper2 = (PlayerBlockPosHelper)mineTarget67.next();
+         PlayerEntity mineTarget68 = playerBlockPosHelper2.createPosition7();
+         if (mineTarget68 == null) {
             continue;
          }
 
-         BlockPos pos2 = playerBlockPosHelper2.pos;
-         if (WorldUtils.Ny(pos2.getX() + 0.5, pos2.getY() + 0.5, pos2.getZ() + 0.5) > ((Float)this.range.atx()).floatValue()) {
+         BlockPos color169 = playerBlockPosHelper2.pos;
+         if (WorldUtils.computeVector4(color169.getX() + 0.5, color169.getY() + 0.5, color169.getZ() + 0.5) > ((Float)this.range.getValue()).floatValue()) {
             continue;
          }
 
-         PlayerBlockPosHelper playerBlockPosHelper3 = Managers.breakManager.Rt(pos2);
-         if (playerBlockPosHelper3 != null && playerBlockPosHelper3.pos.equals(pos2)) {
+         PlayerBlockPosHelper playerBlockPosHelper3 = Managers.breakManager.computeDistance6(color169);
+         if (playerBlockPosHelper3 != null && playerBlockPosHelper3.pos.equals(color169)) {
             continue;
          }
 
-         double d2 = 0.5 * ((Easing)this.easing.atx()).Yy(1.0 - Math.min(playerBlockPosHelper2.stopwatchImpl.afs() / playerBlockPosHelper2.d, 1.0));
-         Box box2 = new Box(pos2).shrink(d2, d2, d2).shrink(-d2, -d2, -d2);
-         render3DContext.boxRenderer.Zd(box2, (Color)this.extraFill.atx(), (Color)this.extraBox.atx(), (ShapeMode)this.shape.atx());
-         boolean flag3 = (Boolean)this.name.atx();
-         boolean flag4 = (Boolean)this.progress.atx();
-         if (flag3) {
-            RenderUtils.acv(render3DContext.matrices, player2.getGameProfile().getName(), pos2.toCenterPos().add(0.0, flag4 ? 0.15 : 0.0, 0.0), -1);
+         double color170 = 0.5 * ((Easing)this.easing.getValue()).ease(1.0 - Math.min(playerBlockPosHelper2.stopwatchImpl.getElapsedTime() / playerBlockPosHelper2.position13, 1.0));
+         Box color171 = new Box(color169).shrink(color170, color170, color170).shrink(-color170, -color170, -color170);
+         render3DContext.boxRenderer.computeColor18(color171, (Color)this.extraFill.getValue(), (Color)this.extraBox.getValue(), (ShapeMode)this.shape.getValue());
+         boolean isColor27 = (Boolean)this.name.getValue();
+         boolean isColor28 = (Boolean)this.progress.getValue();
+         if (isColor27) {
+            RenderUtils.renderMatrix26(render3DContext.matrices, mineTarget68.getGameProfile().getName(), color169.toCenterPos().add(0.0, isColor28 ? 0.15 : 0.0, 0.0), -1);
          }
 
-         if (flag4) {
-            RenderUtils.acv(render3DContext.matrices, "Double", pos2.toCenterPos().add(0.0, flag3 ? -0.15 : 0.0, 0.0), this.color3.getRGB());
+         if (isColor28) {
+            RenderUtils.renderMatrix26(render3DContext.matrices, "Double", color169.toCenterPos().add(0.0, isColor27 ? -0.15 : 0.0, 0.0), this.tempMineTarget.getRGB());
          }
       }
    }
 
-   private static Color a(int n) {
-      return new Color(0, 0, 0, n);
+   private static Color colorFromInt(int color172) {
+      return new Color(0, 0, 0, color172);
    }
 }

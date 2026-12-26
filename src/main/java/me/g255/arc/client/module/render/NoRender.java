@@ -61,11 +61,11 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class NoRender extends ClientModule {
    private static NoRender INSTANCE;
-   public Setting items = this.registerSetting(new EnumSetting("Items", "Prevents dropped items from rendering", FastHideMode.OFF, FastHideMode.values()));
+   public Setting items = this.registerSetting(new EnumSetting("Items", "Prevents dropped items from rendering", FastHideMode.MOVEMENT18, FastHideMode.values()));
    public Setting castShadow = this.registerSetting(new BooleanSetting("CastShadow", "Make a layer of shadow under the texture", false, this::isCastShadowVisible));
    public Setting sidesOfItems = this.registerSetting(new BooleanSetting("SidesOfItems", "Make the texture 3D", false, this::isSidesOfItemsVisible));
    Setting ticks = this.registerSetting(new BooleanSetting("Ticks", "Entity ticks", false, this::isTicksVisible));
-   Setting age = this.registerSetting(new BooleanSetting("Age", "Increase age", false, this::isAgeVisible));
+   Setting module116 = this.registerSetting(new BooleanSetting("Age", "Increase age", false, this::isAgeVisible));
    Setting noHurtCam = this.registerSetting(new BooleanSetting("NoHurtCam", "Prevents the hurt camera shake effect from rendering", true));
    Setting armor = this.registerSetting(new BooleanSetting("Armor", "Prevents armor pieces from rendering", false));
    Setting armorTrim = this.registerSetting(new BooleanSetting("ArmorTrim", "Prevents armor pieces from rendering", false));
@@ -91,42 +91,42 @@ public class NoRender extends ClientModule {
    Setting fireEntities = this.registerSetting(new BooleanSetting("FireEntities", "Prevents fire from rendering on entities", false));
    Setting fireworks = this.registerSetting(new BooleanSetting("Fireworks", "Prevents firework entities from rendering", true));
    Setting totems = this.registerSetting(new BooleanSetting("Totems", "Prevents totem pop overlay from rendering", false));
-   Setting bob = this.registerSetting(new BooleanSetting("Bob", "Prevents items from bobbing when walking", false));
+   Setting totem5 = this.registerSetting(new BooleanSetting("Bob", "Prevents items from bobbing when walking", false));
    Setting worldBorder = this.registerSetting(new BooleanSetting("WorldBorder", "Prevents world border from rendering", false));
-   Setting fog = this.registerSetting(new EnumSetting("Fog", "Prevents fog from rendering in the world", NoRenderClearLiquidVisionMode.OFF, NoRenderClearLiquidVisionMode.values()));
+   Setting totem6 = this.registerSetting(new EnumSetting("Fog", "Prevents fog from rendering in the world", NoRenderClearLiquidVisionMode.NORENDERCLEARLIQUIDVISIONMODE, NoRenderClearLiquidVisionMode.values()));
    Setting guiToast = this.registerSetting(new BooleanSetting("GuiToast", "Prevents advancements from rendering", true));
    Setting scoreboard = this.registerSetting(new BooleanSetting("Scoreboard", "Disable rendering of the scoreboard", false));
    Setting terrainScreen = this.registerSetting(new BooleanSetting("TerrainScreen", "Prevents downloading terrain screen from rendering", false));
-   public static boolean fm;
+   public static boolean firstIsTotem;
 
    public NoRender() {
       super("NoRender", "Prevents certain game elements from rendering", ModuleCategory.RENDER);
       INSTANCE = this;
    }
 
-   public static NoRender ff() {
+   public static NoRender createSetting109() {
       return INSTANCE;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (this.items.atx() == FastHideMode.REMOVE) {
-            Iterator iterator2 = Lists.newArrayList(client.world.getEntities()).iterator();
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (this.items.getValue() == FastHideMode.REMOVE) {
+            Iterator event1462 = Lists.newArrayList(client.world.getEntities()).iterator();
 
-            while (iterator2.hasNext()) {
-               Entity entity2 = (Entity)iterator2.next();
-               if (entity2 instanceof ItemEntity) {
-                  ClientWorld temp = client.world;
-                  int temp2 = entity2.getId();
+            while (event1462.hasNext()) {
+               Entity event1463 = (Entity)event1462.next();
+               if (event1463 instanceof ItemEntity) {
+                  ClientWorld event1464 = client.world;
+                  int event1465 = event1463.getId();
                   RemovalReason removalReason = RemovalReason.DISCARDED;
-                  int n = temp2;
-                  temp.removeEntity(n, removalReason);
+                  int event1466 = event1465;
+                  event1464.removeEntity(event1466, removalReason);
                }
             }
          }
 
-         if ((Boolean)this.terrainScreen.atx() && client.currentScreen instanceof DownloadingTerrainScreen && !GodMode.ac().ah()) {
+         if ((Boolean)this.terrainScreen.getValue() && client.currentScreen instanceof DownloadingTerrainScreen && !GodMode.getPlayer3().isPacket14()) {
             client.currentScreen = null;
          }
       }
@@ -134,254 +134,254 @@ public class NoRender extends ClientModule {
 
    @EventListener
    public void onTiltViewWhenHurt(TiltViewWhenHurtEvent tiltViewWhenHurtEvent) {
-      if ((Boolean)this.noHurtCam.atx()) {
-         tiltViewWhenHurtEvent.aim();
+      if ((Boolean)this.noHurtCam.getValue()) {
+         tiltViewWhenHurtEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderArmorParts(RenderArmorPartsEvent renderArmorPartsEvent) {
-      if ((Boolean)this.armor.atx()) {
-         renderArmorPartsEvent.aim();
+      if ((Boolean)this.armor.getValue()) {
+         renderArmorPartsEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderArmorGlint(RenderArmorGlintEvent renderArmorGlintEvent) {
-      if ((Boolean)this.armorGlint.atx()) {
-         renderArmorGlintEvent.aim();
+      if ((Boolean)this.armorGlint.getValue()) {
+         renderArmorGlintEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderArmorTrim(RenderArmorTrimEvent renderArmorTrimEvent) {
-      if ((Boolean)this.armorTrim.atx()) {
-         renderArmorTrimEvent.aim();
+      if ((Boolean)this.armorTrim.getValue()) {
+         renderArmorTrimEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderFireOverlayEvent2(RenderFireOverlayEvent2 renderFireOverlayEvent2) {
-      if ((Boolean)this.overlayFire.atx()) {
-         renderFireOverlayEvent2.aim();
+      if ((Boolean)this.overlayFire.getValue()) {
+         renderFireOverlayEvent2.cancel();
       }
    }
 
    @EventListener
    public void onRenderPortalOverlay(RenderPortalOverlayEvent renderPortalOverlayEvent) {
-      if ((Boolean)this.overlayPortal.atx()) {
-         renderPortalOverlayEvent.aim();
+      if ((Boolean)this.overlayPortal.getValue()) {
+         renderPortalOverlayEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderUnderwaterOverlay(RenderUnderwaterOverlayEvent renderUnderwaterOverlayEvent) {
-      if ((Boolean)this.overlayWater.atx()) {
-         renderUnderwaterOverlayEvent.aim();
+      if ((Boolean)this.overlayWater.getValue()) {
+         renderUnderwaterOverlayEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderFireOverlay(RenderFireOverlayEvent renderFireOverlayEvent) {
-      if ((Boolean)this.overlayBlock.atx()) {
-         renderFireOverlayEvent.aim();
+      if ((Boolean)this.overlayBlock.getValue()) {
+         renderFireOverlayEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderSpyglassOverlay(RenderSpyglassOverlayEvent renderSpyglassOverlayEvent) {
-      if ((Boolean)this.overlaySpyglass.atx()) {
-         renderSpyglassOverlayEvent.aim();
+      if ((Boolean)this.overlaySpyglass.getValue()) {
+         renderSpyglassOverlayEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderOverlayEvent2(RenderOverlayEvent2 renderOverlayEvent2) {
-      if ((Boolean)this.overlayPumpkin.atx()) {
-         renderOverlayEvent2.aim();
+      if ((Boolean)this.overlayPumpkin.getValue()) {
+         renderOverlayEvent2.cancel();
       }
    }
 
    @EventListener
    public void onRenderEvent4(RenderEvent4 renderEvent4) {
-      if ((Boolean)this.overlayBossBar.atx()) {
-         renderEvent4.aim();
+      if ((Boolean)this.overlayBossBar.getValue()) {
+         renderEvent4.cancel();
       }
    }
 
    @EventListener
    public void onRenderOverlay(RenderOverlayEvent renderOverlayEvent) {
-      if ((Boolean)this.frostbite.atx()) {
-         renderOverlayEvent.aim();
+      if ((Boolean)this.frostbite.getValue()) {
+         renderOverlayEvent.cancel();
       }
    }
 
    @EventListener
    public void onLerpNausea(LerpNauseaEvent lerpNauseaEvent) {
-      if ((Boolean)this.nausea.atx()) {
-         lerpNauseaEvent.aim();
+      if ((Boolean)this.nausea.getValue()) {
+         lerpNauseaEvent.cancel();
       }
    }
 
    @EventListener
    public void onGetFogModifier(GetFogModifierEvent getFogModifierEvent) {
-      if ((Boolean)this.blindness.atx()) {
-         getFogModifierEvent.aim();
+      if ((Boolean)this.blindness.getValue()) {
+         getFogModifierEvent.cancel();
       }
    }
 
    @EventListener
    public void onRecalculateLevel(RecalculateLevelEvent recalculateLevelEvent) {
-      if ((Boolean)this.skylight.atx()) {
-         recalculateLevelEvent.aim();
+      if ((Boolean)this.skylight.getValue()) {
+         recalculateLevelEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderEvent6(RenderEvent6 renderEvent6) {
-      if ((Boolean)this.witherSkulls.atx()) {
-         renderEvent6.aim();
+      if ((Boolean)this.witherSkulls.getValue()) {
+         renderEvent6.cancel();
       }
    }
 
    @EventListener
    public void onIsEmpty(IsEmptyEvent isEmptyEvent) {
-      if ((Boolean)this.itemFrames.atx()) {
-         isEmptyEvent.aim();
+      if ((Boolean)this.itemFrames.getValue()) {
+         isEmptyEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderEvent10(RenderEvent10 renderEvent10) {
-      if ((Boolean)this.tileEntities.atx()) {
-         renderEvent10.aim();
+      if ((Boolean)this.tileEntities.getValue()) {
+         renderEvent10.cancel();
       }
    }
 
    @EventListener
    public void onRenderEntity(RenderEntityEvent renderEntityEvent) {
-      if (this.fM(renderEntityEvent.getEntity())) {
-         renderEntityEvent.aim();
+      if (this.isEvent24(renderEntityEvent.getEntity())) {
+         renderEntityEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderText(RenderTextEvent renderTextEvent) {
-      if ((Boolean)this.signText.atx()) {
-         renderTextEvent.aim();
+      if ((Boolean)this.signText.getValue()) {
+         renderTextEvent.cancel();
       }
    }
 
    @EventListener
    public void onTickEntity(TickEntityEvent tickEntityEvent) {
-      if (tickEntityEvent.getEntity() instanceof TridentEntity && (Boolean)this.tridents.atx()) {
-         tickEntityEvent.aim();
+      if (tickEntityEvent.getEntity() instanceof TridentEntity && (Boolean)this.tridents.getValue()) {
+         tickEntityEvent.cancel();
       } else if (!(tickEntityEvent.getEntity() instanceof ItemEntity)
-         || this.items.atx() != FastHideMode.HIDE
-            && this.items.atx() != FastHideMode.REMOVE
-            && (!(Boolean)this.ticks.atx() || this.items.atx() != FastHideMode.FAST)) {
-         if (tickEntityEvent.getEntity() instanceof WitherSkullEntity && (Boolean)this.witherSkulls.atx()) {
-            tickEntityEvent.aim();
-         } else if (this.fM(tickEntityEvent.getEntity())) {
-            tickEntityEvent.aim();
+         || this.items.getValue() != FastHideMode.MOVEMENT17
+            && this.items.getValue() != FastHideMode.REMOVE
+            && (!(Boolean)this.ticks.getValue() || this.items.getValue() != FastHideMode.nextMOVEMENT)) {
+         if (tickEntityEvent.getEntity() instanceof WitherSkullEntity && (Boolean)this.witherSkulls.getValue()) {
+            tickEntityEvent.cancel();
+         } else if (this.isEvent24(tickEntityEvent.getEntity())) {
+            tickEntityEvent.cancel();
          }
       } else {
-         tickEntityEvent.aim();
+         tickEntityEvent.cancel();
       }
 
-      if (tickEntityEvent.aik() && (Boolean)this.age.atx()) {
-         int n = tickEntityEvent.getEntity().age + 1;
-         tickEntityEvent.getEntity().age = n;
+      if (tickEntityEvent.isCancelled() && (Boolean)this.module116.getValue()) {
+         int event1467 = tickEntityEvent.getEntity().age + 1;
+         tickEntityEvent.getEntity().age = event1467;
       }
    }
 
    @EventListener
    public void onRenderEvent12(RenderEvent12 renderEvent12) {
-      if ((Boolean)this.tridents.atx()) {
-         renderEvent12.aim();
+      if ((Boolean)this.tridents.getValue()) {
+         renderEvent12.cancel();
       }
    }
 
    @EventListener
    public void onRenderEvent15(RenderEvent15 renderEvent15) {
-      if ((Boolean)this.fireworks.atx()) {
-         renderEvent15.aim();
+      if ((Boolean)this.fireworks.getValue()) {
+         renderEvent15.cancel();
       }
    }
 
    @EventListener
    public void onTickEvent3(TickEvent3 tickEvent3) {
-      if ((Boolean)this.fireworks.atx() && !((FireworkRocketEntityMixin)tickEvent3.getFireworkRocketEntity()).hookWasShotByEntity()) {
-         tickEvent3.aim();
+      if ((Boolean)this.fireworks.getValue() && !((FireworkRocketEntityMixin)tickEvent3.getFireworkRocketEntity()).hookWasShotByEntity()) {
+         tickEvent3.cancel();
       }
    }
 
    @EventListener
    public void onShowFloatingItem(ShowFloatingItemEvent showFloatingItemEvent) {
-      if ((Boolean)this.totems.atx() && showFloatingItemEvent.afu() == Items.TOTEM_OF_UNDYING) {
-         showFloatingItemEvent.aim();
+      if ((Boolean)this.totems.getValue() && showFloatingItemEvent.computeEvent56() == Items.TOTEM_OF_UNDYING) {
+         showFloatingItemEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderWorldBorder(RenderWorldBorderEvent renderWorldBorderEvent) {
-      if ((Boolean)this.worldBorder.atx()) {
-         renderWorldBorderEvent.aim();
+      if ((Boolean)this.worldBorder.getValue()) {
+         renderWorldBorderEvent.cancel();
       }
    }
 
    @EventListener(priority = Integer.MIN_VALUE)
    public void onApplyFog(ApplyFogEvent applyFogEvent) {
-      if (this.fog.atx() == NoRenderClearLiquidVisionMode.LIQUID_VISION && client.player != null) {
+      if (this.totem6.getValue() == NoRenderClearLiquidVisionMode.LIQUID_VISION && client.player != null) {
          TagKey tagKey = FluidTags.LAVA;
          if (client.player.isSubmergedIn(tagKey)) {
-            applyFogEvent.aim();
-            applyFogEvent.VT(applyFogEvent.VR() * 4.0F);
-            applyFogEvent.VV(applyFogEvent.VR() * 4.25F);
+            applyFogEvent.cancel();
+            applyFogEvent.getValue42(applyFogEvent.getEvent27() * 4.0F);
+            applyFogEvent.getValue43(applyFogEvent.getEvent27() * 4.25F);
             return;
          }
       }
 
-      if (this.fog.atx() == NoRenderClearLiquidVisionMode.CLEAR) {
-         applyFogEvent.aim();
-         applyFogEvent.VT(applyFogEvent.VR() * 4.0F);
-         applyFogEvent.VV(applyFogEvent.VR() * 4.25F);
+      if (this.totem6.getValue() == NoRenderClearLiquidVisionMode.CLEAR) {
+         applyFogEvent.cancel();
+         applyFogEvent.getValue42(applyFogEvent.getEvent27() * 4.0F);
+         applyFogEvent.getValue43(applyFogEvent.getEvent27() * 4.25F);
       }
    }
 
    @EventListener
    public void onRenderEvent7(RenderEvent7 renderEvent7) {
-      if (this.items.atx() == FastHideMode.HIDE) {
-         renderEvent7.aim();
+      if (this.items.getValue() == FastHideMode.MOVEMENT17) {
+         renderEvent7.cancel();
       }
    }
 
    @EventListener
    public void onDraw(DrawEvent drawEvent) {
-      if ((Boolean)this.guiToast.atx()) {
-         drawEvent.aim();
+      if ((Boolean)this.guiToast.getValue()) {
+         drawEvent.cancel();
       }
    }
 
    @EventListener
    public void onRenderScoreboardSidebar(RenderScoreboardSidebarEvent renderScoreboardSidebarEvent) {
-      if ((Boolean)this.scoreboard.atx()) {
-         renderScoreboardSidebarEvent.aim();
+      if ((Boolean)this.scoreboard.getValue()) {
+         renderScoreboardSidebarEvent.cancel();
       }
    }
 
    @EventListener
    public void onDoesRenderOnFire(DoesRenderOnFireEvent doesRenderOnFireEvent) {
-      if ((Boolean)this.fireEntities.atx()) {
-         doesRenderOnFireEvent.aim();
+      if ((Boolean)this.fireEntities.getValue()) {
+         doesRenderOnFireEvent.cancel();
       }
    }
 
-   public boolean fM(Entity entity2) {
-      if ((Boolean)this.entities.atx() && entity2 != null) {
-         List temp = (List)this.entityList.atx();
-         EntityType entityType = entity2.getType();
-         if (temp.contains(entityType)) {
+   public boolean isEvent24(Entity event1468) {
+      if ((Boolean)this.entities.getValue() && event1468 != null) {
+         List event1469 = (List)this.entityList.getValue();
+         EntityType entityType = event1468.getType();
+         if (event1469.contains(entityType)) {
             return true;
          }
       }
@@ -390,46 +390,46 @@ public class NoRender extends ClientModule {
    }
 
    private Boolean isAgeVisible() {
-      boolean flag;
-      if (this.items.atx() == FastHideMode.FAST) {
-         flag = true;
+      boolean otherIsTick;
+      if (this.items.getValue() == FastHideMode.nextMOVEMENT) {
+         otherIsTick = true;
       } else {
-         flag = false;
+         otherIsTick = false;
       }
 
-      return flag;
+      return otherIsTick;
    }
 
    private Boolean isTicksVisible() {
-      boolean flag;
-      if (this.items.atx() == FastHideMode.FAST) {
-         flag = true;
+      boolean nextIsTick;
+      if (this.items.getValue() == FastHideMode.nextMOVEMENT) {
+         nextIsTick = true;
       } else {
-         flag = false;
+         nextIsTick = false;
       }
 
-      return flag;
+      return nextIsTick;
    }
 
    private Boolean isSidesOfItemsVisible() {
-      boolean flag;
-      if (this.items.atx() == FastHideMode.FAST) {
-         flag = true;
+      boolean isItemStack15;
+      if (this.items.getValue() == FastHideMode.nextMOVEMENT) {
+         isItemStack15 = true;
       } else {
-         flag = false;
+         isItemStack15 = false;
       }
 
-      return flag;
+      return isItemStack15;
    }
 
    private Boolean isCastShadowVisible() {
-      boolean flag;
-      if (this.items.atx() == FastHideMode.FAST) {
-         flag = true;
+      boolean isItemStack16;
+      if (this.items.getValue() == FastHideMode.nextMOVEMENT) {
+         isItemStack16 = true;
       } else {
-         flag = false;
+         isItemStack16 = false;
       }
 
-      return flag;
+      return isItemStack16;
    }
 }

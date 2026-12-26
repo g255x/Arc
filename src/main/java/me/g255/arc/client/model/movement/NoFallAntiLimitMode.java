@@ -1,17 +1,17 @@
 package me.g255.arc.client.model.movement;
 
 public enum NoFallAntiLimitMode {
-   ANTI,
+   prevPACKET,
    LIMIT,
    PACKET,
    STRICT,
-   GRIM,
+   currentPACKET,
    GRIM_JUMP,
    GRIM_LATEST;
 
-   private static final NoFallAntiLimitMode[] h = ais();
+   private static final NoFallAntiLimitMode[] currentPacket = createPacket36();
 
-   private static NoFallAntiLimitMode[] ais() {
-      return new NoFallAntiLimitMode[]{ANTI, LIMIT, PACKET, STRICT, GRIM, GRIM_JUMP, GRIM_LATEST};
+   private static NoFallAntiLimitMode[] createPacket36() {
+      return new NoFallAntiLimitMode[]{prevPACKET, LIMIT, PACKET, STRICT, currentPACKET, GRIM_JUMP, GRIM_LATEST};
    }
 }

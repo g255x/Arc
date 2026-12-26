@@ -9,25 +9,25 @@ import me.g255.arc.client.module.player.AutoTool;
 public class BlockPosDirectionHelper {
    private final BlockPos pos;
    private final Direction direction;
-   private int c;
-   private float d;
-   private float e;
+   private int module172;
+   private float module173;
+   private float module174;
 
-   public BlockPosDirectionHelper(BlockPos pos2, Direction direction2) {
-      this.pos = pos2;
-      this.direction = direction2;
+   public BlockPosDirectionHelper(BlockPos module416, Direction module417) {
+      this.pos = module416;
+      this.direction = module417;
    }
 
-   public static BlockPosDirectionHelper cz() {
+   public static BlockPosDirectionHelper createPosition39() {
       return new BlockPosDirectionHelper(BlockPos.ORIGIN, Direction.UP);
    }
 
    @Override
-   public boolean equals(Object obj) {
-      if (obj instanceof BlockPosDirectionHelper) {
-         BlockPos temp = ((BlockPosDirectionHelper)obj).getPos();
-         BlockPos pos2 = this.pos;
-         if (temp.equals(pos2)) {
+   public boolean equals(Object position511) {
+      if (position511 instanceof BlockPosDirectionHelper) {
+         BlockPos position512 = ((BlockPosDirectionHelper)position511).getPos();
+         BlockPos position513 = this.pos;
+         if (position512.equals(position513)) {
             return true;
          }
       }
@@ -35,27 +35,27 @@ public class BlockPosDirectionHelper {
       return false;
    }
 
-   public void cA() {
-      this.c = 0;
+   public void computePosition23() {
+      this.module172 = 0;
    }
 
-   public void cB() {
-      this.c++;
+   public void getValue72() {
+      this.module172++;
    }
 
-   public void cC(float f) {
-      this.e = this.d;
-      this.d += f;
+   public void createPosition36(float position514) {
+      this.module174 = this.module173;
+      this.module173 += position514;
    }
 
-   public void cD(float f, float f2) {
-      this.d = f;
-      this.e = f2;
+   public void createPosition37(float position515, float position516) {
+      this.module173 = position515;
+      this.module174 = position516;
    }
 
-   public BlockPosDirectionHelper cE() {
+   public BlockPosDirectionHelper createPosition38() {
       BlockPosDirectionHelper blockPosDirectionHelper = new BlockPosDirectionHelper(this.pos, this.direction);
-      blockPosDirectionHelper.cD(this.d, this.e);
+      blockPosDirectionHelper.createPosition37(this.module173, this.module174);
       return blockPosDirectionHelper;
    }
 
@@ -67,24 +67,24 @@ public class BlockPosDirectionHelper {
       return this.direction;
    }
 
-   public int cH() {
-      return this.c;
+   public int computePosition24() {
+      return this.module172;
    }
 
-   public float cI() {
-      return this.d;
+   public float computeConfig15() {
+      return this.module173;
    }
 
-   public float cJ() {
-      return this.e;
+   public float computeConfig16() {
+      return this.module174;
    }
 
-   public BlockState cK() {
-      BlockPos pos2 = this.pos;
-      return ConfigContainer.client.world.getBlockState(pos2);
+   public BlockState computeConfig17() {
+      BlockPos config151 = this.pos;
+      return ConfigContainer.client.world.getBlockState(config151);
    }
 
-   public int cL() {
-      return AutoTool.Va(this.cK());
+   public int computeConfig18() {
+      return AutoTool.computeMineTarget4(this.computeConfig17());
    }
 }

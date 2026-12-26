@@ -23,58 +23,58 @@ import me.g255.arc.client.utils.render.DrawMatrixHelper;
 import java.util.ArrayList;
 
 public class PlayerModule extends ModuleBase {
-   public static final List a_ = new ArrayList();
-   public static final HashMap b_ = new HashMap();
-   private static final long a = 0L;
-   private static final String[] b = null;
-   private static final String[] d = null;
-   private static final Map e = new HashMap();
+   public static final List module18 = new ArrayList();
+   public static final HashMap module20 = new HashMap();
+   private static final long module17 = 0L;
+   private static final String[] module19 = null;
+   private static final String[] module21 = null;
+   private static final Map module22 = new HashMap();
 
    public PlayerModule() {
       super("Scripts", "Manage your scripts", ModuleCategory.CLIENT);
-      this.registerSetting(b("Reload", "Reload scripts from directory", PlayerModule::dh));
+      this.registerSetting(createSetting97("Reload", "Reload scripts from directory", PlayerModule::createModule18));
    }
 
-   public static void db(short s, int n) {
-      if (s >= 0) {
-         dd();
-         dc();
-         if (s >= 0 && n > 0) {
+   public static void createSetting106(short setting228, int setting229) {
+      if (setting228 >= 0) {
+         createModule17();
+         computeIndex7();
+         if (setting228 >= 0 && setting229 > 0) {
             return;
          }
       }
    }
 
-   public static void dc() {
+   public static void computeIndex7() {
       try {
-         File file = Bootstrap.clientPaths.file2;
+         File file = Bootstrap.clientPaths.otherConfig;
          if (file.exists() && file.isDirectory()) {
             File[] files = file.listFiles(File::isFile);
-            int n = files.length;
+            int index76 = files.length;
 
-            for (int n2 = 0; n2 < n; n2++) {
-               File file2 = files[n2];
-               if (file2.getName().endsWith(".script")) {
+            for (int index77 = 0; index77 < index76; index77++) {
+               File chat38 = files[index77];
+               if (chat38.getName().endsWith(".script")) {
                   try {
-                     String str = Files.readString(file2.toPath());
-                     String str2 = df(str, "func onEnable {");
-                     String str3 = df(str, "func onDisable {");
-                     String[] strs = str2.split("\n");
-                     String[] strs2 = str3.split("\n");
-                     String str4 = file2.getName();
-                     Enabled enabled = new Enabled(str4.substring(0, str4.lastIndexOf(".")), ModuleCategory.CLIENT, strs, strs2);
-                     Managers.moduleManager.XJ(enabled);
-                     Managers.playerScreenManager.akr(enabled.awi());
-                     CategoryPanel categoryPanel = de();
+                     String str = Files.readString(chat38.toPath());
+                     String widget181 = computeModule7(str, "func onEnable {");
+                     String widget182 = computeModule7(str, "func onDisable {");
+                     String[] widget183 = widget181.split("\n");
+                     String[] widget184 = widget182.split("\n");
+                     String widget185 = chat38.getName();
+                     Enabled enabled = new Enabled(widget185.substring(0, widget185.lastIndexOf(".")), ModuleCategory.CLIENT, widget183, widget184);
+                     Managers.moduleManager.getModule6(enabled);
+                     Managers.playerScreenManager.setMovement(enabled.computeSetting2());
+                     CategoryPanel categoryPanel = computeModule6();
                      FileHelper fileHelper = new FileHelper(Bootstrap.clientPaths.path.resolve("Modules"), enabled);
                      Bootstrap.clientPaths.getSet().add(fileHelper);
-                     b_.put(enabled, fileHelper);
-                     a_.add(enabled);
-                     de().getList().add(new DrawMatrixHelper(enabled, categoryPanel, 0.0F, 0.0F));
+                     module20.put(enabled, fileHelper);
+                     module18.add(enabled);
+                     computeModule6().getList().add(new DrawMatrixHelper(enabled, categoryPanel, 0.0F, 0.0F));
                   } catch (Exception exception) {
-                     Bootstrap.Ob("Failed load script " + file2.getName() + "!");
+                     Bootstrap.logError("Failed load script " + chat38.getName() + "!");
                      if (Mc.client.player != null) {
-                        ChatUtils.UL("Failed load script " + file2.getName() + "!");
+                        ChatUtils.sendError("Failed load script " + chat38.getName() + "!");
                      }
 
                      exception.printStackTrace();
@@ -83,72 +83,72 @@ public class PlayerModule extends ModuleBase {
             }
          }
       } catch (Exception exception2) {
-         Bootstrap.Ob("Failed load scripts!");
+         Bootstrap.logError("Failed load scripts!");
          if (Mc.client.player != null) {
-            ChatUtils.UL("Failed load scripts!");
+            ChatUtils.sendError("Failed load scripts!");
          }
 
          exception2.printStackTrace();
       }
    }
 
-   public static void dd() {
-      Iterator iterator2 = a_.iterator();
+   public static void createModule17() {
+      Iterator module282 = module18.iterator();
 
-      while (iterator2.hasNext()) {
-         ClientModule clientModule = (ClientModule)iterator2.next();
-         Managers.moduleManager.XK(clientModule);
-         Managers.playerScreenManager.aks(clientModule.awi());
-         List temp = de().getList();
+      while (module282.hasNext()) {
+         ClientModule clientModule = (ClientModule)module282.next();
+         Managers.moduleManager.createModule9(clientModule);
+         Managers.playerScreenManager.setMovement2(clientModule.computeSetting2());
+         List module283 = computeModule6().getList();
          final ClientModule clientModule2 = clientModule;
          Predicate predicate = new Predicate() {
             @Override
-            public boolean test(Object obj) {
-               return PlayerModule.dg(clientModule2, (DrawMatrixHelper)obj);
+            public boolean test(Object module284) {
+               return PlayerModule.isModule8(clientModule2, (DrawMatrixHelper)module284);
             }
          };
-         temp.removeIf(predicate);
+         module283.removeIf(predicate);
          Set set = Bootstrap.clientPaths.getSet();
-         Object obj2 = b_.get(clientModule);
-         set.remove(obj2);
+         Object module285 = module20.get(clientModule);
+         set.remove(module285);
       }
 
-      a_.clear();
-      b_.clear();
+      module18.clear();
+      module20.clear();
    }
 
-   private static CategoryPanel de() {
+   private static CategoryPanel computeModule6() {
       return UI.drawScreenScreen == null ? null : (CategoryPanel)UI.drawScreenScreen.getList().getLast();
    }
 
-   public static String df(String str, String str2) {
-      int n = str.indexOf(str2);
-      if (n == -1) {
+   public static String computeModule7(String str, String module286) {
+      int module287 = str.indexOf(module286);
+      if (module287 == -1) {
          return null;
       }
 
-      n += str2.length();
-      int n2 = str.indexOf("}", n);
-      return n2 == -1 ? null : str.substring(n, n2).trim();
+      module287 += module286.length();
+      int module288 = str.indexOf("}", module287);
+      return module288 == -1 ? null : str.substring(module287, module288).trim();
    }
 
-   static boolean dg(ClientModule clientModule, DrawMatrixHelper drawMatrixHelper) {
-      boolean flag;
+   static boolean isModule8(ClientModule clientModule, DrawMatrixHelper drawMatrixHelper) {
+      boolean isModule109;
       if (drawMatrixHelper.getModuleBase() == clientModule) {
-         flag = true;
+         isModule109 = true;
       } else {
-         flag = false;
+         isModule109 = false;
       }
 
-      return flag;
+      return isModule109;
    }
 
-   private static void dh() {
-      dd();
-      dc();
+   private static void createModule18() {
+      createModule17();
+      computeIndex7();
    }
 
-   private static BooleanSetting5 b(String str, String str2, Runnable runnable) {
-      return new BooleanSetting5(str, str2, runnable);
+   private static BooleanSetting5 createSetting97(String str, String setting230, Runnable runnable) {
+      return new BooleanSetting5(str, setting230, runnable);
    }
 }

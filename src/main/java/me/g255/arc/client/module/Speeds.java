@@ -19,55 +19,55 @@ public class Speeds extends DrawRenderModule {
    Setting booleanSetting2_1 = this.registerSetting(new BooleanSetting("WithY", "With y speed", false));
    private final DecimalFormat decimalFormat = new DecimalFormat("0.0#");
    Vec3d vec;
-   Vec3d vec2;
+   Vec3d setting18;
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
 
    @Override
-   public void adb() {
-      double d;
-      if ((Boolean)this.booleanSetting1_1.atx()) {
-         if (this.stopwatchImpl.afq(500)) {
-            this.vec = this.vec2;
-            this.vec2 = client.player.getPos();
-            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+   public void onPreRender() {
+      double setting816;
+      if ((Boolean)this.booleanSetting1_1.getValue()) {
+         if (this.stopwatchImpl.hasElapsed(500)) {
+            this.vec = this.setting18;
+            this.setting18 = client.player.getPos();
+            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
          }
 
-         if (this.vec != null && this.vec2 != null) {
-            double d2 = (this.vec.getX() - this.vec2.getX()) / 10.0;
-            double d3 = (this.vec.getY() - this.vec2.getY()) / 10.0 * ((Boolean)this.booleanSetting2_1.atx() ? 1 : 0);
-            double d4 = (this.vec.getZ() - this.vec2.getZ()) / 10.0;
-            if (this.kMHBPSMode.atx() == SpeedsKMHBPSMode.K_M_H) {
-               d = Math.sqrt(d2 * d2 + d4 * d4 + d3 * d3) / 1000.0 / 1.388888888888889E-5;
+         if (this.vec != null && this.setting18 != null) {
+            double setting817 = (this.vec.getX() - this.setting18.getX()) / 10.0;
+            double setting818 = (this.vec.getY() - this.setting18.getY()) / 10.0 * ((Boolean)this.booleanSetting2_1.getValue() ? 1 : 0);
+            double setting819 = (this.vec.getZ() - this.setting18.getZ()) / 10.0;
+            if (this.kMHBPSMode.getValue() == SpeedsKMHBPSMode.K_M_H) {
+               setting816 = Math.sqrt(setting817 * setting817 + setting819 * setting819 + setting818 * setting818) / 1000.0 / 1.388888888888889E-5;
             } else {
-               d2 *= 20.0;
-               d3 *= 20.0;
-               d4 *= 20.0;
-               d = Math.abs(Math.sqrt(d2 * d2 + d4 * d4 + d3 * d3));
+               setting817 *= 20.0;
+               setting818 *= 20.0;
+               setting819 *= 20.0;
+               setting816 = Math.abs(Math.sqrt(setting817 * setting817 + setting819 * setting819 + setting818 * setting818));
             }
          } else {
-            d = 0.0;
+            setting816 = 0.0;
          }
       } else {
-         double d5 = client.player.getX() - client.player.prevX;
-         double d6 = (client.player.getY() - client.player.prevY) * ((Boolean)this.booleanSetting2_1.atx() ? 1 : 0);
-         double d7 = client.player.getZ() - client.player.prevZ;
-         float f2 = Timer.fP().awg() ? Timer.fP().fS() : 1.0F;
-         if (this.kMHBPSMode.atx() == SpeedsKMHBPSMode.K_M_H) {
-            d = Math.sqrt(d5 * d5 + d7 * d7 + d6 * d6) / 1000.0 / 1.388888888888889E-5 * f2;
+         double setting820 = client.player.getX() - client.player.prevX;
+         double setting821 = (client.player.getY() - client.player.prevY) * ((Boolean)this.booleanSetting2_1.getValue() ? 1 : 0);
+         double setting822 = client.player.getZ() - client.player.prevZ;
+         float setting823 = Timer.createSetting108().isEnabled() ? Timer.createSetting108().getEvent53() : 1.0F;
+         if (this.kMHBPSMode.getValue() == SpeedsKMHBPSMode.K_M_H) {
+            setting816 = Math.sqrt(setting820 * setting820 + setting822 * setting822 + setting821 * setting821) / 1000.0 / 1.388888888888889E-5 * setting823;
          } else {
-            d5 *= 20.0;
-            d6 *= 20.0;
-            d7 *= 20.0;
-            d = Math.abs(Math.sqrt(d5 * d5 + d7 * d7 + d6 * d6)) * f2;
+            setting820 *= 20.0;
+            setting821 *= 20.0;
+            setting822 *= 20.0;
+            setting816 = Math.abs(Math.sqrt(setting820 * setting820 + setting822 * setting822 + setting821 * setting821)) * setting823;
          }
       }
 
-      Object[] temp = new Object[2];
-      double d8 = d;
-      temp[0] = this.decimalFormat.format(d8);
-      temp[1] = this.kMHBPSMode.atx() == SpeedsKMHBPSMode.K_M_H ? "km/h" : "b/s";
-      Object[] objs = temp;
-      this.text = String.format("Speed §f%s%s", objs);
-      super.adb();
+      Object[] speed29 = new Object[2];
+      double speed30 = setting816;
+      speed29[0] = this.decimalFormat.format(speed30);
+      speed29[1] = this.kMHBPSMode.getValue() == SpeedsKMHBPSMode.K_M_H ? "km/h" : "b/s";
+      Object[] speed31 = speed29;
+      this.text = String.format("Speed §f%s%s", speed31);
+      super.onPreRender();
    }
 }

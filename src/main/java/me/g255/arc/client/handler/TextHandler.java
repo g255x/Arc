@@ -2,9 +2,9 @@ package me.g255.arc.client.handler;
 
 import net.minecraft.client.gui.hud.MessageIndicator;
 import net.minecraft.text.Text;
-import me.g255.arc.client.api.UnidentifiedInterface9;
+import me.g255.arc.client.api.MixinAccessorMarker;
 
-@UnidentifiedInterface9
+@MixinAccessorMarker
 public interface TextHandler {
-   void Rn(Text var1, MessageIndicator var2, int var3);
+   void createChat2(Text widget115, MessageIndicator widget116, int widget117);
 }

@@ -25,29 +25,29 @@ import me.g255.arc.client.world.BlockEntityManager;
 import me.g255.arc.client.world.ChunkWorldManager;
 
 public class CollisionUtils {
-   public static Iterable ait() {
-      return CollisionUtils::aiH;
+   public static Iterable getPosition7() {
+      return CollisionUtils::createBox3;
    }
 
-   public static Iterable aiu() {
-      return ait();
+   public static Iterable getPosition8() {
+      return getPosition7();
    }
 
-   public static Iterable aiv() {
+   public static Iterable getPosition9() {
       return BlockEntityManager::new;
    }
 
-   public static boolean aiw(BlockPos pos) {
+   public static boolean isPosition43(BlockPos pos) {
       if (Mc.client.world.isAir(pos)) {
-         ClientWorld temp = Mc.client.world;
-         BlockPos pos2 = pos.add(0, -1, 0);
-         if (!temp.isAir(pos2)) {
-            temp = Mc.client.world;
-            BlockPos pos3 = pos.add(0, 1, 0);
-            if (temp.isAir(pos3)) {
-               temp = Mc.client.world;
-               BlockPos pos4 = pos.add(0, 2, 0);
-               if (temp.isAir(pos4)) {
+         ClientWorld position666 = Mc.client.world;
+         BlockPos position667 = pos.add(0, -1, 0);
+         if (!position666.isAir(position667)) {
+            position666 = Mc.client.world;
+            BlockPos position668 = pos.add(0, 1, 0);
+            if (position666.isAir(position668)) {
+               position666 = Mc.client.world;
+               BlockPos position669 = pos.add(0, 2, 0);
+               if (position666.isAir(position669)) {
                   return true;
                }
             }
@@ -57,23 +57,23 @@ public class CollisionUtils {
       return false;
    }
 
-   public static boolean aix(double d, double d2) {
+   public static boolean isWorld(double world26, double world27) {
       ClientChunkManager clientChunkManager = Mc.client.world.getChunkManager();
       if (clientChunkManager != null) {
-         int temp = ChunkSectionPos.getSectionCoord(d);
-         int n = ChunkSectionPos.getSectionCoord(d2);
-         int n2 = temp;
-         return clientChunkManager.isChunkLoaded(n2, n);
+         int box75 = ChunkSectionPos.getSectionCoord(world26);
+         int box76 = ChunkSectionPos.getSectionCoord(world27);
+         int box77 = box75;
+         return clientChunkManager.isChunkLoaded(box77, box76);
       } else {
          return false;
       }
    }
 
-   public static boolean aiy(Entity entity2, Box box) {
-      BlockCollisionSpliterator blockCollisionSpliterator = a(Mc.client.world, entity2, box, new BiFunction() {
+   public static boolean isBox4(Entity box78, Box box) {
+      BlockCollisionSpliterator blockCollisionSpliterator = createVelocity(Mc.client.world, box78, box, new BiFunction() {
          @Override
          public Object apply(Object box, Object var2x) {
-            return CollisionUtils.aiG((Mutable)box, (VoxelShape)var2x);
+            return CollisionUtils.createCrystal17((Mutable)box, (VoxelShape)var2x);
          }
       });
 
@@ -86,50 +86,50 @@ public class CollisionUtils {
       return false;
    }
 
-   public static boolean aiz(Box box) {
-      boolean flag;
-      if (aiA(box) == null) {
-         flag = true;
+   public static boolean isBox5(Box box) {
+      boolean oldIsBox;
+      if (getBox(box) == null) {
+         oldIsBox = true;
       } else {
-         flag = false;
+         oldIsBox = false;
       }
 
-      return flag;
+      return oldIsBox;
    }
 
-   public static Entity aiA(Box box) {
-      Iterator iterator2 = aiB(box).iterator();
+   public static Entity getBox(Box box) {
+      Iterator box79 = createPosition18(box).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!entity2.isRemoved() && entity2.intersectionChecked) {
-            return entity2;
+      while (box79.hasNext()) {
+         Entity box80 = (Entity)box79.next();
+         if (!box80.isRemoved() && box80.intersectionChecked) {
+            return box80;
          }
       }
 
       return null;
    }
 
-   public static List aiB(Box box) {
-      ClientWorld temp = Mc.client.world;
+   public static List createPosition18(Box box) {
+      ClientWorld surroundBlock127 = Mc.client.world;
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return CollisionUtils.aiF((Entity)obj);
+         public boolean test(Object surroundBlock128) {
+            return CollisionUtils.isCrystal16((Entity)surroundBlock128);
          }
       };
-      return temp.getOtherEntities((Entity)null, box, predicate);
+      return surroundBlock127.getOtherEntities((Entity)null, box, predicate);
    }
 
-   public static boolean aiC(BlockPos pos) {
-      return aiE(pos, true, Blocks.OBSIDIAN);
+   public static boolean isSurroundBlock4(BlockPos pos) {
+      return isSurroundBlock6(pos, true, Blocks.OBSIDIAN);
    }
 
-   public static boolean aiD(BlockPos pos) {
-      return aiC(pos);
+   public static boolean isSurroundBlock5(BlockPos pos) {
+      return isSurroundBlock4(pos);
    }
 
-   public static boolean aiE(BlockPos pos, boolean flag, Block block2) {
+   public static boolean isSurroundBlock6(BlockPos pos, boolean isSurroundBlock33, Block block2) {
       if (pos == null) {
          return false;
       }
@@ -142,12 +142,12 @@ public class CollisionUtils {
          return false;
       }
 
-      if (flag) {
-         ClientWorld temp = Mc.client.world;
-         BlockState temp2 = block2.getDefaultState();
+      if (isSurroundBlock33) {
+         ClientWorld position670 = Mc.client.world;
+         BlockState position671 = block2.getDefaultState();
          ShapeContext shapeContext = ShapeContext.absent();
-         BlockState state = temp2;
-         if (!temp.canPlace(state, pos, shapeContext)) {
+         BlockState state = position671;
+         if (!position670.canPlace(state, pos, shapeContext)) {
             return false;
          }
       }
@@ -155,26 +155,26 @@ public class CollisionUtils {
       return true;
    }
 
-   static boolean aiF(Entity entity2) {
-      boolean flag;
-      if (!entity2.isSpectator() && !(entity2 instanceof EndCrystalEntity)) {
-         flag = true;
+   static boolean isCrystal16(Entity crystal447) {
+      boolean isCrystal126;
+      if (!crystal447.isSpectator() && !(crystal447 instanceof EndCrystalEntity)) {
+         isCrystal126 = true;
       } else {
-         flag = false;
+         isCrystal126 = false;
       }
 
-      return flag;
+      return isCrystal126;
    }
 
-   static VoxelShape aiG(Mutable mutable, VoxelShape voxelShape) {
+   static VoxelShape createCrystal17(Mutable mutable, VoxelShape voxelShape) {
       return voxelShape;
    }
 
-   private static Iterator aiH() {
+   private static Iterator createBox3() {
       return new ChunkWorldManager();
    }
 
-   private static BlockCollisionSpliterator a(CollisionView collisionView, Entity entity2, Box box, BiFunction biFunction) {
-      return new BlockCollisionSpliterator(collisionView, entity2, box, false, biFunction);
+   private static BlockCollisionSpliterator createVelocity(CollisionView collisionView, Entity box81, Box box, BiFunction biFunction) {
+      return new BlockCollisionSpliterator(collisionView, box81, box, false, biFunction);
    }
 }

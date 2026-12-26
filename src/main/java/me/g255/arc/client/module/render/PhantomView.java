@@ -18,105 +18,105 @@ public class PhantomView extends ClientModule {
    Setting dynamic = this.registerSetting(new BooleanSetting("Dynamic", "Make your camera move smoothly", false));
    Setting speed = this.registerSetting(new NumberSetting("Speed", "Motion speed", 0.0F, 0.81F, 1.0F));
    Setting thirdSpeed = this.registerSetting(new NumberSetting("ThirdSpeed", "Motion speed for third-person", 0.0F, 0.41F, 1.0F));
-   double e;
-   double f;
-   double g;
-   double h;
-   double i;
-   double j;
-   public static boolean ac;
+   double module117;
+   double module118;
+   double module119;
+   double module120;
+   double module121;
+   double setting92;
+   public static boolean isSetting87;
 
    public PhantomView() {
       super("PhantomView", "Clips your third-person camera through blocks", ModuleCategory.RENDER);
       INSTANCE = this;
    }
 
-   public static PhantomView DG() {
+   public static PhantomView getBlock2() {
       return INSTANCE;
    }
 
-   public static double DH(double d, double d2, double d3) {
-      if (d3 >= 1.0) {
-         return d2;
+   public static double getBlock3(double block7, double block8, double block9) {
+      if (block9 >= 1.0) {
+         return block8;
       }
 
-      if (d3 == 0.0) {
-         return d;
+      if (block9 == 0.0) {
+         return block7;
       }
 
-      double d4;
-      if (d2 > d) {
-         d4 = (Math.max(d2, d) - Math.min(d2, d)) * d3;
+      double amount102;
+      if (block8 > block7) {
+         amount102 = (Math.max(block8, block7) - Math.min(block8, block7)) * block9;
       } else {
-         d4 = -((Math.max(d2, d) - Math.min(d2, d)) * d3);
+         amount102 = -((Math.max(block8, block7) - Math.min(block8, block7)) * block9);
       }
 
-      return d + d4;
+      return block7 + amount102;
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null) {
-         this.e = client.player.getX();
-         this.f = client.player.getEyeY();
-         this.g = client.player.getZ();
-         this.h = this.e;
-         this.i = this.f;
-         this.j = this.g;
+         this.module117 = client.player.getX();
+         this.module118 = client.player.getEyeY();
+         this.module119 = client.player.getZ();
+         this.module120 = this.module117;
+         this.module121 = this.module118;
+         this.setting92 = this.module119;
       }
    }
 
    @EventListener
-   public void DI(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.dynamic.atx()) {
-         this.h = this.e;
-         this.i = this.f;
-         this.j = this.g;
+   public void computeEvent9(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.dynamic.getValue()) {
+         this.module120 = this.module117;
+         this.module121 = this.module118;
+         this.setting92 = this.module119;
          Float floatValue2;
          if (client.options.getPerspective().isFirstPerson()) {
-            floatValue2 = (Float)this.speed.atx();
+            floatValue2 = (Float)this.speed.getValue();
          } else {
-            floatValue2 = (Float)this.thirdSpeed.atx();
+            floatValue2 = (Float)this.thirdSpeed.getValue();
          }
 
-         double d = floatValue2.floatValue();
-         this.e = DH(this.e, client.player.getX(), d);
-         this.f = DH(this.f, client.player.getEyeY(), d);
-         this.g = DH(this.g, client.player.getZ(), d);
+         double event1476 = floatValue2.floatValue();
+         this.module117 = getBlock3(this.module117, client.player.getX(), event1476);
+         this.module118 = getBlock3(this.module118, client.player.getEyeY(), event1476);
+         this.module119 = getBlock3(this.module119, client.player.getZ(), event1476);
       }
    }
 
    @EventListener
    public void onUpdatePosition(UpdatePositionEvent updatePositionEvent) {
-      if ((Boolean)this.dynamic.atx()) {
+      if ((Boolean)this.dynamic.getValue()) {
          Float floatValue2;
          if (client.options.getPerspective().isFirstPerson()) {
-            floatValue2 = (Float)this.speed.atx();
+            floatValue2 = (Float)this.speed.getValue();
          } else {
-            floatValue2 = (Float)this.thirdSpeed.atx();
+            floatValue2 = (Float)this.thirdSpeed.getValue();
          }
 
          if (floatValue2.floatValue() != 1.0) {
-            updatePositionEvent.DF(new Vec3d(this.DL(), this.DM(), this.DN()));
+            updatePositionEvent.createVector13(new Vec3d(this.computeEvent10(), this.computeEvent11(), this.computeTick()));
          }
       }
    }
 
    @EventListener
    public void onClipToSpace(ClipToSpaceEvent clipToSpaceEvent) {
-      clipToSpaceEvent.aim();
-      clipToSpaceEvent.TX((Float)this.distance.atx());
+      clipToSpaceEvent.cancel();
+      clipToSpaceEvent.getEvent25((Float)this.distance.getValue());
    }
 
-   public double DL() {
-      return EntityBoxUtils.BC(this.h, this.e, client.getRenderTickCounter().getTickDelta(true));
+   public double computeEvent10() {
+      return EntityBoxUtils.createVector3(this.module120, this.module117, client.getRenderTickCounter().getTickDelta(true));
    }
 
-   public double DM() {
-      return EntityBoxUtils.BC(this.i, this.f, client.getRenderTickCounter().getTickDelta(true));
+   public double computeEvent11() {
+      return EntityBoxUtils.createVector3(this.module121, this.module118, client.getRenderTickCounter().getTickDelta(true));
    }
 
-   public double DN() {
-      return EntityBoxUtils.BC(this.j, this.g, client.getRenderTickCounter().getTickDelta(true));
+   public double computeTick() {
+      return EntityBoxUtils.createVector3(this.setting92, this.module119, client.getRenderTickCounter().getTickDelta(true));
    }
 }

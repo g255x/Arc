@@ -12,51 +12,51 @@ public class ColorHelper extends Module3 {
    private static ColorHelper INSTANCE;
    Setting booleanSetting1 = this.registerSetting(new BooleanSetting("Friends", "Allows friend system to function", true));
    Setting booleanSetting2 = this.registerSetting(new BooleanSetting("AddNotify", "Notifies players when you add them as a friend", false, this::isBooleanSetting2Visible));
-   Setting colorSetting1 = this.registerSetting(createColorSetting("FriendsColor", "The color for friends in the client", a(), this::isColorSetting1Visible));
+   Setting colorSetting1 = this.registerSetting(createColorSetting("FriendsColor", "The color for friends in the client", createChat(), this::isColorSetting1Visible));
 
    public ColorHelper() {
       super("Socials", "The client socials system", ModuleCategory.CLIENT);
       INSTANCE = this;
    }
 
-   public static ColorHelper wx() {
+   public static ColorHelper createFriend4() {
       return INSTANCE;
    }
 
    @EventListener
    public void onVisitFormatted_1(VisitFormatted_1Event visitFormatted1Event) {
-      visitFormatted1Event.HD(this.wC());
+      visitFormatted1Event.getEvent14(this.computeSetting35());
    }
 
-   public boolean wz() {
-      return (Boolean)this.booleanSetting1.atx();
+   public boolean isSetting49() {
+      return (Boolean)this.booleanSetting1.getValue();
    }
 
-   public boolean wA() {
-      return (Boolean)this.booleanSetting2.atx();
+   public boolean isSetting48() {
+      return (Boolean)this.booleanSetting2.getValue();
    }
 
-   public Color wB() {
-      return (Color)this.colorSetting1.atx();
+   public Color computeSetting34() {
+      return (Color)this.colorSetting1.getValue();
    }
 
-   public int wC() {
-      return this.wB().getRGB();
+   public int computeSetting35() {
+      return this.computeSetting34().getRGB();
    }
 
    private Boolean isColorSetting1Visible() {
-      return (Boolean)this.booleanSetting1.atx();
+      return (Boolean)this.booleanSetting1.getValue();
    }
 
    private Boolean isBooleanSetting2Visible() {
-      return (Boolean)this.booleanSetting1.atx();
+      return (Boolean)this.booleanSetting1.getValue();
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, false, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting259, Color color, Supplier supplier) {
+      return new ColorSetting(str, setting259, color, false, false, supplier);
    }
 
-   private static Color a() {
+   private static Color createChat() {
       return new Color(-10027009);
    }
 }

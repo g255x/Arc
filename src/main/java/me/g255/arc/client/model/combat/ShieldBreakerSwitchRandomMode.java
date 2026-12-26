@@ -5,9 +5,9 @@ public enum ShieldBreakerSwitchRandomMode {
    Random,
    Multi;
 
-   private static final ShieldBreakerSwitchRandomMode[] d = PF();
+   private static final ShieldBreakerSwitchRandomMode[] value21 = createValue17();
 
-   private static ShieldBreakerSwitchRandomMode[] PF() {
+   private static ShieldBreakerSwitchRandomMode[] createValue17() {
       return new ShieldBreakerSwitchRandomMode[]{Switch, Random, Multi};
    }
 }

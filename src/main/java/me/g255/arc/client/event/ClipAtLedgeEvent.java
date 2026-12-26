@@ -1,16 +1,16 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class ClipAtLedgeEvent extends Event {
-   private boolean a;
+   private boolean prevIsEvent;
 
-   public boolean pZ() {
-      return this.a;
+   public boolean isEvent33() {
+      return this.prevIsEvent;
    }
 
-   public void qa() {
-      this.a = true;
+   public void getEvent66() {
+      this.prevIsEvent = true;
    }
 }

@@ -31,12 +31,12 @@ public class GameOptionsMixin2 {
 
    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/GameOptions;load()V", shift = Shift.BEFORE))
    private void hookInit(MinecraftClient client2, File file, CallbackInfo callbackInfo) {
-      this.fov = new SimpleOption("options.fov", SimpleOption.emptyTooltip(), (text2, value) -> {
+      this.fov = new SimpleOption("options.fov", SimpleOption.emptyTooltip(), (target4, value) -> {
          Integer integer = (Integer)value;
          return switch (integer) {
-            case 70 -> GameOptions.getGenericValueText(text2, Text.translatable("options.fov.min"));
-            case 110 -> GameOptions.getGenericValueText(text2, Text.translatable("options.fov.max"));
-            default -> GameOptions.getGenericValueText(text2, integer);
+            case 70 -> GameOptions.getGenericValueText(target4, Text.translatable("options.fov.min"));
+            case 110 -> GameOptions.getGenericValueText(target4, Text.translatable("options.fov.max"));
+            default -> GameOptions.getGenericValueText(target4, integer);
          };
       }, new ValidatingIntSliderCallbacks(30, 175), Codec.DOUBLE.xmap(
          (Function)(value -> (int)((Double)value * 40.0 + 70.0)),
@@ -47,7 +47,7 @@ public class GameOptionsMixin2 {
    @Inject(method = "setPerspective(Lnet/minecraft/client/option/Perspective;)V", at = @At("HEAD"))
    private void hookSetPerspective(Perspective perspective, CallbackInfo callbackInfo) {
       SetPerspectiveEvent setPerspectiveEvent = new SetPerspectiveEvent(perspective);
-      EventBusImpl.INSTANCE.rC(setPerspectiveEvent);
+      EventBusImpl.INSTANCE.computeEvent2(setPerspectiveEvent);
    }
 
 }

@@ -15,98 +15,98 @@ import me.g255.arc.client.utils.StopwatchImpl;
 public class PlaceEchoBoxBlockPosHelper {
    public final BlockPos pos;
    public final StopwatchImpl stopwatchImpl;
-   public boolean c;
+   public boolean isModule97;
    public Box box;
    final PlaceEcho placeEcho;
-   public static boolean a;
+   public static boolean isSetting102;
 
-   public PlaceEchoBoxBlockPosHelper(PlaceEcho placeEcho2, BlockPos pos2) {
+   public PlaceEchoBoxBlockPosHelper(PlaceEcho placeEcho2, BlockPos config147) {
       this.placeEcho = placeEcho2;
-      this.pos = pos2;
+      this.pos = config147;
       this.stopwatchImpl = new StopwatchImpl();
-      this.c = (Boolean)placeEcho2.noFail.atx();
+      this.isModule97 = (Boolean)placeEcho2.noFail.getValue();
       this.box = new Box(this.pos);
    }
 
-   public boolean aZ(Render3DContext render3DContext) {
-      if (!this.c) {
-         BlockPos pos2 = this.pos;
-         if (ConfigContainer.client.world.isAir(pos2)) {
-            Setting setting2 = this.placeEcho.blockedSide;
-            Box box2 = this.box;
+   public boolean isSetting20(Render3DContext render3DContext) {
+      if (!this.isModule97) {
+         BlockPos setting1017 = this.pos;
+         if (ConfigContainer.client.world.isAir(setting1017)) {
+            Setting setting1018 = this.placeEcho.blockedSide;
+            Box setting1019 = this.box;
             BoxRenderer boxRenderer2 = render3DContext.boxRenderer;
-            Box box3 = box2;
-            Color color = (Color)setting2.atx();
-            setting2 = this.placeEcho.blockedLine;
-            Color color2 = color;
-            Box box4 = box3;
+            Box setting1020 = setting1019;
+            Color color = (Color)setting1018.getValue();
+            setting1018 = this.placeEcho.blockedLine;
+            Color setting1021 = color;
+            Box setting1022 = setting1020;
             boxRenderer2 = boxRenderer2;
-            box3 = box4;
-            color = color2;
-            Color temp = (Color)setting2.atx();
-            setting2 = this.placeEcho.boxMode;
-            Color color3 = temp;
-            Color color4 = color;
-            Box box5 = box3;
+            setting1020 = setting1022;
+            color = setting1021;
+            Color setting1023 = (Color)setting1018.getValue();
+            setting1018 = this.placeEcho.boxMode;
+            Color setting1024 = setting1023;
+            Color setting1025 = color;
+            Box setting1026 = setting1020;
             boxRenderer2 = boxRenderer2;
-            box3 = box5;
-            color = color4;
-            temp = color3;
-            ShapeMode shapeMode = (ShapeMode)setting2.atx();
-            Color color5 = temp;
-            Color color6 = color;
-            box5 = box3;
-            boxRenderer2.Za(box5, color6, color5, shapeMode, 0);
-            return this.stopwatchImpl.afq((Number)this.placeEcho.timeOut.atx());
+            setting1020 = setting1026;
+            color = setting1025;
+            setting1023 = setting1024;
+            ShapeMode shapeMode = (ShapeMode)setting1018.getValue();
+            Color setting1027 = setting1023;
+            Color setting1028 = color;
+            setting1026 = setting1020;
+            boxRenderer2.computeColor16(setting1026, setting1028, setting1027, shapeMode, 0);
+            return this.stopwatchImpl.hasElapsed((Number)this.placeEcho.timeOut.getValue());
          }
 
-         this.c = true;
-         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+         this.isModule97 = true;
+         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
       }
 
-      double d = (double)this.stopwatchImpl.afs() / ((Integer)this.placeEcho.fadeTime.atx()).intValue();
-      if (d >= 1.0) {
+      double color866 = (double)this.stopwatchImpl.getElapsedTime() / ((Integer)this.placeEcho.fadeTime.getValue()).intValue();
+      if (color866 >= 1.0) {
          return true;
       }
 
-      d = ((Easing)this.placeEcho.easing.atx()).Yy(d);
-      double d2;
-      if (this.placeEcho.mode.atx() != FadeShrinkMode.Fade && this.placeEcho.mode.atx() != FadeShrinkMode.Both) {
-         d2 = 1.0;
+      color866 = ((Easing)this.placeEcho.easing.getValue()).ease(color866);
+      double timestamp56;
+      if (this.placeEcho.mode.getValue() != FadeShrinkMode.FADESHRINKMODE && this.placeEcho.mode.getValue() != FadeShrinkMode.otherFADESHRINKMODE) {
+         timestamp56 = 1.0;
       } else {
-         d2 = 1.0 - d;
+         timestamp56 = 1.0 - color866;
       }
 
-      double d3 = d2;
-      if (this.placeEcho.mode.atx() != FadeShrinkMode.Shrink && this.placeEcho.mode.atx() != FadeShrinkMode.Both) {
-         d2 = 0.0;
+      double setting1029 = timestamp56;
+      if (this.placeEcho.mode.getValue() != FadeShrinkMode.Shrink && this.placeEcho.mode.getValue() != FadeShrinkMode.otherFADESHRINKMODE) {
+         timestamp56 = 0.0;
       } else {
-         d2 = d;
+         timestamp56 = color866;
       }
 
-      double d4 = d2;
-      double d5;
-      double d6 = d5 = -d4 * 0.5;
-      double d7 = -d4 * 0.5;
-      Box box6 = this.box.expand(d7, d6, d5);
-      Setting setting3 = this.placeEcho.side;
-      BoxRenderer temp2 = render3DContext.boxRenderer;
-      Color temp3 = ColorUtils.iE((Color)setting3.atx(), (int)(((Color)this.placeEcho.side.atx()).getAlpha() * d3));
-      setting3 = this.placeEcho.line;
-      Color color7 = temp3;
-      temp2 = temp2;
-      temp3 = color7;
-      Color temp4 = ColorUtils.iE((Color)setting3.atx(), (int)(((Color)this.placeEcho.line.atx()).getAlpha() * d3));
-      setting3 = this.placeEcho.boxMode;
-      color7 = temp4;
-      Color color8 = temp3;
-      temp2 = temp2;
-      temp3 = color8;
-      temp4 = color7;
-      ShapeMode shapeMode2 = (ShapeMode)setting3.atx();
-      color7 = temp4;
-      color8 = temp3;
-      temp2.Za(box6, color8, color7, shapeMode2, 0);
+      double setting1030 = timestamp56;
+      double setting1031;
+      double setting1032 = setting1031 = -setting1030 * 0.5;
+      double setting1033 = -setting1030 * 0.5;
+      Box setting1034 = this.box.expand(setting1033, setting1032, setting1031);
+      Setting setting1035 = this.placeEcho.side;
+      BoxRenderer setting1036 = render3DContext.boxRenderer;
+      Color setting1037 = ColorUtils.withAlpha((Color)setting1035.getValue(), (int)(((Color)this.placeEcho.side.getValue()).getAlpha() * setting1029));
+      setting1035 = this.placeEcho.line;
+      Color setting1038 = setting1037;
+      setting1036 = setting1036;
+      setting1037 = setting1038;
+      Color setting1039 = ColorUtils.withAlpha((Color)setting1035.getValue(), (int)(((Color)this.placeEcho.line.getValue()).getAlpha() * setting1029));
+      setting1035 = this.placeEcho.boxMode;
+      setting1038 = setting1039;
+      Color setting1040 = setting1037;
+      setting1036 = setting1036;
+      setting1037 = setting1040;
+      setting1039 = setting1038;
+      ShapeMode shapeMode2 = (ShapeMode)setting1035.getValue();
+      setting1038 = setting1039;
+      setting1040 = setting1037;
+      setting1036.computeColor16(setting1034, setting1040, setting1038, shapeMode2, 0);
       return false;
    }
 }

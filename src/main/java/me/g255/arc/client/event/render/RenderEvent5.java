@@ -7,21 +7,21 @@ import me.g255.arc.client.event.Event;
 
 public class RenderEvent5 extends Event {
    public final Entity entity;
-   public final double b;
-   public final double c;
-   public final double d;
-   public final float e;
-   public final float f;
+   public final double event65;
+   public final double event66;
+   public final double event67;
+   public final float event68;
+   public final float event69;
    public final MatrixStack matrices;
    public final VertexConsumerProvider vertexConsumerProvider;
 
-   public RenderEvent5(Entity entity2, double d2, double d3, double d4, float f2, float f3, MatrixStack matrices2, VertexConsumerProvider vertexConsumerProvider2) {
-      this.entity = entity2;
-      this.b = d2;
-      this.c = d3;
-      this.d = d4;
-      this.e = f2;
-      this.f = f3;
+   public RenderEvent5(Entity event242, double event243, double event244, double event245, float event246, float event247, MatrixStack matrices2, VertexConsumerProvider vertexConsumerProvider2) {
+      this.entity = event242;
+      this.event65 = event243;
+      this.event66 = event244;
+      this.event67 = event245;
+      this.event68 = event246;
+      this.event69 = event247;
       this.matrices = matrices2;
       this.vertexConsumerProvider = vertexConsumerProvider2;
    }

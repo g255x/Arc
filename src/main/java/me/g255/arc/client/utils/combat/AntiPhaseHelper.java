@@ -3,26 +3,26 @@ package me.g255.arc.client.utils.combat;
 import net.minecraft.util.math.Direction;
 
 public class AntiPhaseHelper {
-   public static final int[] a = new int[Direction.values().length];
+   public static final int[] currentIndex = new int[Direction.values().length];
 
    static {
       try {
-         a[Direction.EAST.ordinal()] = 1;
+         currentIndex[Direction.EAST.ordinal()] = 1;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[Direction.WEST.ordinal()] = 2;
+         currentIndex[Direction.WEST.ordinal()] = 2;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[Direction.SOUTH.ordinal()] = 3;
+         currentIndex[Direction.SOUTH.ordinal()] = 3;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
 
       try {
-         a[Direction.NORTH.ordinal()] = 4;
+         currentIndex[Direction.NORTH.ordinal()] = 4;
       } catch (NoSuchFieldError noSuchFieldError) {
       }
    }

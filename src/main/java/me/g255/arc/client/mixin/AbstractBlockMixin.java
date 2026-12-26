@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface AbstractBlockMixin {
    @Accessor("slipperiness")
    @Mutable
-   void setSlipperiness(float var1);
+   void setSlipperiness(float targetBlock);
 }

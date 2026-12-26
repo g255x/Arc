@@ -37,110 +37,110 @@ import me.g255.arc.client.module.render.PhantomView;
 import me.g255.arc.client.render.FramebufferFramebuffer;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.UnidentifiedUtils2;
+import me.g255.arc.client.utils.AccountScreenUtils;
 import me.g255.arc.client.satin.ManagedShaderEffect;
 
 public class TextDrawScreen extends Screen {
-   private static final double a = 1.7777777777777777;
-   private static final Identifier b = Identifier.of("arc", "textures/background.png");
-   private static final Identifier c = Identifier.of("arc", "textures/logo.png");
-   private static final Stopwatch d = new StopwatchImpl();
-   public static boolean e;
-   private static double f = 0.5;
-   private static double g = 0.5;
-   private boolean h;
-   private long i;
+   private static final double lastModule = 1.7777777777777777;
+   private static final Identifier firstModule = Identifier.of("arc", "textures/background.png");
+   private static final Identifier tempModule = Identifier.of("arc", "textures/logo.png");
+   private static final Stopwatch otherShader = new StopwatchImpl();
+   public static boolean nextIsShader;
+   private static double nextShader = 0.5;
+   private static double targetShader = 0.5;
+   private boolean targetIsShader;
+   private long currentTexture;
    /** 左下角版本号文字的屏幕矩形，供点击进鸣谢页用 */
    private int versionX;
    private int versionY;
    private int versionW;
    private int versionH;
 
-   public TextDrawScreen(boolean flag) {
+   public TextDrawScreen(boolean currentIsColor) {
       super(Text.of("CustomTitleScreen"));
-      this.h = flag;
+      this.targetIsShader = currentIsColor;
    }
 
-   public static void ey(int n, int n2, int n3, int n4) {
-      if (n != 0 || n2 != 0) {
-         double d2;
-         if (ColorHelper3.auO().auP()) {
-            d2 = 0.01;
+   public static void getColor21(int color47, int color48, int color49, int color50) {
+      if (color47 != 0 || color48 != 0) {
+         double color51;
+         if (ColorHelper3.getInstance().isSetting37()) {
+            color51 = 0.01;
          } else {
-            d2 = 0.02;
+            color51 = 0.02;
          }
 
-         double d3 = d2;
-         f = PhantomView.DH(f, (double)n / n3, d3);
-         g = PhantomView.DH(g, (float)n2 / n4, d3);
-         f = Math.min(f, 1.0);
-         g = Math.min(g, 1.0);
-         f = Math.max(f, 0.0);
-         g = Math.max(g, 0.0);
+         double color52 = color51;
+         nextShader = PhantomView.getBlock3(nextShader, (double)color47 / color49, color52);
+         targetShader = PhantomView.getBlock3(targetShader, (float)color48 / color50, color52);
+         nextShader = Math.min(nextShader, 1.0);
+         targetShader = Math.min(targetShader, 1.0);
+         nextShader = Math.max(nextShader, 0.0);
+         targetShader = Math.max(targetShader, 0.0);
       }
    }
 
-   public static void ez(DrawContext context2, float f2, float f3) {
-      double d2 = f2 / f3;
-      float f4;
-      float f5;
-      if (d2 < 1.7777777777777777) {
-         float f6 = (float)(f3 * 1.7777777777777777);
-         f4 = 200.0F + (f6 - f2);
-         f5 = 200.0F;
-      } else if (d2 > 1.7777777777777777) {
-         float f7 = (float)(f2 / 1.7777777777777777);
-         f4 = 200.0F;
-         f5 = 200.0F + (f7 - f3);
+   public static void getValue73(DrawContext context2, float amount13, float amount14) {
+      double amount15 = amount13 / amount14;
+      float amount16;
+      float amount17;
+      if (amount15 < 1.7777777777777777) {
+         float amount18 = (float)(amount14 * 1.7777777777777777);
+         amount16 = 200.0F + (amount18 - amount13);
+         amount17 = 200.0F;
+      } else if (amount15 > 1.7777777777777777) {
+         float shader11 = (float)(amount13 / 1.7777777777777777);
+         amount16 = 200.0F;
+         amount17 = 200.0F + (shader11 - amount14);
       } else {
-         f4 = 200.0F;
-         f5 = 200.0F;
+         amount16 = 200.0F;
+         amount17 = 200.0F;
       }
 
-      if (ColorHelper3.auO().auP()) {
+      if (ColorHelper3.getInstance().isSetting37()) {
          ManagedShaderEffect managedShaderEffect = Managers.framebufferBuilderHelper.getManagedShaderEffect2();
          managedShaderEffect.setUniformValue("resolution", Mc.client.getWindow().getScaledWidth(), Mc.client.getWindow().getScaledHeight());
-         managedShaderEffect.setUniformValue("time", (float)d.afs() / 1000.0F);
-         managedShaderEffect.setUniformValue("mouse", (float)f, (float)(1.0 - g));
+         managedShaderEffect.setUniformValue("time", (float)otherShader.getElapsedTime() / 1000.0F);
+         managedShaderEffect.setUniformValue("mouse", (float)nextShader, (float)(1.0 - targetShader));
          managedShaderEffect.render(Mc.client.getRenderTickCounter().getTickDelta(true));
       } else {
-         RenderSystem.setShaderTexture(0, b);
-         final float f8 = f3;
-         final float f9 = f2;
-         final float f10 = f5;
-         final float f11 = f4;
+         RenderSystem.setShaderTexture(0, firstModule);
+         final float shader12 = amount14;
+         final float shader13 = amount13;
+         final float shader14 = amount17;
+         final float shader15 = amount16;
          final DrawContext context3 = context2;
-         FramebufferFramebuffer.adP(16, new Runnable() {
+         FramebufferFramebuffer.createFramebuffer7(16, new Runnable() {
             @Override
             public void run() {
-               TextDrawScreen.eL(context3, f11, f10, f9, f8);
+               TextDrawScreen.setWidget11(context3, shader15, shader14, shader13, shader12);
             }
          });
       }
    }
 
-   public static void eA(DrawContext context2, float f2, float f3, float f4, float f5, float f6, float f7) {
-      eB(context2, f2, f3, f4, f5, f4, f5, f6, f7);
+   public static void createFramebuffer9(DrawContext context2, float framebuffer17, float framebuffer18, float framebuffer19, float framebuffer20, float framebuffer21, float framebuffer22) {
+      setMatrix(context2, framebuffer17, framebuffer18, framebuffer19, framebuffer20, framebuffer19, framebuffer20, framebuffer21, framebuffer22);
    }
 
-   private static void eB(DrawContext context2, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-      eC(context2, f2, f2 + f4, f3, f3 + f5, f6, f7, f8, f9);
+   private static void setMatrix(DrawContext context2, float matrix21, float matrix22, float matrix23, float matrix24, float matrix25, float matrix26, float matrix27, float matrix28) {
+      setMatrix2(context2, matrix21, matrix21 + matrix23, matrix22, matrix22 + matrix24, matrix25, matrix26, matrix27, matrix28);
    }
 
-   private static void eC(DrawContext context2, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-      eD(context2.getMatrices().peek().getPositionMatrix(), f2, f3, f4, f5, 0.0F / f8, (0.0F + f6) / f8, 0.0F / f9, (0.0F + f7) / f9);
+   private static void setMatrix2(DrawContext context2, float matrix29, float matrix30, float matrix31, float matrix32, float matrix33, float matrix34, float matrix35, float matrix36) {
+      renderMatrix36(context2.getMatrices().peek().getPositionMatrix(), matrix29, matrix30, matrix31, matrix32, 0.0F / matrix35, (0.0F + matrix33) / matrix35, 0.0F / matrix36, (0.0F + matrix34) / matrix36);
    }
 
-   private static void eD(Matrix4f matrix4f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+   private static void renderMatrix36(Matrix4f matrix4f, float matrix37, float matrix38, float matrix39, float matrix40, float matrix41, float matrix42, float matrix43, float matrix44) {
       RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-      Tessellator temp = Tessellator.getInstance();
+      Tessellator matrix45 = Tessellator.getInstance();
       VertexFormat vertexFormat = VertexFormats.POSITION_TEXTURE;
       DrawMode drawMode = DrawMode.QUADS;
-      BufferBuilder bufferBuilder = temp.begin(drawMode, vertexFormat);
-      bufferBuilder.vertex(matrix4f, f2, f4, 0.0F).texture(f6, f8);
-      bufferBuilder.vertex(matrix4f, f2, f5, 0.0F).texture(f6, f9);
-      bufferBuilder.vertex(matrix4f, f3, f5, 0.0F).texture(f7, f9);
-      bufferBuilder.vertex(matrix4f, f3, f4, 0.0F).texture(f7, f8);
+      BufferBuilder bufferBuilder = matrix45.begin(drawMode, vertexFormat);
+      bufferBuilder.vertex(matrix4f, matrix37, matrix39, 0.0F).texture(matrix41, matrix43);
+      bufferBuilder.vertex(matrix4f, matrix37, matrix40, 0.0F).texture(matrix41, matrix44);
+      bufferBuilder.vertex(matrix4f, matrix38, matrix40, 0.0F).texture(matrix42, matrix44);
+      bufferBuilder.vertex(matrix4f, matrix38, matrix39, 0.0F).texture(matrix42, matrix43);
       BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
    }
 
@@ -154,97 +154,97 @@ public class TextDrawScreen extends Screen {
 
    protected void init() {
       Text text = Text.of(("Minecraft " + SharedConstants.getGameVersion().getName()).toLowerCase());
-      int n = RenderUtils.acF(text.getString());
-      int n2 = this.width / 2 - 200 / 2;
-      int n3 = this.height / 2 - 48 + 30;
-      boolean flag = Bootstrap.NY();
-      if (flag) {
+      int widget99 = RenderUtils.getTextWidth(text.getString());
+      int widget100 = this.width / 2 - 200 / 2;
+      int widget101 = this.height / 2 - 48 + 30;
+      boolean currentIsWidget = Bootstrap.isMouse4();
+      if (currentIsWidget) {
          try {
             Class.forName("ru.vidtu.ias.screen.AccountScreen");
-            n3 += -12;
+            widget101 += -12;
          } catch (Exception exception) {
-            Bootstrap.Ob("Not found IAS");
-            flag = false;
+            Bootstrap.logError("Not found IAS");
+            currentIsWidget = false;
          }
       }
 
-      this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(TextManager.aip("arc-menu-singleplayer")), this::eK).EE("5").EB(n2, n3, 200).EF());
-      this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(TextManager.aip("arc-menu-multiplayer")), this::eJ).EE("4").EB(n2, n3 + 24, 200).EF());
-      this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(TextManager.aip("arc-menu-options")), this::eI).EE("7").EB(n2, n3 + 72, 98).EF());
-      this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(TextManager.aip("arc-menu-quit")), this::eH).EE("X").EB(n2 + 102, n3 + 72, 98).EF());
-      if (flag) {
-         this.addDrawableChild(DrawTextPressableWidget.apm(Text.literal(TextManager.aip("arc-menu-altmanager")), this::eG).EE("c").EB(n2, n3 + 48, 200).EF());
+      this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(TextManager.computeConfig11("arc-menu-singleplayer")), this::setWidget10).createWidget2("5").getValue8(widget100, widget101, 200).createWidget3());
+      this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(TextManager.computeConfig11("arc-menu-multiplayer")), this::setWidget9).createWidget2("4").getValue8(widget100, widget101 + 24, 200).createWidget3());
+      this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(TextManager.computeConfig11("arc-menu-options")), this::setWidget8).createWidget2("7").getValue8(widget100, widget101 + 72, 98).createWidget3());
+      this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(TextManager.computeConfig11("arc-menu-quit")), this::setWidget7).createWidget2("X").getValue8(widget100 + 102, widget101 + 72, 98).createWidget3());
+      if (currentIsWidget) {
+         this.addDrawableChild(DrawTextPressableWidget.createWidget11(Text.literal(TextManager.computeConfig11("arc-menu-altmanager")), this::setWidget6).createWidget2("c").getValue8(widget100, widget101 + 48, 200).createWidget3());
       }
 
-      int n4 = RenderUtils.acG();
-      this.addDrawableChild(new TextDrawButtonWidget(this.height - n4 - 4, n, text, this::eF));
+      int widget102 = RenderUtils.getTextHeight();
+      this.addDrawableChild(new TextDrawButtonWidget(this.height - widget102 - 4, widget99, text, this::setWidget5));
    }
 
    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-      ey(mouseX, mouseY, this.width, this.height);
-      if (this.i == 0L && this.h) {
-         this.i = Util.getMeasuringTimeMs();
+      getColor21(mouseX, mouseY, this.width, this.height);
+      if (this.currentTexture == 0L && this.targetIsShader) {
+         this.currentTexture = Util.getMeasuringTimeMs();
       }
 
-      float f2 = 1.0F;
-      if (this.h) {
-         float f3 = (float)(Util.getMeasuringTimeMs() - this.i) / 2000.0F;
-         if (f3 > 1.0F) {
-            this.h = false;
+      float widget103 = 1.0F;
+      if (this.targetIsShader) {
+         float currentMouse = (float)(Util.getMeasuringTimeMs() - this.currentTexture) / 2000.0F;
+         if (currentMouse > 1.0F) {
+            this.targetIsShader = false;
          } else {
-            f2 = MathHelper.clampedMap(MathHelper.clamp(f3, 0.0F, 1.0F), 0.5F, 1.0F, 0.0F, 1.0F);
+            widget103 = MathHelper.clampedMap(MathHelper.clamp(currentMouse, 0.0F, 1.0F), 0.5F, 1.0F, 0.0F, 1.0F);
          }
 
-         this.eE(f2);
+         this.setShader3(widget103);
       }
 
       this.renderPanoramaBackground(context, delta);
-      int n = MathHelper.ceil(f2 * 255.0F) << 24;
-      if ((n & -67108864) != 0) {
-         Iterator iterator2 = this.drawables.iterator();
+      int color53 = MathHelper.ceil(widget103 * 255.0F) << 24;
+      if ((color53 & -67108864) != 0) {
+         Iterator lastMouse = this.drawables.iterator();
 
-         while (iterator2.hasNext()) {
-            ((Drawable)iterator2.next()).render(context, mouseX, mouseY, delta);
+         while (lastMouse.hasNext()) {
+            ((Drawable)lastMouse.next()).render(context, mouseX, mouseY, delta);
          }
 
-        int n2 = RenderUtils.acG();
-         String versionText = (me.g255.arc.Arc.NAME + " " + me.g255.arc.Arc.VERSION).toLowerCase();
-         float versionY = this.height - n2 * 2 - 4;
-         int versionWidth = RenderUtils.acF(versionText);
+        int color54 = RenderUtils.getTextHeight();
+         String versionText = (me.g255.arc.Arc.nextFriend + " " + me.g255.arc.Arc.VERSION).toLowerCase();
+         float versionY = this.height - color54 * 2 - 4;
+         int versionWidth = RenderUtils.getTextWidth(versionText);
          this.versionX = 5;
          this.versionY = (int)versionY;
          this.versionW = versionWidth;
-         this.versionH = n2;
+         this.versionH = color54;
          boolean versionHovered = mouseX >= this.versionX && mouseX <= this.versionX + versionWidth
-               && mouseY >= this.versionY - 1 && mouseY <= this.versionY + n2 + 1;
-         int versionColor = (versionHovered ? 0xFFD166 : 0xFFFFFF) | n;
-         RenderUtils.acE(context, versionText, 5.0F, versionY, versionColor);
+               && mouseY >= this.versionY - 1 && mouseY <= this.versionY + color54 + 1;
+         int versionColor = (versionHovered ? 0xFFD166 : 0xFFFFFF) | color53;
+         RenderUtils.computeGlyph3(context, versionText, 5.0F, versionY, versionColor);
       }
 
-      int n4 = this.height / 2 - 48 - 30;
+      int shader16 = this.height / 2 - 48 - 30;
       RenderSystem.enableBlend();
-      Color color = ColorHelper3.auO().auU();
-      float f5 = color.getRed() / 255.0F;
-      float temp3 = color.getGreen() / 255.0F;
-      float temp4 = color.getBlue() / 255.0F;
-      float f6 = f2;
-      float f7 = temp4;
-      float f8 = temp3;
-      float f9 = f5;
-      context.setShaderColor(f9, f8, f7, f6);
-      RenderSystem.setShaderTexture(0, c);
-      eA(context, (int)(this.width / 2.0 - 76.0), n4 - 14, 150.0F, 54.0F, 150.0F, 54.0F);
+      Color color = ColorHelper3.getInstance().createSetting87();
+      float shader17 = color.getRed() / 255.0F;
+      float shader18 = color.getGreen() / 255.0F;
+      float shader19 = color.getBlue() / 255.0F;
+      float shader20 = widget103;
+      float shader21 = shader19;
+      float shader22 = shader18;
+      float shader23 = shader17;
+      context.setShaderColor(shader23, shader22, shader21, shader20);
+      RenderSystem.setShaderTexture(0, tempModule);
+      createFramebuffer9(context, (int)(this.width / 2.0 - 76.0), shader16 - 14, 150.0F, 54.0F, 150.0F, 54.0F);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.disableBlend();
    }
 
-   private void eE(float f2) {
-      Iterator iterator2 = this.children().iterator();
+   private void setShader3(float shader24) {
+      Iterator shader25 = this.children().iterator();
 
-      while (iterator2.hasNext()) {
-         Element element = (Element)iterator2.next();
+      while (shader25.hasNext()) {
+         Element element = (Element)shader25.next();
          if (element instanceof ClickableWidget) {
-            ((ClickableWidget)element).setAlpha(f2);
+            ((ClickableWidget)element).setAlpha(shader24);
          }
       }
    }
@@ -253,12 +253,12 @@ public class TextDrawScreen extends Screen {
    }
 
    protected void renderPanoramaBackground(DrawContext context, float delta) {
-      if (ColorHelper3.auO().auQ()) {
-         ez(context, this.width, this.height);
+      if (ColorHelper3.getInstance().isEvent23()) {
+         getValue73(context, this.width, this.height);
       } else {
-         int n = this.height;
-         int n2 = this.width;
-         ROTATING_PANORAMA_RENDERER.render(context, n2, n, 1.0F, delta);
+         int color55 = this.height;
+         int color56 = this.width;
+         ROTATING_PANORAMA_RENDERER.render(context, color56, color55, 1.0F, delta);
       }
    }
 
@@ -275,41 +275,41 @@ public class TextDrawScreen extends Screen {
       return super.mouseClicked(mouseX, mouseY, button);
    }
 
-   private void eF(ButtonWidget buttonWidget) {
-      e = true;
-      MinecraftClient temp = this.client;
+   private void setWidget5(ButtonWidget buttonWidget) {
+      nextIsShader = true;
+      MinecraftClient widget104 = this.client;
       TitleScreen titleScreen = new TitleScreen();
-      temp.setScreen((Screen)titleScreen);
-      e = false;
+      widget104.setScreen((Screen)titleScreen);
+      nextIsShader = false;
    }
 
-   private void eG(DrawTextPressableWidget drawTextPressableWidget) {
-      UnidentifiedUtils2.mM(this);
+   private void setWidget6(DrawTextPressableWidget drawTextPressableWidget) {
+      AccountScreenUtils.setWidget12(this);
    }
 
-   private void eH(DrawTextPressableWidget drawTextPressableWidget) {
+   private void setWidget7(DrawTextPressableWidget drawTextPressableWidget) {
       this.client.scheduleStop();
    }
 
-   private void eI(DrawTextPressableWidget drawTextPressableWidget) {
-      MinecraftClient temp = this.client;
+   private void setWidget8(DrawTextPressableWidget drawTextPressableWidget) {
+      MinecraftClient widget105 = this.client;
       OptionsScreen optionsScreen = new OptionsScreen(this, this.client.options);
-      temp.setScreen((Screen)optionsScreen);
+      widget105.setScreen((Screen)optionsScreen);
    }
 
-   private void eJ(DrawTextPressableWidget drawTextPressableWidget) {
-      MinecraftClient temp = this.client;
+   private void setWidget9(DrawTextPressableWidget drawTextPressableWidget) {
+      MinecraftClient widget106 = this.client;
       MultiplayerScreen multiplayerScreen = new MultiplayerScreen(this);
-      temp.setScreen((Screen)multiplayerScreen);
+      widget106.setScreen((Screen)multiplayerScreen);
    }
 
-   private void eK(DrawTextPressableWidget drawTextPressableWidget) {
-      MinecraftClient temp = this.client;
+   private void setWidget10(DrawTextPressableWidget drawTextPressableWidget) {
+      MinecraftClient widget107 = this.client;
       SelectWorldScreen selectWorldScreen = new SelectWorldScreen(this);
-      temp.setScreen((Screen)selectWorldScreen);
+      widget107.setScreen((Screen)selectWorldScreen);
    }
 
-   static void eL(DrawContext context2, float f2, float f3, float f4, float f5) {
-      eA(context2, (float)(-f2 * f), (float)(-f3 * g), f4 + f2, f5 + f3, f4 + f2, f5 + f3);
+   static void setWidget11(DrawContext context2, float widget108, float widget109, float widget110, float widget111) {
+      createFramebuffer9(context2, (float)(-widget108 * nextShader), (float)(-widget109 * targetShader), widget110 + widget108, widget111 + widget109, widget110 + widget108, widget111 + widget109);
    }
 }

@@ -1,8 +1,8 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class MouseDraggedEvent extends Event {
-   public static boolean ar;
+   public static boolean isEvent45;
 }

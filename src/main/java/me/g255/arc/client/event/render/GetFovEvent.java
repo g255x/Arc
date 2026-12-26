@@ -1,18 +1,18 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetFovEvent extends Event {
-   private double a;
-   public static boolean cy;
+   private double event54;
+   public static boolean isEvent107;
 
-   public double Ab() {
-      return this.a;
+   public double getEvent() {
+      return this.event54;
    }
 
-   public void Ac(double d) {
-      this.a = d;
+   public void getEvent2(double event228) {
+      this.event54 = event228;
    }
 }

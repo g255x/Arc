@@ -62,21 +62,21 @@ public class AntiPhase extends Multitask {
    Setting placeRange = this.registerSetting(new NumberSetting("PlaceRange", "Interact block reach", 0.0, 4.5, 8.0));
    Setting entityRange = this.registerSetting(new NumberSetting("EntityRange", "Interact entity reach", 0.0, 3.0, 8.0));
    Setting ladder = this.registerSetting(new BooleanSetting("Ladder", "", true));
-   Setting onlyHard = this.registerSetting(new BooleanSetting("OnlyHard", "", true, this.ladder::atx));
+   Setting onlyHard = this.registerSetting(new BooleanSetting("OnlyHard", "", true, this.ladder::getValue));
    Setting itemFrame = this.registerSetting(new BooleanSetting("ItemFrame", "", true));
-   Setting fill = this.registerSetting(new BooleanSetting("Fill", "", false, this.itemFrame::atx));
-   Setting always = this.registerSetting(new BooleanSetting("Always", "", false, this.itemFrame::atx));
+   Setting nextMineTarget = this.registerSetting(new BooleanSetting("Fill", "", false, this.itemFrame::getValue));
+   Setting always = this.registerSetting(new BooleanSetting("Always", "", false, this.itemFrame::getValue));
    Setting paint = this.registerSetting(new BooleanSetting("Paint", "", true));
    Setting scaffolding = this.registerSetting(new BooleanSetting("Scaffolding", "", true));
-   Setting fire = this.registerSetting(new BooleanSetting("Fire", "", true));
-   Setting detectMining = this.registerSetting(new BooleanSetting("DetectMining", "", true, this.fire::atx));
+   Setting targetMineTarget = this.registerSetting(new BooleanSetting("Fire", "", true));
+   Setting detectMining = this.registerSetting(new BooleanSetting("DetectMining", "", true, this.targetMineTarget::getValue));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "", true));
    Setting collideSkip = this.registerSetting(new BooleanSetting("CollideSkip", "", true));
    Setting crawlingSkip = this.registerSetting(new BooleanSetting("CrawlingSkip", "", true));
    Setting inAirSkip = this.registerSetting(new BooleanSetting("InAirSkip", "", false));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "", 0, 100, 2000));
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   public static boolean m;
+   public static boolean nextIsMineTarget;
 
    public AntiPhase() {
       super("AntiPhase", "", ModuleCategory.COMBAT);
@@ -84,48 +84,48 @@ public class AntiPhase extends Multitask {
 
    // $VF: Unable to simplify switch on enum
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-   private static Box yT(Direction direction, BlockPos pos) {
+   private static Box createSetting135(Direction direction, BlockPos pos) {
       Box box = null;
-      double d = direction.getOffsetX() * 0.5 + pos.getX() + 0.5;
-      double d2 = pos.getY();
-      double d3 = direction.getOffsetZ() * 0.5 + pos.getZ() + 0.5;
-      switch (AntiPhaseHelper.a[direction.ordinal()]) {
+      double position62 = direction.getOffsetX() * 0.5 + pos.getX() + 0.5;
+      double position63 = pos.getY();
+      double position64 = direction.getOffsetZ() * 0.5 + pos.getZ() + 0.5;
+      switch (AntiPhaseHelper.currentIndex[direction.ordinal()]) {
          case 1:
-            box = new Box(d, d2, d3, d + 0.1875, d2 + 1.0, d3 + 1.0);
+            box = new Box(position62, position63, position64, position62 + 0.1875, position63 + 1.0, position64 + 1.0);
             break;
          case 2:
-            box = new Box(d, d2, d3, d - 0.1875, d2 + 1.0, d3 + 1.0);
+            box = new Box(position62, position63, position64, position62 - 0.1875, position63 + 1.0, position64 + 1.0);
             break;
          case 3:
-            box = new Box(d, d2, d3, d + 1.0, d2 + 1.0, d3 + 0.1875);
+            box = new Box(position62, position63, position64, position62 + 1.0, position63 + 1.0, position64 + 0.1875);
             break;
          case 4:
-            box = new Box(d, d2, d3, d + 1.0, d2 + 1.0, d3 - 0.1875);
+            box = new Box(position62, position63, position64, position62 + 1.0, position63 + 1.0, position64 - 0.1875);
       }
 
       return box;
    }
 
-   public static boolean yU(Box box) {
-      ClientWorld temp = client.world;
+   public static boolean isBox10(Box box) {
+      ClientWorld oldBox = client.world;
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return AntiPhase.zf((Entity)obj);
+         public boolean test(Object box2) {
+            return AntiPhase.isEntity25((Entity)box2);
          }
       };
-      Iterator iterator2 = temp.getOtherEntities((Entity)null, box, predicate).iterator();
+      Iterator box3 = oldBox.getOtherEntities((Entity)null, box, predicate).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2.isAlive()
-            && !(entity2 instanceof ItemEntity)
-            && !(entity2 instanceof ExperienceOrbEntity)
-            && !(entity2 instanceof ExperienceBottleEntity)
-            && !(entity2 instanceof ArrowEntity)
-            && !(entity2 instanceof ItemFrameEntity)) {
-            Box box2 = entity2.getBoundingBox();
-            if (box.intersects(box2)) {
+      while (box3.hasNext()) {
+         Entity box4 = (Entity)box3.next();
+         if (box4.isAlive()
+            && !(box4 instanceof ItemEntity)
+            && !(box4 instanceof ExperienceOrbEntity)
+            && !(box4 instanceof ExperienceBottleEntity)
+            && !(box4 instanceof ArrowEntity)
+            && !(box4 instanceof ItemFrameEntity)) {
+            Box box5 = box4.getBoundingBox();
+            if (box.intersects(box5)) {
                return true;
             }
          }
@@ -135,65 +135,65 @@ public class AntiPhase extends Multitask {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   public void yV(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      Iterator iterator2;
-      Entity entity2;
+   public void getEvent68(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      Iterator event728;
+      Entity event729;
       label1997: {
          label1902: {
             label2002: {
                label1786: {
-                  Object obj;
+                  Object event730;
                   label1785: {
                      label1796: {
                         label1876: {
-                           Object obj2;
-                           Object obj3;
-                           Object obj4;
+                           Object slot39;
+                           Object surroundBlock17;
+                           Object position65;
                            label1782: {
                               label1781: {
-                                 Object obj5;
-                                 double d;
-                                 int n;
-                                 int n2;
-                                 double d2;
+                                 Object position66;
+                                 double distance26;
+                                 int slot40;
+                                 int slot41;
+                                 double distance27;
                                  BlockState state;
-                                 int n3;
-                                 double d3;
-                                 double d4;
-                                 int n4;
+                                 int slot42;
+                                 double distance28;
+                                 double distance29;
+                                 int slot43;
                                  Vec3d vec;
-                                 int n5;
-                                 int n6;
-                                 int n7;
-                                 iterator2 = null;
-                                 entity2 = null;
-                                 obj = null;
-                                 obj2 = null;
-                                 obj3 = null;
-                                 obj4 = null;
-                                 obj5 = null;
-                                 d = 0.0;
-                                 n = 0;
-                                 n2 = 0;
-                                 d2 = 0.0;
+                                 int vector44;
+                                 int vector45;
+                                 int vector46;
+                                 event728 = null;
+                                 event729 = null;
+                                 event730 = null;
+                                 slot39 = null;
+                                 surroundBlock17 = null;
+                                 position65 = null;
+                                 position66 = null;
+                                 distance26 = 0.0;
+                                 slot40 = 0;
+                                 slot41 = 0;
+                                 distance27 = 0.0;
                                  state = null;
-                                 n3 = 0;
-                                 d3 = 0.0;
-                                 d4 = 0.0;
-                                 n4 = 0;
+                                 slot42 = 0;
+                                 distance28 = 0.0;
+                                 distance29 = 0.0;
+                                 slot43 = 0;
                                  vec = null;
                                  label1780:
-                                 if (!(Boolean)this.breakSetting.atx()) {
+                                 if (!(Boolean)this.breakSetting.getValue()) {
                                     if (client.player.isUsingItem()) {
                                        return;
                                     }
 
-                                    if (Blink.bm()) {
+                                    if (Blink.isSetting41()) {
                                        return;
                                     }
 
@@ -201,525 +201,525 @@ public class AntiPhase extends Multitask {
                                        label1877: {
                                           this.list.clear();
                                           final AntiPhase antiPhase = this;
-                                          TargetUtils.WY(this.list, new Predicate() {
+                                          TargetUtils.createTarget7(this.list, new Predicate() {
                                              @Override
                                              public boolean test(Object tickEntitiesPreEvent) {
-                                                return antiPhase.za((Entity)tickEntitiesPreEvent);
+                                                return antiPhase.isDistance18((Entity)tickEntitiesPreEvent);
                                              }
-                                          }, (TargetPriority)this.sortPriority.atx(), (Integer)this.maxTargets.atx());
-                                          iterator2 = this.list.iterator();
-                                          if (iterator2.hasNext()) {
+                                          }, (TargetPriority)this.sortPriority.getValue(), (Integer)this.maxTargets.getValue());
+                                          event728 = this.list.iterator();
+                                          if (event728.hasNext()) {
                                              label1773:
                                              while (true) {
-                                                entity2 = (Entity)iterator2.next();
-                                                if (!(Boolean)this.crawlingSkip.atx()) {
+                                                event729 = (Entity)event728.next();
+                                                if (!(Boolean)this.crawlingSkip.getValue()) {
                                                    break label1877;
                                                 }
 
-                                                if (!entity2.isCrawling()) {
-                                                   if (!(Boolean)this.inAirSkip.atx()) {
+                                                if (!event729.isCrawling()) {
+                                                   if (!(Boolean)this.inAirSkip.getValue()) {
                                                       break label1777;
                                                    }
 
-                                                   if (entity2.isOnGround()) {
-                                                      if (!(Boolean)this.collideSkip.atx()) {
-                                                         n5 = 827361856;
-                                                         n7 = -782885237;
-                                                         n6 = 1819682119;
+                                                   if (event729.isOnGround()) {
+                                                      if (!(Boolean)this.collideSkip.getValue()) {
+                                                         vector44 = 827361856;
+                                                         vector46 = -782885237;
+                                                         vector45 = 1819682119;
                                                          break label1780;
                                                       }
 
-                                                      if (!CollisionUtils.aiy(entity2, entity2.getBoundingBox())
-                                                         && this.stopwatchImpl.afq((Number)this.delay.atx())) {
-                                                         if (!(Boolean)this.scaffolding.atx()) {
-                                                            n5 = -1808263368;
-                                                            n7 = 846618242;
-                                                            n6 = 1433311613;
+                                                      if (!CollisionUtils.isBox4(event729, event729.getBoundingBox())
+                                                         && this.stopwatchImpl.hasElapsed((Number)this.delay.getValue())) {
+                                                         if (!(Boolean)this.scaffolding.getValue()) {
+                                                            vector44 = -1808263368;
+                                                            vector46 = 846618242;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         ClientWorld temp = client.world;
-                                                         BlockPos pos = entity2.getBlockPos();
-                                                         if (!temp.getBlockState(pos).isReplaceable()) {
-                                                            n5 = 138950266;
-                                                            n7 = -1610016001;
-                                                            n6 = 1433311613;
+                                                         ClientWorld slot44 = client.world;
+                                                         BlockPos pos = event729.getBlockPos();
+                                                         if (!slot44.getBlockState(pos).isReplaceable()) {
+                                                            vector44 = 138950266;
+                                                            vector46 = -1610016001;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         obj = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj).LL()) {
-                                                            n5 = -1808263368;
-                                                            n7 = 846618242;
-                                                            n6 = 1433311613;
+                                                         event730 = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)event730).isSlotValid()) {
+                                                            vector44 = -1808263368;
+                                                            vector46 = 846618242;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = entity2.getBlockPos();
-                                                         obj3 = null;
-                                                         obj4 = PlacementUtils.Fk((BlockPos)obj2, 6.0);
-                                                         if ((Direction)obj4 != null) {
-                                                            n5 = 1609217358;
-                                                            n7 = 699467869;
-                                                            n6 = 1495066387;
+                                                         slot39 = event729.getBlockPos();
+                                                         surroundBlock17 = null;
+                                                         position65 = PlacementUtils.computePosition3((BlockPos)slot39, 6.0);
+                                                         if ((Direction)position65 != null) {
+                                                            vector44 = 1609217358;
+                                                            vector46 = 699467869;
+                                                            vector45 = 1495066387;
                                                             break label1780;
                                                          }
 
-                                                         if ((obj3 = this.yX(((BlockPos)obj2).down())) == null) {
-                                                            n5 = 830625438;
-                                                            n7 = 1082577447;
-                                                            n6 = 1822751129;
+                                                         if ((surroundBlock17 = this.getPosition22(((BlockPos)slot39).down())) == null) {
+                                                            vector44 = 830625438;
+                                                            vector46 = 1082577447;
+                                                            vector45 = 1822751129;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos2 = ((BlockPos)obj2).down();
-                                                         if (!(temp.getBlockState(pos2).getBlock() instanceof ScaffoldingBlock)) {
-                                                            n5 = 1783802820;
-                                                            n7 = 149808841;
-                                                            n6 = 1822751129;
-                                                            break label1780;
-                                                         }
-
-                                                         if (!client.player.isSneaking()) {
-                                                            n5 = -1739953834;
-                                                            n7 = -223642522;
-                                                            n6 = 1495066387;
+                                                         slot44 = client.world;
+                                                         BlockPos position67 = ((BlockPos)slot39).down();
+                                                         if (!(slot44.getBlockState(position67).getBlock() instanceof ScaffoldingBlock)) {
+                                                            vector44 = 1783802820;
+                                                            vector46 = 149808841;
+                                                            vector45 = 1822751129;
                                                             break label1780;
                                                          }
 
                                                          if (!client.player.isSneaking()) {
-                                                            n5 = -1808263368;
-                                                            n7 = 846618242;
-                                                            n6 = 1433311613;
+                                                            vector44 = -1739953834;
+                                                            vector46 = -223642522;
+                                                            vector45 = 1495066387;
                                                             break label1780;
                                                          }
 
-                                                         if ((obj3 = this.yW(((BlockPos)obj2).down())) == null) {
-                                                            n5 = 1402522400;
-                                                            n7 = 1751789169;
-                                                            n6 = 1433311613;
+                                                         if (!client.player.isSneaking()) {
+                                                            vector44 = -1808263368;
+                                                            vector46 = 846618242;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos3 = ((BlockPos)obj2).down();
-                                                         if (!(temp.getBlockState(pos3).getBlock() instanceof ScaffoldingBlock)) {
-                                                            n5 = 138950266;
-                                                            n7 = -1610016001;
-                                                            n6 = 1433311613;
+                                                         if ((surroundBlock17 = this.computePosition37(((BlockPos)slot39).down())) == null) {
+                                                            vector44 = 1402522400;
+                                                            vector46 = 1751789169;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         if ((Direction)obj4 == null) {
-                                                            n5 = 1142234182;
-                                                            n7 = -187538601;
-                                                            n6 = 1122192923;
+                                                         slot44 = client.world;
+                                                         BlockPos position68 = ((BlockPos)slot39).down();
+                                                         if (!(slot44.getBlockState(position68).getBlock() instanceof ScaffoldingBlock)) {
+                                                            vector44 = 138950266;
+                                                            vector46 = -1610016001;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         Vec3d vec2 = ((BlockPos)obj2).offset((Direction)obj4).toCenterPos();
-                                                         double temp2 = ((Direction)obj4).getOpposite().getVector().getX() * 0.5;
-                                                         double d5 = ((Direction)obj4).getOpposite().getVector().getZ() * 0.5;
-                                                         double d6 = ((Direction)obj4).getOpposite().getVector().getY() * 0.5;
-                                                         double d7 = temp2;
-                                                         vec = vec2.add(d7, d6, d5);
-                                                         obj5 = vec;
-                                                         d = client.player.getEyePos().distanceTo(vec);
-                                                         if (!(d <= (Double)this.placeRange.atx())) {
-                                                            n5 = -1808263368;
-                                                            n7 = 846618242;
-                                                            n6 = 1433311613;
+                                                         if ((Direction)position65 == null) {
+                                                            vector44 = 1142234182;
+                                                            vector46 = -187538601;
+                                                            vector45 = 1122192923;
                                                             break label1780;
                                                          }
 
-                                                         n2 = Managers.inventoryTracker.JS();
-                                                         ((StackSlotHelper)obj).LO(n2);
-                                                         temp = client.world;
-                                                         BlockPos pos4 = ((BlockPos)obj2).down();
-                                                         if (!(temp.getBlockState(pos4).getBlock() instanceof ScaffoldingBlock)) {
-                                                            n5 = 11525808;
-                                                            n7 = -1969107699;
-                                                            n6 = 1569288631;
+                                                         Vec3d distance30 = ((BlockPos)slot39).offset((Direction)position65).toCenterPos();
+                                                         double distance31 = ((Direction)position65).getOpposite().getVector().getX() * 0.5;
+                                                         double distance32 = ((Direction)position65).getOpposite().getVector().getZ() * 0.5;
+                                                         double distance33 = ((Direction)position65).getOpposite().getVector().getY() * 0.5;
+                                                         double slot45 = distance31;
+                                                         vec = distance30.add(slot45, distance33, distance32);
+                                                         position66 = vec;
+                                                         distance26 = client.player.getEyePos().distanceTo(vec);
+                                                         if (!(distance26 <= (Double)this.placeRange.getValue())) {
+                                                            vector44 = -1808263368;
+                                                            vector46 = 846618242;
+                                                            vector45 = 1433311613;
                                                             break label1780;
                                                          }
 
-                                                         if ((Direction)obj3 == null) {
-                                                            n5 = 11525808;
-                                                            n7 = -1969107699;
-                                                            n6 = 1569288631;
+                                                         slot41 = Managers.inventoryTracker.getSelectedSlot();
+                                                         ((StackSlotHelper)event730).swapToSlot(slot41);
+                                                         slot44 = client.world;
+                                                         BlockPos slot46 = ((BlockPos)slot39).down();
+                                                         if (!(slot44.getBlockState(slot46).getBlock() instanceof ScaffoldingBlock)) {
+                                                            vector44 = 11525808;
+                                                            vector46 = -1969107699;
+                                                            vector45 = 1569288631;
                                                             break label1780;
                                                          }
 
-                                                         PlacementUtils.Fg(
-                                                            ((BlockPos)obj2).down(), (Direction)obj3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx()
+                                                         if ((Direction)surroundBlock17 == null) {
+                                                            vector44 = 11525808;
+                                                            vector46 = -1969107699;
+                                                            vector45 = 1569288631;
+                                                            break label1780;
+                                                         }
+
+                                                         PlacementUtils.placeBlock(
+                                                            ((BlockPos)slot39).down(), (Direction)surroundBlock17, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue()
                                                          );
-                                                         ((StackSlotHelper)obj).LP(n2);
-                                                         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                                         if (!(Boolean)this.itemFrame.atx()) {
-                                                            n5 = 1612201874;
-                                                            n7 = -2000237117;
-                                                            n6 = 1726901711;
+                                                         ((StackSlotHelper)event730).swapToSlotWithMode(slot41);
+                                                         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                                         if (!(Boolean)this.itemFrame.getValue()) {
+                                                            vector44 = 1612201874;
+                                                            vector46 = -2000237117;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos5 = entity2.getBlockPos();
-                                                         if (!temp.isAir(pos5)) {
-                                                            n5 = 1612201874;
-                                                            n7 = -2000237117;
-                                                            n6 = 1726901711;
+                                                         slot44 = client.world;
+                                                         BlockPos slot47 = event729.getBlockPos();
+                                                         if (!slot44.isAir(slot47)) {
+                                                            vector44 = 1612201874;
+                                                            vector46 = -2000237117;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         obj = this.yZ(new Box(entity2.getBlockPos()));
-                                                         if ((Boolean)this.always.atx()) {
-                                                            n5 = 1940485284;
-                                                            n7 = 214450911;
-                                                            n6 = 1969170169;
+                                                         event730 = this.createBox4(new Box(event729.getBlockPos()));
+                                                         if ((Boolean)this.always.getValue()) {
+                                                            vector44 = 1940485284;
+                                                            vector46 = 214450911;
+                                                            vector45 = 1969170169;
                                                             break label1780;
                                                          }
 
-                                                         if ((ItemFrameEntity)obj != null) {
-                                                            n5 = 2003007682;
-                                                            n7 = -1943252217;
-                                                            n6 = 1905601183;
+                                                         if ((ItemFrameEntity)event730 != null) {
+                                                            vector44 = 2003007682;
+                                                            vector46 = -1943252217;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = new StackSlotHelper(new Predicate() {
+                                                         slot39 = new StackSlotHelper(new Predicate() {
                                                             @Override
                                                             public boolean test(Object tickEntitiesPreEvent) {
-                                                               return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                                                               return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                                                             }
-                                                         }, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj2).LL()) {
-                                                            n5 = 2003007682;
-                                                            n7 = -1943252217;
-                                                            n6 = 1905601183;
+                                                         }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)slot39).isSlotValid()) {
+                                                            vector44 = 2003007682;
+                                                            vector46 = -1943252217;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
-                                                         obj3 = entity2.getBlockPos().down();
-                                                         Vec3d vec3 = client.player.getEyePos();
-                                                         Vec3d vec4 = ((BlockPos)obj3).toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                                         d2 = vec3.distanceTo(vec4);
-                                                         if (!(d2 <= (Double)this.placeRange.atx())) {
-                                                            n5 = 749962648;
-                                                            n7 = -993559059;
-                                                            n6 = 1905601183;
+                                                         surroundBlock17 = event729.getBlockPos().down();
+                                                         Vec3d slot48 = client.player.getEyePos();
+                                                         Vec3d slot49 = ((BlockPos)surroundBlock17).toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                                         distance27 = slot48.distanceTo(slot49);
+                                                         if (!(distance27 <= (Double)this.placeRange.getValue())) {
+                                                            vector44 = 749962648;
+                                                            vector46 = -993559059;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
-                                                         state = client.world.getBlockState((BlockPos)obj3);
-                                                         if (!PlacementUtils.blockPosDirectionBase.Hr((BlockPos)obj3, Direction.UP)) {
-                                                            n5 = 2003007682;
-                                                            n7 = -1943252217;
-                                                            n6 = 1905601183;
+                                                         state = client.world.getBlockState((BlockPos)surroundBlock17);
+                                                         if (!PlacementUtils.blockPosDirectionBase.isPosition8((BlockPos)surroundBlock17, Direction.UP)) {
+                                                            vector44 = 2003007682;
+                                                            vector46 = -1943252217;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
                                                          if (state.isReplaceable()) {
-                                                            n5 = 749962648;
-                                                            n7 = -993559059;
-                                                            n6 = 1905601183;
+                                                            vector44 = 749962648;
+                                                            vector46 = -993559059;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
-                                                         if (!BlockStateUtils.Wy(state, (BlockPos)obj3)) {
-                                                            n5 = 1419792634;
-                                                            n7 = -1064553343;
-                                                            n6 = 1381368487;
+                                                         if (!BlockStateUtils.isPosition34(state, (BlockPos)surroundBlock17)) {
+                                                            vector44 = 1419792634;
+                                                            vector46 = -1064553343;
+                                                            vector45 = 1381368487;
                                                             break label1780;
                                                          }
 
                                                          if (!client.player.isSneaking()) {
-                                                            n5 = -1329355558;
-                                                            n7 = 1446248860;
-                                                            n6 = 1905601183;
+                                                            vector44 = -1329355558;
+                                                            vector46 = 1446248860;
+                                                            vector45 = 1905601183;
                                                             break label1780;
                                                          }
 
-                                                         n = Managers.inventoryTracker.JS();
-                                                         ((StackSlotHelper)obj2).LO(n);
-                                                         PlacementUtils.Fg((BlockPos)obj3, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                                         ((StackSlotHelper)obj2).LP(n);
-                                                         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                                         if (!(Boolean)this.fill.atx()) {
-                                                            n5 = 1612201874;
-                                                            n7 = -2000237117;
-                                                            n6 = 1726901711;
+                                                         slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                                         ((StackSlotHelper)slot39).swapToSlot(slot40);
+                                                         PlacementUtils.placeBlock((BlockPos)surroundBlock17, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                                         ((StackSlotHelper)slot39).swapToSlotWithMode(slot40);
+                                                         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                                         if (!(Boolean)this.nextMineTarget.getValue()) {
+                                                            vector44 = 1612201874;
+                                                            vector46 = -2000237117;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         if ((ItemFrameEntity)obj == null) {
-                                                            n5 = 1612201874;
-                                                            n7 = -2000237117;
-                                                            n6 = 1726901711;
+                                                         if ((ItemFrameEntity)event730 == null) {
+                                                            vector44 = 1612201874;
+                                                            vector46 = -2000237117;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         if (!((ItemFrameEntity)obj).getHeldItemStack().isEmpty()) {
-                                                            n5 = 1003012808;
-                                                            n7 = -1057096919;
-                                                            n6 = 1726901711;
+                                                         if (!((ItemFrameEntity)event730).getHeldItemStack().isEmpty()) {
+                                                            vector44 = 1003012808;
+                                                            vector46 = -1057096919;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = BoxUtils.jy(client.player.getEyePos(), ((ItemFrameEntity)obj).getBoundingBox());
-                                                         if (!(client.player.getEyePos().distanceTo((Vec3d)obj2) <= (Double)this.entityRange.atx())) {
-                                                            n5 = -1481055350;
-                                                            n7 = 1377992912;
-                                                            n6 = 1726901711;
+                                                         slot39 = BoxUtils.createVector22(client.player.getEyePos(), ((ItemFrameEntity)event730).getBoundingBox());
+                                                         if (!(client.player.getEyePos().distanceTo((Vec3d)slot39) <= (Double)this.entityRange.getValue())) {
+                                                            vector44 = -1481055350;
+                                                            vector46 = 1377992912;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         obj3 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj3).LL()) {
-                                                            n5 = 1612201874;
-                                                            n7 = -2000237117;
-                                                            n6 = 1726901711;
+                                                         surroundBlock17 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)surroundBlock17).isSlotValid()) {
+                                                            vector44 = 1612201874;
+                                                            vector46 = -2000237117;
+                                                            vector45 = 1726901711;
                                                             break label1780;
                                                          }
 
-                                                         n3 = Managers.inventoryTracker.JS();
-                                                         ((StackSlotHelper)obj3).LO(n3);
-                                                         if (!(Boolean)this.rotate.atx()) {
-                                                            n5 = 1298541738;
-                                                            n7 = 172704855;
-                                                            n6 = 1267760887;
+                                                         slot42 = Managers.inventoryTracker.getSelectedSlot();
+                                                         ((StackSlotHelper)surroundBlock17).swapToSlot(slot42);
+                                                         if (!(Boolean)this.rotate.getValue()) {
+                                                            vector44 = 1298541738;
+                                                            vector46 = 172704855;
+                                                            vector45 = 1267760887;
                                                             break label1780;
                                                          }
 
-                                                         RotationUtils.nI((Vec3d)obj2);
+                                                         RotationUtils.getModule10((Vec3d)slot39);
                                                          ClientPlayNetworkHandler network2 = client.getNetworkHandler();
-                                                         ItemFrameEntity itemFrameEntity = (ItemFrameEntity)obj;
-                                                         boolean temp3 = client.player.isSneaking();
+                                                         ItemFrameEntity itemFrameEntity = (ItemFrameEntity)event730;
+                                                         boolean isPacket26 = client.player.isSneaking();
                                                          Hand hand = Hand.MAIN_HAND;
-                                                         boolean flag = temp3;
+                                                         boolean isPacket27 = isPacket26;
                                                          PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.interact(
-                                                            (Entity)itemFrameEntity, flag, hand
+                                                            (Entity)itemFrameEntity, isPacket27, hand
                                                          );
                                                          network2.sendPacket((Packet)playerInteractEntityC2SPacket);
-                                                         ((StackSlotHelper)obj3).LP(n3);
-                                                         if (!(Boolean)this.rotate.atx()) {
-                                                            n5 = 1230720006;
-                                                            n7 = -1663748867;
-                                                            n6 = 1336745563;
+                                                         ((StackSlotHelper)surroundBlock17).swapToSlotWithMode(slot42);
+                                                         if (!(Boolean)this.rotate.getValue()) {
+                                                            vector44 = 1230720006;
+                                                            vector46 = -1663748867;
+                                                            vector45 = 1336745563;
                                                             break label1780;
                                                          }
 
-                                                         RotationUtils.nK();
-                                                         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                                         if (!(Boolean)this.paint.atx()) {
-                                                            n5 = 165894552;
-                                                            n7 = -1342563595;
-                                                            n6 = 1422259871;
+                                                         RotationUtils.getMovement6();
+                                                         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                                         if (!(Boolean)this.paint.getValue()) {
+                                                            vector44 = 165894552;
+                                                            vector46 = -1342563595;
+                                                            vector45 = 1422259871;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos6 = entity2.getBlockPos();
-                                                         if (!temp.isAir(pos6)) {
-                                                            n5 = 1379116226;
-                                                            n7 = 1463365247;
-                                                            n6 = 1422259871;
+                                                         slot44 = client.world;
+                                                         BlockPos yaw25 = event729.getBlockPos();
+                                                         if (!slot44.isAir(yaw25)) {
+                                                            vector44 = 1379116226;
+                                                            vector46 = 1463365247;
+                                                            vector45 = 1422259871;
                                                             break label1780;
                                                          }
 
-                                                         obj = this.yY(new Box(entity2.getBlockPos()));
-                                                         if ((PaintingEntity)obj != null) {
-                                                            n5 = 165894552;
-                                                            n7 = -1342563595;
-                                                            n6 = 1422259871;
+                                                         event730 = this.createPosition58(new Box(event729.getBlockPos()));
+                                                         if ((PaintingEntity)event730 != null) {
+                                                            vector44 = 165894552;
+                                                            vector46 = -1342563595;
+                                                            vector45 = 1422259871;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj2).LL()) {
-                                                            n5 = 165894552;
-                                                            n7 = -1342563595;
-                                                            n6 = 1422259871;
+                                                         slot39 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)slot39).isSlotValid()) {
+                                                            vector44 = 165894552;
+                                                            vector46 = -1342563595;
+                                                            vector45 = 1422259871;
                                                             break label1780;
                                                          }
 
-                                                         obj3 = this.zb(entity2.getPos());
-                                                         if ((Direction)obj3 != null) {
-                                                            BlockPos pos7 = entity2.getBlockPos().offset((Direction)obj3);
-                                                            Vec3d vec5 = client.player.getEyePos();
-                                                            Vec3d vec6 = pos7.toCenterPos();
-                                                            double d8 = ((Direction)obj3).getOpposite().getVector().getX() * 0.5;
-                                                            double d9 = ((Direction)obj3).getOpposite().getVector().getZ() * 0.5;
-                                                            double d10 = ((Direction)obj3).getOpposite().getVector().getY() * 0.5;
-                                                            double d11 = d8;
-                                                            Vec3d vec7 = vec6.add(d11, d10, d9);
-                                                            if (vec5.distanceTo(vec7) <= (Double)this.placeRange.atx()) {
-                                                               n = Managers.inventoryTracker.JS();
-                                                               ((StackSlotHelper)obj2).LO(n);
-                                                               PlacementUtils.Fg(
-                                                                  pos7, ((Direction)obj3).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx()
+                                                         surroundBlock17 = this.createPosition59(event729.getPos());
+                                                         if ((Direction)surroundBlock17 != null) {
+                                                            BlockPos slot50 = event729.getBlockPos().offset((Direction)surroundBlock17);
+                                                            Vec3d slot51 = client.player.getEyePos();
+                                                            Vec3d slot52 = slot50.toCenterPos();
+                                                            double slot53 = ((Direction)surroundBlock17).getOpposite().getVector().getX() * 0.5;
+                                                            double slot54 = ((Direction)surroundBlock17).getOpposite().getVector().getZ() * 0.5;
+                                                            double slot55 = ((Direction)surroundBlock17).getOpposite().getVector().getY() * 0.5;
+                                                            double slot56 = slot53;
+                                                            Vec3d slot57 = slot52.add(slot56, slot55, slot54);
+                                                            if (slot51.distanceTo(slot57) <= (Double)this.placeRange.getValue()) {
+                                                               slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                                               ((StackSlotHelper)slot39).swapToSlot(slot40);
+                                                               PlacementUtils.placeBlock(
+                                                                  slot50, ((Direction)surroundBlock17).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue()
                                                                );
-                                                               ((StackSlotHelper)obj2).LP(n);
-                                                               this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                                               ((StackSlotHelper)slot39).swapToSlotWithMode(slot40);
+                                                               this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                             }
                                                             break label1781;
                                                          }
 
-                                                         if (!(Boolean)this.fire.atx()) {
-                                                            n5 = -2075864488;
-                                                            n7 = -903965092;
-                                                            n6 = 1158831133;
+                                                         if (!(Boolean)this.targetMineTarget.getValue()) {
+                                                            vector44 = -2075864488;
+                                                            vector46 = -903965092;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos8 = entity2.getBlockPos();
-                                                         if (!temp.isAir(pos8)) {
-                                                            n5 = 1139019328;
-                                                            n7 = 281208391;
-                                                            n6 = 1158831133;
+                                                         slot44 = client.world;
+                                                         BlockPos mineTarget13 = event729.getBlockPos();
+                                                         if (!slot44.isAir(mineTarget13)) {
+                                                            vector44 = 1139019328;
+                                                            vector46 = 281208391;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         if (!(Boolean)this.detectMining.atx()) {
-                                                            n5 = -2096929176;
-                                                            n7 = -1340706272;
-                                                            n6 = 1112926253;
+                                                         if (!(Boolean)this.detectMining.getValue()) {
+                                                            vector44 = -2096929176;
+                                                            vector46 = -1340706272;
+                                                            vector45 = 1112926253;
                                                             break label1780;
                                                          }
 
-                                                         if (Managers.breakManager.Rv(entity2.getBlockPos())) {
-                                                            n5 = -2075864488;
-                                                            n7 = -903965092;
-                                                            n6 = 1158831133;
+                                                         if (Managers.breakManager.isDistance10(event729.getBlockPos())) {
+                                                            vector44 = -2075864488;
+                                                            vector46 = -903965092;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         obj = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj).LL()) {
-                                                            n5 = 406123290;
-                                                            n7 = 1759629997;
-                                                            n6 = 1158831133;
+                                                         event730 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)event730).isSlotValid()) {
+                                                            vector44 = 406123290;
+                                                            vector46 = 1759629997;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = entity2.getBlockPos().down();
-                                                         Vec3d vec8 = client.player.getEyePos();
-                                                         Vec3d vec9 = ((BlockPos)obj2).toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                                         d4 = vec8.distanceTo(vec9);
-                                                         if (!(d4 <= (Double)this.placeRange.atx())) {
-                                                            n5 = 1139019328;
-                                                            n7 = 281208391;
-                                                            n6 = 1158831133;
+                                                         slot39 = event729.getBlockPos().down();
+                                                         Vec3d slot58 = client.player.getEyePos();
+                                                         Vec3d slot59 = ((BlockPos)slot39).toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                                         distance29 = slot58.distanceTo(slot59);
+                                                         if (!(distance29 <= (Double)this.placeRange.getValue())) {
+                                                            vector44 = 1139019328;
+                                                            vector46 = 281208391;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         obj5 = client.world.getBlockState((BlockPos)obj2);
-                                                         if (!PlacementUtils.blockPosDirectionBase.Hr((BlockPos)obj2, Direction.UP)) {
-                                                            n5 = 406123290;
-                                                            n7 = 1759629997;
-                                                            n6 = 1158831133;
+                                                         position66 = client.world.getBlockState((BlockPos)slot39);
+                                                         if (!PlacementUtils.blockPosDirectionBase.isPosition8((BlockPos)slot39, Direction.UP)) {
+                                                            vector44 = 406123290;
+                                                            vector46 = 1759629997;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         if (((BlockState)obj5).isReplaceable()) {
-                                                            n5 = -2075864488;
-                                                            n7 = -903965092;
-                                                            n6 = 1158831133;
+                                                         if (((BlockState)position66).isReplaceable()) {
+                                                            vector44 = -2075864488;
+                                                            vector46 = -903965092;
+                                                            vector45 = 1158831133;
                                                             break label1780;
                                                          }
 
-                                                         if (!BlockStateUtils.Wy((BlockState)obj5, (BlockPos)obj2)) {
-                                                            n5 = 2079914288;
-                                                            n7 = 1846610789;
-                                                            n6 = 2098113389;
+                                                         if (!BlockStateUtils.isPosition34((BlockState)position66, (BlockPos)slot39)) {
+                                                            vector44 = 2079914288;
+                                                            vector46 = 1846610789;
+                                                            vector45 = 2098113389;
                                                             break label1780;
                                                          }
 
                                                          if (client.player.isSneaking()) {
-                                                            n4 = Managers.inventoryTracker.JS();
-                                                            ((StackSlotHelper)obj).LO(n4);
-                                                            PlacementUtils.Fg((BlockPos)obj2, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                                            ((StackSlotHelper)obj).LP(n4);
-                                                            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                                            slot43 = Managers.inventoryTracker.getSelectedSlot();
+                                                            ((StackSlotHelper)event730).swapToSlot(slot43);
+                                                            PlacementUtils.placeBlock((BlockPos)slot39, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                                            ((StackSlotHelper)event730).swapToSlotWithMode(slot43);
+                                                            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                             break label1796;
                                                          }
 
-                                                         if (!(Boolean)this.ladder.atx()) {
-                                                            n5 = -1755791010;
-                                                            n7 = -1953362184;
-                                                            n6 = 1443778331;
+                                                         if (!(Boolean)this.ladder.getValue()) {
+                                                            vector44 = -1755791010;
+                                                            vector46 = -1953362184;
+                                                            vector45 = 1443778331;
                                                             break label1780;
                                                          }
 
-                                                         obj = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-                                                         if (!((StackSlotHelper)obj).LL()) {
-                                                            n5 = -1755791010;
-                                                            n7 = -1953362184;
-                                                            n6 = 1443778331;
+                                                         event730 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                                         if (!((StackSlotHelper)event730).isSlotValid()) {
+                                                            vector44 = -1755791010;
+                                                            vector46 = -1953362184;
+                                                            vector45 = 1443778331;
                                                             break label1780;
                                                          }
 
-                                                         temp = client.world;
-                                                         BlockPos pos9 = entity2.getBlockPos();
-                                                         if (!temp.getBlockState(pos9).isReplaceable()) {
-                                                            n5 = 1358437702;
-                                                            n7 = -782868517;
-                                                            n6 = 1443778331;
+                                                         slot44 = client.world;
+                                                         BlockPos slot60 = event729.getBlockPos();
+                                                         if (!slot44.getBlockState(slot60).isReplaceable()) {
+                                                            vector44 = 1358437702;
+                                                            vector46 = -782868517;
+                                                            vector45 = 1443778331;
                                                             break label1780;
                                                          }
 
-                                                         obj2 = this.zb(entity2.getPos());
-                                                         if ((Direction)obj2 == null) {
-                                                            n5 = 187228188;
-                                                            n7 = 695028049;
-                                                            n6 = 1443778331;
+                                                         slot39 = this.createPosition59(event729.getPos());
+                                                         if ((Direction)slot39 == null) {
+                                                            vector44 = 187228188;
+                                                            vector46 = 695028049;
+                                                            vector45 = 1443778331;
                                                             break label1780;
                                                          }
 
-                                                         obj3 = entity2.getBlockPos().offset((Direction)obj2);
-                                                         Vec3d vec10 = client.player.getEyePos();
-                                                         Vec3d vec11 = ((BlockPos)obj3).toCenterPos();
-                                                         double d12 = ((Direction)obj2).getOpposite().getVector().getX() * 0.5;
-                                                         double d13 = ((Direction)obj2).getOpposite().getVector().getZ() * 0.5;
-                                                         double d14 = ((Direction)obj2).getOpposite().getVector().getY() * 0.5;
-                                                         double d15 = d12;
-                                                         Vec3d vec12 = vec11.add(d15, d14, d13);
-                                                         d2 = vec10.distanceTo(vec12);
-                                                         if (d2 <= (Double)this.placeRange.atx()) {
-                                                            List list2 = PlacementUtils.a_;
-                                                            BlockPos pos10 = entity2.getBlockPos();
-                                                            list2.add(pos10);
-                                                            PlaceEcho.Mz().MB(entity2.getBlockPos());
-                                                            n4 = Managers.inventoryTracker.JS();
-                                                            ((StackSlotHelper)obj).LO(n4);
-                                                            PlacementUtils.Fg(
-                                                               (BlockPos)obj3,
-                                                               ((Direction)obj2).getOpposite(),
+                                                         surroundBlock17 = event729.getBlockPos().offset((Direction)slot39);
+                                                         Vec3d distance34 = client.player.getEyePos();
+                                                         Vec3d distance35 = ((BlockPos)surroundBlock17).toCenterPos();
+                                                         double slot61 = ((Direction)slot39).getOpposite().getVector().getX() * 0.5;
+                                                         double slot62 = ((Direction)slot39).getOpposite().getVector().getZ() * 0.5;
+                                                         double slot63 = ((Direction)slot39).getOpposite().getVector().getY() * 0.5;
+                                                         double slot64 = slot61;
+                                                         Vec3d slot65 = distance35.add(slot64, slot63, slot62);
+                                                         distance27 = distance34.distanceTo(slot65);
+                                                         if (distance27 <= (Double)this.placeRange.getValue()) {
+                                                            List slot66 = PlacementUtils.surroundBlock7;
+                                                            BlockPos slot67 = event729.getBlockPos();
+                                                            slot66.add(slot67);
+                                                            PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                                                            slot43 = Managers.inventoryTracker.getSelectedSlot();
+                                                            ((StackSlotHelper)event730).swapToSlot(slot43);
+                                                            PlacementUtils.placeBlock(
+                                                               (BlockPos)surroundBlock17,
+                                                               ((Direction)slot39).getOpposite(),
                                                                Hand.MAIN_HAND,
                                                                true,
-                                                               (Boolean)this.rotate.atx()
+                                                               (Boolean)this.rotate.getValue()
                                                             );
-                                                            ((StackSlotHelper)obj).LP(n4);
-                                                            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                                            ((StackSlotHelper)event730).swapToSlotWithMode(slot43);
+                                                            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                             break label1786;
                                                          }
 
                                                          do {
-                                                            if (!iterator2.hasNext()) {
+                                                            if (!event728.hasNext()) {
                                                                break label1773;
                                                             }
 
-                                                            entity2 = (Entity)iterator2.next();
-                                                            if (!(Boolean)this.crawlingSkip.atx()) {
+                                                            event729 = (Entity)event728.next();
+                                                            if (!(Boolean)this.crawlingSkip.getValue()) {
                                                                break label1877;
                                                             }
-                                                         } while (entity2.isCrawling());
+                                                         } while (event729.isCrawling());
 
-                                                         if ((Boolean)this.inAirSkip.atx()) {
-                                                            if (!entity2.isOnGround()) {
-                                                               n6 = 1390806743;
-                                                               int n8 = -110955690
+                                                         if ((Boolean)this.inAirSkip.getValue()) {
+                                                            if (!event729.isOnGround()) {
+                                                               vector45 = 1390806743;
+                                                               int entity18 = -110955690
                                                                   + 1560050958 * (479759296 ^ (479759296 | ~479759296))
                                                                   + -405859403 * 479759296
                                                                   + 1256362543 * ((~479759296 | 479759296) & (479759296 ^ 479759296 ^ 479759296 ^ 479759296))
@@ -733,24 +733,24 @@ public class AntiPhase extends Multitask {
                                                                   + 1654302946 * ((479759296 | 479759296 | 479759296) & ~(479759296 | 479759296))
                                                                   + 1798553046 * 479759296
                                                                   + -597621955 * ((479759296 & 479759296 ^ ~479759296) & (479759296 | 479759296));
-                                                               n5 = 2044912466
+                                                               vector44 = 2044912466
                                                                   + -2110030440 * 479759296
                                                                   + -1379852682 * (~(479759296 & 479759296) & 479759296)
-                                                                  + 274650003 * ~(479759296 & (n8 | 479759296))
-                                                                  + 1382682494 * ((~479759296 | 479759296) & (~n8 ^ 479759296))
-                                                                  + 625969152 * (n8 & (~479759296 ^ n8 & 479759296))
-                                                                  + -819826205 * ~(n8 | n8)
-                                                                  + -222162564 * (~479759296 & 479759296 | 479759296 & n8 ^ (479759296 | 479759296))
-                                                                  + 1307439742 * (479759296 & 479759296 ^ 479759296 | ~n8 & ~479759296)
-                                                                  + -1941158461 * n8
+                                                                  + 274650003 * ~(479759296 & (entity18 | 479759296))
+                                                                  + 1382682494 * ((~479759296 | 479759296) & (~entity18 ^ 479759296))
+                                                                  + 625969152 * (entity18 & (~479759296 ^ entity18 & 479759296))
+                                                                  + -819826205 * ~(entity18 | entity18)
+                                                                  + -222162564 * (~479759296 & 479759296 | 479759296 & entity18 ^ (479759296 | 479759296))
+                                                                  + 1307439742 * (479759296 & 479759296 ^ 479759296 | ~entity18 & ~479759296)
+                                                                  + -1941158461 * entity18
                                                                   + -1001997948 * ((~479759296 | 479759296 ^ 479759296) & ~479759296)
-                                                                  + -870970874 * (~479759296 & (n8 | n8) ^ ~(479759296 & n8))
-                                                                  + -1980452829 * n8;
-                                                               n7 = 0;
+                                                                  + -870970874 * (~479759296 & (entity18 | entity18) ^ ~(479759296 & entity18))
+                                                                  + -1980452829 * entity18;
+                                                               vector46 = 0;
                                                             } else {
-                                                               n5 = 1934132680;
-                                                               n7 = 40298603;
-                                                               n6 = 1975441301;
+                                                               vector44 = 1934132680;
+                                                               vector46 = 40298603;
+                                                               vector45 = 1975441301;
                                                             }
                                                             break label1780;
                                                          }
@@ -759,327 +759,327 @@ public class AntiPhase extends Multitask {
                                                    }
                                                 }
 
-                                                if (!iterator2.hasNext()) {
+                                                if (!event728.hasNext()) {
                                                    return;
                                                 }
                                              }
                                           }
 
-                                          n5 = 1696831830;
-                                          n7 = 498552527;
-                                          n6 = 1674955531;
+                                          vector44 = 1696831830;
+                                          vector46 = 498552527;
+                                          vector45 = 1674955531;
                                           break label1780;
                                        }
 
-                                       n5 = 1790483048;
-                                       n7 = -1374892689;
-                                       n6 = 1817102389;
+                                       vector44 = 1790483048;
+                                       vector46 = -1374892689;
+                                       vector45 = 1817102389;
                                        break label1780;
                                     }
 
-                                    n5 = -1259841072;
-                                    n7 = -662528888;
-                                    n6 = 1975441301;
+                                    vector44 = -1259841072;
+                                    vector46 = -662528888;
+                                    vector45 = 1975441301;
                                  } else {
-                                    n5 = -1793945386;
-                                    n7 = -1228836698;
-                                    n6 = 1413750419;
+                                    vector44 = -1793945386;
+                                    vector46 = -1228836698;
+                                    vector45 = 1413750419;
                                  }
 
                                  label1651:
                                  while (true) {
-                                    int n9 = n6;
-                                    if (n7 == 0) {
-                                       n6 *= 1307288573;
+                                    int position69 = vector45;
+                                    if (vector46 == 0) {
+                                       vector45 *= 1307288573;
                                     }
 
                                     label1818: {
-                                       switch (n5 ^ n9) {
+                                       switch (vector44 ^ position69) {
                                           case -2108790861:
-                                             BlockPos pos11 = (BlockPos)obj3;
-                                             state = client.world.getBlockState(pos11);
-                                             int n10 = n6 * 138965641;
-                                             n5 = -1482308660;
-                                             n7 = -1644580840;
-                                             n6 = n10;
+                                             BlockPos position70 = (BlockPos)surroundBlock17;
+                                             state = client.world.getBlockState(position70);
+                                             int position71 = vector45 * 138965641;
+                                             vector44 = -1482308660;
+                                             vector46 = -1644580840;
+                                             vector45 = position71;
                                              continue;
                                           case -2102650877:
-                                             PlaceEcho.Mz().MB(entity2.getBlockPos());
-                                             int n11 = n6 * 1429124717;
-                                             n5 = 1801064930;
-                                             n7 = -1088069415;
-                                             n6 = n11;
+                                             PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                                             int position72 = vector45 * 1429124717;
+                                             vector44 = 1801064930;
+                                             vector46 = -1088069415;
+                                             vector45 = position72;
                                              continue;
                                           case -2075201669:
-                                             if (!(Boolean)this.fire.atx()) {
+                                             if (!(Boolean)this.targetMineTarget.getValue()) {
                                                 break label1796;
                                              }
 
-                                             int n12 = n6 * -1298671571;
-                                             n5 = 1689810042;
-                                             n7 = 1494870569;
-                                             n6 = n12;
+                                             int slot68 = vector45 * -1298671571;
+                                             vector44 = 1689810042;
+                                             vector46 = 1494870569;
+                                             vector45 = slot68;
                                              continue;
                                           case -1932623785:
-                                             ((StackSlotHelper)obj2).LP(n);
-                                             int n13 = n6 * -1632552397;
-                                             n5 = 1109113650;
-                                             n7 = -1776771649;
-                                             n6 = n13;
+                                             ((StackSlotHelper)slot39).swapToSlotWithMode(slot40);
+                                             int slot69 = vector45 * -1632552397;
+                                             vector44 = 1109113650;
+                                             vector46 = -1776771649;
+                                             vector45 = slot69;
                                              continue;
                                           case -1799682297:
-                                             Vec3d vec13 = client.player.getEyePos();
-                                             Vec3d vec14 = ((BlockPos)obj3).toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                             d2 = vec13.distanceTo(vec14);
-                                             int n14 = n6 * -482101875;
-                                             n5 = 1554737874;
-                                             n7 = -1012557905;
-                                             n6 = n14;
+                                             Vec3d slot70 = client.player.getEyePos();
+                                             Vec3d slot71 = ((BlockPos)surroundBlock17).toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                             distance27 = slot70.distanceTo(slot71);
+                                             int slot72 = vector45 * -482101875;
+                                             vector44 = 1554737874;
+                                             vector46 = -1012557905;
+                                             vector45 = slot72;
                                              continue;
                                           case -1789406901:
-                                             iterator2 = this.list.iterator();
-                                             int n15 = n6 * 180435857;
-                                             n5 = 1410356362;
-                                             n7 = 1178655027;
-                                             n6 = n15;
+                                             event728 = this.list.iterator();
+                                             int distance36 = vector45 * 180435857;
+                                             vector44 = 1410356362;
+                                             vector46 = 1178655027;
+                                             vector45 = distance36;
                                              continue;
                                           case -1772715869:
-                                             if (!(Boolean)this.itemFrame.atx()) {
+                                             if (!(Boolean)this.itemFrame.getValue()) {
                                                 break label1902;
                                              }
 
-                                             int n16 = n6 * 517245073;
-                                             n5 = 796058526;
-                                             n7 = -590022237;
-                                             n6 = n16;
+                                             int slot73 = vector45 * 517245073;
+                                             vector44 = 796058526;
+                                             vector46 = -590022237;
+                                             vector45 = slot73;
                                              continue;
                                           case -1734542079:
-                                             if (!((StackSlotHelper)obj2).LL()) {
+                                             if (!((StackSlotHelper)slot39).isSlotValid()) {
                                                 break label1651;
                                              }
 
-                                             int n17 = n6 * 559025325;
-                                             n5 = 1177789214;
-                                             n7 = -912216187;
-                                             n6 = n17;
+                                             int slot74 = vector45 * 559025325;
+                                             vector44 = 1177789214;
+                                             vector46 = -912216187;
+                                             vector45 = slot74;
                                              continue;
                                           case -1720919175:
-                                             PlacementUtils.Fg(((BlockPos)obj2).down(), (Direction)obj3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                             ((StackSlotHelper)obj).LP(n2);
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             PlacementUtils.placeBlock(((BlockPos)slot39).down(), (Direction)surroundBlock17, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                             ((StackSlotHelper)event730).swapToSlotWithMode(slot41);
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                              break;
                                           case -1719643585:
-                                             if (!(Boolean)this.rotate.atx()) {
-                                                this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             if (!(Boolean)this.rotate.getValue()) {
+                                                this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                 break label1902;
                                              }
 
-                                             int n18 = n6 * 1508411015;
-                                             n5 = 1496543544;
-                                             n7 = -1900557311;
-                                             n6 = n18;
+                                             int slot75 = vector45 * 1508411015;
+                                             vector44 = 1496543544;
+                                             vector46 = -1900557311;
+                                             vector45 = slot75;
                                              continue;
                                           case -1637889237:
-                                             if ((Direction)obj3 == null) {
+                                             if ((Direction)surroundBlock17 == null) {
                                                 break label1651;
                                              }
 
-                                             int n19 = n6 * -654285521;
-                                             n5 = 1627665858;
-                                             n7 = -1593015329;
-                                             n6 = n19;
+                                             int slot76 = vector45 * -654285521;
+                                             vector44 = 1627665858;
+                                             vector46 = -1593015329;
+                                             vector45 = slot76;
                                              continue;
                                           case -1636363005:
-                                             ((StackSlotHelper)obj).LP(n4);
-                                             int n20 = n6 * -682896399;
-                                             n5 = 21174810;
-                                             n7 = -2105202029;
-                                             n6 = n20;
+                                             ((StackSlotHelper)event730).swapToSlotWithMode(slot43);
+                                             int slot77 = vector45 * -682896399;
+                                             vector44 = 21174810;
+                                             vector46 = -2105202029;
+                                             vector45 = slot77;
                                              continue;
                                           case -1629211207:
-                                             ((StackSlotHelper)obj).LO(n4);
-                                             int n21 = n6 * -755501845;
-                                             n5 = 814454660;
-                                             n7 = -1055339929;
-                                             n6 = n21;
+                                             ((StackSlotHelper)event730).swapToSlot(slot43);
+                                             int slot78 = vector45 * -755501845;
+                                             vector44 = 814454660;
+                                             vector46 = -1055339929;
+                                             vector45 = slot78;
                                              continue;
                                           case -1628581279:
-                                             ((StackSlotHelper)obj).LP(n2);
-                                             int n22 = n6 * 2120964853;
-                                             n5 = -1305740176;
-                                             n7 = 526475638;
-                                             n6 = n22;
+                                             ((StackSlotHelper)event730).swapToSlotWithMode(slot41);
+                                             int event731 = vector45 * 2120964853;
+                                             vector44 = -1305740176;
+                                             vector46 = 526475638;
+                                             vector45 = event731;
                                              continue;
                                           case -1536076723:
                                              final AntiPhase antiPhase2 = this;
-                                             TargetUtils.WY(this.list, new Predicate() {
+                                             TargetUtils.createTarget7(this.list, new Predicate() {
                                                 @Override
                                                 public boolean test(Object tickEntitiesPreEvent) {
-                                                   return antiPhase2.za((Entity)tickEntitiesPreEvent);
+                                                   return antiPhase2.isDistance18((Entity)tickEntitiesPreEvent);
                                                 }
-                                             }, (TargetPriority)this.sortPriority.atx(), (Integer)this.maxTargets.atx());
-                                             int n23 = n6 * 1976974917;
-                                             n5 = -1568913162;
-                                             n7 = -416472920;
-                                             n6 = n23;
+                                             }, (TargetPriority)this.sortPriority.getValue(), (Integer)this.maxTargets.getValue());
+                                             int event732 = vector45 * 1976974917;
+                                             vector44 = -1568913162;
+                                             vector46 = -416472920;
+                                             vector45 = event732;
                                              continue;
                                           case -1389091609:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n24 = n6 * 2065773981;
-                                             n5 = -1808263368;
-                                             n7 = 846618242;
-                                             n6 = n24;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int event733 = vector45 * 2065773981;
+                                             vector44 = -1808263368;
+                                             vector46 = 846618242;
+                                             vector45 = event733;
                                              continue;
                                           case -1339721679:
                                              ClientWorld world2 = client.world;
-                                             BlockPos pos12 = entity2.getBlockPos();
-                                             if (!world2.isAir(pos12)) {
+                                             BlockPos mineTarget14 = event729.getBlockPos();
+                                             if (!world2.isAir(mineTarget14)) {
                                                 break label1796;
                                              }
 
-                                             if (!(Boolean)this.detectMining.atx()) {
+                                             if (!(Boolean)this.detectMining.getValue()) {
                                                 break label2002;
                                              }
 
-                                             if (Managers.breakManager.Rv(entity2.getBlockPos())) {
+                                             if (Managers.breakManager.isDistance10(event729.getBlockPos())) {
                                                 break label1796;
                                              }
 
-                                             int n25 = n6 * -1739957209;
-                                             n5 = -2096929176;
-                                             n7 = -1340706272;
-                                             n6 = n25;
+                                             int mineTarget15 = vector45 * -1739957209;
+                                             vector44 = -2096929176;
+                                             vector46 = -1340706272;
+                                             vector45 = mineTarget15;
                                              continue;
                                           case -1336338501:
-                                             PlacementUtils.Fa((BlockPos)obj2, Hand.MAIN_HAND, (Boolean)this.rotate.atx());
-                                             int n26 = n6 * -562955953;
-                                             n5 = 791867282;
-                                             n7 = -1974935067;
-                                             n6 = n26;
+                                             PlacementUtils.getPosition2((BlockPos)slot39, Hand.MAIN_HAND, (Boolean)this.rotate.getValue());
+                                             int position73 = vector45 * -562955953;
+                                             vector44 = 791867282;
+                                             vector46 = -1974935067;
+                                             vector45 = position73;
                                              continue;
                                           case -1327853933:
                                              ClientWorld world3 = client.world;
-                                             BlockPos pos13 = entity2.getBlockPos();
-                                             if (!world3.isAir(pos13)) {
+                                             BlockPos position74 = event729.getBlockPos();
+                                             if (!world3.isAir(position74)) {
                                                 break label1651;
                                              }
 
-                                             int n27 = n6 * -1835358639;
-                                             n5 = 2045004040;
-                                             n7 = 1830219721;
-                                             n6 = n27;
+                                             int position75 = vector45 * -1835358639;
+                                             vector44 = 2045004040;
+                                             vector46 = 1830219721;
+                                             vector45 = position75;
                                              continue;
                                           case -1303116401:
                                              ClientWorld world4 = client.world;
-                                             BlockPos pos14 = entity2.getBlockPos();
-                                             if (world4.getBlockState(pos14).isReplaceable()) {
-                                                int n28 = n6 * -1883222213;
-                                                n5 = -1200484098;
-                                                n7 = -42357616;
-                                                n6 = n28;
+                                             BlockPos position76 = event729.getBlockPos();
+                                             if (world4.getBlockState(position76).isReplaceable()) {
+                                                int position77 = vector45 * -1883222213;
+                                                vector44 = -1200484098;
+                                                vector46 = -42357616;
+                                                vector45 = position77;
                                                 continue;
                                              }
                                              break;
                                           case -1275827209:
-                                             if (!iterator2.hasNext()) {
+                                             if (!event728.hasNext()) {
                                                 return;
                                              }
 
-                                             entity2 = (Entity)iterator2.next();
-                                             int n29 = n6 * -737905167;
-                                             n5 = 424038092;
-                                             n7 = 1759708655;
-                                             n6 = n29;
+                                             event729 = (Entity)event728.next();
+                                             int slot79 = vector45 * -737905167;
+                                             vector44 = 424038092;
+                                             vector46 = 1759708655;
+                                             vector45 = slot79;
                                              continue;
                                           case -1267886681:
-                                             n4 = Managers.inventoryTracker.JS();
-                                             int n30 = n6 * -1714741211;
-                                             n5 = 1912225248;
-                                             n7 = 1318776351;
-                                             n6 = n30;
+                                             slot43 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot80 = vector45 * -1714741211;
+                                             vector44 = 1912225248;
+                                             vector46 = 1318776351;
+                                             vector45 = slot80;
                                              continue;
                                           case -1190951471:
-                                             if (!(d2 <= (Double)this.placeRange.atx())) {
+                                             if (!(distance27 <= (Double)this.placeRange.getValue())) {
                                                 break label1786;
                                              }
 
-                                             int n31 = n6 * -1763821153;
-                                             n5 = 2114554342;
-                                             n7 = 2086053821;
-                                             n6 = n31;
+                                             int nextRange = vector45 * -1763821153;
+                                             vector44 = 2114554342;
+                                             vector46 = 2086053821;
+                                             vector45 = nextRange;
                                              continue;
                                           case -1186053789:
-                                             obj = this.yY(new Box(entity2.getBlockPos()));
-                                             int n32 = n6 * -2025916073;
-                                             n5 = 179775568;
-                                             n7 = -2006504997;
-                                             n6 = n32;
+                                             event730 = this.createPosition58(new Box(event729.getBlockPos()));
+                                             int position78 = vector45 * -2025916073;
+                                             vector44 = 179775568;
+                                             vector46 = -2006504997;
+                                             vector45 = position78;
                                              continue;
                                           case -1177420649:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n33 = n6 * 1364107349;
-                                             n5 = 1139019328;
-                                             n7 = 281208391;
-                                             n6 = n33;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int position79 = vector45 * 1364107349;
+                                             vector44 = 1139019328;
+                                             vector46 = 281208391;
+                                             vector45 = position79;
                                              continue;
                                           case -1131950699:
-                                             if ((PaintingEntity)obj != null) {
+                                             if ((PaintingEntity)event730 != null) {
                                                 break label1651;
                                              }
 
-                                             int n34 = n6 * -197824591;
-                                             n5 = -1846306354;
-                                             n7 = -537198112;
-                                             n6 = n34;
+                                             int entity19 = vector45 * -197824591;
+                                             vector44 = -1846306354;
+                                             vector46 = -537198112;
+                                             vector45 = entity19;
                                              continue;
                                           case -1051292091:
-                                             int n35 = -110955690
-                                                + 1560050958 * (n7 ^ (n7 | ~n7))
-                                                + -405859403 * n7
-                                                + 1256362543 * ((~n7 | n7) & (n7 ^ n7 ^ n7 ^ n7))
-                                                + 345264680 * (n7 & n7 ^ ~n7 ^ ~n7)
-                                                + 156693500 * (n7 ^ n7 | n7 ^ n7 | n7 & n7 & n7)
-                                                + 263021090 * (n7 | n7)
-                                                + -1602784857 * (~(~n7) | ~(n7 | n7))
-                                                + -1879972457 * (~n7 | ~n7 | n7)
-                                                + 2102982738 * (n7 ^ n7)
-                                                + 1654302946 * ((n7 | n7 | n7) & ~(n7 | n7))
-                                                + 1798553046 * n7
-                                                + -597621955 * ((n7 & n7 ^ ~n7) & (n7 | n7));
-                                             n5 = 2044912466
-                                                + -2110030440 * n7
-                                                + -1379852682 * (~(n7 & n7) & n7)
-                                                + 274650003 * ~(n7 & (n35 | n7))
-                                                + 1382682494 * ((~n7 | n7) & (~n35 ^ n7))
-                                                + 625969152 * (n35 & (~n7 ^ n35 & n7))
-                                                + -819826205 * ~(n35 | n35)
-                                                + -222162564 * (~n7 & n7 | n7 & n35 ^ (n7 | n7))
-                                                + 1307439742 * (n7 & n7 ^ n7 | ~n35 & ~n7)
-                                                + -1941158461 * n35
-                                                + -1001997948 * ((~n7 | n7 ^ n7) & ~n7)
-                                                + -870970874 * (~n7 & (n35 | n35) ^ ~(n7 & n35))
-                                                + -1980452829 * n35;
-                                             n7 = 0;
+                                             int entity20 = -110955690
+                                                + 1560050958 * (vector46 ^ (vector46 | ~vector46))
+                                                + -405859403 * vector46
+                                                + 1256362543 * ((~vector46 | vector46) & (vector46 ^ vector46 ^ vector46 ^ vector46))
+                                                + 345264680 * (vector46 & vector46 ^ ~vector46 ^ ~vector46)
+                                                + 156693500 * (vector46 ^ vector46 | vector46 ^ vector46 | vector46 & vector46 & vector46)
+                                                + 263021090 * (vector46 | vector46)
+                                                + -1602784857 * (~(~vector46) | ~(vector46 | vector46))
+                                                + -1879972457 * (~vector46 | ~vector46 | vector46)
+                                                + 2102982738 * (vector46 ^ vector46)
+                                                + 1654302946 * ((vector46 | vector46 | vector46) & ~(vector46 | vector46))
+                                                + 1798553046 * vector46
+                                                + -597621955 * ((vector46 & vector46 ^ ~vector46) & (vector46 | vector46));
+                                             vector44 = 2044912466
+                                                + -2110030440 * vector46
+                                                + -1379852682 * (~(vector46 & vector46) & vector46)
+                                                + 274650003 * ~(vector46 & (entity20 | vector46))
+                                                + 1382682494 * ((~vector46 | vector46) & (~entity20 ^ vector46))
+                                                + 625969152 * (entity20 & (~vector46 ^ entity20 & vector46))
+                                                + -819826205 * ~(entity20 | entity20)
+                                                + -222162564 * (~vector46 & vector46 | vector46 & entity20 ^ (vector46 | vector46))
+                                                + 1307439742 * (vector46 & vector46 ^ vector46 | ~entity20 & ~vector46)
+                                                + -1941158461 * entity20
+                                                + -1001997948 * ((~vector46 | vector46 ^ vector46) & ~vector46)
+                                                + -870970874 * (~vector46 & (entity20 | entity20) ^ ~(vector46 & entity20))
+                                                + -1980452829 * entity20;
+                                             vector46 = 0;
                                              continue;
                                           case -987109385:
-                                             if (!((StackSlotHelper)obj2).LL()) {
+                                             if (!((StackSlotHelper)slot39).isSlotValid()) {
                                                 break label1785;
                                              }
 
-                                             int n36 = n6 * 1715665533;
-                                             n5 = 1355589024;
-                                             n7 = -1921881945;
-                                             n6 = n36;
+                                             int slot81 = vector45 * 1715665533;
+                                             vector44 = 1355589024;
+                                             vector46 = -1921881945;
+                                             vector45 = slot81;
                                              continue;
                                           case -983427585:
-                                             if (!(Boolean)this.paint.atx()) {
+                                             if (!(Boolean)this.paint.getValue()) {
                                                 break label1651;
                                              }
 
-                                             int n37 = n6 * 539737491;
-                                             n5 = 696933998;
-                                             n7 = -1547176733;
-                                             n6 = n37;
+                                             int timestamp17 = vector45 * 539737491;
+                                             vector44 = 696933998;
+                                             vector46 = -1547176733;
+                                             vector45 = timestamp17;
                                              continue;
                                           case -983097025:
                                           case -389708503:
@@ -1087,145 +1087,145 @@ public class AntiPhase extends Multitask {
                                           case 1026427659:
                                              break label1786;
                                           case -981105393:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n38 = n6 * -1769315515;
-                                             n5 = 1358437702;
-                                             n7 = -782868517;
-                                             n6 = n38;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int position80 = vector45 * -1769315515;
+                                             vector44 = 1358437702;
+                                             vector46 = -782868517;
+                                             vector45 = position80;
                                              continue;
                                           case -978504193:
                                              ClientWorld world5 = client.world;
-                                             BlockPos pos15 = ((BlockPos)obj2).down();
-                                             if (world5.getBlockState(pos15).getBlock() instanceof ScaffoldingBlock && (Direction)obj3 != null) {
-                                                int n39 = n6 * 1777874681;
-                                                n5 = 1323786892;
-                                                n7 = 1446271163;
-                                                n6 = n39;
+                                             BlockPos slot82 = ((BlockPos)slot39).down();
+                                             if (world5.getBlockState(slot82).getBlock() instanceof ScaffoldingBlock && (Direction)surroundBlock17 != null) {
+                                                int slot83 = vector45 * 1777874681;
+                                                vector44 = 1323786892;
+                                                vector46 = 1446271163;
+                                                vector45 = slot83;
                                                 continue;
                                              }
 
-                                             PlacementUtils.Fa((BlockPos)obj2, Hand.MAIN_HAND, (Boolean)this.rotate.atx());
-                                             ((StackSlotHelper)obj).LP(n2);
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             PlacementUtils.getPosition2((BlockPos)slot39, Hand.MAIN_HAND, (Boolean)this.rotate.getValue());
+                                             ((StackSlotHelper)event730).swapToSlotWithMode(slot41);
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                              break;
                                           case -915143973:
-                                             ((StackSlotHelper)obj3).LP(n3);
-                                             int n40 = n6 * 668672203;
-                                             n5 = 1825113394;
-                                             n7 = 955597539;
-                                             n6 = n40;
+                                             ((StackSlotHelper)surroundBlock17).swapToSlotWithMode(slot42);
+                                             int slot84 = vector45 * 668672203;
+                                             vector44 = 1825113394;
+                                             vector46 = 955597539;
+                                             vector45 = slot84;
                                              continue;
                                           case -813411851:
-                                             PlacementUtils.Fg((BlockPos)obj2, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                             int n41 = n6 * -816037353;
-                                             n5 = 932252086;
-                                             n7 = 1941012651;
-                                             n6 = n41;
+                                             PlacementUtils.placeBlock((BlockPos)slot39, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                             int slot85 = vector45 * -816037353;
+                                             vector44 = 932252086;
+                                             vector46 = 1941012651;
+                                             vector45 = slot85;
                                              continue;
                                           case -807175911:
-                                             List list3 = PlacementUtils.a_;
-                                             BlockPos pos16 = entity2.getBlockPos();
-                                             list3.add(pos16);
-                                             int n42 = n6 * 771088409;
-                                             n5 = 995885872;
-                                             n7 = -2086158555;
-                                             n6 = n42;
+                                             List position81 = PlacementUtils.surroundBlock7;
+                                             BlockPos position82 = event729.getBlockPos();
+                                             position81.add(position82);
+                                             int position83 = vector45 * 771088409;
+                                             vector44 = 995885872;
+                                             vector46 = -2086158555;
+                                             vector45 = position83;
                                              continue;
                                           case -712556085:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n43 = n6 * -2084407451;
-                                             n5 = 165894552;
-                                             n7 = -1342563595;
-                                             n6 = n43;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int position84 = vector45 * -2084407451;
+                                             vector44 = 165894552;
+                                             vector46 = -1342563595;
+                                             vector45 = position84;
                                              continue;
                                           case -689906573:
-                                             if (!(Boolean)this.fill.atx()
-                                                || (ItemFrameEntity)obj == null
-                                                || !((ItemFrameEntity)obj).getHeldItemStack().isEmpty()) {
+                                             if (!(Boolean)this.nextMineTarget.getValue()
+                                                || (ItemFrameEntity)event730 == null
+                                                || !((ItemFrameEntity)event730).getHeldItemStack().isEmpty()) {
                                                 break label1902;
                                              }
 
-                                             int n44 = n6 * -965620675;
-                                             n5 = -2105715182;
-                                             n7 = -790365890;
-                                             n6 = n44;
+                                             int slot86 = vector45 * -965620675;
+                                             vector44 = -2105715182;
+                                             vector46 = -790365890;
+                                             vector45 = slot86;
                                              continue;
                                           case -677090951:
-                                             n3 = Managers.inventoryTracker.JS();
-                                             int n45 = n6 * -1497113287;
-                                             n5 = 191192342;
-                                             n7 = 272761737;
-                                             n6 = n45;
+                                             slot42 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot87 = vector45 * -1497113287;
+                                             vector44 = 191192342;
+                                             vector46 = 272761737;
+                                             vector45 = slot87;
                                              continue;
                                           case -667807431:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n46 = n6 * 1313575201;
-                                             n5 = 1612201874;
-                                             n7 = -2000237117;
-                                             n6 = n46;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int slot88 = vector45 * 1313575201;
+                                             vector44 = 1612201874;
+                                             vector46 = -2000237117;
+                                             vector45 = slot88;
                                              continue;
                                           case -620837303:
-                                             obj2 = entity2.getBlockPos();
-                                             int n47 = n6 * -628947377;
-                                             n5 = 202896386;
-                                             n7 = -1058171851;
-                                             n6 = n47;
+                                             slot39 = event729.getBlockPos();
+                                             int position85 = vector45 * -628947377;
+                                             vector44 = 202896386;
+                                             vector46 = -1058171851;
+                                             vector45 = position85;
                                              continue;
                                           case -451366687:
-                                             if (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround()) {
+                                             if (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround()) {
                                                 break label1876;
                                              }
 
-                                             int n48 = n6 * -1421058503;
-                                             n5 = -1337018148;
-                                             n7 = -1988855242;
-                                             n6 = n48;
+                                             int position86 = vector45 * -1421058503;
+                                             vector44 = -1337018148;
+                                             vector46 = -1988855242;
+                                             vector45 = position86;
                                              continue;
                                           case -397053779:
-                                             PlacementUtils.Fg(
-                                                (BlockPos)obj4, ((Direction)obj3).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx()
+                                             PlacementUtils.placeBlock(
+                                                (BlockPos)position65, ((Direction)surroundBlock17).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue()
                                              );
-                                             int n49 = n6 * 1290608725;
-                                             n5 = -1734792964;
-                                             n7 = 11096466;
-                                             n6 = n49;
+                                             int position87 = vector45 * 1290608725;
+                                             vector44 = -1734792964;
+                                             vector46 = 11096466;
+                                             vector45 = position87;
                                              continue;
                                           case -385084843:
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-                                             int n50 = n6 * 80961813;
-                                             n5 = -1329355558;
-                                             n7 = 1446248860;
-                                             n6 = n50;
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+                                             int slot89 = vector45 * 80961813;
+                                             vector44 = -1329355558;
+                                             vector46 = 1446248860;
+                                             vector45 = slot89;
                                              continue;
                                           case -371713757:
-                                             n = Managers.inventoryTracker.JS();
-                                             int n51 = n6 * -1068721377;
-                                             n5 = 509065130;
-                                             n7 = -1183266855;
-                                             n6 = n51;
+                                             slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot90 = vector45 * -1068721377;
+                                             vector44 = 509065130;
+                                             vector46 = -1183266855;
+                                             vector45 = slot90;
                                              continue;
                                           case -343509777:
-                                             PlacementUtils.Fg(
-                                                (BlockPos)obj3, ((Direction)obj2).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx()
+                                             PlacementUtils.placeBlock(
+                                                (BlockPos)surroundBlock17, ((Direction)slot39).getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue()
                                              );
-                                             int n52 = n6 * 1248073015;
-                                             n5 = 1231883484;
-                                             n7 = -704171189;
-                                             n6 = n52;
+                                             int slot91 = vector45 * 1248073015;
+                                             vector44 = 1231883484;
+                                             vector46 = -704171189;
+                                             vector45 = slot91;
                                              continue;
                                           case -320909933:
-                                             if (!PlacementUtils.blockPosDirectionBase.Hr((BlockPos)obj2, Direction.UP) || ((BlockState)obj5).isReplaceable()
+                                             if (!PlacementUtils.blockPosDirectionBase.isPosition8((BlockPos)slot39, Direction.UP) || ((BlockState)position66).isReplaceable()
                                                 )
                                               {
                                                 break label1796;
                                              }
 
-                                             if (!BlockStateUtils.Wy((BlockState)obj5, (BlockPos)obj2)) {
-                                                n4 = Managers.inventoryTracker.JS();
-                                                ((StackSlotHelper)obj).LO(n4);
-                                                PlacementUtils.Fg((BlockPos)obj2, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                                ((StackSlotHelper)obj).LP(n4);
-                                                this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             if (!BlockStateUtils.isPosition34((BlockState)position66, (BlockPos)slot39)) {
+                                                slot43 = Managers.inventoryTracker.getSelectedSlot();
+                                                ((StackSlotHelper)event730).swapToSlot(slot43);
+                                                PlacementUtils.placeBlock((BlockPos)slot39, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                                ((StackSlotHelper)event730).swapToSlotWithMode(slot43);
+                                                this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                 break label1796;
                                              }
 
@@ -1233,332 +1233,332 @@ public class AntiPhase extends Multitask {
                                                 break label1796;
                                              }
 
-                                             int n53 = n6 * 524265653;
-                                             n5 = -1135074008;
-                                             n7 = 877361534;
-                                             n6 = n53;
+                                             int slot92 = vector45 * 524265653;
+                                             vector44 = -1135074008;
+                                             vector46 = 877361534;
+                                             vector45 = slot92;
                                              continue;
                                           case -315541981:
                                              ClientWorld world6 = client.world;
-                                             BlockPos pos17 = entity2.getBlockPos();
-                                             if (!world6.isAir(pos17)) {
+                                             BlockPos position88 = event729.getBlockPos();
+                                             if (!world6.isAir(position88)) {
                                                 break label1902;
                                              }
 
-                                             int n54 = n6 * -2105750793;
-                                             n5 = 2032182654;
-                                             n7 = -971677791;
-                                             n6 = n54;
+                                             int position89 = vector45 * -2105750793;
+                                             vector44 = 2032182654;
+                                             vector46 = -971677791;
+                                             vector45 = position89;
                                              continue;
                                           case -268096399:
-                                             obj3 = entity2.getBlockPos().down();
-                                             int n55 = n6 * 1986714799;
-                                             n5 = 2037744762;
-                                             n7 = 812348723;
-                                             n6 = n55;
+                                             surroundBlock17 = event729.getBlockPos().down();
+                                             int position90 = vector45 * 1986714799;
+                                             vector44 = 2037744762;
+                                             vector46 = 812348723;
+                                             vector45 = position90;
                                              continue;
                                           case -223493087:
-                                             obj3 = null;
-                                             int n56 = n6 * -704845647;
-                                             n5 = 2101789436;
-                                             n7 = 774429783;
-                                             n6 = n56;
+                                             surroundBlock17 = null;
+                                             int yaw26 = vector45 * -704845647;
+                                             vector44 = 2101789436;
+                                             vector46 = 774429783;
+                                             vector45 = yaw26;
                                              continue;
                                           case -164080501:
-                                             RotationUtils.nK();
-                                             int n57 = n6 * -820312981;
-                                             n5 = -1896116194;
-                                             n7 = 1175398406;
-                                             n6 = n57;
+                                             RotationUtils.getMovement6();
+                                             int slot93 = vector45 * -820312981;
+                                             vector44 = -1896116194;
+                                             vector46 = 1175398406;
+                                             vector45 = slot93;
                                              continue;
                                           case -109546387:
-                                             ((StackSlotHelper)obj2).LO(n);
-                                             int n58 = n6 * 850517953;
-                                             n5 = 1081915876;
-                                             n7 = 1972743983;
-                                             n6 = n58;
+                                             ((StackSlotHelper)slot39).swapToSlot(slot40);
+                                             int slot94 = vector45 * 850517953;
+                                             vector44 = 1081915876;
+                                             vector46 = 1972743983;
+                                             vector45 = slot94;
                                              continue;
                                           case -45036959:
-                                             ((StackSlotHelper)obj2).LP(n);
-                                             int n59 = n6 * 1530370035;
-                                             n5 = -1923580646;
-                                             n7 = 1353390014;
-                                             n6 = n59;
+                                             ((StackSlotHelper)slot39).swapToSlotWithMode(slot40);
+                                             int slot95 = vector45 * 1530370035;
+                                             vector44 = -1923580646;
+                                             vector46 = 1353390014;
+                                             vector45 = slot95;
                                              continue;
                                           case -40816427:
                                              break label1997;
                                           case 78415565:
-                                             n2 = Managers.inventoryTracker.JS();
-                                             int n60 = n6 * -680029311;
-                                             n5 = -1510354738;
-                                             n7 = -709591666;
-                                             n6 = n60;
+                                             slot41 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot96 = vector45 * -680029311;
+                                             vector44 = -1510354738;
+                                             vector46 = -709591666;
+                                             vector45 = slot96;
                                              continue;
                                           case 78692993:
-                                             ((StackSlotHelper)obj3).LO(n3);
-                                             int n61 = n6 * -1749195807;
-                                             n5 = 1705720432;
-                                             n7 = -342369887;
-                                             n6 = n61;
+                                             ((StackSlotHelper)surroundBlock17).swapToSlot(slot42);
+                                             int slot97 = vector45 * -1749195807;
+                                             vector44 = 1705720432;
+                                             vector46 = -342369887;
+                                             vector45 = slot97;
                                              continue;
                                           case 97895241:
-                                             if (!((StackSlotHelper)obj3).LL()) {
+                                             if (!((StackSlotHelper)surroundBlock17).isSlotValid()) {
                                                 break label1902;
                                              }
 
-                                             int n62 = n6 * 629091065;
-                                             n5 = 275793354;
-                                             n7 = -666636123;
-                                             n6 = n62;
+                                             int slot98 = vector45 * 629091065;
+                                             vector44 = 275793354;
+                                             vector46 = -666636123;
+                                             vector45 = slot98;
                                              continue;
                                           case 112364059:
-                                             if (!(d2 <= (Double)this.placeRange.atx())) {
+                                             if (!(distance27 <= (Double)this.placeRange.getValue())) {
                                                 break label1785;
                                              }
 
-                                             int n63 = n6 * -310317641;
-                                             n5 = 972734290;
-                                             n7 = -2048656137;
-                                             n6 = n63;
+                                             int prevRange = vector45 * -310317641;
+                                             vector44 = 972734290;
+                                             vector46 = -2048656137;
+                                             vector45 = prevRange;
                                              continue;
                                           case 116806237:
-                                             int n64 = -1531429432
-                                                + -476030923 * (~n7 | (n7 | n7) ^ (n7 | n7))
-                                                + 257115103 * ~(n7 & n7 ^ n7 & n7)
-                                                + -1678239606 * (n7 & n7 & ~n7 ^ n7 ^ n7 ^ n7 & n7)
-                                                + -1292879936 * ((n7 | n7) & (n7 ^ n7) & n7)
-                                                + 150154700 * (n7 | n7 | n7)
-                                                + -1521088941 * (n7 ^ (n7 | n7) ^ (n7 | n7))
-                                                + 1602781680 * n7
-                                                + -1425890974 * ((n7 ^ n7) & ~n7 | (n7 ^ n7) & n7 & n7)
-                                                + -1472617301 * ~(n7 & n7 & n7 & n7)
-                                                + -1440316942 * ~(~(n7 | n7))
-                                                + -1740341179 * ~(n7 ^ n7 | n7 | n7)
-                                                + -802280294 * n7;
-                                             n5 = 1354206006
-                                                + 631200659 * n64
-                                                + 269180012 * n7
-                                                + 635866637 * (~(n7 ^ n7) & ~(n7 | n7))
-                                                + 1083830940 * (~n7 & (n7 ^ ~n7))
-                                                + 945389706 * n7
-                                                + 558537599 * (~n7 | ~n64 | n64)
-                                                + 2046500860 * n64
-                                                + 1417138647 * ~(n7 ^ n64 | ~n7)
-                                                + 1184147984 * (n7 ^ n64)
-                                                + 951157319 * ~((n7 | n7) ^ n7 & n64)
-                                                + 272137195 * n7
-                                                + -433117794 * ~n64;
-                                             n7 = 0;
+                                             int currentRange = -1531429432
+                                                + -476030923 * (~vector46 | (vector46 | vector46) ^ (vector46 | vector46))
+                                                + 257115103 * ~(vector46 & vector46 ^ vector46 & vector46)
+                                                + -1678239606 * (vector46 & vector46 & ~vector46 ^ vector46 ^ vector46 ^ vector46 & vector46)
+                                                + -1292879936 * ((vector46 | vector46) & (vector46 ^ vector46) & vector46)
+                                                + 150154700 * (vector46 | vector46 | vector46)
+                                                + -1521088941 * (vector46 ^ (vector46 | vector46) ^ (vector46 | vector46))
+                                                + 1602781680 * vector46
+                                                + -1425890974 * ((vector46 ^ vector46) & ~vector46 | (vector46 ^ vector46) & vector46 & vector46)
+                                                + -1472617301 * ~(vector46 & vector46 & vector46 & vector46)
+                                                + -1440316942 * ~(~(vector46 | vector46))
+                                                + -1740341179 * ~(vector46 ^ vector46 | vector46 | vector46)
+                                                + -802280294 * vector46;
+                                             vector44 = 1354206006
+                                                + 631200659 * currentRange
+                                                + 269180012 * vector46
+                                                + 635866637 * (~(vector46 ^ vector46) & ~(vector46 | vector46))
+                                                + 1083830940 * (~vector46 & (vector46 ^ ~vector46))
+                                                + 945389706 * vector46
+                                                + 558537599 * (~vector46 | ~currentRange | currentRange)
+                                                + 2046500860 * currentRange
+                                                + 1417138647 * ~(vector46 ^ currentRange | ~vector46)
+                                                + 1184147984 * (vector46 ^ currentRange)
+                                                + 951157319 * ~((vector46 | vector46) ^ vector46 & currentRange)
+                                                + 272137195 * vector46
+                                                + -433117794 * ~currentRange;
+                                             vector46 = 0;
                                              continue;
                                           case 130919853:
-                                             obj = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.atx()).LK();
-                                             int n65 = n6 * 1946367679;
-                                             n5 = 1698125594;
-                                             n7 = -580794597;
-                                             n6 = n65;
+                                             event730 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int slot99 = vector45 * 1946367679;
+                                             vector44 = 1698125594;
+                                             vector46 = -580794597;
+                                             vector45 = slot99;
                                              continue;
                                           case 159387081:
-                                             n = Managers.inventoryTracker.JS();
-                                             int n66 = n6 * 1815885111;
-                                             n5 = 1918887680;
-                                             n7 = -743592287;
-                                             n6 = n66;
+                                             slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot100 = vector45 * 1815885111;
+                                             vector44 = 1918887680;
+                                             vector46 = -743592287;
+                                             vector45 = slot100;
                                              continue;
                                           case 182847649:
                                              ClientWorld world7 = client.world;
-                                             BlockPos pos18 = entity2.getBlockPos();
-                                             if (!world7.getBlockState(pos18).isReplaceable()) {
+                                             BlockPos slot101 = event729.getBlockPos();
+                                             if (!world7.getBlockState(slot101).isReplaceable()) {
                                                 break label1786;
                                              }
 
-                                             int n67 = n6 * -1149885731;
-                                             n5 = 1376256060;
-                                             n7 = 170362829;
-                                             n6 = n67;
+                                             int yaw27 = vector45 * -1149885731;
+                                             vector44 = 1376256060;
+                                             vector46 = 170362829;
+                                             vector45 = yaw27;
                                              continue;
                                           case 189630563:
-                                             RotationUtils.nI((Vec3d)obj2);
-                                             int n68 = n6 * 2002861269;
-                                             n5 = 1298541738;
-                                             n7 = 172704855;
-                                             n6 = n68;
+                                             RotationUtils.getModule10((Vec3d)slot39);
+                                             int yaw28 = vector45 * 2002861269;
+                                             vector44 = 1298541738;
+                                             vector46 = 172704855;
+                                             vector45 = yaw28;
                                              continue;
                                           case 216105581:
-                                             Vec3d vec15 = client.player.getEyePos();
-                                             Vec3d vec16 = (Vec3d)obj5;
-                                             d = vec15.distanceTo(vec16);
-                                             int n69 = n6 * 1142519097;
-                                             n5 = 472017478;
-                                             n7 = 366240855;
-                                             n6 = n69;
+                                             Vec3d yaw29 = client.player.getEyePos();
+                                             Vec3d yaw30 = (Vec3d)position66;
+                                             distance26 = yaw29.distanceTo(yaw30);
+                                             int yaw31 = vector45 * 1142519097;
+                                             vector44 = 472017478;
+                                             vector46 = 366240855;
+                                             vector45 = yaw31;
                                              continue;
                                           case 313349777:
-                                             if (Blink.bm()) {
+                                             if (Blink.isSetting41()) {
                                                 return;
                                              }
 
-                                             n5 = 1794275278;
-                                             n7 = 294766263;
-                                             n6 = 1812211091;
+                                             vector44 = 1794275278;
+                                             vector46 = 294766263;
+                                             vector45 = 1812211091;
                                              continue;
                                           case 365076729:
-                                             n4 = Managers.inventoryTracker.JS();
-                                             int n70 = n6 * -1498977637;
-                                             n5 = -1074140588;
-                                             n7 = -1057325260;
-                                             n6 = n70;
+                                             slot43 = Managers.inventoryTracker.getSelectedSlot();
+                                             int slot102 = vector45 * -1498977637;
+                                             vector44 = -1074140588;
+                                             vector46 = -1057325260;
+                                             vector45 = slot102;
                                              continue;
                                           case 392284679:
-                                             if (d <= (Double)this.placeRange.atx()) {
-                                                int n71 = n6 * -379273037;
-                                                n5 = -1201919774;
-                                                n7 = 2013550366;
-                                                n6 = n71;
+                                             if (distance26 <= (Double)this.placeRange.getValue()) {
+                                                int slot103 = vector45 * -379273037;
+                                                vector44 = -1201919774;
+                                                vector46 = 2013550366;
+                                                vector45 = slot103;
                                                 continue;
                                              }
                                              break;
                                           case 497328603:
-                                             BlockPos pos19 = entity2.getBlockPos();
-                                             Direction direction = (Direction)obj3;
-                                             obj4 = pos19.offset(direction);
-                                             int n72 = n6 * 1631443633;
-                                             n5 = -1436453514;
-                                             n7 = -906321560;
-                                             n6 = n72;
+                                             BlockPos lastRange = event729.getBlockPos();
+                                             Direction direction = (Direction)surroundBlock17;
+                                             position65 = lastRange.offset(direction);
+                                             int position91 = vector45 * 1631443633;
+                                             vector44 = -1436453514;
+                                             vector46 = -906321560;
+                                             vector45 = position91;
                                              continue;
                                           case 512236973:
-                                             obj = this.yZ(new Box(entity2.getBlockPos()));
-                                             int n73 = n6 * 1794537361;
-                                             n5 = 568509312;
-                                             n7 = 476278957;
-                                             n6 = n73;
+                                             event730 = this.createBox4(new Box(event729.getBlockPos()));
+                                             int slot104 = vector45 * 1794537361;
+                                             vector44 = 568509312;
+                                             vector46 = 476278957;
+                                             vector45 = slot104;
                                              continue;
                                           case 517359673:
-                                             ((StackSlotHelper)obj).LP(n4);
-                                             int n74 = n6 * 289379367;
-                                             n5 = 1675844950;
-                                             n7 = -2017280481;
-                                             n6 = n74;
+                                             ((StackSlotHelper)event730).swapToSlotWithMode(slot43);
+                                             int slot105 = vector45 * 289379367;
+                                             vector44 = 1675844950;
+                                             vector46 = -2017280481;
+                                             vector45 = slot105;
                                              continue;
                                           case 574057257:
-                                             obj3 = this.zb(entity2.getPos());
-                                             int n75 = n6 * -1233161341;
-                                             n5 = -1524197536;
-                                             n7 = -75503950;
-                                             n6 = n75;
+                                             surroundBlock17 = this.createPosition59(event729.getPos());
+                                             int slot106 = vector45 * -1233161341;
+                                             vector44 = -1524197536;
+                                             vector46 = -75503950;
+                                             vector45 = slot106;
                                              continue;
                                           case 601255723:
-                                             if (!(Boolean)this.always.atx()) {
-                                                if ((ItemFrameEntity)obj != null) {
+                                             if (!(Boolean)this.always.getValue()) {
+                                                if ((ItemFrameEntity)event730 != null) {
                                                    break label1785;
                                                 }
 
-                                                int n76 = n6 * -1691432661;
-                                                n5 = 1940485284;
-                                                n7 = 214450911;
-                                                n6 = n76;
+                                                int entity21 = vector45 * -1691432661;
+                                                vector44 = 1940485284;
+                                                vector46 = 214450911;
+                                                vector45 = entity21;
                                                 continue;
                                              }
                                              break label1818;
                                           case 662701219:
-                                             if (!(Boolean)this.rotate.atx()) {
+                                             if (!(Boolean)this.rotate.getValue()) {
                                                 ClientPlayNetworkHandler network3 = client.getNetworkHandler();
-                                                ItemFrameEntity itemFrameEntity2 = (ItemFrameEntity)obj;
-                                                boolean flag2 = client.player.isSneaking();
-                                                Hand hand2 = Hand.MAIN_HAND;
-                                                boolean flag3 = flag2;
-                                                PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket2 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity2, flag3, hand2);
+                                                ItemFrameEntity itemFrameEntity2 = (ItemFrameEntity)event730;
+                                                boolean isPacket28 = client.player.isSneaking();
+                                                Hand packet80 = Hand.MAIN_HAND;
+                                                boolean isPacket29 = isPacket28;
+                                                PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket2 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity2, isPacket29, packet80);
                                                 network3.sendPacket((Packet)playerInteractEntityC2SPacket2);
-                                                ((StackSlotHelper)obj3).LP(n3);
-                                                if ((Boolean)this.rotate.atx()) {
-                                                   RotationUtils.nK();
+                                                ((StackSlotHelper)surroundBlock17).swapToSlotWithMode(slot42);
+                                                if ((Boolean)this.rotate.getValue()) {
+                                                   RotationUtils.getMovement6();
                                                 }
 
-                                                this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                                this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                 break label1902;
                                              }
 
-                                             int n77 = n6 * 1034434415;
-                                             n5 = 1620654634;
-                                             n7 = -1303288785;
-                                             n6 = n77;
+                                             int packet81 = vector45 * 1034434415;
+                                             vector44 = 1620654634;
+                                             vector46 = -1303288785;
+                                             vector45 = packet81;
                                              continue;
                                           case 731079275:
-                                             BlockPos pos20 = entity2.getBlockPos();
-                                             Direction direction2 = (Direction)obj2;
-                                             obj3 = pos20.offset(direction2);
-                                             int n78 = n6 * -1916726581;
-                                             n5 = -1308429512;
-                                             n7 = -1623089920;
-                                             n6 = n78;
+                                             BlockPos position92 = event729.getBlockPos();
+                                             Direction position93 = (Direction)slot39;
+                                             surroundBlock17 = position92.offset(position93);
+                                             int position94 = vector45 * -1916726581;
+                                             vector44 = -1308429512;
+                                             vector46 = -1623089920;
+                                             vector45 = position94;
                                              continue;
                                           case 758982429:
-                                             Vec3d vec17 = client.player.getEyePos();
-                                             Vec3d vec18 = ((BlockPos)obj3).toCenterPos();
-                                             double d16 = ((Direction)obj2).getOpposite().getVector().getX() * 0.5;
-                                             double d17 = ((Direction)obj2).getOpposite().getVector().getZ() * 0.5;
-                                             double d18 = ((Direction)obj2).getOpposite().getVector().getY() * 0.5;
-                                             double d19 = d16;
-                                             Vec3d vec19 = vec18.add(d19, d18, d17);
-                                             d2 = vec17.distanceTo(vec19);
-                                             int n79 = n6 * 1736950529;
-                                             n5 = 133912974;
-                                             n7 = -2135965631;
-                                             n6 = n79;
+                                             Vec3d distance37 = client.player.getEyePos();
+                                             Vec3d distance38 = ((BlockPos)surroundBlock17).toCenterPos();
+                                             double distance39 = ((Direction)slot39).getOpposite().getVector().getX() * 0.5;
+                                             double setting264 = ((Direction)slot39).getOpposite().getVector().getZ() * 0.5;
+                                             double setting265 = ((Direction)slot39).getOpposite().getVector().getY() * 0.5;
+                                             double setting266 = distance39;
+                                             Vec3d setting267 = distance38.add(setting266, setting265, setting264);
+                                             distance27 = distance37.distanceTo(setting267);
+                                             int setting268 = vector45 * 1736950529;
+                                             vector44 = 133912974;
+                                             vector46 = -2135965631;
+                                             vector45 = setting268;
                                              continue;
                                           case 772439593:
-                                             if (!(Boolean)this.breakSetting.atx()) {
+                                             if (!(Boolean)this.breakSetting.getValue()) {
                                                 if (client.player.isUsingItem()) {
                                                    return;
                                                 }
 
-                                                n5 = 1387416782;
-                                                n7 = -308544483;
-                                                n6 = 1413750419;
+                                                vector44 = 1387416782;
+                                                vector46 = -308544483;
+                                                vector45 = 1413750419;
                                              } else {
-                                                n5 = -1793945386;
-                                                n7 = -1228836698;
-                                                n6 = 1413750419;
+                                                vector44 = -1793945386;
+                                                vector46 = -1228836698;
+                                                vector45 = 1413750419;
                                              }
                                              continue;
                                           case 905086543:
-                                             if (!((StackSlotHelper)obj).LL()) {
+                                             if (!((StackSlotHelper)event730).isSlotValid()) {
                                                 break label1796;
                                              }
 
-                                             int n80 = n6 * 68400015;
-                                             n5 = 1543647064;
-                                             n7 = -870537001;
-                                             n6 = n80;
+                                             int slot107 = vector45 * 68400015;
+                                             vector44 = 1543647064;
+                                             vector46 = -870537001;
+                                             vector45 = slot107;
                                              continue;
                                           case 936158355:
-                                             if (!(d3 <= (Double)this.placeRange.atx())) {
+                                             if (!(distance28 <= (Double)this.placeRange.getValue())) {
                                                 break label1651;
                                              }
 
-                                             int n81 = n6 * -1342435069;
-                                             n5 = -1844651478;
-                                             n7 = 992504828;
-                                             n6 = n81;
+                                             int slot108 = vector45 * -1342435069;
+                                             vector44 = -1844651478;
+                                             vector46 = 992504828;
+                                             vector45 = slot108;
                                              continue;
                                           case 945695955:
-                                             ((StackSlotHelper)obj2).LO(n);
-                                             int n82 = n6 * 1745265215;
-                                             n5 = -1093896686;
-                                             n7 = -1360751494;
-                                             n6 = n82;
+                                             ((StackSlotHelper)slot39).swapToSlot(slot40);
+                                             int slot109 = vector45 * 1745265215;
+                                             vector44 = -1093896686;
+                                             vector46 = -1360751494;
+                                             vector45 = slot109;
                                              continue;
                                           case 960678625:
-                                             if (!PlacementUtils.blockPosDirectionBase.Hr((BlockPos)obj3, Direction.UP) || state.isReplaceable()) {
+                                             if (!PlacementUtils.blockPosDirectionBase.isPosition8((BlockPos)surroundBlock17, Direction.UP) || state.isReplaceable()) {
                                                 break label1785;
                                              }
 
-                                             if (!BlockStateUtils.Wy(state, (BlockPos)obj3)) {
-                                                n = Managers.inventoryTracker.JS();
-                                                ((StackSlotHelper)obj2).LO(n);
-                                                PlacementUtils.Fg((BlockPos)obj3, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                                ((StackSlotHelper)obj2).LP(n);
-                                                this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             if (!BlockStateUtils.isPosition34(state, (BlockPos)surroundBlock17)) {
+                                                slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                                ((StackSlotHelper)slot39).swapToSlot(slot40);
+                                                PlacementUtils.placeBlock((BlockPos)surroundBlock17, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                                ((StackSlotHelper)slot39).swapToSlotWithMode(slot40);
+                                                this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                                 break label1785;
                                              }
 
@@ -1566,145 +1566,145 @@ public class AntiPhase extends Multitask {
                                                 break label1785;
                                              }
 
-                                             int n83 = n6 * -306515173;
-                                             n5 = -1828680478;
-                                             n7 = -1714149358;
-                                             n6 = n83;
+                                             int slot110 = vector45 * -306515173;
+                                             vector44 = -1828680478;
+                                             vector46 = -1714149358;
+                                             vector45 = slot110;
                                              continue;
                                           case 986135667:
-                                             if (!((StackSlotHelper)obj).LL()) {
+                                             if (!((StackSlotHelper)event730).isSlotValid()) {
                                                 break label1786;
                                              }
 
-                                             int n84 = n6 * -1725267509;
-                                             n5 = -1740183940;
-                                             n7 = -2118871224;
-                                             n6 = n84;
+                                             int slot111 = vector45 * -1725267509;
+                                             vector44 = -1740183940;
+                                             vector46 = -2118871224;
+                                             vector45 = slot111;
                                              continue;
                                           case 1033037369:
-                                             obj2 = entity2.getBlockPos().down();
-                                             int n85 = n6 * -516827873;
-                                             n5 = -1882527638;
-                                             n7 = -1160515830;
-                                             n6 = n85;
+                                             slot39 = event729.getBlockPos().down();
+                                             int slot112 = vector45 * -516827873;
+                                             vector44 = -1882527638;
+                                             vector46 = -1160515830;
+                                             vector45 = slot112;
                                              continue;
                                           case 1129931857:
-                                             ((StackSlotHelper)obj).LO(n2);
-                                             int n86 = n6 * -898878125;
-                                             n5 = 901789386;
-                                             n7 = -902133973;
-                                             n6 = n86;
+                                             ((StackSlotHelper)event730).swapToSlot(slot41);
+                                             int slot113 = vector45 * -898878125;
+                                             vector44 = 901789386;
+                                             vector46 = -902133973;
+                                             vector45 = slot113;
                                              continue;
                                           case 1293410507:
-                                             obj2 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.atx()).LK();
-                                             int n87 = n6 * 1824148165;
-                                             n5 = 63436572;
-                                             n7 = -1513320957;
-                                             n6 = n87;
+                                             slot39 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int slot114 = vector45 * 1824148165;
+                                             vector44 = 63436572;
+                                             vector46 = -1513320957;
+                                             vector45 = slot114;
                                              continue;
                                           case 1317158321:
-                                             if (!(Boolean)this.ladder.atx()) {
+                                             if (!(Boolean)this.ladder.getValue()) {
                                                 break label1786;
                                              }
 
-                                             int n88 = n6 * 1819601847;
-                                             n5 = 1036241864;
-                                             n7 = 1062958751;
-                                             n6 = n88;
+                                             int position95 = vector45 * 1819601847;
+                                             vector44 = 1036241864;
+                                             vector46 = 1062958751;
+                                             vector45 = position95;
                                              continue;
                                           case 1326684335:
-                                             if (client.player.isSneaking() && (obj3 = this.yW(((BlockPos)obj2).down())) != null) {
+                                             if (client.player.isSneaking() && (surroundBlock17 = this.computePosition37(((BlockPos)slot39).down())) != null) {
                                                 ClientWorld world8 = client.world;
-                                                BlockPos pos21 = ((BlockPos)obj2).down();
-                                                if (world8.getBlockState(pos21).getBlock() instanceof ScaffoldingBlock) {
-                                                   int n89 = n6 * -567564761;
-                                                   n5 = -1739953834;
-                                                   n7 = -223642522;
-                                                   n6 = n89;
+                                                BlockPos position96 = ((BlockPos)slot39).down();
+                                                if (world8.getBlockState(position96).getBlock() instanceof ScaffoldingBlock) {
+                                                   int position97 = vector45 * -567564761;
+                                                   vector44 = -1739953834;
+                                                   vector46 = -223642522;
+                                                   vector45 = position97;
                                                    continue;
                                                 }
                                              }
                                              break;
                                           case 1341312805:
-                                             if ((Boolean)this.crawlingSkip.atx() && entity2.isCrawling()) {
-                                                int n90 = n6 * 913389009;
-                                                n5 = 1957421202;
-                                                n7 = 2087235587;
-                                                n6 = n90;
+                                             if ((Boolean)this.crawlingSkip.getValue() && event729.isCrawling()) {
+                                                int entity22 = vector45 * 913389009;
+                                                vector44 = 1957421202;
+                                                vector46 = 2087235587;
+                                                vector45 = entity22;
                                                 continue;
                                              }
 
-                                             if ((Boolean)this.inAirSkip.atx() && !entity2.isOnGround()) {
+                                             if ((Boolean)this.inAirSkip.getValue() && !event729.isOnGround()) {
                                                 break label1786;
                                              }
                                              break label1876;
                                           case 1365023633:
-                                             PlacementUtils.Fg((BlockPos)obj3, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                             int n91 = n6 * 1388785611;
-                                             n5 = -1323832244;
-                                             n7 = 1218039576;
-                                             n6 = n91;
+                                             PlacementUtils.placeBlock((BlockPos)surroundBlock17, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                             int firstRange = vector45 * 1388785611;
+                                             vector44 = -1323832244;
+                                             vector46 = 1218039576;
+                                             vector45 = firstRange;
                                              continue;
                                           case 1383060961:
-                                             if (!(d4 <= (Double)this.placeRange.atx())) {
+                                             if (!(distance29 <= (Double)this.placeRange.getValue())) {
                                                 break label1796;
                                              }
 
-                                             int n92 = n6 * 457987291;
-                                             n5 = 1986790646;
-                                             n7 = 502252593;
-                                             n6 = n92;
+                                             int tempRange = vector45 * 457987291;
+                                             vector44 = 1986790646;
+                                             vector46 = 502252593;
+                                             vector45 = tempRange;
                                              continue;
                                           case 1386789753:
-                                             if ((Direction)obj2 == null) {
+                                             if ((Direction)slot39 == null) {
                                                 break label1786;
                                              }
 
-                                             int n93 = n6 * -1635431909;
-                                             n5 = 1022776932;
-                                             n7 = 691181585;
-                                             n6 = n93;
+                                             int event734 = vector45 * -1635431909;
+                                             vector44 = 1022776932;
+                                             vector46 = 691181585;
+                                             vector45 = event734;
                                              continue;
                                           case 1388651453:
-                                             obj2 = new StackSlotHelper(new Predicate() {
+                                             slot39 = new StackSlotHelper(new Predicate() {
                                                 @Override
                                                 public boolean test(Object tickEntitiesPreEvent) {
-                                                   return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                                                   return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                                                 }
-                                             }, (SwapMode)this.swapAction.atx()).LK();
-                                             int n94 = n6 * 529372353;
-                                             n5 = 631713234;
-                                             n7 = -1164325317;
-                                             n6 = n94;
+                                             }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int event735 = vector45 * 529372353;
+                                             vector44 = 631713234;
+                                             vector46 = -1164325317;
+                                             vector45 = event735;
                                              continue;
                                           case 1458850219:
-                                             if ((Direction)obj4 != null) {
-                                                n5 = 1609217358;
-                                                n7 = 699467869;
-                                                n6 = 1495066387;
+                                             if ((Direction)position65 != null) {
+                                                vector44 = 1609217358;
+                                                vector46 = 699467869;
+                                                vector45 = 1495066387;
                                                 continue;
                                              }
 
-                                             if ((obj3 = this.yX(((BlockPos)obj2).down())) != null) {
+                                             if ((surroundBlock17 = this.getPosition22(((BlockPos)slot39).down())) != null) {
                                                 ClientWorld world9 = client.world;
-                                                BlockPos pos22 = ((BlockPos)obj2).down();
-                                                if (world9.getBlockState(pos22).getBlock() instanceof ScaffoldingBlock) {
+                                                BlockPos position98 = ((BlockPos)slot39).down();
+                                                if (world9.getBlockState(position98).getBlock() instanceof ScaffoldingBlock) {
                                                    if (!client.player.isSneaking()) {
                                                       break label1782;
                                                    }
 
-                                                   int n95 = n6 * 2063553599;
-                                                   n5 = 830625438;
-                                                   n7 = 1082577447;
-                                                   n6 = n95;
+                                                   int position99 = vector45 * 2063553599;
+                                                   vector44 = 830625438;
+                                                   vector46 = 1082577447;
+                                                   vector45 = position99;
                                                    continue;
                                                 }
                                              }
 
-                                             if (client.player.isSneaking() && (obj3 = this.yW(((BlockPos)obj2).down())) != null) {
+                                             if (client.player.isSneaking() && (surroundBlock17 = this.computePosition37(((BlockPos)slot39).down())) != null) {
                                                 ClientWorld world10 = client.world;
-                                                BlockPos pos23 = ((BlockPos)obj2).down();
-                                                if (world10.getBlockState(pos23).getBlock() instanceof ScaffoldingBlock) {
+                                                BlockPos position100 = ((BlockPos)slot39).down();
+                                                if (world10.getBlockState(position100).getBlock() instanceof ScaffoldingBlock) {
                                                    break label1782;
                                                 }
                                              }
@@ -1712,211 +1712,211 @@ public class AntiPhase extends Multitask {
                                           case 1512037585:
                                              break label1782;
                                           case 1562816263:
-                                             int n96 = -355787274
-                                                + -857997954 * ~(n7 | n7 | n7 & n7)
-                                                + 2131459595 * (~(n7 ^ n7) & ~n7)
-                                                + -1966073553 * (~(n7 ^ n7) & ~(~n7))
-                                                + 823206751 * ~((n7 ^ n7) & (n7 | n7))
-                                                + -776412145 * (~n7 | n7)
-                                                + 717765603 * (~(n7 | n7) ^ (n7 ^ n7) & n7 & n7)
-                                                + 1081492175 * n7
-                                                + -963058011 * ((n7 | n7 | ~n7) & ~n7 & (n7 | n7))
-                                                + -1043554373 * (((n7 | n7) ^ ~n7) & n7)
-                                                + 1932294302 * n7
-                                                + -1462212770 * n7
-                                                + -845685833 * (~(n7 | n7) ^ ~n7 ^ n7 & n7);
-                                             n5 = 432470172
-                                                + 684825513 * n96
-                                                + 863857998 * (n7 ^ n7 | ~n7 | ~(n7 & n96))
-                                                + -194398381 * ~(n7 ^ n96 & n96)
-                                                + -1160299120 * (n96 & n7)
-                                                + 1882013418 * (n7 | n7 | n96 | n7 | (n96 ^ n96) & (n7 ^ n96))
-                                                + -23781075 * n96
-                                                + -1454345697 * (~n7 & (n96 ^ n96) | n7)
-                                                + 508040640 * n96
-                                                + -979589039 * n7
-                                                + 328110684 * ~(~n7 | n7 | n7)
-                                                + 357522938 * n7
-                                                + 1049470420 * n96;
-                                             n7 = 0;
+                                             int position101 = -355787274
+                                                + -857997954 * ~(vector46 | vector46 | vector46 & vector46)
+                                                + 2131459595 * (~(vector46 ^ vector46) & ~vector46)
+                                                + -1966073553 * (~(vector46 ^ vector46) & ~(~vector46))
+                                                + 823206751 * ~((vector46 ^ vector46) & (vector46 | vector46))
+                                                + -776412145 * (~vector46 | vector46)
+                                                + 717765603 * (~(vector46 | vector46) ^ (vector46 ^ vector46) & vector46 & vector46)
+                                                + 1081492175 * vector46
+                                                + -963058011 * ((vector46 | vector46 | ~vector46) & ~vector46 & (vector46 | vector46))
+                                                + -1043554373 * (((vector46 | vector46) ^ ~vector46) & vector46)
+                                                + 1932294302 * vector46
+                                                + -1462212770 * vector46
+                                                + -845685833 * (~(vector46 | vector46) ^ ~vector46 ^ vector46 & vector46);
+                                             vector44 = 432470172
+                                                + 684825513 * position101
+                                                + 863857998 * (vector46 ^ vector46 | ~vector46 | ~(vector46 & position101))
+                                                + -194398381 * ~(vector46 ^ position101 & position101)
+                                                + -1160299120 * (position101 & vector46)
+                                                + 1882013418 * (vector46 | vector46 | position101 | vector46 | (position101 ^ position101) & (vector46 ^ position101))
+                                                + -23781075 * position101
+                                                + -1454345697 * (~vector46 & (position101 ^ position101) | vector46)
+                                                + 508040640 * position101
+                                                + -979589039 * vector46
+                                                + 328110684 * ~(~vector46 | vector46 | vector46)
+                                                + 357522938 * vector46
+                                                + 1049470420 * position101;
+                                             vector46 = 0;
                                              continue;
                                           case 1594661297:
-                                             obj = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-                                             int n97 = n6 * 678600093;
-                                             n5 = -1584933790;
-                                             n7 = -1684761868;
-                                             n6 = n97;
+                                             event730 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int slot115 = vector45 * 678600093;
+                                             vector44 = -1584933790;
+                                             vector46 = -1684761868;
+                                             vector45 = slot115;
                                              continue;
                                           case 1619225995:
-                                             Vec3d vec20 = client.player.getEyePos();
-                                             Vec3d vec21 = ((BlockPos)obj4).toCenterPos();
-                                             double d20 = ((Direction)obj3).getOpposite().getVector().getX() * 0.5;
-                                             double d21 = ((Direction)obj3).getOpposite().getVector().getZ() * 0.5;
-                                             double d22 = ((Direction)obj3).getOpposite().getVector().getY() * 0.5;
-                                             double d23 = d20;
-                                             Vec3d vec22 = vec21.add(d23, d22, d21);
-                                             d3 = vec20.distanceTo(vec22);
-                                             int n98 = n6 * -422676529;
-                                             n5 = 1290782740;
-                                             n7 = -1567683723;
-                                             n6 = n98;
+                                             Vec3d slot116 = client.player.getEyePos();
+                                             Vec3d slot117 = ((BlockPos)position65).toCenterPos();
+                                             double slot118 = ((Direction)surroundBlock17).getOpposite().getVector().getX() * 0.5;
+                                             double slot119 = ((Direction)surroundBlock17).getOpposite().getVector().getZ() * 0.5;
+                                             double distance40 = ((Direction)surroundBlock17).getOpposite().getVector().getY() * 0.5;
+                                             double distance41 = slot118;
+                                             Vec3d distance42 = slot117.add(distance41, distance40, slot119);
+                                             distance28 = slot116.distanceTo(distance42);
+                                             int distance43 = vector45 * -422676529;
+                                             vector44 = 1290782740;
+                                             vector46 = -1567683723;
+                                             vector45 = distance43;
                                              continue;
                                           case 1712207317:
-                                             obj5 = vec;
-                                             int n99 = n6 * -83266935;
-                                             n5 = 1558182752;
-                                             n7 = -570812189;
-                                             n6 = n99;
+                                             position66 = vec;
+                                             int distance44 = vector45 * -83266935;
+                                             vector44 = 1558182752;
+                                             vector46 = -570812189;
+                                             vector45 = distance44;
                                              continue;
                                           case 1714411189:
-                                             BlockPos pos24 = (BlockPos)obj2;
-                                             obj5 = client.world.getBlockState(pos24);
-                                             int n100 = n6 * 160283891;
-                                             n5 = 1527122256;
-                                             n7 = 1986343857;
-                                             n6 = n100;
+                                             BlockPos position102 = (BlockPos)slot39;
+                                             position66 = client.world.getBlockState(position102);
+                                             int position103 = vector45 * 160283891;
+                                             vector44 = 1527122256;
+                                             vector46 = 1986343857;
+                                             vector45 = position103;
                                              continue;
                                           case 1726456847:
                                              this.list.clear();
-                                             int n101 = n6 * -2008457915;
-                                             n5 = 2101221246;
-                                             n7 = 1156265601;
-                                             n6 = n101;
+                                             int position104 = vector45 * -2008457915;
+                                             vector44 = 2101221246;
+                                             vector46 = 1156265601;
+                                             vector45 = position104;
                                              continue;
                                           case 1742759645:
-                                             obj2 = BoxUtils.jy(client.player.getEyePos(), ((ItemFrameEntity)obj).getBoundingBox());
-                                             int n102 = n6 * 1628107461;
-                                             n5 = 45952544;
-                                             n7 = 1290141421;
-                                             n6 = n102;
+                                             slot39 = BoxUtils.createVector22(client.player.getEyePos(), ((ItemFrameEntity)event730).getBoundingBox());
+                                             int box6 = vector45 * 1628107461;
+                                             vector44 = 45952544;
+                                             vector46 = 1290141421;
+                                             vector45 = box6;
                                              continue;
                                           case 1754434637:
-                                             if (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox())) {
+                                             if (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox())) {
                                                 break label1997;
                                              }
 
-                                             int n103 = n6 * -526576503;
-                                             n5 = -1100708468;
-                                             n7 = 1169664384;
-                                             n6 = n103;
+                                             int slot120 = vector45 * -526576503;
+                                             vector44 = -1100708468;
+                                             vector46 = 1169664384;
+                                             vector45 = slot120;
                                              continue;
                                           case 1780178053:
-                                             ((StackSlotHelper)obj).LO(n4);
-                                             int n104 = n6 * -1117828193;
-                                             n5 = -2143176426;
-                                             n7 = 723088492;
-                                             n6 = n104;
+                                             ((StackSlotHelper)event730).swapToSlot(slot43);
+                                             int slot121 = vector45 * -1117828193;
+                                             vector44 = -2143176426;
+                                             vector46 = 723088492;
+                                             vector45 = slot121;
                                              continue;
                                           case 1836886183:
-                                             Vec3d vec23 = ((BlockPos)obj2).down().toCenterPos();
-                                             double d24 = ((Direction)obj3).getVector().getX() * 0.5;
-                                             double d25 = ((Direction)obj3).getVector().getZ() * 0.5;
-                                             double d26 = ((Direction)obj3).getVector().getY() * 0.5;
-                                             double d27 = d24;
-                                             vec = vec23.add(d27, d26, d25);
-                                             int n105 = n6 * -1438856489;
-                                             n5 = 103067902;
-                                             n7 = 981272877;
-                                             n6 = n105;
+                                             Vec3d slot122 = ((BlockPos)slot39).down().toCenterPos();
+                                             double slot123 = ((Direction)surroundBlock17).getVector().getX() * 0.5;
+                                             double slot124 = ((Direction)surroundBlock17).getVector().getZ() * 0.5;
+                                             double slot125 = ((Direction)surroundBlock17).getVector().getY() * 0.5;
+                                             double position105 = slot123;
+                                             vec = slot122.add(position105, slot125, slot124);
+                                             int packet82 = vector45 * -1438856489;
+                                             vector44 = 103067902;
+                                             vector46 = 981272877;
+                                             vector45 = packet82;
                                              continue;
                                           case 1854439755:
                                              ClientPlayNetworkHandler network4 = client.getNetworkHandler();
-                                             ItemFrameEntity itemFrameEntity3 = (ItemFrameEntity)obj;
-                                             boolean flag4 = client.player.isSneaking();
-                                             Hand hand3 = Hand.MAIN_HAND;
-                                             boolean flag5 = flag4;
-                                             PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket3 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity3, flag5, hand3);
+                                             ItemFrameEntity itemFrameEntity3 = (ItemFrameEntity)event730;
+                                             boolean isPacket30 = client.player.isSneaking();
+                                             Hand packet83 = Hand.MAIN_HAND;
+                                             boolean isPacket31 = isPacket30;
+                                             PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket3 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity3, isPacket31, packet83);
                                              network4.sendPacket((Packet)playerInteractEntityC2SPacket3);
-                                             int n106 = n6 * -861833565;
-                                             n5 = -1827099020;
-                                             n7 = 1517311390;
-                                             n6 = n106;
+                                             int packet84 = vector45 * -861833565;
+                                             vector44 = -1827099020;
+                                             vector46 = 1517311390;
+                                             vector45 = packet84;
                                              continue;
                                           case 1880093899:
-                                             Vec3d vec24 = client.player.getEyePos();
-                                             Vec3d vec25 = (Vec3d)obj2;
-                                             if (!(vec24.distanceTo(vec25) <= (Double)this.entityRange.atx())) {
+                                             Vec3d packet85 = client.player.getEyePos();
+                                             Vec3d packet86 = (Vec3d)slot39;
+                                             if (!(packet85.distanceTo(packet86) <= (Double)this.entityRange.getValue())) {
                                                 break label1902;
                                              }
 
-                                             int n107 = n6 * 1271988817;
-                                             n5 = 1653566374;
-                                             n7 = 1406957;
-                                             n6 = n107;
+                                             int slot126 = vector45 * 1271988817;
+                                             vector44 = 1653566374;
+                                             vector46 = 1406957;
+                                             vector45 = slot126;
                                              continue;
                                           case 1885124949:
-                                             if (((StackSlotHelper)obj).LL()) {
-                                                int n108 = n6 * 1420884667;
-                                                n5 = -1923192638;
-                                                n7 = 1186223986;
-                                                n6 = n108;
+                                             if (((StackSlotHelper)event730).isSlotValid()) {
+                                                int slot127 = vector45 * 1420884667;
+                                                vector44 = -1923192638;
+                                                vector46 = 1186223986;
+                                                vector45 = slot127;
                                                 continue;
                                              }
                                              break;
                                           case 1905496147:
-                                             obj2 = this.zb(entity2.getPos());
-                                             int n109 = n6 * 473137009;
-                                             n5 = -1568342328;
-                                             n7 = -1406079852;
-                                             n6 = n109;
+                                             slot39 = this.createPosition59(event729.getPos());
+                                             int slot128 = vector45 * 473137009;
+                                             vector44 = -1568342328;
+                                             vector46 = -1406079852;
+                                             vector45 = slot128;
                                              continue;
                                           case 1925904157:
-                                             obj4 = PlacementUtils.Fk((BlockPos)obj2, 6.0);
-                                             int n110 = n6 * -277263025;
-                                             n5 = 904675572;
-                                             n7 = 1024429377;
-                                             n6 = n110;
+                                             position65 = PlacementUtils.computePosition3((BlockPos)slot39, 6.0);
+                                             int distance45 = vector45 * -277263025;
+                                             vector44 = 904675572;
+                                             vector46 = 1024429377;
+                                             vector45 = distance45;
                                              continue;
                                           case 1950854777:
-                                             Vec3d vec26 = client.player.getEyePos();
-                                             Vec3d vec27 = ((BlockPos)obj2).toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                             d4 = vec26.distanceTo(vec27);
-                                             int n111 = n6 * 1858837543;
-                                             n5 = -1831916864;
-                                             n7 = -206273020;
-                                             n6 = n111;
+                                             Vec3d distance46 = client.player.getEyePos();
+                                             Vec3d distance47 = ((BlockPos)slot39).toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                             distance29 = distance46.distanceTo(distance47);
+                                             int distance48 = vector45 * 1858837543;
+                                             vector44 = -1831916864;
+                                             vector46 = -206273020;
+                                             vector45 = distance48;
                                              continue;
                                           case 1965634111:
                                              return;
                                           case 2021873457:
-                                             if ((Boolean)this.scaffolding.atx()) {
-                                                int n112 = n6 * 1589759945;
-                                                n5 = 1803189128;
-                                                n7 = 1149901301;
-                                                n6 = n112;
+                                             if ((Boolean)this.scaffolding.getValue()) {
+                                                int slot129 = vector45 * 1589759945;
+                                                vector44 = 1803189128;
+                                                vector46 = 1149901301;
+                                                vector45 = slot129;
                                                 continue;
                                              }
                                              break;
                                           case 2031424843:
-                                             obj = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.atx()).LK();
-                                             int n113 = n6 * -1793145625;
-                                             n5 = -1148431988;
-                                             n7 = -886795956;
-                                             n6 = n113;
+                                             event730 = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int surroundBlock18 = vector45 * -1793145625;
+                                             vector44 = -1148431988;
+                                             vector46 = -886795956;
+                                             vector45 = surroundBlock18;
                                              continue;
                                           case 2133322665:
-                                             obj3 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                                             int n114 = n6 * 300967063;
-                                             n5 = 499857886;
-                                             n7 = 571072137;
-                                             n6 = n114;
+                                             surroundBlock17 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                             int surroundBlock19 = vector45 * 300967063;
+                                             vector44 = 499857886;
+                                             vector46 = 571072137;
+                                             vector45 = surroundBlock19;
                                              continue;
                                           default:
                                              return;
                                        }
 
-                                       if (!(Boolean)this.itemFrame.atx()) {
+                                       if (!(Boolean)this.itemFrame.getValue()) {
                                           break label1902;
                                        }
 
                                        ClientWorld world11 = client.world;
-                                       BlockPos pos25 = entity2.getBlockPos();
-                                       if (!world11.isAir(pos25)) {
+                                       BlockPos slot130 = event729.getBlockPos();
+                                       if (!world11.isAir(slot130)) {
                                           break label1902;
                                        }
 
-                                       obj = this.yZ(new Box(entity2.getBlockPos()));
-                                       if (!(Boolean)this.always.atx() && (ItemFrameEntity)obj != null) {
+                                       event730 = this.createBox4(new Box(event729.getBlockPos()));
+                                       if (!(Boolean)this.always.getValue() && (ItemFrameEntity)event730 != null) {
                                           break label1785;
                                        }
                                     }
@@ -1924,23 +1924,23 @@ public class AntiPhase extends Multitask {
                                     StackSlotHelper stackSlotHelper = new StackSlotHelper(new Predicate() {
                                        @Override
                                        public boolean test(Object tickEntitiesPreEvent) {
-                                          return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                                          return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                                        }
-                                    }, (SwapMode)this.swapAction.atx()).LK();
-                                    if (stackSlotHelper.LL()) {
-                                       BlockPos pos26 = entity2.getBlockPos().down();
-                                       Vec3d vec28 = client.player.getEyePos();
-                                       Vec3d vec29 = pos26.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                       if (vec28.distanceTo(vec29) <= (Double)this.placeRange.atx()) {
-                                          state = client.world.getBlockState(pos26);
-                                          if (PlacementUtils.blockPosDirectionBase.Hr(pos26, Direction.UP)
+                                    }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                    if (stackSlotHelper.isSlotValid()) {
+                                       BlockPos event736 = event729.getBlockPos().down();
+                                       Vec3d event737 = client.player.getEyePos();
+                                       Vec3d event738 = event736.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                       if (event737.distanceTo(event738) <= (Double)this.placeRange.getValue()) {
+                                          state = client.world.getBlockState(event736);
+                                          if (PlacementUtils.blockPosDirectionBase.isPosition8(event736, Direction.UP)
                                              && !state.isReplaceable()
-                                             && (!BlockStateUtils.Wy(state, pos26) || client.player.isSneaking())) {
-                                             n = Managers.inventoryTracker.JS();
-                                             stackSlotHelper.LO(n);
-                                             PlacementUtils.Fg(pos26, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                             stackSlotHelper.LP(n);
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             && (!BlockStateUtils.isPosition34(state, event736) || client.player.isSneaking())) {
+                                             slot40 = Managers.inventoryTracker.getSelectedSlot();
+                                             stackSlotHelper.swapToSlot(slot40);
+                                             PlacementUtils.placeBlock(event736, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                             stackSlotHelper.swapToSlotWithMode(slot40);
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                           }
                                        }
                                     }
@@ -1948,106 +1948,106 @@ public class AntiPhase extends Multitask {
                                  }
                               }
 
-                              if ((Boolean)this.fire.atx()) {
+                              if ((Boolean)this.targetMineTarget.getValue()) {
                                  ClientWorld world12 = client.world;
-                                 BlockPos pos27 = entity2.getBlockPos();
-                                 if (world12.isAir(pos27) && (!(Boolean)this.detectMining.atx() || !Managers.breakManager.Rv(entity2.getBlockPos()))) {
+                                 BlockPos mineTarget16 = event729.getBlockPos();
+                                 if (world12.isAir(mineTarget16) && (!(Boolean)this.detectMining.getValue() || !Managers.breakManager.isDistance10(event729.getBlockPos()))) {
                                     break label2002;
                                  }
                               }
                               break label1796;
                            }
 
-                           Vec3d vec30;
-                           if ((Direction)obj4 != null) {
-                              BlockPos pos28 = (BlockPos)obj2;
-                              Direction direction3 = (Direction)obj4;
-                              Vec3d vec31 = pos28.offset(direction3).toCenterPos();
-                              double d28 = ((Direction)obj4).getOpposite().getVector().getX() * 0.5;
-                              double d29 = ((Direction)obj4).getOpposite().getVector().getZ() * 0.5;
-                              double d30 = ((Direction)obj4).getOpposite().getVector().getY() * 0.5;
-                              double d31 = d28;
-                              vec30 = vec31.add(d31, d30, d29);
+                           Vec3d mineTarget17;
+                           if ((Direction)position65 != null) {
+                              BlockPos mineTarget18 = (BlockPos)slot39;
+                              Direction mineTarget19 = (Direction)position65;
+                              Vec3d position106 = mineTarget18.offset(mineTarget19).toCenterPos();
+                              double position107 = ((Direction)position65).getOpposite().getVector().getX() * 0.5;
+                              double position108 = ((Direction)position65).getOpposite().getVector().getZ() * 0.5;
+                              double position109 = ((Direction)position65).getOpposite().getVector().getY() * 0.5;
+                              double distance49 = position107;
+                              mineTarget17 = position106.add(distance49, position109, position108);
                            } else {
-                              Vec3d vec32 = ((BlockPos)obj2).down().toCenterPos();
-                              double d32 = ((Direction)obj3).getVector().getX() * 0.5;
-                              double d33 = ((Direction)obj3).getVector().getZ() * 0.5;
-                              double d34 = ((Direction)obj3).getVector().getY() * 0.5;
-                              double d35 = d32;
-                              vec30 = vec32.add(d35, d34, d33);
+                              Vec3d slot131 = ((BlockPos)slot39).down().toCenterPos();
+                              double slot132 = ((Direction)surroundBlock17).getVector().getX() * 0.5;
+                              double slot133 = ((Direction)surroundBlock17).getVector().getZ() * 0.5;
+                              double slot134 = ((Direction)surroundBlock17).getVector().getY() * 0.5;
+                              double slot135 = slot132;
+                              mineTarget17 = slot131.add(slot135, slot134, slot133);
                            }
 
-                           if (client.player.getEyePos().distanceTo(vec30) <= (Double)this.placeRange.atx()) {
-                              int n115 = Managers.inventoryTracker.JS();
-                              ((StackSlotHelper)obj).LO(n115);
+                           if (client.player.getEyePos().distanceTo(mineTarget17) <= (Double)this.placeRange.getValue()) {
+                              int slot136 = Managers.inventoryTracker.getSelectedSlot();
+                              ((StackSlotHelper)event730).swapToSlot(slot136);
                               ClientWorld world13 = client.world;
-                              BlockPos pos29 = ((BlockPos)obj2).down();
-                              if (world13.getBlockState(pos29).getBlock() instanceof ScaffoldingBlock && (Direction)obj3 != null) {
-                                 PlacementUtils.Fg(((BlockPos)obj2).down(), (Direction)obj3, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                 ((StackSlotHelper)obj).LP(n115);
-                                 this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                              BlockPos slot137 = ((BlockPos)slot39).down();
+                              if (world13.getBlockState(slot137).getBlock() instanceof ScaffoldingBlock && (Direction)surroundBlock17 != null) {
+                                 PlacementUtils.placeBlock(((BlockPos)slot39).down(), (Direction)surroundBlock17, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                 ((StackSlotHelper)event730).swapToSlotWithMode(slot136);
+                                 this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                               } else {
-                                 PlacementUtils.Fa((BlockPos)obj2, Hand.MAIN_HAND, (Boolean)this.rotate.atx());
-                                 ((StackSlotHelper)obj).LP(n115);
-                                 this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                 PlacementUtils.getPosition2((BlockPos)slot39, Hand.MAIN_HAND, (Boolean)this.rotate.getValue());
+                                 ((StackSlotHelper)event730).swapToSlotWithMode(slot136);
+                                 this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                               }
                            }
 
-                           if ((Boolean)this.itemFrame.atx()) {
+                           if ((Boolean)this.itemFrame.getValue()) {
                               ClientWorld world14 = client.world;
-                              BlockPos pos30 = entity2.getBlockPos();
-                              if (world14.isAir(pos30)) {
-                                 ItemFrameEntity itemFrameEntity4 = this.yZ(new Box(entity2.getBlockPos()));
-                                 if ((Boolean)this.always.atx() || itemFrameEntity4 == null) {
+                              BlockPos event739 = event729.getBlockPos();
+                              if (world14.isAir(event739)) {
+                                 ItemFrameEntity itemFrameEntity4 = this.createBox4(new Box(event729.getBlockPos()));
+                                 if ((Boolean)this.always.getValue() || itemFrameEntity4 == null) {
                                     StackSlotHelper stackSlotHelper2 = new StackSlotHelper(new Predicate() {
                                        @Override
                                        public boolean test(Object tickEntitiesPreEvent) {
-                                          return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                                          return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                                        }
-                                    }, (SwapMode)this.swapAction.atx()).LK();
-                                    if (stackSlotHelper2.LL()) {
-                                       BlockPos pos31 = entity2.getBlockPos().down();
-                                       Vec3d vec33 = client.player.getEyePos();
-                                       Vec3d vec34 = pos31.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                       if (vec33.distanceTo(vec34) <= (Double)this.placeRange.atx()) {
-                                          BlockState state2 = client.world.getBlockState(pos31);
-                                          if (PlacementUtils.blockPosDirectionBase.Hr(pos31, Direction.UP)
+                                    }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                    if (stackSlotHelper2.isSlotValid()) {
+                                       BlockPos event740 = event729.getBlockPos().down();
+                                       Vec3d event741 = client.player.getEyePos();
+                                       Vec3d event742 = event740.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                       if (event741.distanceTo(event742) <= (Double)this.placeRange.getValue()) {
+                                          BlockState state2 = client.world.getBlockState(event740);
+                                          if (PlacementUtils.blockPosDirectionBase.isPosition8(event740, Direction.UP)
                                              && !state2.isReplaceable()
-                                             && (!BlockStateUtils.Wy(state2, pos31) || client.player.isSneaking())) {
-                                             int n116 = Managers.inventoryTracker.JS();
-                                             stackSlotHelper2.LO(n116);
-                                             PlacementUtils.Fg(pos31, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                             stackSlotHelper2.LP(n116);
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             && (!BlockStateUtils.isPosition34(state2, event740) || client.player.isSneaking())) {
+                                             int slot138 = Managers.inventoryTracker.getSelectedSlot();
+                                             stackSlotHelper2.swapToSlot(slot138);
+                                             PlacementUtils.placeBlock(event740, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                             stackSlotHelper2.swapToSlotWithMode(slot138);
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                           }
                                        }
                                     }
                                  }
 
-                                 if ((Boolean)this.fill.atx() && itemFrameEntity4 != null && itemFrameEntity4.getHeldItemStack().isEmpty()) {
-                                    Vec3d vec35 = BoxUtils.jy(client.player.getEyePos(), itemFrameEntity4.getBoundingBox());
-                                    if (client.player.getEyePos().distanceTo(vec35) <= (Double)this.entityRange.atx()) {
-                                       StackSlotHelper stackSlotHelper3 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                                       if (stackSlotHelper3.LL()) {
-                                          int n117 = Managers.inventoryTracker.JS();
-                                          stackSlotHelper3.LO(n117);
-                                          if ((Boolean)this.rotate.atx()) {
-                                             RotationUtils.nI(vec35);
+                                 if ((Boolean)this.nextMineTarget.getValue() && itemFrameEntity4 != null && itemFrameEntity4.getHeldItemStack().isEmpty()) {
+                                    Vec3d surroundBlock20 = BoxUtils.createVector22(client.player.getEyePos(), itemFrameEntity4.getBoundingBox());
+                                    if (client.player.getEyePos().distanceTo(surroundBlock20) <= (Double)this.entityRange.getValue()) {
+                                       StackSlotHelper stackSlotHelper3 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                       if (stackSlotHelper3.isSlotValid()) {
+                                          int surroundBlock21 = Managers.inventoryTracker.getSelectedSlot();
+                                          stackSlotHelper3.swapToSlot(surroundBlock21);
+                                          if ((Boolean)this.rotate.getValue()) {
+                                             RotationUtils.getModule10(surroundBlock20);
                                           }
 
                                           ClientPlayNetworkHandler network5 = client.getNetworkHandler();
                                           ItemFrameEntity itemFrameEntity5 = itemFrameEntity4;
-                                          boolean flag6 = client.player.isSneaking();
-                                          Hand hand4 = Hand.MAIN_HAND;
-                                          boolean flag7 = flag6;
-                                          PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket4 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity5, flag7, hand4);
+                                          boolean isSurroundBlock14 = client.player.isSneaking();
+                                          Hand packet87 = Hand.MAIN_HAND;
+                                          boolean isPacket32 = isSurroundBlock14;
+                                          PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket4 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity5, isPacket32, packet87);
                                           network5.sendPacket((Packet)playerInteractEntityC2SPacket4);
-                                          stackSlotHelper3.LP(n117);
-                                          if ((Boolean)this.rotate.atx()) {
-                                             RotationUtils.nK();
+                                          stackSlotHelper3.swapToSlotWithMode(surroundBlock21);
+                                          if ((Boolean)this.rotate.getValue()) {
+                                             RotationUtils.getMovement6();
                                           }
 
-                                          this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                          this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                        }
                                     }
                                  }
@@ -2056,38 +2056,38 @@ public class AntiPhase extends Multitask {
                            break label1902;
                         }
 
-                        if (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox())) {
+                        if (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox())) {
                            break label1997;
                         }
                         break label1786;
                      }
 
-                     if ((Boolean)this.ladder.atx()) {
-                        StackSlotHelper stackSlotHelper4 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-                        if (stackSlotHelper4.LL()) {
+                     if ((Boolean)this.ladder.getValue()) {
+                        StackSlotHelper stackSlotHelper4 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                        if (stackSlotHelper4.isSlotValid()) {
                            ClientWorld world15 = client.world;
-                           BlockPos pos32 = entity2.getBlockPos();
-                           if (world15.getBlockState(pos32).isReplaceable()) {
-                              Direction direction4 = this.zb(entity2.getPos());
-                              if (direction4 != null) {
-                                 BlockPos pos33 = entity2.getBlockPos().offset(direction4);
-                                 Vec3d vec36 = client.player.getEyePos();
-                                 Vec3d vec37 = pos33.toCenterPos();
-                                 double d36 = direction4.getOpposite().getVector().getX() * 0.5;
-                                 double d37 = direction4.getOpposite().getVector().getZ() * 0.5;
-                                 double d38 = direction4.getOpposite().getVector().getY() * 0.5;
-                                 double d39 = d36;
-                                 Vec3d vec38 = vec37.add(d39, d38, d37);
-                                 if (vec36.distanceTo(vec38) <= (Double)this.placeRange.atx()) {
-                                    List list4 = PlacementUtils.a_;
-                                    BlockPos pos34 = entity2.getBlockPos();
-                                    list4.add(pos34);
-                                    PlaceEcho.Mz().MB(entity2.getBlockPos());
-                                    int n118 = Managers.inventoryTracker.JS();
-                                    stackSlotHelper4.LO(n118);
-                                    PlacementUtils.Fg(pos33, direction4.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                    stackSlotHelper4.LP(n118);
-                                    this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                           BlockPos slot139 = event729.getBlockPos();
+                           if (world15.getBlockState(slot139).isReplaceable()) {
+                              Direction slot140 = this.createPosition59(event729.getPos());
+                              if (slot140 != null) {
+                                 BlockPos slot141 = event729.getBlockPos().offset(slot140);
+                                 Vec3d slot142 = client.player.getEyePos();
+                                 Vec3d slot143 = slot141.toCenterPos();
+                                 double slot144 = slot140.getOpposite().getVector().getX() * 0.5;
+                                 double slot145 = slot140.getOpposite().getVector().getZ() * 0.5;
+                                 double slot146 = slot140.getOpposite().getVector().getY() * 0.5;
+                                 double slot147 = slot144;
+                                 Vec3d slot148 = slot143.add(slot147, slot146, slot145);
+                                 if (slot142.distanceTo(slot148) <= (Double)this.placeRange.getValue()) {
+                                    List slot149 = PlacementUtils.surroundBlock7;
+                                    BlockPos slot150 = event729.getBlockPos();
+                                    slot149.add(slot150);
+                                    PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                                    int slot151 = Managers.inventoryTracker.getSelectedSlot();
+                                    stackSlotHelper4.swapToSlot(slot151);
+                                    PlacementUtils.placeBlock(slot141, slot140.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                    stackSlotHelper4.swapToSlotWithMode(slot151);
+                                    this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                  }
                               }
                            }
@@ -2096,41 +2096,41 @@ public class AntiPhase extends Multitask {
                      break label1786;
                   }
 
-                  if ((Boolean)this.fill.atx() && (ItemFrameEntity)obj != null && ((ItemFrameEntity)obj).getHeldItemStack().isEmpty()) {
-                     Vec3d vec39 = BoxUtils.jy(client.player.getEyePos(), ((ItemFrameEntity)obj).getBoundingBox());
-                     if (client.player.getEyePos().distanceTo(vec39) <= (Double)this.entityRange.atx()) {
-                        StackSlotHelper stackSlotHelper5 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                        if (stackSlotHelper5.LL()) {
-                           int n119 = Managers.inventoryTracker.JS();
-                           stackSlotHelper5.LO(n119);
-                           if ((Boolean)this.rotate.atx()) {
-                              RotationUtils.nI(vec39);
+                  if ((Boolean)this.nextMineTarget.getValue() && (ItemFrameEntity)event730 != null && ((ItemFrameEntity)event730).getHeldItemStack().isEmpty()) {
+                     Vec3d surroundBlock22 = BoxUtils.createVector22(client.player.getEyePos(), ((ItemFrameEntity)event730).getBoundingBox());
+                     if (client.player.getEyePos().distanceTo(surroundBlock22) <= (Double)this.entityRange.getValue()) {
+                        StackSlotHelper stackSlotHelper5 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                        if (stackSlotHelper5.isSlotValid()) {
+                           int surroundBlock23 = Managers.inventoryTracker.getSelectedSlot();
+                           stackSlotHelper5.swapToSlot(surroundBlock23);
+                           if ((Boolean)this.rotate.getValue()) {
+                              RotationUtils.getModule10(surroundBlock22);
                            }
 
                            ClientPlayNetworkHandler network6 = client.getNetworkHandler();
-                           ItemFrameEntity itemFrameEntity6 = (ItemFrameEntity)obj;
-                           boolean flag8 = client.player.isSneaking();
-                           Hand hand5 = Hand.MAIN_HAND;
-                           boolean flag9 = flag8;
-                           PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket5 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity6, flag9, hand5);
+                           ItemFrameEntity itemFrameEntity6 = (ItemFrameEntity)event730;
+                           boolean isSurroundBlock15 = client.player.isSneaking();
+                           Hand packet88 = Hand.MAIN_HAND;
+                           boolean isPacket33 = isSurroundBlock15;
+                           PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket5 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity6, isPacket33, packet88);
                            network6.sendPacket((Packet)playerInteractEntityC2SPacket5);
-                           stackSlotHelper5.LP(n119);
-                           if ((Boolean)this.rotate.atx()) {
-                              RotationUtils.nK();
+                           stackSlotHelper5.swapToSlotWithMode(surroundBlock23);
+                           if ((Boolean)this.rotate.getValue()) {
+                              RotationUtils.getMovement6();
                            }
 
-                           this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                           this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                         }
                      }
                   }
                   break label1902;
                }
 
-               while (iterator2.hasNext()) {
-                  entity2 = (Entity)iterator2.next();
-                  if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-                     && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-                     && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+               while (event728.hasNext()) {
+                  event729 = (Entity)event728.next();
+                  if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+                     && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+                     && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                      break label1997;
                   }
                }
@@ -2138,62 +2138,62 @@ public class AntiPhase extends Multitask {
                return;
             }
 
-            StackSlotHelper stackSlotHelper6 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.atx()).LK();
-            if (stackSlotHelper6.LL()) {
-               BlockPos pos35 = entity2.getBlockPos().down();
-               Vec3d vec40 = client.player.getEyePos();
-               Vec3d vec41 = pos35.toBottomCenterPos().add(0.0, 1.0, 0.0);
-               if (vec40.distanceTo(vec41) <= (Double)this.placeRange.atx()) {
-                  BlockState state3 = client.world.getBlockState(pos35);
-                  if (PlacementUtils.blockPosDirectionBase.Hr(pos35, Direction.UP)
+            StackSlotHelper stackSlotHelper6 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+            if (stackSlotHelper6.isSlotValid()) {
+               BlockPos slot152 = event729.getBlockPos().down();
+               Vec3d slot153 = client.player.getEyePos();
+               Vec3d slot154 = slot152.toBottomCenterPos().add(0.0, 1.0, 0.0);
+               if (slot153.distanceTo(slot154) <= (Double)this.placeRange.getValue()) {
+                  BlockState state3 = client.world.getBlockState(slot152);
+                  if (PlacementUtils.blockPosDirectionBase.isPosition8(slot152, Direction.UP)
                      && !state3.isReplaceable()
-                     && (!BlockStateUtils.Wy(state3, pos35) || client.player.isSneaking())) {
-                     int n120 = Managers.inventoryTracker.JS();
-                     stackSlotHelper6.LO(n120);
-                     PlacementUtils.Fg(pos35, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                     stackSlotHelper6.LP(n120);
-                     this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                     && (!BlockStateUtils.isPosition34(state3, slot152) || client.player.isSneaking())) {
+                     int slot155 = Managers.inventoryTracker.getSelectedSlot();
+                     stackSlotHelper6.swapToSlot(slot155);
+                     PlacementUtils.placeBlock(slot152, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                     stackSlotHelper6.swapToSlotWithMode(slot155);
+                     this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                   }
                }
             }
 
-            if ((Boolean)this.ladder.atx()) {
-               stackSlotHelper6 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-               if (stackSlotHelper6.LL()) {
+            if ((Boolean)this.ladder.getValue()) {
+               stackSlotHelper6 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+               if (stackSlotHelper6.isSlotValid()) {
                   ClientWorld world16 = client.world;
-                  BlockPos pos36 = entity2.getBlockPos();
-                  if (world16.getBlockState(pos36).isReplaceable()) {
-                     Direction direction5 = this.zb(entity2.getPos());
-                     if (direction5 != null) {
-                        BlockPos pos37 = entity2.getBlockPos().offset(direction5);
-                        Vec3d vec42 = client.player.getEyePos();
-                        Vec3d vec43 = pos37.toCenterPos();
-                        double d40 = direction5.getOpposite().getVector().getX() * 0.5;
-                        double d41 = direction5.getOpposite().getVector().getZ() * 0.5;
-                        double d42 = direction5.getOpposite().getVector().getY() * 0.5;
-                        double d43 = d40;
-                        Vec3d vec44 = vec43.add(d43, d42, d41);
-                        if (vec42.distanceTo(vec44) <= (Double)this.placeRange.atx()) {
-                           List list5 = PlacementUtils.a_;
-                           BlockPos pos38 = entity2.getBlockPos();
-                           list5.add(pos38);
-                           PlaceEcho.Mz().MB(entity2.getBlockPos());
-                           int n121 = Managers.inventoryTracker.JS();
-                           stackSlotHelper6.LO(n121);
-                           PlacementUtils.Fg(pos37, direction5.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                           stackSlotHelper6.LP(n121);
-                           this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                  BlockPos slot156 = event729.getBlockPos();
+                  if (world16.getBlockState(slot156).isReplaceable()) {
+                     Direction slot157 = this.createPosition59(event729.getPos());
+                     if (slot157 != null) {
+                        BlockPos slot158 = event729.getBlockPos().offset(slot157);
+                        Vec3d slot159 = client.player.getEyePos();
+                        Vec3d slot160 = slot158.toCenterPos();
+                        double slot161 = slot157.getOpposite().getVector().getX() * 0.5;
+                        double slot162 = slot157.getOpposite().getVector().getZ() * 0.5;
+                        double slot163 = slot157.getOpposite().getVector().getY() * 0.5;
+                        double slot164 = slot161;
+                        Vec3d slot165 = slot160.add(slot164, slot163, slot162);
+                        if (slot159.distanceTo(slot165) <= (Double)this.placeRange.getValue()) {
+                           List slot166 = PlacementUtils.surroundBlock7;
+                           BlockPos slot167 = event729.getBlockPos();
+                           slot166.add(slot167);
+                           PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                           int slot168 = Managers.inventoryTracker.getSelectedSlot();
+                           stackSlotHelper6.swapToSlot(slot168);
+                           PlacementUtils.placeBlock(slot158, slot157.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                           stackSlotHelper6.swapToSlotWithMode(slot168);
+                           this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                         }
                      }
                   }
                }
             }
 
-            while (iterator2.hasNext()) {
-               entity2 = (Entity)iterator2.next();
-               if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-                  && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-                  && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+            while (event728.hasNext()) {
+               event729 = (Entity)event728.next();
+               if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+                  && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+                  && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                   break label1997;
                }
             }
@@ -2201,94 +2201,94 @@ public class AntiPhase extends Multitask {
             return;
          }
 
-         if ((Boolean)this.paint.atx()) {
+         if ((Boolean)this.paint.getValue()) {
             ClientWorld world17 = client.world;
-            BlockPos pos39 = entity2.getBlockPos();
-            if (world17.isAir(pos39) && this.yY(new Box(entity2.getBlockPos())) == null) {
-               StackSlotHelper stackSlotHelper7 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.atx()).LK();
-               if (stackSlotHelper7.LL()) {
-                  Direction direction6 = this.zb(entity2.getPos());
-                  if (direction6 != null) {
-                     BlockPos pos40 = entity2.getBlockPos().offset(direction6);
-                     Vec3d vec45 = client.player.getEyePos();
-                     Vec3d vec46 = pos40.toCenterPos();
-                     double d44 = direction6.getOpposite().getVector().getX() * 0.5;
-                     double d45 = direction6.getOpposite().getVector().getZ() * 0.5;
-                     double d46 = direction6.getOpposite().getVector().getY() * 0.5;
-                     double d47 = d44;
-                     Vec3d vec47 = vec46.add(d47, d46, d45);
-                     if (vec45.distanceTo(vec47) <= (Double)this.placeRange.atx()) {
-                        int n122 = Managers.inventoryTracker.JS();
-                        stackSlotHelper7.LO(n122);
-                        PlacementUtils.Fg(pos40, direction6.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                        stackSlotHelper7.LP(n122);
-                        this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+            BlockPos slot169 = event729.getBlockPos();
+            if (world17.isAir(slot169) && this.createPosition58(new Box(event729.getBlockPos())) == null) {
+               StackSlotHelper stackSlotHelper7 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+               if (stackSlotHelper7.isSlotValid()) {
+                  Direction slot170 = this.createPosition59(event729.getPos());
+                  if (slot170 != null) {
+                     BlockPos slot171 = event729.getBlockPos().offset(slot170);
+                     Vec3d slot172 = client.player.getEyePos();
+                     Vec3d slot173 = slot171.toCenterPos();
+                     double slot174 = slot170.getOpposite().getVector().getX() * 0.5;
+                     double slot175 = slot170.getOpposite().getVector().getZ() * 0.5;
+                     double slot176 = slot170.getOpposite().getVector().getY() * 0.5;
+                     double slot177 = slot174;
+                     Vec3d slot178 = slot173.add(slot177, slot176, slot175);
+                     if (slot172.distanceTo(slot178) <= (Double)this.placeRange.getValue()) {
+                        int slot179 = Managers.inventoryTracker.getSelectedSlot();
+                        stackSlotHelper7.swapToSlot(slot179);
+                        PlacementUtils.placeBlock(slot171, slot170.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                        stackSlotHelper7.swapToSlotWithMode(slot179);
+                        this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                      }
                   }
                }
             }
          }
 
-         if ((Boolean)this.fire.atx()) {
+         if ((Boolean)this.targetMineTarget.getValue()) {
             ClientWorld world18 = client.world;
-            BlockPos pos41 = entity2.getBlockPos();
-            if (world18.isAir(pos41) && (!(Boolean)this.detectMining.atx() || !Managers.breakManager.Rv(entity2.getBlockPos()))) {
-               StackSlotHelper stackSlotHelper8 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.atx()).LK();
-               if (stackSlotHelper8.LL()) {
-                  BlockPos pos42 = entity2.getBlockPos().down();
-                  Vec3d vec48 = client.player.getEyePos();
-                  Vec3d vec49 = pos42.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                  if (vec48.distanceTo(vec49) <= (Double)this.placeRange.atx()) {
-                     BlockState state4 = client.world.getBlockState(pos42);
-                     if (PlacementUtils.blockPosDirectionBase.Hr(pos42, Direction.UP)
+            BlockPos mineTarget20 = event729.getBlockPos();
+            if (world18.isAir(mineTarget20) && (!(Boolean)this.detectMining.getValue() || !Managers.breakManager.isDistance10(event729.getBlockPos()))) {
+               StackSlotHelper stackSlotHelper8 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+               if (stackSlotHelper8.isSlotValid()) {
+                  BlockPos mineTarget21 = event729.getBlockPos().down();
+                  Vec3d mineTarget22 = client.player.getEyePos();
+                  Vec3d mineTarget23 = mineTarget21.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                  if (mineTarget22.distanceTo(mineTarget23) <= (Double)this.placeRange.getValue()) {
+                     BlockState state4 = client.world.getBlockState(mineTarget21);
+                     if (PlacementUtils.blockPosDirectionBase.isPosition8(mineTarget21, Direction.UP)
                         && !state4.isReplaceable()
-                        && (!BlockStateUtils.Wy(state4, pos42) || client.player.isSneaking())) {
-                        int n123 = Managers.inventoryTracker.JS();
-                        stackSlotHelper8.LO(n123);
-                        PlacementUtils.Fg(pos42, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                        stackSlotHelper8.LP(n123);
-                        this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                        && (!BlockStateUtils.isPosition34(state4, mineTarget21) || client.player.isSneaking())) {
+                        int slot180 = Managers.inventoryTracker.getSelectedSlot();
+                        stackSlotHelper8.swapToSlot(slot180);
+                        PlacementUtils.placeBlock(mineTarget21, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                        stackSlotHelper8.swapToSlotWithMode(slot180);
+                        this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                      }
                   }
                }
 
-               if ((Boolean)this.ladder.atx()) {
-                  stackSlotHelper8 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-                  if (stackSlotHelper8.LL()) {
+               if ((Boolean)this.ladder.getValue()) {
+                  stackSlotHelper8 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                  if (stackSlotHelper8.isSlotValid()) {
                      world18 = client.world;
-                     BlockPos pos43 = entity2.getBlockPos();
-                     if (world18.getBlockState(pos43).isReplaceable()) {
-                        Direction direction7 = this.zb(entity2.getPos());
-                        if (direction7 != null) {
-                           BlockPos pos44 = entity2.getBlockPos().offset(direction7);
-                           Vec3d vec50 = client.player.getEyePos();
-                           Vec3d vec51 = pos44.toCenterPos();
-                           double d48 = direction7.getOpposite().getVector().getX() * 0.5;
-                           double d49 = direction7.getOpposite().getVector().getZ() * 0.5;
-                           double d50 = direction7.getOpposite().getVector().getY() * 0.5;
-                           double d51 = d48;
-                           Vec3d vec52 = vec51.add(d51, d50, d49);
-                           if (vec50.distanceTo(vec52) <= (Double)this.placeRange.atx()) {
-                              List list6 = PlacementUtils.a_;
-                              BlockPos pos45 = entity2.getBlockPos();
-                              list6.add(pos45);
-                              PlaceEcho.Mz().MB(entity2.getBlockPos());
-                              int n124 = Managers.inventoryTracker.JS();
-                              stackSlotHelper8.LO(n124);
-                              PlacementUtils.Fg(pos44, direction7.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                              stackSlotHelper8.LP(n124);
-                              this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                     BlockPos slot181 = event729.getBlockPos();
+                     if (world18.getBlockState(slot181).isReplaceable()) {
+                        Direction slot182 = this.createPosition59(event729.getPos());
+                        if (slot182 != null) {
+                           BlockPos slot183 = event729.getBlockPos().offset(slot182);
+                           Vec3d slot184 = client.player.getEyePos();
+                           Vec3d slot185 = slot183.toCenterPos();
+                           double slot186 = slot182.getOpposite().getVector().getX() * 0.5;
+                           double slot187 = slot182.getOpposite().getVector().getZ() * 0.5;
+                           double slot188 = slot182.getOpposite().getVector().getY() * 0.5;
+                           double slot189 = slot186;
+                           Vec3d slot190 = slot185.add(slot189, slot188, slot187);
+                           if (slot184.distanceTo(slot190) <= (Double)this.placeRange.getValue()) {
+                              List slot191 = PlacementUtils.surroundBlock7;
+                              BlockPos slot192 = event729.getBlockPos();
+                              slot191.add(slot192);
+                              PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                              int slot193 = Managers.inventoryTracker.getSelectedSlot();
+                              stackSlotHelper8.swapToSlot(slot193);
+                              PlacementUtils.placeBlock(slot183, slot182.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                              stackSlotHelper8.swapToSlotWithMode(slot193);
+                              this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                            }
                         }
                      }
                   }
                }
 
-               while (iterator2.hasNext()) {
-                  entity2 = (Entity)iterator2.next();
-                  if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-                     && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-                     && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+               while (event728.hasNext()) {
+                  event729 = (Entity)event728.next();
+                  if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+                     && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+                     && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                      break label1997;
                   }
                }
@@ -2297,43 +2297,43 @@ public class AntiPhase extends Multitask {
             }
          }
 
-         if ((Boolean)this.ladder.atx()) {
-            StackSlotHelper stackSlotHelper9 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-            if (stackSlotHelper9.LL()) {
+         if ((Boolean)this.ladder.getValue()) {
+            StackSlotHelper stackSlotHelper9 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+            if (stackSlotHelper9.isSlotValid()) {
                ClientWorld world19 = client.world;
-               BlockPos pos46 = entity2.getBlockPos();
-               if (world19.getBlockState(pos46).isReplaceable()) {
-                  Direction direction8 = this.zb(entity2.getPos());
-                  if (direction8 != null) {
-                     BlockPos pos47 = entity2.getBlockPos().offset(direction8);
-                     Vec3d vec53 = client.player.getEyePos();
-                     Vec3d vec54 = pos47.toCenterPos();
-                     double d52 = direction8.getOpposite().getVector().getX() * 0.5;
-                     double d53 = direction8.getOpposite().getVector().getZ() * 0.5;
-                     double d54 = direction8.getOpposite().getVector().getY() * 0.5;
-                     double d55 = d52;
-                     Vec3d vec55 = vec54.add(d55, d54, d53);
-                     if (vec53.distanceTo(vec55) <= (Double)this.placeRange.atx()) {
-                        List list7 = PlacementUtils.a_;
-                        BlockPos pos48 = entity2.getBlockPos();
-                        list7.add(pos48);
-                        PlaceEcho.Mz().MB(entity2.getBlockPos());
-                        int n125 = Managers.inventoryTracker.JS();
-                        stackSlotHelper9.LO(n125);
-                        PlacementUtils.Fg(pos47, direction8.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                        stackSlotHelper9.LP(n125);
-                        this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+               BlockPos slot194 = event729.getBlockPos();
+               if (world19.getBlockState(slot194).isReplaceable()) {
+                  Direction slot195 = this.createPosition59(event729.getPos());
+                  if (slot195 != null) {
+                     BlockPos slot196 = event729.getBlockPos().offset(slot195);
+                     Vec3d slot197 = client.player.getEyePos();
+                     Vec3d slot198 = slot196.toCenterPos();
+                     double slot199 = slot195.getOpposite().getVector().getX() * 0.5;
+                     double slot200 = slot195.getOpposite().getVector().getZ() * 0.5;
+                     double slot201 = slot195.getOpposite().getVector().getY() * 0.5;
+                     double slot202 = slot199;
+                     Vec3d slot203 = slot198.add(slot202, slot201, slot200);
+                     if (slot197.distanceTo(slot203) <= (Double)this.placeRange.getValue()) {
+                        List slot204 = PlacementUtils.surroundBlock7;
+                        BlockPos slot205 = event729.getBlockPos();
+                        slot204.add(slot205);
+                        PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                        int slot206 = Managers.inventoryTracker.getSelectedSlot();
+                        stackSlotHelper9.swapToSlot(slot206);
+                        PlacementUtils.placeBlock(slot196, slot195.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                        stackSlotHelper9.swapToSlotWithMode(slot206);
+                        this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                      }
                   }
                }
             }
          }
 
-         while (iterator2.hasNext()) {
-            entity2 = (Entity)iterator2.next();
-            if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-               && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-               && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+         while (event728.hasNext()) {
+            event729 = (Entity)event728.next();
+            if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+               && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+               && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                break label1997;
             }
          }
@@ -2344,157 +2344,157 @@ public class AntiPhase extends Multitask {
       label1122:
       while (true) {
          label1107:
-         while (this.stopwatchImpl.afq((Number)this.delay.atx())) {
+         while (this.stopwatchImpl.hasElapsed((Number)this.delay.getValue())) {
             label1878: {
-               if ((Boolean)this.scaffolding.atx()) {
+               if ((Boolean)this.scaffolding.getValue()) {
                   ClientWorld world20 = client.world;
-                  BlockPos pos49 = entity2.getBlockPos();
-                  if (world20.getBlockState(pos49).isReplaceable()) {
-                     StackSlotHelper stackSlotHelper10 = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.atx()).LK();
-                     if (stackSlotHelper10.LL()) {
-                        BlockPos pos50 = entity2.getBlockPos();
-                        Direction direction9 = PlacementUtils.Fk(pos50, 6.0);
-                        if (direction9 != null) {
-                           Vec3d vec56;
-                           if (direction9 != null) {
-                              Vec3d vec57 = pos50.offset(direction9).toCenterPos();
-                              double d56 = direction9.getOpposite().getVector().getX() * 0.5;
-                              double d57 = direction9.getOpposite().getVector().getZ() * 0.5;
-                              double d58 = direction9.getOpposite().getVector().getY() * 0.5;
-                              double d59 = d56;
-                              vec56 = vec57.add(d59, d58, d57);
+                  BlockPos slot207 = event729.getBlockPos();
+                  if (world20.getBlockState(slot207).isReplaceable()) {
+                     StackSlotHelper stackSlotHelper10 = new StackSlotHelper(Items.SCAFFOLDING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                     if (stackSlotHelper10.isSlotValid()) {
+                        BlockPos slot208 = event729.getBlockPos();
+                        Direction slot209 = PlacementUtils.computePosition3(slot208, 6.0);
+                        if (slot209 != null) {
+                           Vec3d slot210;
+                           if (slot209 != null) {
+                              Vec3d slot211 = slot208.offset(slot209).toCenterPos();
+                              double slot212 = slot209.getOpposite().getVector().getX() * 0.5;
+                              double slot213 = slot209.getOpposite().getVector().getZ() * 0.5;
+                              double slot214 = slot209.getOpposite().getVector().getY() * 0.5;
+                              double slot215 = slot212;
+                              slot210 = slot211.add(slot215, slot214, slot213);
                            } else {
-                              Vec3d vec58 = pos50.down().toCenterPos();
-                              double d60 = ((Direction)null).getVector().getX() * 0.5;
-                              double d61 = ((Direction)null).getVector().getZ() * 0.5;
-                              double d62 = ((Direction)null).getVector().getY() * 0.5;
-                              double d63 = d60;
-                              vec56 = vec58.add(d63, d62, d61);
+                              Vec3d slot216 = slot208.down().toCenterPos();
+                              double slot217 = ((Direction)null).getVector().getX() * 0.5;
+                              double slot218 = ((Direction)null).getVector().getZ() * 0.5;
+                              double slot219 = ((Direction)null).getVector().getY() * 0.5;
+                              double slot220 = slot217;
+                              slot210 = slot216.add(slot220, slot219, slot218);
                            }
 
-                           if (client.player.getEyePos().distanceTo(vec56) <= (Double)this.placeRange.atx()) {
-                              int n126 = Managers.inventoryTracker.JS();
-                              stackSlotHelper10.LO(n126);
+                           if (client.player.getEyePos().distanceTo(slot210) <= (Double)this.placeRange.getValue()) {
+                              int slot221 = Managers.inventoryTracker.getSelectedSlot();
+                              stackSlotHelper10.swapToSlot(slot221);
                               world20 = client.world;
-                              BlockPos pos51 = pos50.down();
-                              if (world20.getBlockState(pos51).getBlock() instanceof ScaffoldingBlock) {
+                              BlockPos slot222 = slot208.down();
+                              if (world20.getBlockState(slot222).getBlock() instanceof ScaffoldingBlock) {
                               }
 
-                              PlacementUtils.Fa(pos50, Hand.MAIN_HAND, (Boolean)this.rotate.atx());
-                              stackSlotHelper10.LP(n126);
-                              this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                              PlacementUtils.getPosition2(slot208, Hand.MAIN_HAND, (Boolean)this.rotate.getValue());
+                              stackSlotHelper10.swapToSlotWithMode(slot221);
+                              this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                            }
                         } else {
                            label1879: {
-                              Direction direction10;
+                              Direction slot223;
                               label1838: {
-                                 if ((direction10 = this.yX(pos50.down())) != null) {
+                                 if ((slot223 = this.getPosition22(slot208.down())) != null) {
                                     world20 = client.world;
-                                    BlockPos pos52 = pos50.down();
-                                    if (world20.getBlockState(pos52).getBlock() instanceof ScaffoldingBlock && !client.player.isSneaking()) {
+                                    BlockPos slot224 = slot208.down();
+                                    if (world20.getBlockState(slot224).getBlock() instanceof ScaffoldingBlock && !client.player.isSneaking()) {
                                        break label1838;
                                     }
                                  }
 
-                                 if (!client.player.isSneaking() || (direction10 = this.yW(pos50.down())) == null) {
+                                 if (!client.player.isSneaking() || (slot223 = this.computePosition37(slot208.down())) == null) {
                                     break label1879;
                                  }
 
                                  world20 = client.world;
-                                 BlockPos pos53 = pos50.down();
-                                 if (!(world20.getBlockState(pos53).getBlock() instanceof ScaffoldingBlock)) {
+                                 BlockPos position110 = slot208.down();
+                                 if (!(world20.getBlockState(position110).getBlock() instanceof ScaffoldingBlock)) {
                                     break label1879;
                                  }
                               }
 
-                              Vec3d vec59;
-                              if (direction9 != null) {
-                                 Vec3d vec60 = pos50.offset(direction9).toCenterPos();
-                                 double d64 = direction9.getOpposite().getVector().getX() * 0.5;
-                                 double d65 = direction9.getOpposite().getVector().getZ() * 0.5;
-                                 double d66 = direction9.getOpposite().getVector().getY() * 0.5;
-                                 double d67 = d64;
-                                 vec59 = vec60.add(d67, d66, d65);
+                              Vec3d distance50;
+                              if (slot209 != null) {
+                                 Vec3d position111 = slot208.offset(slot209).toCenterPos();
+                                 double position112 = slot209.getOpposite().getVector().getX() * 0.5;
+                                 double position113 = slot209.getOpposite().getVector().getZ() * 0.5;
+                                 double vector47 = slot209.getOpposite().getVector().getY() * 0.5;
+                                 double distance51 = position112;
+                                 distance50 = position111.add(distance51, vector47, position113);
                               } else {
-                                 Vec3d vec61 = pos50.down().toCenterPos();
-                                 double d68 = direction10.getVector().getX() * 0.5;
-                                 double d69 = direction10.getVector().getZ() * 0.5;
-                                 double d70 = direction10.getVector().getY() * 0.5;
-                                 double d71 = d68;
-                                 vec59 = vec61.add(d71, d70, d69);
+                                 Vec3d slot225 = slot208.down().toCenterPos();
+                                 double slot226 = slot223.getVector().getX() * 0.5;
+                                 double slot227 = slot223.getVector().getZ() * 0.5;
+                                 double slot228 = slot223.getVector().getY() * 0.5;
+                                 double slot229 = slot226;
+                                 distance50 = slot225.add(slot229, slot228, slot227);
                               }
 
-                              if (client.player.getEyePos().distanceTo(vec59) <= (Double)this.placeRange.atx()) {
-                                 int n127 = Managers.inventoryTracker.JS();
-                                 stackSlotHelper10.LO(n127);
+                              if (client.player.getEyePos().distanceTo(distance50) <= (Double)this.placeRange.getValue()) {
+                                 int slot230 = Managers.inventoryTracker.getSelectedSlot();
+                                 stackSlotHelper10.swapToSlot(slot230);
                                  world20 = client.world;
-                                 BlockPos pos54 = pos50.down();
-                                 if (world20.getBlockState(pos54).getBlock() instanceof ScaffoldingBlock && direction10 != null) {
-                                    PlacementUtils.Fg(pos50.down(), direction10, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                    stackSlotHelper10.LP(n127);
-                                    this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                 BlockPos slot231 = slot208.down();
+                                 if (world20.getBlockState(slot231).getBlock() instanceof ScaffoldingBlock && slot223 != null) {
+                                    PlacementUtils.placeBlock(slot208.down(), slot223, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                    stackSlotHelper10.swapToSlotWithMode(slot230);
+                                    this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                  } else {
-                                    PlacementUtils.Fa(pos50, Hand.MAIN_HAND, (Boolean)this.rotate.atx());
-                                    stackSlotHelper10.LP(n127);
-                                    this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                    PlacementUtils.getPosition2(slot208, Hand.MAIN_HAND, (Boolean)this.rotate.getValue());
+                                    stackSlotHelper10.swapToSlotWithMode(slot230);
+                                    this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                  }
                               }
 
-                              if ((Boolean)this.itemFrame.atx()) {
+                              if ((Boolean)this.itemFrame.getValue()) {
                                  world20 = client.world;
-                                 BlockPos pos55 = entity2.getBlockPos();
-                                 if (world20.isAir(pos55)) {
-                                    ItemFrameEntity itemFrameEntity7 = this.yZ(new Box(entity2.getBlockPos()));
-                                    if ((Boolean)this.always.atx() || itemFrameEntity7 == null) {
+                                 BlockPos event743 = event729.getBlockPos();
+                                 if (world20.isAir(event743)) {
+                                    ItemFrameEntity itemFrameEntity7 = this.createBox4(new Box(event729.getBlockPos()));
+                                    if ((Boolean)this.always.getValue() || itemFrameEntity7 == null) {
                                        StackSlotHelper stackSlotHelper11 = new StackSlotHelper(new Predicate() {
                                           @Override
                                           public boolean test(Object tickEntitiesPreEvent) {
-                                             return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                                             return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                                           }
-                                       }, (SwapMode)this.swapAction.atx()).LK();
-                                       if (stackSlotHelper11.LL()) {
-                                          BlockPos pos56 = entity2.getBlockPos().down();
-                                          Vec3d vec62 = client.player.getEyePos();
-                                          Vec3d vec63 = pos56.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                                          if (vec62.distanceTo(vec63) <= (Double)this.placeRange.atx()) {
-                                             BlockState state5 = client.world.getBlockState(pos56);
-                                             if (PlacementUtils.blockPosDirectionBase.Hr(pos56, Direction.UP)
+                                       }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                       if (stackSlotHelper11.isSlotValid()) {
+                                          BlockPos event744 = event729.getBlockPos().down();
+                                          Vec3d event745 = client.player.getEyePos();
+                                          Vec3d event746 = event744.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                                          if (event745.distanceTo(event746) <= (Double)this.placeRange.getValue()) {
+                                             BlockState state5 = client.world.getBlockState(event744);
+                                             if (PlacementUtils.blockPosDirectionBase.isPosition8(event744, Direction.UP)
                                                 && !state5.isReplaceable()
-                                                && (!BlockStateUtils.Wy(state5, pos56) || client.player.isSneaking())) {
-                                                int n128 = Managers.inventoryTracker.JS();
-                                                stackSlotHelper11.LO(n128);
-                                                PlacementUtils.Fg(pos56, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                                stackSlotHelper11.LP(n128);
-                                                this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                                && (!BlockStateUtils.isPosition34(state5, event744) || client.player.isSneaking())) {
+                                                int slot232 = Managers.inventoryTracker.getSelectedSlot();
+                                                stackSlotHelper11.swapToSlot(slot232);
+                                                PlacementUtils.placeBlock(event744, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                                stackSlotHelper11.swapToSlotWithMode(slot232);
+                                                this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                              }
                                           }
                                        }
                                     }
 
-                                    if ((Boolean)this.fill.atx() && itemFrameEntity7 != null && itemFrameEntity7.getHeldItemStack().isEmpty()) {
-                                       Vec3d vec64 = BoxUtils.jy(client.player.getEyePos(), itemFrameEntity7.getBoundingBox());
-                                       if (client.player.getEyePos().distanceTo(vec64) <= (Double)this.entityRange.atx()) {
-                                          StackSlotHelper stackSlotHelper12 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                                          if (stackSlotHelper12.LL()) {
-                                             int n129 = Managers.inventoryTracker.JS();
-                                             stackSlotHelper12.LO(n129);
-                                             if ((Boolean)this.rotate.atx()) {
-                                                RotationUtils.nI(vec64);
+                                    if ((Boolean)this.nextMineTarget.getValue() && itemFrameEntity7 != null && itemFrameEntity7.getHeldItemStack().isEmpty()) {
+                                       Vec3d surroundBlock24 = BoxUtils.createVector22(client.player.getEyePos(), itemFrameEntity7.getBoundingBox());
+                                       if (client.player.getEyePos().distanceTo(surroundBlock24) <= (Double)this.entityRange.getValue()) {
+                                          StackSlotHelper stackSlotHelper12 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                                          if (stackSlotHelper12.isSlotValid()) {
+                                             int surroundBlock25 = Managers.inventoryTracker.getSelectedSlot();
+                                             stackSlotHelper12.swapToSlot(surroundBlock25);
+                                             if ((Boolean)this.rotate.getValue()) {
+                                                RotationUtils.getModule10(surroundBlock24);
                                              }
 
                                              ClientPlayNetworkHandler network7 = client.getNetworkHandler();
                                              ItemFrameEntity itemFrameEntity8 = itemFrameEntity7;
-                                             boolean flag10 = client.player.isSneaking();
-                                             Hand hand6 = Hand.MAIN_HAND;
-                                             boolean flag11 = flag10;
-                                             PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket6 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity8, flag11, hand6);
+                                             boolean isSurroundBlock16 = client.player.isSneaking();
+                                             Hand packet89 = Hand.MAIN_HAND;
+                                             boolean isPacket34 = isSurroundBlock16;
+                                             PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket6 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity8, isPacket34, packet89);
                                              network7.sendPacket((Packet)playerInteractEntityC2SPacket6);
-                                             stackSlotHelper12.LP(n129);
-                                             if ((Boolean)this.rotate.atx()) {
-                                                RotationUtils.nK();
+                                             stackSlotHelper12.swapToSlotWithMode(surroundBlock25);
+                                             if ((Boolean)this.rotate.getValue()) {
+                                                RotationUtils.getMovement6();
                                              }
 
-                                             this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                             this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                                           }
                                        }
                                     }
@@ -2507,61 +2507,61 @@ public class AntiPhase extends Multitask {
                   }
                }
 
-               if ((Boolean)this.itemFrame.atx()) {
+               if ((Boolean)this.itemFrame.getValue()) {
                   ClientWorld world21 = client.world;
-                  BlockPos pos57 = entity2.getBlockPos();
-                  if (world21.isAir(pos57)) {
-                     ItemFrameEntity itemFrameEntity9 = this.yZ(new Box(entity2.getBlockPos()));
-                     if ((Boolean)this.always.atx() || itemFrameEntity9 == null) {
+                  BlockPos event747 = event729.getBlockPos();
+                  if (world21.isAir(event747)) {
+                     ItemFrameEntity itemFrameEntity9 = this.createBox4(new Box(event729.getBlockPos()));
+                     if ((Boolean)this.always.getValue() || itemFrameEntity9 == null) {
                         StackSlotHelper stackSlotHelper13 = new StackSlotHelper(new Predicate() {
                            @Override
                            public boolean test(Object tickEntitiesPreEvent) {
-                              return AntiPhase.ze((ItemStack)tickEntitiesPreEvent);
+                              return AntiPhase.isEntity24((ItemStack)tickEntitiesPreEvent);
                            }
-                        }, (SwapMode)this.swapAction.atx()).LK();
-                        if (stackSlotHelper13.LL()) {
-                           BlockPos pos58 = entity2.getBlockPos().down();
-                           Vec3d vec65 = client.player.getEyePos();
-                           Vec3d vec66 = pos58.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                           if (vec65.distanceTo(vec66) <= (Double)this.placeRange.atx()) {
-                              BlockState state6 = client.world.getBlockState(pos58);
-                              if (PlacementUtils.blockPosDirectionBase.Hr(pos58, Direction.UP)
+                        }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                        if (stackSlotHelper13.isSlotValid()) {
+                           BlockPos event748 = event729.getBlockPos().down();
+                           Vec3d event749 = client.player.getEyePos();
+                           Vec3d event750 = event748.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                           if (event749.distanceTo(event750) <= (Double)this.placeRange.getValue()) {
+                              BlockState state6 = client.world.getBlockState(event748);
+                              if (PlacementUtils.blockPosDirectionBase.isPosition8(event748, Direction.UP)
                                  && !state6.isReplaceable()
-                                 && (!BlockStateUtils.Wy(state6, pos58) || client.player.isSneaking())) {
-                                 int n130 = Managers.inventoryTracker.JS();
-                                 stackSlotHelper13.LO(n130);
-                                 PlacementUtils.Fg(pos58, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                 stackSlotHelper13.LP(n130);
-                                 this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                                 && (!BlockStateUtils.isPosition34(state6, event748) || client.player.isSneaking())) {
+                                 int slot233 = Managers.inventoryTracker.getSelectedSlot();
+                                 stackSlotHelper13.swapToSlot(slot233);
+                                 PlacementUtils.placeBlock(event748, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                 stackSlotHelper13.swapToSlotWithMode(slot233);
+                                 this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                               }
                            }
                         }
                      }
 
-                     if ((Boolean)this.fill.atx() && itemFrameEntity9 != null && itemFrameEntity9.getHeldItemStack().isEmpty()) {
-                        Vec3d vec67 = BoxUtils.jy(client.player.getEyePos(), itemFrameEntity9.getBoundingBox());
-                        if (client.player.getEyePos().distanceTo(vec67) <= (Double)this.entityRange.atx()) {
-                           StackSlotHelper stackSlotHelper14 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.atx()).LK();
-                           if (stackSlotHelper14.LL()) {
-                              int n131 = Managers.inventoryTracker.JS();
-                              stackSlotHelper14.LO(n131);
-                              if ((Boolean)this.rotate.atx()) {
-                                 RotationUtils.nI(vec67);
+                     if ((Boolean)this.nextMineTarget.getValue() && itemFrameEntity9 != null && itemFrameEntity9.getHeldItemStack().isEmpty()) {
+                        Vec3d surroundBlock26 = BoxUtils.createVector22(client.player.getEyePos(), itemFrameEntity9.getBoundingBox());
+                        if (client.player.getEyePos().distanceTo(surroundBlock26) <= (Double)this.entityRange.getValue()) {
+                           StackSlotHelper stackSlotHelper14 = new StackSlotHelper(Items.OBSIDIAN, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                           if (stackSlotHelper14.isSlotValid()) {
+                              int surroundBlock27 = Managers.inventoryTracker.getSelectedSlot();
+                              stackSlotHelper14.swapToSlot(surroundBlock27);
+                              if ((Boolean)this.rotate.getValue()) {
+                                 RotationUtils.getModule10(surroundBlock26);
                               }
 
                               ClientPlayNetworkHandler network8 = client.getNetworkHandler();
                               ItemFrameEntity itemFrameEntity10 = itemFrameEntity9;
-                              boolean flag12 = client.player.isSneaking();
-                              Hand hand7 = Hand.MAIN_HAND;
-                              boolean flag13 = flag12;
-                              PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket7 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity10, flag13, hand7);
+                              boolean isSurroundBlock17 = client.player.isSneaking();
+                              Hand packet90 = Hand.MAIN_HAND;
+                              boolean isPacket35 = isSurroundBlock17;
+                              PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket7 = PlayerInteractEntityC2SPacket.interact((Entity)itemFrameEntity10, isPacket35, packet90);
                               network8.sendPacket((Packet)playerInteractEntityC2SPacket7);
-                              stackSlotHelper14.LP(n131);
-                              if ((Boolean)this.rotate.atx()) {
-                                 RotationUtils.nK();
+                              stackSlotHelper14.swapToSlotWithMode(surroundBlock27);
+                              if ((Boolean)this.rotate.getValue()) {
+                                 RotationUtils.getMovement6();
                               }
 
-                              this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                              this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                            }
                         }
                      }
@@ -2569,94 +2569,94 @@ public class AntiPhase extends Multitask {
                }
             }
 
-            if ((Boolean)this.paint.atx()) {
+            if ((Boolean)this.paint.getValue()) {
                ClientWorld world22 = client.world;
-               BlockPos pos59 = entity2.getBlockPos();
-               if (world22.isAir(pos59) && this.yY(new Box(entity2.getBlockPos())) == null) {
-                  StackSlotHelper stackSlotHelper15 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.atx()).LK();
-                  if (stackSlotHelper15.LL()) {
-                     Direction direction11 = this.zb(entity2.getPos());
-                     if (direction11 != null) {
-                        BlockPos pos60 = entity2.getBlockPos().offset(direction11);
-                        Vec3d vec68 = client.player.getEyePos();
-                        Vec3d vec69 = pos60.toCenterPos();
-                        double d72 = direction11.getOpposite().getVector().getX() * 0.5;
-                        double d73 = direction11.getOpposite().getVector().getZ() * 0.5;
-                        double d74 = direction11.getOpposite().getVector().getY() * 0.5;
-                        double d75 = d72;
-                        Vec3d vec70 = vec69.add(d75, d74, d73);
-                        if (vec68.distanceTo(vec70) <= (Double)this.placeRange.atx()) {
-                           int n132 = Managers.inventoryTracker.JS();
-                           stackSlotHelper15.LO(n132);
-                           PlacementUtils.Fg(pos60, direction11.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                           stackSlotHelper15.LP(n132);
-                           this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+               BlockPos slot234 = event729.getBlockPos();
+               if (world22.isAir(slot234) && this.createPosition58(new Box(event729.getBlockPos())) == null) {
+                  StackSlotHelper stackSlotHelper15 = new StackSlotHelper(Items.PAINTING, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                  if (stackSlotHelper15.isSlotValid()) {
+                     Direction slot235 = this.createPosition59(event729.getPos());
+                     if (slot235 != null) {
+                        BlockPos slot236 = event729.getBlockPos().offset(slot235);
+                        Vec3d slot237 = client.player.getEyePos();
+                        Vec3d slot238 = slot236.toCenterPos();
+                        double slot239 = slot235.getOpposite().getVector().getX() * 0.5;
+                        double slot240 = slot235.getOpposite().getVector().getZ() * 0.5;
+                        double slot241 = slot235.getOpposite().getVector().getY() * 0.5;
+                        double slot242 = slot239;
+                        Vec3d slot243 = slot238.add(slot242, slot241, slot240);
+                        if (slot237.distanceTo(slot243) <= (Double)this.placeRange.getValue()) {
+                           int slot244 = Managers.inventoryTracker.getSelectedSlot();
+                           stackSlotHelper15.swapToSlot(slot244);
+                           PlacementUtils.placeBlock(slot236, slot235.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                           stackSlotHelper15.swapToSlotWithMode(slot244);
+                           this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                         }
                      }
                   }
                }
             }
 
-            if ((Boolean)this.fire.atx()) {
+            if ((Boolean)this.targetMineTarget.getValue()) {
                ClientWorld world23 = client.world;
-               BlockPos pos61 = entity2.getBlockPos();
-               if (world23.isAir(pos61) && (!(Boolean)this.detectMining.atx() || !Managers.breakManager.Rv(entity2.getBlockPos()))) {
-                  StackSlotHelper stackSlotHelper16 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.atx()).LK();
-                  if (stackSlotHelper16.LL()) {
-                     BlockPos pos62 = entity2.getBlockPos().down();
-                     Vec3d vec71 = client.player.getEyePos();
-                     Vec3d vec72 = pos62.toBottomCenterPos().add(0.0, 1.0, 0.0);
-                     if (vec71.distanceTo(vec72) <= (Double)this.placeRange.atx()) {
-                        BlockState state7 = client.world.getBlockState(pos62);
-                        if (PlacementUtils.blockPosDirectionBase.Hr(pos62, Direction.UP)
+               BlockPos mineTarget24 = event729.getBlockPos();
+               if (world23.isAir(mineTarget24) && (!(Boolean)this.detectMining.getValue() || !Managers.breakManager.isDistance10(event729.getBlockPos()))) {
+                  StackSlotHelper stackSlotHelper16 = new StackSlotHelper(Items.FLINT_AND_STEEL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                  if (stackSlotHelper16.isSlotValid()) {
+                     BlockPos mineTarget25 = event729.getBlockPos().down();
+                     Vec3d mineTarget26 = client.player.getEyePos();
+                     Vec3d mineTarget27 = mineTarget25.toBottomCenterPos().add(0.0, 1.0, 0.0);
+                     if (mineTarget26.distanceTo(mineTarget27) <= (Double)this.placeRange.getValue()) {
+                        BlockState state7 = client.world.getBlockState(mineTarget25);
+                        if (PlacementUtils.blockPosDirectionBase.isPosition8(mineTarget25, Direction.UP)
                            && !state7.isReplaceable()
-                           && (!BlockStateUtils.Wy(state7, pos62) || client.player.isSneaking())) {
-                           int n133 = Managers.inventoryTracker.JS();
-                           stackSlotHelper16.LO(n133);
-                           PlacementUtils.Fg(pos62, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                           stackSlotHelper16.LP(n133);
-                           this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                           && (!BlockStateUtils.isPosition34(state7, mineTarget25) || client.player.isSneaking())) {
+                           int slot245 = Managers.inventoryTracker.getSelectedSlot();
+                           stackSlotHelper16.swapToSlot(slot245);
+                           PlacementUtils.placeBlock(mineTarget25, Direction.UP, Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                           stackSlotHelper16.swapToSlotWithMode(slot245);
+                           this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                         }
                      }
                   }
 
-                  if ((Boolean)this.ladder.atx()) {
-                     stackSlotHelper16 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-                     if (stackSlotHelper16.LL()) {
+                  if ((Boolean)this.ladder.getValue()) {
+                     stackSlotHelper16 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                     if (stackSlotHelper16.isSlotValid()) {
                         world23 = client.world;
-                        BlockPos pos63 = entity2.getBlockPos();
-                        if (world23.getBlockState(pos63).isReplaceable()) {
-                           Direction direction12 = this.zb(entity2.getPos());
-                           if (direction12 != null) {
-                              BlockPos pos64 = entity2.getBlockPos().offset(direction12);
-                              Vec3d vec73 = client.player.getEyePos();
-                              Vec3d vec74 = pos64.toCenterPos();
-                              double d76 = direction12.getOpposite().getVector().getX() * 0.5;
-                              double d77 = direction12.getOpposite().getVector().getZ() * 0.5;
-                              double d78 = direction12.getOpposite().getVector().getY() * 0.5;
-                              double d79 = d76;
-                              Vec3d vec75 = vec74.add(d79, d78, d77);
-                              if (vec73.distanceTo(vec75) <= (Double)this.placeRange.atx()) {
-                                 List list8 = PlacementUtils.a_;
-                                 BlockPos pos65 = entity2.getBlockPos();
-                                 list8.add(pos65);
-                                 PlaceEcho.Mz().MB(entity2.getBlockPos());
-                                 int n134 = Managers.inventoryTracker.JS();
-                                 stackSlotHelper16.LO(n134);
-                                 PlacementUtils.Fg(pos64, direction12.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                                 stackSlotHelper16.LP(n134);
-                                 this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                        BlockPos slot246 = event729.getBlockPos();
+                        if (world23.getBlockState(slot246).isReplaceable()) {
+                           Direction slot247 = this.createPosition59(event729.getPos());
+                           if (slot247 != null) {
+                              BlockPos slot248 = event729.getBlockPos().offset(slot247);
+                              Vec3d slot249 = client.player.getEyePos();
+                              Vec3d slot250 = slot248.toCenterPos();
+                              double slot251 = slot247.getOpposite().getVector().getX() * 0.5;
+                              double slot252 = slot247.getOpposite().getVector().getZ() * 0.5;
+                              double slot253 = slot247.getOpposite().getVector().getY() * 0.5;
+                              double slot254 = slot251;
+                              Vec3d slot255 = slot250.add(slot254, slot253, slot252);
+                              if (slot249.distanceTo(slot255) <= (Double)this.placeRange.getValue()) {
+                                 List slot256 = PlacementUtils.surroundBlock7;
+                                 BlockPos slot257 = event729.getBlockPos();
+                                 slot256.add(slot257);
+                                 PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                                 int slot258 = Managers.inventoryTracker.getSelectedSlot();
+                                 stackSlotHelper16.swapToSlot(slot258);
+                                 PlacementUtils.placeBlock(slot248, slot247.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                                 stackSlotHelper16.swapToSlotWithMode(slot258);
+                                 this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                               }
                            }
                         }
                      }
                   }
 
-                  while (iterator2.hasNext()) {
-                     entity2 = (Entity)iterator2.next();
-                     if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-                        && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-                        && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+                  while (event728.hasNext()) {
+                     event729 = (Entity)event728.next();
+                     if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+                        && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+                        && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                         continue label1107;
                      }
                   }
@@ -2665,43 +2665,43 @@ public class AntiPhase extends Multitask {
                }
             }
 
-            if ((Boolean)this.ladder.atx()) {
-               StackSlotHelper stackSlotHelper17 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.atx()).LK();
-               if (stackSlotHelper17.LL()) {
+            if ((Boolean)this.ladder.getValue()) {
+               StackSlotHelper stackSlotHelper17 = new StackSlotHelper(Items.LADDER, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+               if (stackSlotHelper17.isSlotValid()) {
                   ClientWorld world24 = client.world;
-                  BlockPos pos66 = entity2.getBlockPos();
-                  if (world24.getBlockState(pos66).isReplaceable()) {
-                     Direction direction13 = this.zb(entity2.getPos());
-                     if (direction13 != null) {
-                        BlockPos pos67 = entity2.getBlockPos().offset(direction13);
-                        Vec3d vec76 = client.player.getEyePos();
-                        Vec3d vec77 = pos67.toCenterPos();
-                        double d80 = direction13.getOpposite().getVector().getX() * 0.5;
-                        double d81 = direction13.getOpposite().getVector().getZ() * 0.5;
-                        double d82 = direction13.getOpposite().getVector().getY() * 0.5;
-                        double d83 = d80;
-                        Vec3d vec78 = vec77.add(d83, d82, d81);
-                        if (vec76.distanceTo(vec78) <= (Double)this.placeRange.atx()) {
-                           List list9 = PlacementUtils.a_;
-                           BlockPos pos68 = entity2.getBlockPos();
-                           list9.add(pos68);
-                           PlaceEcho.Mz().MB(entity2.getBlockPos());
-                           int n135 = Managers.inventoryTracker.JS();
-                           stackSlotHelper17.LO(n135);
-                           PlacementUtils.Fg(pos67, direction13.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                           stackSlotHelper17.LP(n135);
-                           this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                  BlockPos slot259 = event729.getBlockPos();
+                  if (world24.getBlockState(slot259).isReplaceable()) {
+                     Direction slot260 = this.createPosition59(event729.getPos());
+                     if (slot260 != null) {
+                        BlockPos slot261 = event729.getBlockPos().offset(slot260);
+                        Vec3d slot262 = client.player.getEyePos();
+                        Vec3d slot263 = slot261.toCenterPos();
+                        double slot264 = slot260.getOpposite().getVector().getX() * 0.5;
+                        double slot265 = slot260.getOpposite().getVector().getZ() * 0.5;
+                        double slot266 = slot260.getOpposite().getVector().getY() * 0.5;
+                        double slot267 = slot264;
+                        Vec3d slot268 = slot263.add(slot267, slot266, slot265);
+                        if (slot262.distanceTo(slot268) <= (Double)this.placeRange.getValue()) {
+                           List slot269 = PlacementUtils.surroundBlock7;
+                           BlockPos slot270 = event729.getBlockPos();
+                           slot269.add(slot270);
+                           PlaceEcho.createSetting32().createPosition6(event729.getBlockPos());
+                           int slot271 = Managers.inventoryTracker.getSelectedSlot();
+                           stackSlotHelper17.swapToSlot(slot271);
+                           PlacementUtils.placeBlock(slot261, slot260.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                           stackSlotHelper17.swapToSlotWithMode(slot271);
+                           this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                         }
                      }
                   }
                }
             }
 
-            while (iterator2.hasNext()) {
-               entity2 = (Entity)iterator2.next();
-               if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-                  && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-                  && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+            while (event728.hasNext()) {
+               event729 = (Entity)event728.next();
+               if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+                  && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+                  && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                   continue label1107;
                }
             }
@@ -2709,11 +2709,11 @@ public class AntiPhase extends Multitask {
             return;
          }
 
-         while (iterator2.hasNext()) {
-            entity2 = (Entity)iterator2.next();
-            if ((!(Boolean)this.crawlingSkip.atx() || !entity2.isCrawling())
-               && (!(Boolean)this.inAirSkip.atx() || entity2.isOnGround())
-               && (!(Boolean)this.collideSkip.atx() || !CollisionUtils.aiy(entity2, entity2.getBoundingBox()))) {
+         while (event728.hasNext()) {
+            event729 = (Entity)event728.next();
+            if ((!(Boolean)this.crawlingSkip.getValue() || !event729.isCrawling())
+               && (!(Boolean)this.inAirSkip.getValue() || event729.isOnGround())
+               && (!(Boolean)this.collideSkip.getValue() || !CollisionUtils.isBox4(event729, event729.getBoundingBox()))) {
                continue label1122;
             }
          }
@@ -2722,17 +2722,17 @@ public class AntiPhase extends Multitask {
       }
    }
 
-   private Direction yW(BlockPos pos) {
-      return PlacementUtils.blockPosDirectionBase.Hr(pos, Direction.UP) ? Direction.UP : null;
+   private Direction computePosition37(BlockPos pos) {
+      return PlacementUtils.blockPosDirectionBase.isPosition8(pos, Direction.UP) ? Direction.UP : null;
    }
 
-   private Direction yX(BlockPos pos) {
+   private Direction getPosition22(BlockPos pos) {
       Direction[] directions = Direction.values();
-      int n = directions.length;
+      int position114 = directions.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Direction direction = directions[n2];
-         if (direction != Direction.UP && PlacementUtils.blockPosDirectionBase.Hr(pos, direction)) {
+      for (int index79 = 0; index79 < position114; index79++) {
+         Direction direction = directions[index79];
+         if (direction != Direction.UP && PlacementUtils.blockPosDirectionBase.isPosition8(pos, direction)) {
             return direction;
          }
       }
@@ -2740,71 +2740,71 @@ public class AntiPhase extends Multitask {
       return null;
    }
 
-   private PaintingEntity yY(Box box) {
-      ClientWorld temp = client.world;
+   private PaintingEntity createPosition58(Box box) {
+      ClientWorld position115 = client.world;
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object box) {
-            return AntiPhase.zd((Entity)box);
+            return AntiPhase.isEntity23((Entity)box);
          }
       };
-      Iterator iterator2 = temp.getOtherEntities((Entity)null, box, predicate).iterator();
+      Iterator box7 = position115.getOtherEntities((Entity)null, box, predicate).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!entity2.isRemoved() && entity2.getFacing() == Direction.UP) {
-            return (PaintingEntity)entity2;
+      while (box7.hasNext()) {
+         Entity box8 = (Entity)box7.next();
+         if (!box8.isRemoved() && box8.getFacing() == Direction.UP) {
+            return (PaintingEntity)box8;
          }
       }
 
       return null;
    }
 
-   private ItemFrameEntity yZ(Box box) {
-      ClientWorld temp = client.world;
+   private ItemFrameEntity createBox4(Box box) {
+      ClientWorld box9 = client.world;
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object box) {
-            return AntiPhase.zc((Entity)box);
+            return AntiPhase.isEntity22((Entity)box);
          }
       };
-      Iterator iterator2 = temp.getOtherEntities((Entity)null, box, predicate).iterator();
+      Iterator box10 = box9.getOtherEntities((Entity)null, box, predicate).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!entity2.isRemoved() && entity2.getFacing() == Direction.UP) {
-            return (ItemFrameEntity)entity2;
+      while (box10.hasNext()) {
+         Entity box11 = (Entity)box10.next();
+         if (!box11.isRemoved() && box11.getFacing() == Direction.UP) {
+            return (ItemFrameEntity)box11;
          }
       }
 
       return null;
    }
 
-   boolean za(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if ((!(entity2 instanceof LivingEntity) || !((LivingEntity)entity2).isDead()) && entity2.isAlive()) {
-               Vec3d temp = client.player.getEyePos();
-               Vec3d vec = entity2.getPos();
-               if (temp.distanceTo(vec) > ((Float)this.targetRange.atx()).floatValue()) {
+   boolean isDistance18(Entity friend3) {
+      ClientPlayerEntity distance52 = client.player;
+      if (!friend3.equals(distance52)) {
+         Entity distance53 = client.cameraEntity;
+         if (!friend3.equals(distance53)) {
+            if ((!(friend3 instanceof LivingEntity) || !((LivingEntity)friend3).isDead()) && friend3.isAlive()) {
+               Vec3d distance54 = client.player.getEyePos();
+               Vec3d vec = friend3.getPos();
+               if (distance54.distanceTo(vec) > ((Float)this.targetRange.getValue()).floatValue()) {
                   return false;
                }
 
-               if (entity2 instanceof PlayerEntity) {
-                  if (((PlayerEntity)entity2).isCreative()) {
+               if (friend3 instanceof PlayerEntity) {
+                  if (((PlayerEntity)friend3).isCreative()) {
                      return false;
                   }
 
-                  boolean flag;
-                  if (!Managers.friendManager.awr((PlayerEntity)entity2)) {
-                     flag = true;
+                  boolean nextIsFriend;
+                  if (!Managers.friendManager.isColor21((PlayerEntity)friend3)) {
+                     nextIsFriend = true;
                   } else {
-                     flag = false;
+                     nextIsFriend = false;
                   }
 
-                  return flag;
+                  return nextIsFriend;
                }
 
                return false;
@@ -2817,39 +2817,39 @@ public class AntiPhase extends Multitask {
       return false;
    }
 
-   private Direction zb(Vec3d vec) {
+   private Direction createPosition59(Vec3d vec) {
       Mutable mutable = new Mutable(vec.getX(), vec.getY(), vec.getZ());
-      Vec3d vec2 = mutable.toBottomCenterPos();
-      double d = Double.MAX_VALUE;
+      Vec3d position116 = mutable.toBottomCenterPos();
+      double position117 = Double.MAX_VALUE;
       Direction direction = null;
       Direction[] directions = Direction.values();
-      int n = directions.length;
+      int position118 = directions.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Direction direction2 = directions[n2];
-         if (direction2 != Direction.UP && direction2 != Direction.DOWN) {
-            BlockPos pos = mutable.offset(direction2);
-            if (PlacementUtils.blockPosDirectionBase.Hr(pos, direction2.getOpposite())) {
-               if ((Boolean)this.onlyHard.atx()) {
-                  if (!BlockUtils.TR(pos)) {
+      for (int index80 = 0; index80 < position118; index80++) {
+         Direction position119 = directions[index80];
+         if (position119 != Direction.UP && position119 != Direction.DOWN) {
+            BlockPos pos = mutable.offset(position119);
+            if (PlacementUtils.blockPosDirectionBase.isPosition8(pos, position119.getOpposite())) {
+               if ((Boolean)this.onlyHard.getValue()) {
+                  if (!BlockUtils.isPosition26(pos)) {
                      continue;
                   }
                } else {
                   BlockState state = client.world.getBlockState(pos);
-                  if (state.isReplaceable() || BlockStateUtils.Wy(state, pos) && !client.player.isSneaking()) {
+                  if (state.isReplaceable() || BlockStateUtils.isPosition34(state, pos) && !client.player.isSneaking()) {
                      continue;
                   }
                }
 
-               Box box = yT(direction2, mutable);
-               if (box != null && !yU(box)) {
-                  Vec3d temp = vec2;
-                  double d2 = direction2.getOffsetZ() * 0.4F;
-                  double d3 = direction2.getOffsetX() * 0.4F;
-                  double d4 = temp.add(d3, 0.0, d2).distanceTo(vec);
-                  if (d4 < d) {
-                     d = d4;
-                     direction = direction2;
+               Box box = createSetting135(position119, mutable);
+               if (box != null && !isBox10(box)) {
+                  Vec3d distance55 = position116;
+                  double distance56 = position119.getOffsetZ() * 0.4F;
+                  double distance57 = position119.getOffsetX() * 0.4F;
+                  double distance58 = distance55.add(distance57, 0.0, distance56).distanceTo(vec);
+                  if (distance58 < position117) {
+                     position117 = distance58;
+                     direction = position119;
                   }
                }
             }
@@ -2859,26 +2859,26 @@ public class AntiPhase extends Multitask {
       return direction;
    }
 
-   static boolean zc(Entity entity2) {
-      return entity2 instanceof ItemFrameEntity;
+   static boolean isEntity22(Entity entity23) {
+      return entity23 instanceof ItemFrameEntity;
    }
 
-   static boolean zd(Entity entity2) {
-      return entity2 instanceof PaintingEntity;
+   static boolean isEntity23(Entity entity24) {
+      return entity24 instanceof PaintingEntity;
    }
 
-   static boolean ze(ItemStack stack) {
+   static boolean isEntity24(ItemStack stack) {
       return stack.getItem() instanceof ItemFrameItem;
    }
 
-   static boolean zf(Entity entity2) {
-      boolean flag;
-      if (!entity2.isSpectator()) {
-         flag = true;
+   static boolean isEntity25(Entity entity25) {
+      boolean targetIsEntity;
+      if (!entity25.isSpectator()) {
+         targetIsEntity = true;
       } else {
-         flag = false;
+         targetIsEntity = false;
       }
 
-      return flag;
+      return targetIsEntity;
    }
 }

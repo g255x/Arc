@@ -7,9 +7,9 @@ public enum CrasherArmorSelectorMode {
    OUT_OF_BOUNDS,
    UNICODE;
 
-   private static final CrasherArmorSelectorMode[] f = xX();
+   private static final CrasherArmorSelectorMode[] value14 = createValue77();
 
-   private static CrasherArmorSelectorMode[] xX() {
+   private static CrasherArmorSelectorMode[] createValue77() {
       return new CrasherArmorSelectorMode[]{ARMOR, SELECTOR, CONSOLE, OUT_OF_BOUNDS, UNICODE};
    }
 }

@@ -1,12 +1,12 @@
 package me.g255.arc.client.event;
 
 public enum EventPhase {
-   PRE,
-   POST;
+   EVENT,
+   otherEVENT;
 
-   private static final EventPhase[] c = eO();
+   private static final EventPhase[] currentEvent = createEvent57();
 
-   private static EventPhase[] eO() {
-      return new EventPhase[]{PRE, POST};
+   private static EventPhase[] createEvent57() {
+      return new EventPhase[]{EVENT, otherEVENT};
    }
 }

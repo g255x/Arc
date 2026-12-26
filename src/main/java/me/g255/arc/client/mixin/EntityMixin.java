@@ -10,5 +10,5 @@ public interface EntityMixin {
    void hookUnsetRemoved();
 
    @Invoker("setFlag")
-   void hookSetFlag(int var1, boolean var2);
+   void hookSetFlag(int entity11, boolean nextIsEntity);
 }

@@ -1,9 +1,9 @@
 package me.g255.arc.client.event;
 
 import net.minecraft.client.input.Input;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class Tick_PreEvent extends UnknownEvent8 {
    private final Input input;
 

@@ -5,9 +5,9 @@ public enum SelfTrapNeverOnActivateMode {
    OnActivate,
    Always;
 
-   private static final SelfTrapNeverOnActivateMode[] d = ajZ();
+   private static final SelfTrapNeverOnActivateMode[] value19 = createValue38();
 
-   private static SelfTrapNeverOnActivateMode[] ajZ() {
+   private static SelfTrapNeverOnActivateMode[] createValue38() {
       return new SelfTrapNeverOnActivateMode[]{Never, OnActivate, Always};
    }
 }

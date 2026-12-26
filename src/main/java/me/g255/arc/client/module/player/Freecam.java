@@ -30,8 +30,8 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper21;
+import me.g255.arc.client.utils.KeybindAction;
+import me.g255.arc.client.utils.movement.MovementRotation;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.world.Vec3dEntityUtils2;
 import me.g255.arc.client.eventbus.annotation.EventListener;
@@ -39,119 +39,119 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class Freecam extends ClientModule {
    private static Freecam INSTANCE;
    public Vec3d vec;
-   public Vec3d vec2;
-   public float c;
-   public float d;
-   public boolean e = false;
+   public Vec3d module105;
+   public float module103;
+   public float module104;
+   public boolean isModule72 = false;
    public Setting speed = this.registerSetting(new NumberSetting("Speed", "The move speed of the camera", 0.1F, 4.0F, 10.0F));
-   Setting controlKey = this.registerSetting(new KeybindSetting("ControlKey", "", m(this.Kn() + "-control", Freecam::isControlKeyVisible)));
+   Setting controlKey = this.registerSetting(new KeybindSetting("ControlKey", "", createSetting122(this.getConfigKey() + "-control", Freecam::isControlKeyVisible)));
    Setting toggleControl = this.registerSetting(new BooleanSetting("ToggleControl", "Allows toggling control key instead of holding", false));
    Setting interact = this.registerSetting(new EnumSetting("Interact", "The interaction type of the camera", FreecamPlayerCameraMode.CAMERA, FreecamPlayerCameraMode.values()));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Rotate to the point of interaction", false));
-   public static boolean fo;
+   public static boolean isSetting80;
 
    public Freecam() {
       super("Freecam", "Allows you to control the camera separately from the player", ModuleCategory.PLAYER);
       INSTANCE = this;
    }
 
-   public static Freecam gP() {
+   public static Freecam createSetting110() {
       return INSTANCE;
    }
 
    @Override
-   protected void awd() {
+   protected void onDisable() {
       if (client.player != null) {
-         this.e = false;
+         this.isModule72 = false;
          this.vec = client.gameRenderer.getCamera().getPos();
-         this.vec2 = this.vec;
-         this.c = client.player.getYaw();
-         this.d = client.player.getPitch();
-         ClientPlayerEntity temp = client.player;
+         this.module105 = this.vec;
+         this.module103 = client.player.getYaw();
+         this.module104 = client.player.getPitch();
+         ClientPlayerEntity firstKey = client.player;
          GameOptionsKeyBindingKeyboardInput gameOptionsKeyBindingKeyboardInput = new GameOptionsKeyBindingKeyboardInput(this, client.options);
-         temp.input = gameOptionsKeyBindingKeyboardInput;
+         firstKey.input = gameOptionsKeyBindingKeyboardInput;
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (client.player != null) {
-         ClientPlayerEntity temp = client.player;
+         ClientPlayerEntity event1358 = client.player;
          KeyboardInput keyboardInput = new KeyboardInput(client.options);
-         temp.input = keyboardInput;
+         event1358.input = keyboardInput;
       }
    }
 
    @EventListener
-   public void gQ(UpdateDeathEvent updateDeathEvent) {
+   public void createEvent60(UpdateDeathEvent updateDeathEvent) {
       if (updateDeathEvent.getLiving() == client.player) {
-         this.awc();
+         this.disable();
       }
    }
 
    @EventListener
    public void onOnKey(OnKeyEvent onKeyEvent) {
-      if (onKeyEvent.KD() != 2 && onKeyEvent.KC() == ((UnidentifiedHelper17)this.controlKey.atx()).agt()) {
-         if (!(Boolean)this.toggleControl.atx()) {
-            boolean flag;
-            if (onKeyEvent.KD() == 1) {
-               flag = true;
+      if (onKeyEvent.getEvent19() != 2 && onKeyEvent.getEvent18() == ((KeybindAction)this.controlKey.getValue()).createValue35()) {
+         if (!(Boolean)this.toggleControl.getValue()) {
+            boolean isEvent234;
+            if (onKeyEvent.getEvent19() == 1) {
+               isEvent234 = true;
             } else {
-               flag = false;
+               isEvent234 = false;
             }
 
-            this.e = flag;
-         } else if (onKeyEvent.KD() == 1) {
-            boolean flag2;
-            if (!this.e) {
-               flag2 = true;
+            this.isModule72 = isEvent234;
+         } else if (onKeyEvent.getEvent19() == 1) {
+            boolean isEvent235;
+            if (!this.isModule72) {
+               isEvent235 = true;
             } else {
-               flag2 = false;
+               isEvent235 = false;
             }
 
-            this.e = flag2;
+            this.isModule72 = isEvent235;
          }
       }
    }
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      this.awc();
+      this.disable();
    }
 
    @EventListener
    public void onUpdatePosition(UpdatePositionEvent updatePositionEvent) {
-      Vec3d vec3;
-      if (this.e) {
-         vec3 = this.vec;
+      Vec3d event1359;
+      if (this.isModule72) {
+         event1359 = this.vec;
       } else {
-         Vec3d temp = this.vec2;
-         Vec3d temp2 = this.vec;
-         double d2 = updatePositionEvent.DD();
-         Vec3d vec4 = temp2;
-         vec3 = temp.lerp(vec4, d2);
+         Vec3d event1360 = this.module105;
+         Vec3d event1361 = this.vec;
+         double event1362 = updatePositionEvent.createVector11();
+         Vec3d event1363 = event1361;
+         event1359 = event1360.lerp(event1363, event1362);
       }
 
-      updatePositionEvent.DF(vec3);
+      updatePositionEvent.createVector13(event1359);
    }
 
    @EventListener
    public void onUpdateRotation(UpdateRotationEvent updateRotationEvent) {
-      updateRotationEvent.EX(new Vec2f(this.c, this.d));
+      updateRotationEvent.getValue11(new Vec2f(this.module103, this.module104));
    }
 
    @EventListener
    public void onUpdate(UpdateEvent updateEvent) {
-      if (!this.e) {
-         updateEvent.aim();
-         this.he(updateEvent.lR(), updateEvent.lS());
+      if (!this.isModule72) {
+         updateEvent.cancel();
+         this.createVector19(updateEvent.getEvent61(), updateEvent.getEvent62());
       }
    }
 
    @EventListener
    public void onCameraPositionVec(CameraPositionVecEvent cameraPositionVecEvent) {
       if (cameraPositionVecEvent.getEntity() == client.player) {
-         if (!this.e && this.interact.atx() == FreecamPlayerCameraMode.CAMERA) {
+         if (!this.isModule72 && this.interact.getValue() == FreecamPlayerCameraMode.CAMERA) {
             cameraPositionVecEvent.setVec(this.vec);
          }
       }
@@ -160,22 +160,22 @@ public class Freecam extends ClientModule {
    @EventListener
    public void onGetCameraPosVec(GetCameraPosVecEvent getCameraPosVecEvent) {
       if (getCameraPosVecEvent.getEntity() == client.player) {
-         if (!this.e && this.interact.atx() == FreecamPlayerCameraMode.CAMERA) {
-            getCameraPosVecEvent.setVec(RotationUtils.nS(this.d, this.c));
+         if (!this.isModule72 && this.interact.getValue() == FreecamPlayerCameraMode.CAMERA) {
+            getCameraPosVecEvent.setVec(RotationUtils.createVector30(this.module104, this.module103));
          }
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (!this.e && (Boolean)this.rotate.atx()) {
-            float[] fs = new float[]{this.c, this.d};
-            Vec3d vec3 = this.vec;
-            HitResult hitResult = Vec3dEntityUtils2.RB(client.player.getBlockInteractionRange(), vec3, fs);
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (!this.isModule72 && (Boolean)this.rotate.getValue()) {
+            float[] event1364 = new float[]{this.module103, this.module104};
+            Vec3d event1365 = this.vec;
+            HitResult hitResult = Vec3dEntityUtils2.createYaw4(client.player.getBlockInteractionRange(), event1365, event1364);
             if (hitResult.getType() == Type.BLOCK) {
-               float[] fs2 = RotationUtils.nM(hitResult.getPos());
-               Managers.movementTracker.Mh(new UnidentifiedHelper21(1, fs2[0], fs2[1]));
+               float[] event1366 = RotationUtils.createVector24(hitResult.getPos());
+               Managers.movementTracker.computeMouse(new MovementRotation(1, event1366[0], event1366[1]));
             }
          }
       }
@@ -183,60 +183,60 @@ public class Freecam extends ClientModule {
 
    @EventListener
    public void onRenderEvent14(RenderEvent14 renderEvent14) {
-      renderEvent14.aim();
+      renderEvent14.cancel();
    }
 
    @EventListener
    public void onRenderFirstPersonItem_2(RenderFirstPersonItem_2Event renderFirstPersonItem2Event) {
-      renderFirstPersonItem2Event.aim();
+      renderFirstPersonItem2Event.cancel();
    }
 
    @EventListener
    public void onBobView(BobViewEvent bobViewEvent) {
-      if (this.e) {
-         bobViewEvent.aim();
+      if (this.isModule72) {
+         bobViewEvent.cancel();
       }
    }
 
-   public float hc(boolean flag, boolean flag2) {
-      if (flag == flag2) {
+   public float getEvent58(boolean isEvent236, boolean isEvent237) {
+      if (isEvent236 == isEvent237) {
          return 0.0F;
       }
 
-      float f;
-      if (flag) {
-         f = 1.0F;
+      float event1367;
+      if (isEvent236) {
+         event1367 = 1.0F;
       } else {
-         f = -1.0F;
+         event1367 = -1.0F;
       }
 
-      return f;
+      return event1367;
    }
 
-   public Vec2f hd(float f, float f2, float f3) {
-      if (f2 == 0.0F && f3 == 0.0F) {
+   public Vec2f getVec22(float amount99, float amount100, float amount101) {
+      if (amount100 == 0.0F && amount101 == 0.0F) {
          return Vec2f.ZERO;
       }
 
-      if (f2 != 0.0F && f3 != 0.0F) {
+      if (amount100 != 0.0F && amount101 != 0.0F) {
          Math.sin(Math.PI / 4);
-         f2 *= 0.70710677F;
+         amount100 *= 0.70710677F;
          Math.cos(Math.PI / 4);
-         f3 *= 0.70710677F;
+         amount101 *= 0.70710677F;
       }
 
       return new Vec2f(
-         (float)(f2 * f * -Math.sin(Math.toRadians(this.c)) + f3 * f * Math.cos(Math.toRadians(this.c))),
-         (float)(f2 * f * Math.cos(Math.toRadians(this.c)) - f3 * f * -Math.sin(Math.toRadians(this.c)))
+         (float)(amount100 * amount99 * -Math.sin(Math.toRadians(this.module103)) + amount101 * amount99 * Math.cos(Math.toRadians(this.module103))),
+         (float)(amount100 * amount99 * Math.cos(Math.toRadians(this.module103)) - amount101 * amount99 * -Math.sin(Math.toRadians(this.module103)))
       );
    }
 
-   public void he(double d2, double d3) {
-      float f = (float)d3 * 0.15F;
-      float f2 = (float)d2 * 0.15F;
-      this.d += f;
-      this.c += f2;
-      this.d = MathHelper.clamp(this.d, -90.0F, 90.0F);
+   public void createVector19(double vector177, double vector178) {
+      float vector179 = (float)vector178 * 0.15F;
+      float vector180 = (float)vector177 * 0.15F;
+      this.module104 += vector179;
+      this.module103 += vector180;
+      this.module104 = MathHelper.clamp(this.module104, -90.0F, 90.0F);
    }
 
    public Vec3d getVec() {
@@ -244,17 +244,17 @@ public class Freecam extends ClientModule {
    }
 
    public Vec3d getVec2() {
-      return this.vec2;
+      return this.module105;
    }
 
-   public float[] hh() {
-      return new float[]{this.c, this.d};
+   public float[] createVector20() {
+      return new float[]{this.module103, this.module104};
    }
 
    private static void isControlKeyVisible() {
    }
 
-   private static UnidentifiedHelper17 m(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, 342, runnable);
+   private static KeybindAction createSetting122(String str, Runnable runnable) {
+      return new KeybindAction(str, 342, runnable);
    }
 }

@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(VehicleMoveC2SPacket.class)
 public interface VehicleMoveC2SPacketMixin {
    @Accessor("y")
-   void hookSetY(double var1);
+   void hookSetY(double packet68);
 }

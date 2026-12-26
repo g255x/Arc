@@ -1,10 +1,10 @@
 package me.g255.arc.client.event.player;
 
 import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class PlayerPositionLookEvent extends Event {
    private final PlayerPositionLookS2CPacket playerPositionLookS2CPacket;
 

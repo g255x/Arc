@@ -15,8 +15,8 @@ import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.MinecraftClient;
 import me.g255.arc.client.Bootstrap;
-import me.g255.arc.client.api.UnidentifiedInterface12;
-import me.g255.arc.client.api.UnidentifiedInterface8;
+import me.g255.arc.client.api.JsonConfigCodec;
+import me.g255.arc.client.api.ConfigKeyProvider;
 import me.g255.arc.client.manager.TextManager;
 import me.g255.arc.client.setting.BlockListSetting;
 import me.g255.arc.client.setting.BooleanSetting;
@@ -29,68 +29,68 @@ import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.setting.StringSetting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 
-public class ConfigContainer implements UnidentifiedInterface8, UnidentifiedInterface12 {
+public class ConfigContainer implements ConfigKeyProvider, JsonConfigCodec {
    public static MinecraftClient client;
    public static Random random2 = ThreadLocalRandom.current();
-   protected final String text2;
+   protected final String otherSetting;
    private final Map map;
-   private static boolean c;
+   private static boolean otherIsSetting;
 
    public ConfigContainer(String str) {
       LinkedHashMap linkedHashMap = new LinkedHashMap();
       this.map = Collections.synchronizedMap(linkedHashMap);
-      this.text2 = str;
+      this.otherSetting = str;
    }
 
-   public Setting registerSetting(Setting setting2) {
-      setting2.setConfigContainer(this);
-      Map temp = this.map;
-      String str = setting2.Kn();
-      temp.put(str, setting2);
-      return setting2;
+   public Setting registerSetting(Setting setting158) {
+      setting158.setConfigContainer(this);
+      Map setting159 = this.map;
+      String str = setting158.getConfigKey();
+      setting159.put(str, setting158);
+      return setting158;
    }
 
-   protected void OJ(int n, long l, Setting... value) {
-      int n2 = value.length;
+   protected void setSetting(int setting160, long setting161, Setting... value) {
+      int setting162 = value.length;
 
-      for (int n3 = 0; n3 < n2; n3++) {
-         Setting setting2 = value[n3];
-         this.registerSetting(setting2);
+      for (int index24 = 0; index24 < setting162; index24++) {
+         Setting setting163 = value[index24];
+         this.registerSetting(setting163);
       }
    }
 
-   public void OK(Setting setting2) {
-      Map temp = this.map;
-      String str = setting2.Kn();
-      temp.remove(str);
+   public void getSetting5(Setting setting164) {
+      Map setting165 = this.map;
+      String str = setting164.getConfigKey();
+      setting165.remove(str);
    }
 
-   protected void OL(Setting... value) {
-      int n = value.length;
+   protected void createSetting33(Setting... value) {
+      int setting166 = value.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Setting setting2 = value[n2];
-         this.OK(setting2);
+      for (int index25 = 0; index25 < setting166; index25++) {
+         Setting setting167 = value[index25];
+         this.getSetting5(setting167);
       }
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c2) {
+   public JsonObject encodeConfigValue(int setting168, int setting169, char setting170) {
       JsonObject jsonObject = new JsonObject();
       jsonObject.addProperty("name", this.getText2());
-      jsonObject.addProperty("id", this.Kn());
+      jsonObject.addProperty("id", this.getConfigKey());
       JsonArray jsonArray = new JsonArray();
-      Iterator iterator2 = this.OQ().iterator();
+      Iterator setting171 = this.createSetting35().iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj = iterator2.next();
-         if (!(obj instanceof BooleanSetting5) && !(obj instanceof KeybindSetting)) {
-            char c3 = 8590;
-            char c4 = '겾';
-            short s2 = 25681;
-            jsonArray.add(((Setting)obj).LT(s2, c4, c3));
+      while (setting171.hasNext()) {
+         Object setting172 = setting171.next();
+         if (!(setting172 instanceof BooleanSetting5) && !(setting172 instanceof KeybindSetting)) {
+            char setting173 = 8590;
+            char setting174 = '겾';
+            short setting175 = 25681;
+            jsonArray.add(((Setting)setting172).encodeConfigValue(setting175, setting174, setting173));
          }
       }
 
@@ -98,33 +98,33 @@ public class ConfigContainer implements UnidentifiedInterface8, UnidentifiedInte
       return jsonObject;
    }
 
-   public Setting OM(JsonObject jsonObject) {
+   public Setting computeSetting14(JsonObject jsonObject) {
       if (jsonObject.has("configs")) {
          JsonElement jsonElement = jsonObject.get("configs");
          if (!jsonElement.isJsonArray()) {
             return null;
          }
 
-         Iterator iterator2 = jsonElement.getAsJsonArray().iterator();
+         Iterator setting176 = jsonElement.getAsJsonArray().iterator();
 
-         while (iterator2.hasNext()) {
-            Object obj = iterator2.next();
-            if (((JsonElement)obj).isJsonObject()) {
-               JsonObject jsonObject2 = ((JsonElement)obj).getAsJsonObject();
+         while (setting176.hasNext()) {
+            Object setting177 = setting176.next();
+            if (((JsonElement)setting177).isJsonObject()) {
+               JsonObject jsonObject2 = ((JsonElement)setting177).getAsJsonObject();
                JsonElement jsonElement2 = jsonObject2.get("id");
                if (jsonElement2 != null) {
-                  Setting setting2 = this.OP(jsonElement2.getAsString());
-                  if (setting2 != null) {
-                     MinecraftClient temp = client;
+                  Setting setting178 = this.createSetting34(jsonElement2.getAsString());
+                  if (setting178 != null) {
+                     MinecraftClient setting179 = client;
                      final JsonObject jsonObject3 = jsonObject2;
-                     final Setting setting3 = setting2;
+                     final Setting setting180 = setting178;
                      Runnable runnable = new Runnable() {
                         @Override
                         public void run() {
-                           ConfigContainer.OR(setting3, jsonObject3);
+                           ConfigContainer.getSetting6(setting180, jsonObject3);
                         }
                      };
-                     temp.executeSync(runnable);
+                     setting179.executeSync(runnable);
                   }
                }
             }
@@ -135,64 +135,64 @@ public class ConfigContainer implements UnidentifiedInterface8, UnidentifiedInte
    }
 
    public String getText2() {
-      return this.text2;
+      return this.otherSetting;
    }
 
-   public String OO() {
-      return TextManager.aip(this.Kn());
+   public String getLocalizedModuleName() {
+      return TextManager.computeConfig11(this.getConfigKey());
    }
 
    @Override
-   public String Kn() {
-      Object[] objs = new Object[]{this.text2.toLowerCase()};
-      return String.format("%s-container", objs);
+   public String getConfigKey() {
+      Object[] setting181 = new Object[]{this.otherSetting.toLowerCase()};
+      return String.format("%s-container", setting181);
    }
 
-   public Setting OP(String str) {
+   public Setting createSetting34(String str) {
       return (Setting)this.map.get(str);
    }
 
-   public Collection OQ() {
+   public Collection createSetting35() {
       return this.map.values();
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.OM(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.computeSetting14(jsonObject);
    }
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   static void OR(Setting setting2, JsonObject jsonObject) {
-      Setting temp = setting2;
+   static void getSetting6(Setting setting182, JsonObject jsonObject) {
+      Setting setting183 = setting182;
 
-      int temp2;
+      int setting184;
       try {
-         Objects.requireNonNull(temp);
-         temp2 = setting2 == null
+         Objects.requireNonNull(setting183);
+         setting184 = setting182 == null
             ? -1
             : (
-               0 <= 0 && setting2 instanceof BooleanSetting4
+               0 <= 0 && setting182 instanceof BooleanSetting4
                   ? 0
                   : (
-                     0 <= 1 && setting2 instanceof BooleanSetting
+                     0 <= 1 && setting182 instanceof BooleanSetting
                         ? 1
                         : (
-                           0 <= 2 && setting2 instanceof ColorSetting
+                           0 <= 2 && setting182 instanceof ColorSetting
                               ? 2
                               : (
-                                 0 <= 3 && setting2 instanceof EnumSetting
+                                 0 <= 3 && setting182 instanceof EnumSetting
                                     ? 3
                                     : (
-                                       0 <= 4 && setting2 instanceof ItemListSetting
+                                       0 <= 4 && setting182 instanceof ItemListSetting
                                           ? 4
                                           : (
-                                             0 <= 5 && setting2 instanceof BlockListSetting
+                                             0 <= 5 && setting182 instanceof BlockListSetting
                                                 ? 5
                                                 : (
-                                                   0 <= 6 && setting2 instanceof NumberSetting
+                                                   0 <= 6 && setting182 instanceof NumberSetting
                                                       ? 6
-                                                      : (0 <= 7 && setting2 instanceof StringSetting ? 7 : (0 <= 8 && setting2 instanceof KeybindSetting ? 8 : 9))
+                                                      : (0 <= 7 && setting182 instanceof StringSetting ? 7 : (0 <= 8 && setting182 instanceof KeybindSetting ? 8 : 9))
                                                 )
                                           )
                                     )
@@ -201,129 +201,129 @@ public class ConfigContainer implements UnidentifiedInterface8, UnidentifiedInte
                   )
             );
       } catch (Exception exception2) {
-         Object[] objs = new Object[]{setting2.getText()};
-         Bootstrap.Oc("Couldn't parse Json for {}!", objs);
+         Object[] setting185 = new Object[]{setting182.getText()};
+         Bootstrap.createFile2("Couldn't parse Json for {}!", setting185);
          exception2.printStackTrace();
          return;
       }
 
-      switch (temp2) {
+      switch (setting184) {
          case 0:
             try {
-               Boolean flag = ((BooleanSetting4)setting2).Km(jsonObject);
-               if (flag != ((BooleanSetting4)setting2).atx()) {
+               Boolean isSetting105 = ((BooleanSetting4)setting182).computeConfig(jsonObject);
+               if (isSetting105 != ((BooleanSetting4)setting182).getValue()) {
                   if (client.world == null || client.player == null) {
-                     ((BooleanSetting4)setting2).Kl(flag);
-                  } else if (flag) {
-                     ((BooleanSetting4)setting2).NR();
+                     ((BooleanSetting4)setting182).computeModule(isSetting105);
+                  } else if (isSetting105) {
+                     ((BooleanSetting4)setting182).computeModule3();
                   } else {
-                     ((BooleanSetting4)setting2).NS();
+                     ((BooleanSetting4)setting182).computeModule4();
                   }
                }
             } catch (Exception exception3) {
-               Object[] objs2 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs2);
+               Object[] setting186 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting186);
                exception3.printStackTrace();
             }
             break;
          case 1:
             try {
-               Boolean flag2 = ((BooleanSetting)setting2).Km(jsonObject);
-               ((BooleanSetting)setting2).Kl(flag2);
+               Boolean isSetting106 = ((BooleanSetting)setting182).computeConfig(jsonObject);
+               ((BooleanSetting)setting182).computeModule(isSetting106);
             } catch (Exception exception4) {
-               Object[] objs3 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs3);
+               Object[] setting187 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting187);
                exception4.printStackTrace();
             }
             break;
          case 2:
             try {
-               Color color = ((ColorSetting)setting2).TK(jsonObject);
-               ((ColorSetting)setting2).aty(color);
+               Color color = ((ColorSetting)setting182).computeConfig4(jsonObject);
+               ((ColorSetting)setting182).setValue(color);
             } catch (Exception exception5) {
-               Object[] objs4 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs4);
+               Object[] setting188 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting188);
                exception5.printStackTrace();
             }
             break;
          case 3:
             try {
-               Enum enumValue = ((EnumSetting)setting2).mw(jsonObject);
+               Enum enumValue = ((EnumSetting)setting182).computeSetting33(jsonObject);
                if (enumValue != null) {
-                  ((EnumSetting)setting2).aty(enumValue);
+                  ((EnumSetting)setting182).setValue(enumValue);
                }
             } catch (Exception exception6) {
-               Object[] objs5 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs5);
+               Object[] setting189 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting189);
                exception6.printStackTrace();
             }
             break;
          case 4:
             try {
-               List list = ((ItemListSetting)setting2).am(jsonObject);
-               ((ItemListSetting)setting2).aty(list);
+               List list = ((ItemListSetting)setting182).createConfig15(jsonObject);
+               ((ItemListSetting)setting182).setValue(list);
             } catch (Exception exception7) {
-               Object[] objs6 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs6);
+               Object[] setting190 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting190);
                exception7.printStackTrace();
             }
             break;
          case 5:
             try {
-               List list2 = ((BlockListSetting)setting2).afX(jsonObject);
-               ((BlockListSetting)setting2).aty(list2);
+               List setting191 = ((BlockListSetting)setting182).createConfig5(jsonObject);
+               ((BlockListSetting)setting182).setValue(setting191);
             } catch (Exception exception8) {
-               Object[] objs7 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs7);
+               Object[] setting192 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting192);
                exception8.printStackTrace();
             }
             break;
          case 6:
             try {
-               Number number = ((NumberSetting)setting2).abs(jsonObject);
-               ((NumberSetting)setting2).abr(number);
+               Number number = ((NumberSetting)setting182).abs(jsonObject);
+               ((NumberSetting)setting182).computeConfig10(number);
             } catch (Exception exception9) {
-               Object[] objs8 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs8);
+               Object[] setting193 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting193);
                exception9.printStackTrace();
             }
             break;
          case 7:
             try {
-               String str = ((StringSetting)setting2).nC(jsonObject);
-               ((StringSetting)setting2).aty(str);
+               String str = ((StringSetting)setting182).computeConfig22(jsonObject);
+               ((StringSetting)setting182).setValue(str);
             } catch (Exception exception10) {
-               Object[] objs9 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs9);
+               Object[] setting194 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting194);
                exception10.printStackTrace();
             }
             break;
          case 8:
             try {
-               UnidentifiedHelper17 unidentifiedHelper17 = ((KeybindSetting)setting2).aU(jsonObject);
-               ((KeybindSetting)setting2).aT(unidentifiedHelper17.agt());
+               KeybindAction unidentifiedHelper17 = ((KeybindSetting)setting182).createSetting59(jsonObject);
+               ((KeybindSetting)setting182).computeSetting20(unidentifiedHelper17.createValue35());
             } catch (Exception exception11) {
-               Object[] objs10 = new Object[]{setting2.getText()};
-               Bootstrap.Oc("Couldn't parse Json for {}!", objs10);
+               Object[] setting195 = new Object[]{setting182.getText()};
+               Bootstrap.createFile2("Couldn't parse Json for {}!", setting195);
                exception11.printStackTrace();
             }
       }
    }
 
    static {
-      b();
+      createColor4();
    }
 
-   public static void b() {
-      c = false;
+   public static void createColor4() {
+      otherIsSetting = false;
    }
 
-   public static boolean B() {
+   public static boolean isFlag7() {
       return false;
    }
 
-   public static boolean C() {
-      B();
+   public static boolean isFlag9() {
+      isFlag7();
       return true;
    }
 }

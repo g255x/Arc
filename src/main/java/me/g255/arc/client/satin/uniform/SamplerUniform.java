@@ -4,9 +4,9 @@ import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.texture.AbstractTexture;
 
 public interface SamplerUniform {
-   void set(AbstractTexture var1);
+   void set(AbstractTexture shader172);
 
-   void set(Framebuffer var1);
+   void set(Framebuffer shader173);
 
-   void set(int var1);
+   void set(int shader174);
 }

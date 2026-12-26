@@ -20,44 +20,44 @@ public final class AutoTool extends ClientModule {
       INSTANCE = this;
    }
 
-   public static AutoTool UY() {
+   public static AutoTool computeMineTarget2() {
       return INSTANCE;
    }
 
-   public static int UZ(BlockState state) {
-      int n = Va(state);
-      return n != -1 ? n : client.player.getInventory().selectedSlot;
+   public static int computeMineTarget3(BlockState state) {
+      int mineTarget50 = computeMineTarget4(state);
+      return mineTarget50 != -1 ? mineTarget50 : client.player.getInventory().selectedSlot;
    }
 
-   public static int Va(BlockState state) {
-      float f = Float.MIN_VALUE;
-      int n = -1;
-      int n2 = 0;
+   public static int computeMineTarget4(BlockState state) {
+      float mineTarget51 = Float.MIN_VALUE;
+      int mineTarget52 = -1;
+      int mineTarget53 = 0;
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n2;
-         ItemStack stack = temp.getStack(n3);
+         PlayerInventory mineTarget54 = client.player.getInventory();
+         int mineTarget55 = mineTarget53;
+         ItemStack stack = mineTarget54.getStack(mineTarget55);
          if (!stack.isEmpty()) {
-            int n4 = EnchantmentUtils.VN(stack, Enchantments.EFFICIENCY);
-            float f2 = stack.getMiningSpeedMultiplier(state);
-            if (n4 + f2 > f && f2 > 1.0F) {
-               f = n4 + f2;
-               n = n2;
+            int mineTarget56 = EnchantmentUtils.computeItemStack4(stack, Enchantments.EFFICIENCY);
+            float mineTarget57 = stack.getMiningSpeedMultiplier(state);
+            if (mineTarget56 + mineTarget57 > mineTarget51 && mineTarget57 > 1.0F) {
+               mineTarget51 = mineTarget56 + mineTarget57;
+               mineTarget52 = mineTarget53;
             }
          }
-      } while (++n2 < 9);
+      } while (++mineTarget53 < 9);
 
-      return n;
+      return mineTarget52;
    }
 
    @EventListener
    public void onAttackBlock(AttackBlockEvent attackBlockEvent) {
-      ClientWorld temp = client.world;
+      ClientWorld event1347 = client.world;
       BlockPos pos = attackBlockEvent.getPos();
-      int n = UZ(temp.getBlockState(pos));
-      if (n != -1) {
-         client.player.getInventory().selectedSlot = n;
+      int event1348 = computeMineTarget3(event1347.getBlockState(pos));
+      if (event1348 != -1) {
+         client.player.getInventory().selectedSlot = event1348;
       }
    }
 }

@@ -15,7 +15,7 @@ public class SafeWalk extends ClientModule {
    Setting legit = this.registerSetting(new BooleanSetting("Legit", "Legit safe walk", false));
    Setting offset = this.registerSetting(new NumberSetting("Offset", "offset for checks", 0.0F, 0.3F, 0.5F));
    Setting phasedOnly = this.registerSetting(new BooleanSetting("PhasedOnly", "Works only when you are phasing", false));
-   public static boolean bp_1;
+   public static boolean isModule59;
 
    public SafeWalk() {
       super("SafeWalk", "Prevents you from walking off ledges", ModuleCategory.MOVEMENT);
@@ -23,52 +23,52 @@ public class SafeWalk extends ClientModule {
 
    @EventListener
    public void onClipAtLedge(ClipAtLedgeEvent clipAtLedgeEvent) {
-      if (!client.player.isSneaking() && !(Boolean)this.legit.atx() && this.pS()) {
-         clipAtLedgeEvent.aim();
-         clipAtLedgeEvent.qa();
+      if (!client.player.isSneaking() && !(Boolean)this.legit.getValue() && this.isVelocity7()) {
+         clipAtLedgeEvent.cancel();
+         clipAtLedgeEvent.getEvent66();
       }
    }
 
    @EventListener(priority = -100)
    public void onTick_Pre(Tick_PreEvent tickPreEvent) {
-      if (client.player.isOnGround() && (Boolean)this.legit.atx() && this.pS()) {
-         if (this.pT(((Float)this.offset.atx()).floatValue(), 0.0)) {
+      if (client.player.isOnGround() && (Boolean)this.legit.getValue() && this.isVelocity7()) {
+         if (this.isVelocity8(((Float)this.offset.getValue()).floatValue(), 0.0)) {
             client.player.input.sneaking = true;
-         } else if (this.pT(0.0, ((Float)this.offset.atx()).floatValue())) {
+         } else if (this.isVelocity8(0.0, ((Float)this.offset.getValue()).floatValue())) {
             client.player.input.sneaking = true;
-         } else if (this.pT(((Float)this.offset.atx()).floatValue(), ((Float)this.offset.atx()).floatValue())) {
+         } else if (this.isVelocity8(((Float)this.offset.getValue()).floatValue(), ((Float)this.offset.getValue()).floatValue())) {
             client.player.input.sneaking = true;
-         } else if (this.pT(-(Float)this.offset.atx(), 0.0)) {
+         } else if (this.isVelocity8(-(Float)this.offset.getValue(), 0.0)) {
             client.player.input.sneaking = true;
-         } else if (this.pT(0.0, -(Float)this.offset.atx())) {
+         } else if (this.isVelocity8(0.0, -(Float)this.offset.getValue())) {
             client.player.input.sneaking = true;
-         } else if (this.pT(-(Float)this.offset.atx(), -(Float)this.offset.atx())) {
+         } else if (this.isVelocity8(-(Float)this.offset.getValue(), -(Float)this.offset.getValue())) {
             client.player.input.sneaking = true;
          }
       }
    }
 
-   public boolean pS() {
-      boolean flag;
-      if ((Boolean)this.phasedOnly.atx() && !Velocity.amY()) {
-         flag = false;
+   public boolean isVelocity7() {
+      boolean prevIsVelocity;
+      if ((Boolean)this.phasedOnly.getValue() && !Velocity.isVelocity2()) {
+         prevIsVelocity = false;
       } else {
-         flag = true;
+         prevIsVelocity = true;
       }
 
-      return flag;
+      return prevIsVelocity;
    }
 
-   public boolean pT(double d, double d2) {
+   public boolean isVelocity8(double velocity62, double velocity63) {
       Box box = client.player.getBoundingBox();
-      Box box2 = new Box(box.minX, box.minY, box.maxZ, box.maxX, box.minY + 0.5, box.maxZ);
-      boolean flag;
-      if (!CollisionUtils.aiy(client.player, box2.offset(d, -1.0, d2))) {
-         flag = true;
+      Box box33 = new Box(box.minX, box.minY, box.maxZ, box.maxX, box.minY + 0.5, box.maxZ);
+      boolean targetIsBox;
+      if (!CollisionUtils.isBox4(client.player, box33.offset(velocity62, -1.0, velocity63))) {
+         targetIsBox = true;
       } else {
-         flag = false;
+         targetIsBox = false;
       }
 
-      return flag;
+      return targetIsBox;
    }
 }

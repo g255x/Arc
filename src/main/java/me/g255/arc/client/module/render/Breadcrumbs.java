@@ -32,7 +32,7 @@ public class Breadcrumbs extends ClientModule {
    Setting maxPosition = this.registerSetting(new NumberSetting("MaxPosition", "The maximum time for a given position", 1.0F, 2.0F, 100.0F));
    Setting fadeTime = this.registerSetting(new NumberSetting("Fade-Time", "Timer for the fade", 0, 1000, 5000));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the path", 1.0F, 1.0F, 5.0F));
-   Setting self = this.registerSetting(new BooleanSetting("Self", "Renders breadcrumbs on player", true));
+   Setting module111 = this.registerSetting(new BooleanSetting("Self", "Renders breadcrumbs on player", true));
    Setting players = this.registerSetting(new BooleanSetting("Players", "Renders breadcrumbs on other players", false));
    Setting pearls = this.registerSetting(new BooleanSetting("Pearls", "Renders breadcrumbs on thrown pearls", false));
    Setting arrows = this.registerSetting(new BooleanSetting("Arrows", "Renders breadcrumbs on arrows", false));
@@ -43,50 +43,50 @@ public class Breadcrumbs extends ClientModule {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.map.clear();
    }
 
    @EventListener
-   public void ata(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      Iterator iterator2 = client.world.getEntities().iterator();
+   public void computeEvent65(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      Iterator event1418 = client.world.getEntities().iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (this.atd(entity2)) {
-            Vec3d vec = EntityBoxUtils.BA(entity2, client.getRenderTickCounter().getTickDelta(true));
-            Map temp = this.map;
-            Integer integer = entity2.getId();
-            if (temp.containsKey(integer)) {
-               temp = this.map;
-               Integer integer2 = entity2.getId();
-               List list = (List)temp.get(integer2);
+      while (event1418.hasNext()) {
+         Entity event1419 = (Entity)event1418.next();
+         if (this.isColor17(event1419)) {
+            Vec3d vec = EntityBoxUtils.createVector(event1419, client.getRenderTickCounter().getTickDelta(true));
+            Map event1420 = this.map;
+            Integer integer = event1419.getId();
+            if (event1420.containsKey(integer)) {
+               event1420 = this.map;
+               Integer integer2 = event1419.getId();
+               List list = (List)event1420.get(integer2);
                PosTime posTime = new PosTime(vec, System.currentTimeMillis());
                list.add(posTime);
             } else {
                CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
                PosTime posTime2 = new PosTime(vec, System.currentTimeMillis());
                copyOnWriteArrayList.add(posTime2);
-               temp = this.map;
-               Integer integer3 = entity2.getId();
-               temp.put(integer3, copyOnWriteArrayList);
+               event1420 = this.map;
+               Integer integer3 = event1419.getId();
+               event1420.put(integer3, copyOnWriteArrayList);
             }
          }
       }
 
-      if (!(Boolean)this.infinite.atx()) {
-         iterator2 = this.map.entrySet().iterator();
+      if (!(Boolean)this.infinite.getValue()) {
+         event1418 = this.map.entrySet().iterator();
 
-         while (iterator2.hasNext()) {
-            Entry entry = (Entry)iterator2.next();
-            Iterator iterator3 = ((List)entry.getValue()).iterator();
+         while (event1418.hasNext()) {
+            Entry entry = (Entry)event1418.next();
+            Iterator movement101 = ((List)entry.getValue()).iterator();
 
-            while (iterator3.hasNext()) {
-               PosTime posTime3 = (PosTime)iterator3.next();
-               if ((float)(System.currentTimeMillis() - posTime3.getTime()) > (Float)this.maxPosition.atx() * 1000.0F) {
-                  Map map2 = this.map;
-                  Object obj = entry.getKey();
-                  ((List)map2.get(obj)).remove(posTime3);
+            while (movement101.hasNext()) {
+               PosTime posTime3 = (PosTime)movement101.next();
+               if ((float)(System.currentTimeMillis() - posTime3.getTime()) > (Float)this.maxPosition.getValue() * 1000.0F) {
+                  Map event1421 = this.map;
+                  Object event1422 = entry.getKey();
+                  ((List)event1421.get(event1422)).remove(posTime3);
                }
             }
          }
@@ -95,46 +95,46 @@ public class Breadcrumbs extends ClientModule {
 
    @EventListener
    public void onRemoveEntity(RemoveEntityEvent removeEntityEvent) {
-      if ((Boolean)this.infinite.atx()) {
-         Map temp = this.map;
+      if ((Boolean)this.infinite.getValue()) {
+         Map event1423 = this.map;
          Integer integer = removeEntityEvent.getEntity().getId();
-         temp.remove(integer);
+         event1423.remove(integer);
       }
    }
 
    @EventListener
-   public void atc(Render3DContext render3DContext) {
-      Iterator iterator2 = this.map.entrySet().iterator();
+   public void computeEvent66(Render3DContext render3DContext) {
+      Iterator event1424 = this.map.entrySet().iterator();
 
-      while (iterator2.hasNext()) {
-         List list = (List)((Entry)iterator2.next()).getValue();
-         int n = 0;
+      while (event1424.hasNext()) {
+         List list = (List)((Entry)event1424.next()).getValue();
+         int event1425 = 0;
          if (0 < list.size()) {
-            PosTime temp = (PosTime)list.get(0);
+            PosTime event1426 = (PosTime)list.get(0);
 
-            while (++n < list.size()) {
-               PosTime posTime = (PosTime)list.get(n);
-               if (n > 1) {
-                  int n2 = n - 1;
-                  Vec3d vec = ((PosTime)list.get(n2)).getPos();
-                  Vec3d vec2 = posTime.getPos();
-                  if (!(Boolean)this.infinite.atx()) {
-                     float f = 1.0F
-                        - MathHelper.clamp((float)(System.currentTimeMillis() - posTime.getTime()) / ((Integer)this.fadeTime.atx()).intValue(), 0.0F, 1.0F);
+            while (++event1425 < list.size()) {
+               PosTime posTime = (PosTime)list.get(event1425);
+               if (event1425 > 1) {
+                  int vector181 = event1425 - 1;
+                  Vec3d vec = ((PosTime)list.get(vector181)).getPos();
+                  Vec3d color165 = posTime.getPos();
+                  if (!(Boolean)this.infinite.getValue()) {
+                     float color166 = 1.0F
+                        - MathHelper.clamp((float)(System.currentTimeMillis() - posTime.getTime()) / ((Integer)this.fadeTime.getValue()).intValue(), 0.0F, 1.0F);
                      render3DContext.boxRenderer
-                        .YL(
+                        .computeColor10(
                            vec.x,
                            vec.y,
                            vec.z,
-                           vec2.x,
-                           vec2.y,
-                           vec2.z,
-                           ColorHelper3.auO().auW((int)(f * 255.0F)),
-                           ((Float)this.width.atx()).floatValue()
+                           color165.x,
+                           color165.y,
+                           color165.z,
+                           ColorHelper3.getInstance().createSetting89((int)(color166 * 255.0F)),
+                           ((Float)this.width.getValue()).floatValue()
                         );
                   } else {
                      render3DContext.boxRenderer
-                        .YL(vec.x, vec.y, vec.z, vec2.x, vec2.y, vec2.z, ColorHelper3.auO().auU(), ((Float)this.width.atx()).floatValue());
+                        .computeColor10(vec.x, vec.y, vec.z, color165.x, color165.y, color165.z, ColorHelper3.getInstance().createSetting87(), ((Float)this.width.getValue()).floatValue());
                   }
                }
             }
@@ -142,11 +142,11 @@ public class Breadcrumbs extends ClientModule {
       }
    }
 
-   public boolean atd(Entity entity2) {
-      return entity2 instanceof PlayerEntity
-         ? (Boolean)this.players.atx() || entity2 == client.player && (Boolean)this.self.atx()
-         : entity2 instanceof EnderPearlEntity && (Boolean)this.pearls.atx()
-            || entity2 instanceof ArrowEntity && (Boolean)this.arrows.atx()
-            || entity2 instanceof ExperienceBottleEntity && (Boolean)this.xPBottles.atx();
+   public boolean isColor17(Entity color167) {
+      return color167 instanceof PlayerEntity
+         ? (Boolean)this.players.getValue() || color167 == client.player && (Boolean)this.module111.getValue()
+         : color167 instanceof EnderPearlEntity && (Boolean)this.pearls.getValue()
+            || color167 instanceof ArrowEntity && (Boolean)this.arrows.getValue()
+            || color167 instanceof ExperienceBottleEntity && (Boolean)this.xPBottles.getValue();
    }
 }

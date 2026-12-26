@@ -17,54 +17,54 @@ import me.g255.arc.client.event.UnknownEvent3;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 public class BlockListSetting extends Setting {
-   public BlockListSetting(String str, String str2, Block... value2) {
-      super(str, str2, new ArrayList<>(Arrays.asList(value2)));
+   public BlockListSetting(String str, String setting868, Block... value2) {
+      super(str, setting868, new ArrayList<>(Arrays.asList(value2)));
    }
 
-   public BlockListSetting(String str, String str2, Supplier supplier, Block... value2) {
-      super(str, str2, new ArrayList<>(Arrays.asList(value2)), supplier);
+   public BlockListSetting(String str, String setting869, Supplier supplier, Block... value2) {
+      super(str, setting869, new ArrayList<>(Arrays.asList(value2)), supplier);
    }
 
-   public void afT(Block block2) {
+   public void createSetting64(Block block2) {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).add(block2);
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).add(block2);
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public void afU(Block block2) {
+   public void createEvent40(Block block2) {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).remove(block2);
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).remove(block2);
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public void afV() {
+   public void createEvent41() {
       UnknownEvent3 unknownEvent3 = new UnknownEvent3(this);
-      unknownEvent3.aqo(EventPhase.PRE);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
-      ((List)this.atx()).clear();
-      unknownEvent3.aqo(EventPhase.POST);
-      EventBusImpl.INSTANCE.rC(unknownEvent3);
+      unknownEvent3.computeEvent63(EventPhase.EVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
+      ((List)this.getValue()).clear();
+      unknownEvent3.computeEvent63(EventPhase.otherEVENT);
+      EventBusImpl.INSTANCE.computeEvent2(unknownEvent3);
    }
 
-   public boolean afW(Object obj) {
-      return obj instanceof Block ? ((List)this.h).contains(obj) : false;
+   public boolean isEvent14(Object event1572) {
+      return event1572 instanceof Block ? ((List)this.setting104).contains(event1572) : false;
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '\u218e');
+   public JsonObject encodeConfigValue(int event1573, int event1574, char event1575) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '\u218e');
       JsonArray jsonArray = new JsonArray();
-      Iterator iterator2 = ((List)this.atx()).iterator();
+      Iterator config95 = ((List)this.getValue()).iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj = iterator2.next();
-         Identifier id = Registries.BLOCK.getId((Block)obj);
+      while (config95.hasNext()) {
+         Object config96 = config95.next();
+         Identifier id = Registries.BLOCK.getId((Block)config96);
          jsonArray.add(id.toString());
       }
 
@@ -72,28 +72,28 @@ public class BlockListSetting extends Setting {
       return jsonObject;
    }
 
-   public List afX(JsonObject jsonObject) {
+   public List createConfig5(JsonObject jsonObject) {
       if (!jsonObject.has("value")) {
          return null;
       }
 
       JsonElement jsonElement = jsonObject.get("value");
       ArrayList arrayList = new ArrayList();
-      Iterator iterator2 = jsonElement.getAsJsonArray().iterator();
+      Iterator config97 = jsonElement.getAsJsonArray().iterator();
 
-      while (iterator2.hasNext()) {
-         String str = ((JsonElement)iterator2.next()).getAsString();
-         DefaultedRegistry temp = Registries.BLOCK;
+      while (config97.hasNext()) {
+         String str = ((JsonElement)config97.next()).getAsString();
+         DefaultedRegistry config98 = Registries.BLOCK;
          Identifier id = Identifier.of(str);
-         Object obj = temp.get(id);
-         arrayList.add(obj);
+         Object config99 = config98.get(id);
+         arrayList.add(config99);
       }
 
       return arrayList;
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.afX(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.createConfig5(jsonObject);
    }
 }

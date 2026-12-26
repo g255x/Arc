@@ -18,11 +18,11 @@ public class KeyboardMixin {
    private MinecraftClient client;
 
    @Inject(method = "onKey(JIIII)V", at = @At("HEAD"), cancellable = true)
-   private void hookOnKey(long l, int n, int n2, int n3, int n4, CallbackInfo callbackInfo) {
-      if (this.client.getWindow().getHandle() == l) {
-         OnKeyEvent onKeyEvent = new OnKeyEvent(n, n3);
-         EventBusImpl.INSTANCE.rC(onKeyEvent);
-         if (onKeyEvent.aik()) {
+   private void hookOnKey(long event620, int event621, int event622, int event623, int event624, CallbackInfo callbackInfo) {
+      if (this.client.getWindow().getHandle() == event620) {
+         OnKeyEvent onKeyEvent = new OnKeyEvent(event621, event623);
+         EventBusImpl.INSTANCE.computeEvent2(onKeyEvent);
+         if (onKeyEvent.isCancelled()) {
             callbackInfo.cancel();
          }
       }

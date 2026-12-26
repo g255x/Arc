@@ -56,50 +56,50 @@ public class ShieldBreaker extends Multitask {
    Setting range = this.registerSetting(new NumberSetting("Range", "The maximum range the entity can be to attack it", 0.0, 3.0, 6.0));
    Setting wallsRange = this.registerSetting(new NumberSetting("WallsRange", "The maximum range the entity can be attacked through walls", 0.0, 3.0, 6.0));
    Setting hitDelay = this.registerSetting(new NumberSetting("HitDelay", "How fast you hit the entity", 0.0F, 11.0F, 60.0F));
-   boolean l;
+   boolean oldIsSetting;
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   int n;
+   int setting48;
 
    public ShieldBreaker() {
       super("ShieldBreaker", "Attacks specified entities around you", ModuleCategory.COMBAT, 700);
       shieldBreaker = this;
    }
 
-   public static ShieldBreaker Xm() {
+   public static ShieldBreaker createSetting50() {
       return shieldBreaker;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   public void Xn(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (TargetUtils.Xa(client.player) != GameMode.SPECTATOR) {
-         if ((Boolean)this.breakSetting.atx() || !this.RH(true)) {
-            if (!Blink.bm()) {
+   public void createSetting51(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (TargetUtils.computeTarget(client.player) != GameMode.SPECTATOR) {
+         if ((Boolean)this.breakSetting.getValue() || !this.isFriend(true)) {
+            if (!Blink.isSetting41()) {
                this.list.clear();
                final ShieldBreaker shieldBreaker2 = this;
-               TargetUtils.WY(this.list, new Predicate() {
+               TargetUtils.createTarget7(this.list, new Predicate() {
                   @Override
                   public boolean test(Object tickEntitiesPreEvent) {
-                     return shieldBreaker2.Xq((Entity)tickEntitiesPreEvent);
+                     return shieldBreaker2.isEvent12((Entity)tickEntitiesPreEvent);
                   }
-               }, (TargetPriority)this.sortPriority.atx(), (Integer)this.maxTargets.atx());
+               }, (TargetPriority)this.sortPriority.getValue(), (Integer)this.maxTargets.getValue());
                if (!this.list.isEmpty()) {
-                  if (this.Xr()) {
+                  if (this.isSetting18()) {
                      StackSlotHelper stackSlotHelper = new StackSlotHelper(new Predicate() {
                         @Override
                         public boolean test(Object tickEntitiesPreEvent) {
-                           return ShieldBreaker.Xu((ItemStack)tickEntitiesPreEvent);
+                           return ShieldBreaker.isTarget3((ItemStack)tickEntitiesPreEvent);
                         }
-                     }, (SwapMode)this.swapAction.atx()).LK();
-                     int n2 = Managers.inventoryTracker.JS();
-                     if (stackSlotHelper.LL()) {
-                        stackSlotHelper.LO(n2);
-                        this.Xo();
-                        stackSlotHelper.LP(n2);
+                     }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                     int event816 = Managers.inventoryTracker.getSelectedSlot();
+                     if (stackSlotHelper.isSlotValid()) {
+                        stackSlotHelper.swapToSlot(event816);
+                        this.computeSlot16();
+                        stackSlotHelper.swapToSlotWithMode(event816);
                      }
                   }
                }
@@ -108,91 +108,91 @@ public class ShieldBreaker extends Multitask {
       }
    }
 
-   private void Xo() {
-      this.l = true;
+   private void computeSlot16() {
+      this.oldIsSetting = true;
       if (this.list.size() > 1) {
-         switch ((ShieldBreakerSwitchRandomMode)this.mode.atx()) {
+         switch ((ShieldBreakerSwitchRandomMode)this.mode.getValue()) {
             case Switch:
-               if (this.n >= this.list.size()) {
-                  this.n = 0;
+               if (this.setting48 >= this.list.size()) {
+                  this.setting48 = 0;
                }
 
-               int n2 = this.n;
-               this.Xs((Entity)this.list.get(n2));
-               this.n++;
+               int index132 = this.setting48;
+               this.computeSetting18((Entity)this.list.get(index132));
+               this.setting48++;
                break;
             case Random:
-               List temp = this.list;
-               Random temp2 = random2;
-               int n3 = this.list.size();
-               int n4 = temp2.nextInt(n3);
-               this.Xs((Entity)temp.get(n4));
+               List index133 = this.list;
+               Random index134 = random2;
+               int index135 = this.list.size();
+               int index136 = index134.nextInt(index135);
+               this.computeSetting18((Entity)index133.get(index136));
                break;
             case Multi:
-               List temp3 = this.list;
+               List index137 = this.list;
                final ShieldBreaker shieldBreaker2 = this;
                Consumer consumer = new Consumer() {
                   @Override
-                  public void accept(Object obj) {
-                     shieldBreaker2.Xs((Entity)obj);
+                  public void accept(Object index138) {
+                     shieldBreaker2.computeSetting18((Entity)index138);
                   }
                };
-               temp3.forEach(consumer);
+               index137.forEach(consumer);
          }
       } else {
-         List list2 = this.list;
+         List entity41 = this.list;
          final ShieldBreaker shieldBreaker3 = this;
          Consumer consumer2 = new Consumer() {
             @Override
-            public void accept(Object obj) {
-               shieldBreaker3.Xs((Entity)obj);
+            public void accept(Object event817) {
+               shieldBreaker3.computeSetting18((Entity)event817);
             }
          };
-         list2.forEach(consumer2);
+         entity41.forEach(consumer2);
       }
 
-      this.l = false;
+      this.oldIsSetting = false;
    }
 
    @EventListener(priority = 999999)
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      if (this.l) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof EntityHandler && ((EntityHandler)packet2).Qd() == EntityInteractType.ATTACK) {
-            ((EntityHandler)packet2).Qf();
+      if (this.oldIsSetting) {
+         Packet event818 = sendImmediatelyEvent.getPacket();
+         if (event818 instanceof EntityHandler && ((EntityHandler)event818).createPacket() == EntityInteractType.ATTACK) {
+            ((EntityHandler)event818).createPacket2();
          }
       }
    }
 
-   boolean Xq(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if ((!(entity2 instanceof LivingEntity) || !((LivingEntity)entity2).isDead()) && entity2.isAlive()) {
-               Vec3d vec = BoxUtils.jy(client.player.getEyePos(), entity2.getBoundingBox());
-               if (client.player.getEyePos().distanceTo(vec) > (Double)this.range.atx()) {
+   boolean isEvent12(Entity friend35) {
+      ClientPlayerEntity event819 = client.player;
+      if (!friend35.equals(event819)) {
+         Entity event820 = client.cameraEntity;
+         if (!friend35.equals(event820)) {
+            if ((!(friend35 instanceof LivingEntity) || !((LivingEntity)friend35).isDead()) && friend35.isAlive()) {
+               Vec3d vec = BoxUtils.createVector22(client.player.getEyePos(), friend35.getBoundingBox());
+               if (client.player.getEyePos().distanceTo(vec) > (Double)this.range.getValue()) {
                   return false;
                }
 
-               if (!WorldUtils.Nk(entity2) && client.player.getEyePos().distanceTo(vec) > (Double)this.wallsRange.atx()) {
+               if (!WorldUtils.isVector3(friend35) && client.player.getEyePos().distanceTo(vec) > (Double)this.wallsRange.getValue()) {
                   return false;
                }
 
-               if (entity2 instanceof PlayerEntity) {
-                  if (((PlayerEntity)entity2).isCreative()) {
+               if (friend35 instanceof PlayerEntity) {
+                  if (((PlayerEntity)friend35).isCreative()) {
                      return false;
                   }
 
-                  if (!((PlayerEntity)entity2).isUsingItem()) {
+                  if (!((PlayerEntity)friend35).isUsingItem()) {
                      return false;
                   }
 
-                  if (Managers.friendManager.awr((PlayerEntity)entity2)) {
+                  if (Managers.friendManager.isColor21((PlayerEntity)friend35)) {
                      return false;
                   }
 
-                  return ((PlayerEntity)entity2).getActiveItem().getItem() instanceof ShieldItem;
+                  return ((PlayerEntity)friend35).getActiveItem().getItem() instanceof ShieldItem;
                }
 
                return false;
@@ -205,60 +205,60 @@ public class ShieldBreaker extends Multitask {
       return false;
    }
 
-   private boolean Xr() {
-      return this.stopwatchImpl.afq((Float)this.hitDelay.atx() * 50.0F);
+   private boolean isSetting18() {
+      return this.stopwatchImpl.hasElapsed((Float)this.hitDelay.getValue() * 50.0F);
    }
 
-   void Xs(Entity entity2) {
-      Vec3d vec = BoxUtils.jz(entity2.getBoundingBox());
-      if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.range.atx())) {
-         if ((Boolean)this.booleanSetting1_1.atx()) {
-            float[] fs = RotationUtils.nM(vec);
-            RotationUtils.nH(fs[0], fs[1]);
+   void computeSetting18(Entity setting361) {
+      Vec3d vec = BoxUtils.createVector23(setting361.getBoundingBox());
+      if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.range.getValue())) {
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
+            float[] setting362 = RotationUtils.createVector24(vec);
+            RotationUtils.getModule9(setting362[0], setting362[1]);
          }
 
-         if (PlacementUtils.k) {
-            ClientPlayNetworkHandler temp = client.player.networkHandler;
-            boolean flag = client.player.isSneaking();
-            PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack(entity2, flag);
-            temp.sendPacket((Packet)playerInteractEntityC2SPacket);
+         if (PlacementUtils.isSurroundBlock12) {
+            ClientPlayNetworkHandler setting363 = client.player.networkHandler;
+            boolean isSetting143 = client.player.isSneaking();
+            PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack(setting361, isSetting143);
+            setting363.sendPacket((Packet)playerInteractEntityC2SPacket);
             client.player.resetLastAttackedTicks();
          } else {
-            ClientPlayerEntity player2 = client.player;
-            client.interactionManager.attackEntity((PlayerEntity)player2, entity2);
+            ClientPlayerEntity setting364 = client.player;
+            client.interactionManager.attackEntity((PlayerEntity)setting364, setting361);
          }
 
-         Sprint.a = true;
-         ((SwingMode)this.swingMode.atx()).avX(Hand.MAIN_HAND);
-         if ((Boolean)this.booleanSetting1_1.atx()) {
-            Managers.movementTracker.Mk();
+         Sprint.isSetting75 = true;
+         ((SwingMode)this.swingMode.getValue()).swingHand(Hand.MAIN_HAND);
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
+            Managers.movementTracker.setPlayer();
          }
 
-         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
       }
    }
 
-   public Entity Xt() {
+   public Entity computeSetting19() {
       return !this.list.isEmpty() ? (Entity)this.list.getFirst() : null;
    }
 
    @Override
-   public String hy() {
-      return !this.list.isEmpty() ? this.Xt().getName().getString() : super.hy();
+   public String getModuleInfo() {
+      return !this.list.isEmpty() ? this.computeSetting19().getName().getString() : super.getModuleInfo();
    }
 
-   static boolean Xu(ItemStack stack) {
+   static boolean isTarget3(ItemStack stack) {
       return stack.getItem() instanceof AxeItem;
    }
 
    private Boolean isModeVisible() {
-      boolean flag;
-      if ((Integer)this.maxTargets.atx() > 1) {
-         flag = true;
+      boolean currentIsTarget;
+      if ((Integer)this.maxTargets.getValue() > 1) {
+         currentIsTarget = true;
       } else {
-         flag = false;
+         currentIsTarget = false;
       }
 
-      return flag;
+      return currentIsTarget;
    }
 }

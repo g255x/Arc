@@ -5,42 +5,42 @@ import java.util.function.Supplier;
 
 public class BooleanSetting5 extends BooleanSetting {
    Runnable runnable;
-   public static boolean s;
+   public static boolean isSetting91;
 
-   public BooleanSetting5(String str, String str2, Runnable runnable2) {
-      super(str, str2, true);
+   public BooleanSetting5(String str, String setting877, Runnable runnable2) {
+      super(str, setting877, true);
       this.runnable = runnable2;
    }
 
-   public BooleanSetting5(String str, String str2, Runnable runnable2, Supplier supplier) {
-      super(str, str2, true, supplier);
+   public BooleanSetting5(String str, String setting878, Runnable runnable2, Supplier supplier) {
+      super(str, setting878, true, supplier);
       this.runnable = runnable2;
    }
 
    @Override
-   public void Kl(Boolean flag) {
-      if (!flag) {
+   public void computeModule(Boolean isSetting237) {
+      if (!isSetting237) {
          this.runnable.run();
       }
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
+   public JsonObject encodeConfigValue(int config101, int config102, char config103) {
       return null;
    }
 
    @Override
-   public Boolean Km(JsonObject jsonObject) {
+   public Boolean computeConfig(JsonObject jsonObject) {
       return true;
    }
 
    @Override
-   public void aty(Object obj) {
-      this.Kl((Boolean)obj);
+   public void setValue(Object config104) {
+      this.computeModule((Boolean)config104);
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.Km(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.computeConfig(jsonObject);
    }
 }

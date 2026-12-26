@@ -28,358 +28,358 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class Vec3dLivingLivingEntity extends LivingEntity {
-   public boolean a = false;
+   public boolean nextIsYaw = false;
    LivingEntity living;
-   public static boolean b;
+   public static boolean targetIsYaw;
 
    public Vec3dLivingLivingEntity(LivingEntity living2) {
       super(EntityType.PLAYER, MinecraftClient.getInstance().world);
       this.copyPositionAndRotation((Entity)living2);
-      float f = this.getYaw();
-      this.prevYaw = f;
-      float f2 = this.getPitch();
-      this.prevPitch = f2;
-      float f3 = living2.headYaw;
-      this.headYaw = f3;
-      float f4 = this.headYaw;
-      this.prevHeadYaw = f4;
-      float f5 = living2.bodyYaw;
-      this.bodyYaw = f5;
-      float f6 = this.bodyYaw;
-      this.prevBodyYaw = f6;
-      boolean flag = living2.isTouchingWater();
-      this.touchingWater = flag;
-      LimbAnimator temp = this.limbAnimator;
-      float f7 = living2.limbAnimator.getPos();
-      temp.pos = f7;
-      temp = this.limbAnimator;
-      float f8 = living2.limbAnimator.getSpeed();
-      temp.setSpeed(f8);
-      float f9 = living2.getMovementSpeed();
-      this.setMovementSpeed(f9);
-      boolean flag2 = living2.isOnGround();
-      this.setOnGround(flag2);
+      float yaw189 = this.getYaw();
+      this.prevYaw = yaw189;
+      float yaw190 = this.getPitch();
+      this.prevPitch = yaw190;
+      float yaw191 = living2.headYaw;
+      this.headYaw = yaw191;
+      float yaw192 = this.headYaw;
+      this.prevHeadYaw = yaw192;
+      float yaw193 = living2.bodyYaw;
+      this.bodyYaw = yaw193;
+      float speed41 = this.bodyYaw;
+      this.prevBodyYaw = speed41;
+      boolean isSpeed9 = living2.isTouchingWater();
+      this.touchingWater = isSpeed9;
+      LimbAnimator speed42 = this.limbAnimator;
+      float speed43 = living2.limbAnimator.getPos();
+      speed42.pos = speed43;
+      speed42 = this.limbAnimator;
+      float speed44 = living2.limbAnimator.getSpeed();
+      speed42.setSpeed(speed44);
+      float speed45 = living2.getMovementSpeed();
+      this.setMovementSpeed(speed45);
+      boolean isSpeed10 = living2.isOnGround();
+      this.setOnGround(isSpeed10);
       AttributeContainer attributeContainer = this.getAttributes();
       AttributeContainer attributeContainer2 = living2.getAttributes();
       attributeContainer.setFrom(attributeContainer2);
-      boolean flag3 = living2.isSneaking();
-      this.setSneaking(flag3);
-      boolean flag4 = living2.isSwimming();
-      this.setSwimming(flag4);
-      boolean flag5 = living2.isSprinting();
-      this.setSprinting(flag5);
+      boolean isSpeed11 = living2.isSneaking();
+      this.setSneaking(isSpeed11);
+      boolean isSpeed12 = living2.isSwimming();
+      this.setSwimming(isSpeed12);
+      boolean isSpeed13 = living2.isSprinting();
+      this.setSprinting(isSpeed13);
       EntityPose entityPose = living2.getPose();
       this.setPose(entityPose);
-      float f10 = living2.getHealth();
-      this.setHealth(f10);
-      float f11 = living2.getAbsorptionAmount();
-      this.setAbsorptionAmount(f11);
+      float speed46 = living2.getHealth();
+      this.setHealth(speed46);
+      float speed47 = living2.getAbsorptionAmount();
+      this.setAbsorptionAmount(speed47);
       this.setId(1603476961);
       this.age = 100;
       this.living = living2;
    }
 
-   public void Sl() {
-      float f = this.horizontalSpeed;
-      this.prevHorizontalSpeed = f;
-      float f2 = this.getPitch();
-      this.prevPitch = f2;
-      float f3 = this.getYaw();
-      this.prevYaw = f3;
+   public void setSpeed2() {
+      float speed48 = this.horizontalSpeed;
+      this.prevHorizontalSpeed = speed48;
+      float speed49 = this.getPitch();
+      this.prevPitch = speed49;
+      float speed50 = this.getYaw();
+      this.prevYaw = speed50;
       this.updateWaterState();
       this.updateSwimming();
       this.bodyTrackingIncrements = 0;
       if (this.headTrackingIncrements > 0) {
-         double d = this.serverHeadYaw;
-         int n = this.headTrackingIncrements;
-         this.lerpHeadYaw(n, d);
-         int n2 = this.headTrackingIncrements - 1;
-         this.headTrackingIncrements = n2;
+         double velocity128 = this.serverHeadYaw;
+         int velocity129 = this.headTrackingIncrements;
+         this.lerpHeadYaw(velocity129, velocity128);
+         int velocity130 = this.headTrackingIncrements - 1;
+         this.headTrackingIncrements = velocity130;
       }
 
       Vec3d vec = this.getVelocity();
-      double d2 = vec.x;
-      double d3 = vec.y;
-      double d4 = vec.z;
+      double velocity131 = vec.x;
+      double velocity132 = vec.y;
+      double velocity133 = vec.z;
       if (Math.abs(vec.x) < 0.003) {
-         d2 = 0.0;
+         velocity131 = 0.0;
       }
 
       if (Math.abs(vec.y) < 0.003) {
-         d3 = 0.0;
+         velocity132 = 0.0;
       }
 
       if (Math.abs(vec.z) < 0.003) {
-         d4 = 0.0;
+         velocity133 = 0.0;
       }
 
-      this.setVelocity(d2, d3, d4);
-      float f4 = this.sidewaysSpeed * 0.98F;
-      this.sidewaysSpeed = f4;
-      float f5 = this.forwardSpeed * 0.98F;
-      this.forwardSpeed = f5;
-      Vec3d vec2 = new Vec3d(this.sidewaysSpeed, this.upwardSpeed, this.forwardSpeed);
-      this.Sm(vec2);
+      this.setVelocity(velocity131, velocity132, velocity133);
+      float yaw194 = this.sidewaysSpeed * 0.98F;
+      this.sidewaysSpeed = yaw194;
+      float yaw195 = this.forwardSpeed * 0.98F;
+      this.forwardSpeed = yaw195;
+      Vec3d yaw196 = new Vec3d(this.sidewaysSpeed, this.upwardSpeed, this.forwardSpeed);
+      this.setYaw2(yaw196);
    }
 
-   public void Sm(Vec3d vec) {
+   public void setYaw2(Vec3d vec) {
       label134:
       if (this.living.isSwimming()) {
-         double d = this.living.getRotationVector().y;
-         double d2;
-         if (d < -0.2) {
-            d2 = 0.085;
+         double yaw197 = this.living.getRotationVector().y;
+         double yaw198;
+         if (yaw197 < -0.2) {
+            yaw198 = 0.085;
          } else {
-            d2 = 0.06;
+            yaw198 = 0.06;
          }
 
-         double d3 = d2;
-         if (!(d <= 0.0) && !this.jumping) {
-            World temp = this.getWorld();
-            BlockPos pos2 = BlockPos.ofFloored(this.getX(), this.getY() + 1.0 - 0.1, this.getZ());
-            if (temp.getBlockState(pos2).getFluidState().isEmpty()) {
+         double yaw199 = yaw198;
+         if (!(yaw197 <= 0.0) && !this.jumping) {
+            World yaw200 = this.getWorld();
+            BlockPos velocity134 = BlockPos.ofFloored(this.getX(), this.getY() + 1.0 - 0.1, this.getZ());
+            if (yaw200.getBlockState(velocity134).getFluidState().isEmpty()) {
                break label134;
             }
          }
 
-         Vec3d vec2 = this.getVelocity();
-         double d4 = (d - vec2.y) * d3;
-         Vec3d vec3 = vec2.add(0.0, d4, 0.0);
-         this.setVelocity(vec3);
+         Vec3d velocity135 = this.getVelocity();
+         double velocity136 = (yaw197 - velocity135.y) * yaw199;
+         Vec3d velocity137 = velocity135.add(0.0, velocity136, 0.0);
+         this.setVelocity(velocity137);
       }
 
-      double d5 = this.living.getFinalGravity();
-      boolean flag;
+      double velocity138 = this.living.getFinalGravity();
+      boolean isVelocity14;
       if (this.getVelocity().y <= 0.0) {
-         flag = true;
+         isVelocity14 = true;
          RegistryEntry registryEntry = StatusEffects.SLOW_FALLING;
          if (this.living.hasStatusEffect(registryEntry)) {
-            d5 = Math.min(d5, 0.01);
+            velocity138 = Math.min(velocity138, 0.01);
          }
       } else {
-         flag = false;
+         isVelocity14 = false;
       }
 
-      BlockPos pos3 = this.getBlockPos();
-      FluidState fluidState = this.getWorld().getFluidState(pos3);
+      BlockPos velocity139 = this.getBlockPos();
+      FluidState fluidState = this.getWorld().getFluidState(velocity139);
       if (this.living.isTouchingWater() && this.shouldSwimInFluids() && !this.living.canWalkOnFluid(fluidState)) {
-         double d6 = this.getY();
-         float f;
+         double speed51 = this.getY();
+         float speed52;
          if (this.living.isSprinting()) {
-            f = 0.9F;
+            speed52 = 0.9F;
          } else {
-            f = this.getBaseMovementSpeedMultiplier();
+            speed52 = this.getBaseMovementSpeedMultiplier();
          }
 
-         float f2 = f;
-         float f3 = 0.02F;
+         float speed53 = speed52;
+         float speed54 = 0.02F;
          RegistryEntry registryEntry2 = EntityAttributes.GENERIC_WATER_MOVEMENT_EFFICIENCY;
-         float f4 = (float)this.living.getAttributeValue(registryEntry2);
+         float speed55 = (float)this.living.getAttributeValue(registryEntry2);
          if (!this.isOnGround()) {
-            f4 *= 0.5F;
+            speed55 *= 0.5F;
          }
 
-         if (f4 > 0.0F) {
-            f2 += (0.54600006F - f2) * f4;
-            f3 = 0.02F + (this.living.getMovementSpeed() - 0.02F) * f4;
+         if (speed55 > 0.0F) {
+            speed53 += (0.54600006F - speed53) * speed55;
+            speed54 = 0.02F + (this.living.getMovementSpeed() - 0.02F) * speed55;
          }
 
          RegistryEntry registryEntry3 = StatusEffects.DOLPHINS_GRACE;
          if (this.living.hasStatusEffect(registryEntry3)) {
-            f2 = 0.96F;
+            speed53 = 0.96F;
          }
 
-         float f5 = f3;
-         this.updateVelocity(f5, vec);
+         float velocity140 = speed54;
+         this.updateVelocity(velocity140, vec);
          MovementType movementType = MovementType.SELF;
-         Vec3d vec4 = this.getVelocity();
+         Vec3d velocity141 = this.getVelocity();
          MovementType movementType2 = movementType;
-         this.move(movementType2, vec4);
-         Vec3d vec5 = this.getVelocity();
+         this.move(movementType2, velocity141);
+         Vec3d velocity142 = this.getVelocity();
          if (this.horizontalCollision && this.isClimbing()) {
-            vec5 = new Vec3d(vec5.x, 0.2, vec5.z);
+            velocity142 = new Vec3d(velocity142.x, 0.2, velocity142.z);
          }
 
-         Vec3d vec6 = vec5;
-         double d7;
-         double d8 = d7 = f2;
-         Vec3d vec7 = vec6.multiply(d8, 0.8F, d7);
-         this.setVelocity(vec7);
-         Vec3d vec8 = this.getVelocity();
-         boolean flag2 = flag;
-         Vec3d vec9 = this.applyFluidMovingSpeed(d5, flag2, vec8);
-         this.setVelocity(vec9);
+         Vec3d velocity143 = velocity142;
+         double velocity144;
+         double velocity145 = velocity144 = speed53;
+         Vec3d velocity146 = velocity143.multiply(velocity145, 0.8F, velocity144);
+         this.setVelocity(velocity146);
+         Vec3d velocity147 = this.getVelocity();
+         boolean isVelocity15 = isVelocity14;
+         Vec3d velocity148 = this.applyFluidMovingSpeed(velocity138, isVelocity15, velocity147);
+         this.setVelocity(velocity148);
          if (this.horizontalCollision) {
-            double d9 = vec9.x;
-            double d10 = vec9.y + 0.6F - this.getY() + d6;
-            double d11 = vec9.z;
-            double d12 = d10;
-            double d13 = d9;
-            if (this.doesNotCollide(d13, d12, d11)) {
-               double d14 = vec9.z;
-               double d15 = vec9.x;
-               this.setVelocity(d15, 0.3F, d14);
+            double velocity149 = velocity148.x;
+            double velocity150 = velocity148.y + 0.6F - this.getY() + speed51;
+            double velocity151 = velocity148.z;
+            double velocity152 = velocity150;
+            double velocity153 = velocity149;
+            if (this.doesNotCollide(velocity153, velocity152, velocity151)) {
+               double velocity154 = velocity148.z;
+               double velocity155 = velocity148.x;
+               this.setVelocity(velocity155, 0.3F, velocity154);
             }
          }
       } else if (this.living.isInLava() && this.shouldSwimInFluids() && !this.living.canWalkOnFluid(fluidState)) {
-         double d16 = this.getY();
+         double velocity156 = this.getY();
          this.updateVelocity(0.02F, vec);
          MovementType movementType3 = MovementType.SELF;
-         Vec3d vec10 = this.getVelocity();
+         Vec3d velocity157 = this.getVelocity();
          MovementType movementType4 = movementType3;
-         this.move(movementType4, vec10);
+         this.move(movementType4, velocity157);
          TagKey tagKey = FluidTags.LAVA;
          if (this.living.getFluidHeight(tagKey) <= this.living.getSwimHeight()) {
-            Vec3d vec11 = this.getVelocity().multiply(0.5, 0.8F, 0.5);
-            this.setVelocity(vec11);
-            Vec3d vec12 = this.getVelocity();
-            boolean flag3 = flag;
-            Vec3d vec13 = this.applyFluidMovingSpeed(d5, flag3, vec12);
-            this.setVelocity(vec13);
+            Vec3d velocity158 = this.getVelocity().multiply(0.5, 0.8F, 0.5);
+            this.setVelocity(velocity158);
+            Vec3d velocity159 = this.getVelocity();
+            boolean isVelocity16 = isVelocity14;
+            Vec3d velocity160 = this.applyFluidMovingSpeed(velocity138, isVelocity16, velocity159);
+            this.setVelocity(velocity160);
          } else {
-            Vec3d vec14 = this.getVelocity().multiply(0.5);
-            this.setVelocity(vec14);
+            Vec3d velocity161 = this.getVelocity().multiply(0.5);
+            this.setVelocity(velocity161);
          }
 
-         if (d5 != 0.0) {
-            Vec3d vec15 = this.getVelocity();
-            double d17 = -d5 / 4.0;
-            Vec3d vec16 = vec15.add(0.0, d17, 0.0);
-            this.setVelocity(vec16);
+         if (velocity138 != 0.0) {
+            Vec3d velocity162 = this.getVelocity();
+            double velocity163 = -velocity138 / 4.0;
+            Vec3d velocity164 = velocity162.add(0.0, velocity163, 0.0);
+            this.setVelocity(velocity164);
          }
 
-         Vec3d vec17 = this.getVelocity();
+         Vec3d velocity165 = this.getVelocity();
          if (this.horizontalCollision) {
-            double d18 = vec17.x;
-            double d19 = vec17.y + 0.6F - this.getY() + d16;
-            double d20 = vec17.z;
-            double d21 = d19;
-            double d22 = d18;
-            if (this.doesNotCollide(d22, d21, d20)) {
-               double d23 = vec17.z;
-               double d24 = vec17.x;
-               this.setVelocity(d24, 0.3F, d23);
+            double velocity166 = velocity165.x;
+            double velocity167 = velocity165.y + 0.6F - this.getY() + velocity156;
+            double yaw201 = velocity165.z;
+            double yaw202 = velocity167;
+            double yaw203 = velocity166;
+            if (this.doesNotCollide(yaw203, yaw202, yaw201)) {
+               double yaw204 = velocity165.z;
+               double yaw205 = velocity165.x;
+               this.setVelocity(yaw205, 0.3F, yaw204);
             }
          }
       } else if (this.living.isFallFlying()) {
-         Vec3d vec18 = this.getVelocity();
-         Vec3d vec19 = this.living.getRotationVector();
-         float f6 = this.getPitch() * (float) (Math.PI / 180.0);
-         double d25 = Math.sqrt(vec19.x * vec19.x + vec19.z * vec19.z);
-         double d26 = vec18.horizontalLength();
-         double d27 = vec19.length();
-         double d28 = Math.cos(f6);
-         d28 = d28 * d28 * Math.min(1.0, d27 / 0.4);
-         Vec3d vec20 = this.getVelocity();
-         double d29 = d5 * (-1.0 + d28 * 0.75);
-         vec18 = vec20.add(0.0, d29, 0.0);
-         if (vec18.y < 0.0 && d25 > 0.0) {
-            double d30 = vec18.y * -0.1 * d28;
-            vec20 = vec18;
-            double temp2 = vec19.x * d30 / d25;
-            double d31 = vec19.z * d30 / d25;
-            double d32 = temp2;
-            vec18 = vec20.add(d32, d30, d31);
+         Vec3d yaw206 = this.getVelocity();
+         Vec3d yaw207 = this.living.getRotationVector();
+         float yaw208 = this.getPitch() * (float) (Math.PI / 180.0);
+         double yaw209 = Math.sqrt(yaw207.x * yaw207.x + yaw207.z * yaw207.z);
+         double yaw210 = yaw206.horizontalLength();
+         double yaw211 = yaw207.length();
+         double yaw212 = Math.cos(yaw208);
+         yaw212 = yaw212 * yaw212 * Math.min(1.0, yaw211 / 0.4);
+         Vec3d yaw213 = this.getVelocity();
+         double yaw214 = velocity138 * (-1.0 + yaw212 * 0.75);
+         yaw206 = yaw213.add(0.0, yaw214, 0.0);
+         if (yaw206.y < 0.0 && yaw209 > 0.0) {
+            double velocity168 = yaw206.y * -0.1 * yaw212;
+            yaw213 = yaw206;
+            double velocity169 = yaw207.x * velocity168 / yaw209;
+            double velocity170 = yaw207.z * velocity168 / yaw209;
+            double velocity171 = velocity169;
+            yaw206 = yaw213.add(velocity171, velocity168, velocity170);
          }
 
-         if (f6 < 0.0F && d25 > 0.0) {
-            double d33 = d26 * -MathHelper.sin(f6) * 0.04;
-            vec20 = vec18;
-            double d34 = -vec19.x * d33 / d25;
-            double temp3 = d33 * 3.2;
-            double d35 = -vec19.z * d33 / d25;
-            double d36 = temp3;
-            double d37 = d34;
-            vec18 = vec20.add(d37, d36, d35);
+         if (yaw208 < 0.0F && yaw209 > 0.0) {
+            double amount177 = yaw210 * -MathHelper.sin(yaw208) * 0.04;
+            yaw213 = yaw206;
+            double amount178 = -yaw207.x * amount177 / yaw209;
+            double amount179 = amount177 * 3.2;
+            double amount180 = -yaw207.z * amount177 / yaw209;
+            double amount181 = amount179;
+            double amount182 = amount178;
+            yaw206 = yaw213.add(amount182, amount181, amount180);
          }
 
-         if (d25 > 0.0) {
-            vec20 = vec18;
-            double d38 = (vec19.x / d25 * d26 - vec18.x) * 0.1;
-            double d39 = (vec19.z / d25 * d26 - vec18.z) * 0.1;
-            double d40 = d38;
-            vec18 = vec20.add(d40, 0.0, d39);
+         if (yaw209 > 0.0) {
+            yaw213 = yaw206;
+            double velocity172 = (yaw207.x / yaw209 * yaw210 - yaw206.x) * 0.1;
+            double velocity173 = (yaw207.z / yaw209 * yaw210 - yaw206.z) * 0.1;
+            double velocity174 = velocity172;
+            yaw206 = yaw213.add(velocity174, 0.0, velocity173);
          }
 
-         Vec3d vec21 = vec18.multiply(0.99F, 0.98F, 0.99F);
-         this.setVelocity(vec21);
+         Vec3d velocity175 = yaw206.multiply(0.99F, 0.98F, 0.99F);
+         this.setVelocity(velocity175);
          MovementType movementType5 = MovementType.SELF;
-         Vec3d vec22 = this.getVelocity();
+         Vec3d velocity176 = this.getVelocity();
          MovementType movementType6 = movementType5;
-         this.move(movementType6, vec22);
+         this.move(movementType6, velocity176);
       } else {
-         BlockPos pos4 = this.getVelocityAffectingPos();
-         float f7 = this.getWorld().getBlockState(pos4).getBlock().getSlipperiness();
-         float f8;
-         if (this.isOnGround() && !this.a) {
-            f8 = f7 * 0.91F;
+         BlockPos velocity177 = this.getVelocityAffectingPos();
+         float velocity178 = this.getWorld().getBlockState(velocity177).getBlock().getSlipperiness();
+         float velocity179;
+         if (this.isOnGround() && !this.nextIsYaw) {
+            velocity179 = velocity178 * 0.91F;
          } else {
-            f8 = 0.91F;
+            velocity179 = 0.91F;
          }
 
-         float f9 = f8;
-         Vec3d vec23 = this.applyMovementInput(vec, f7);
-         double d41 = vec23.y;
+         float velocity180 = velocity179;
+         Vec3d velocity181 = this.applyMovementInput(vec, velocity178);
+         double velocity182 = velocity181.y;
          RegistryEntry registryEntry4 = StatusEffects.LEVITATION;
          if (this.living.hasStatusEffect(registryEntry4)) {
             RegistryEntry registryEntry5 = StatusEffects.LEVITATION;
-            d41 += (0.05 * (this.living.getStatusEffect(registryEntry5).getAmplifier() + 1) - vec23.y) * 0.2;
-         } else if (!this.getWorld().isChunkLoaded(pos4)) {
+            velocity182 += (0.05 * (this.living.getStatusEffect(registryEntry5).getAmplifier() + 1) - velocity181.y) * 0.2;
+         } else if (!this.getWorld().isChunkLoaded(velocity177)) {
             if (this.getY() > this.getWorld().getBottomY()) {
-               d41 = -0.1;
+               velocity182 = -0.1;
             } else {
-               d41 = 0.0;
+               velocity182 = 0.0;
             }
          } else {
-            d41 -= d5;
+            velocity182 -= velocity138;
          }
 
          if (this.living.hasNoDrag()) {
-            double d42 = vec23.z;
-            double d43 = vec23.x;
-            this.setVelocity(d43, d41, d42);
+            double velocity183 = velocity181.z;
+            double velocity184 = velocity181.x;
+            this.setVelocity(velocity184, velocity182, velocity183);
          } else {
-            double d44 = vec23.x * f9;
-            boolean flag4 = this instanceof Flutterer;
-            double d45 = d44;
-            double d46;
-            if (flag4) {
-               d45 = d41 * f9;
-               d46 = d45;
+            double velocity185 = velocity181.x * velocity180;
+            boolean isVelocity17 = this instanceof Flutterer;
+            double velocity186 = velocity185;
+            double velocity187;
+            if (isVelocity17) {
+               velocity186 = velocity182 * velocity180;
+               velocity187 = velocity186;
             } else {
-               d45 = d41 * 0.98F;
-               d46 = d45;
+               velocity186 = velocity182 * 0.98F;
+               velocity187 = velocity186;
             }
 
-            double d47 = vec23.z * f9;
-            this.setVelocity(d46, d45, d47);
+            double velocity188 = velocity181.z * velocity180;
+            this.setVelocity(velocity187, velocity186, velocity188);
          }
       }
    }
 
    protected float getVelocityMultiplier() {
-      BlockPos pos2 = this.getBlockPos();
-      BlockState state = this.getWorld().getBlockState(pos2);
-      float f = state.getBlock().getVelocityMultiplier();
-      BlockState temp = state;
+      BlockPos velocity189 = this.getBlockPos();
+      BlockState state = this.getWorld().getBlockState(velocity189);
+      float velocity190 = state.getBlock().getVelocityMultiplier();
+      BlockState velocity191 = state;
       Block block2 = Blocks.WATER;
-      if (!temp.isOf(block2)) {
-         temp = state;
+      if (!velocity191.isOf(block2)) {
+         velocity191 = state;
          Block block3 = Blocks.BUBBLE_COLUMN;
-         if (!temp.isOf(block3)) {
-            float f2;
-            if (f == 1.0) {
-               BlockPos pos3 = this.getVelocityAffectingPos();
-               f2 = this.getWorld().getBlockState(pos3).getBlock().getVelocityMultiplier();
+         if (!velocity191.isOf(block3)) {
+            float velocity192;
+            if (velocity190 == 1.0) {
+               BlockPos velocity193 = this.getVelocityAffectingPos();
+               velocity192 = this.getWorld().getBlockState(velocity193).getBlock().getVelocityMultiplier();
             } else {
-               f2 = f;
+               velocity192 = velocity190;
             }
 
-            return f2;
+            return velocity192;
          }
       }
 
-      return f;
+      return velocity190;
    }
 
    public boolean isDead() {
@@ -390,21 +390,21 @@ public class Vec3dLivingLivingEntity extends LivingEntity {
       return null;
    }
 
-   public ItemStack getEquippedStack(EquipmentSlot slot) {
+   public ItemStack getEquippedStack(EquipmentSlot slot659) {
       return null;
    }
 
-   public void equipStack(EquipmentSlot slot, ItemStack stack) {
+   public void equipStack(EquipmentSlot slot660, ItemStack stack) {
    }
 
    public Arm getMainArm() {
       return null;
    }
 
-   public void Sn(Vec2f vec2f) {
-      float f = vec2f.x;
-      this.forwardSpeed = f;
-      float f2 = vec2f.y;
-      this.sidewaysSpeed = f2;
+   public void computeSlot15(Vec2f vec2f) {
+      float slot661 = vec2f.x;
+      this.forwardSpeed = slot661;
+      float slot662 = vec2f.y;
+      this.sidewaysSpeed = slot662;
    }
 }

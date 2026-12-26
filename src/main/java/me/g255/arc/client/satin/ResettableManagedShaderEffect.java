@@ -38,31 +38,31 @@ public final class ResettableManagedShaderEffect extends ResettableManagedShader
    }
 
    @Override
-   public void setup(int n, int n2) {
+   public void setup(int shader147, int shader148) {
       Preconditions.checkNotNull((PostEffectProcessor)this.shader);
-      ((PostEffectProcessor)this.shader).setupDimensions(n, n2);
+      ((PostEffectProcessor)this.shader).setupDimensions(shader147, shader148);
 
       for (ManagedUniformBase managedUniformBase : (Iterable<ManagedUniformBase>)this.getManagedUniforms()) {
          this.setupUniform(managedUniformBase, (PostEffectProcessor)this.shader);
       }
 
-      Iterator iterator2 = this.managedTargets.values().iterator();
+      Iterator shader149 = this.managedTargets.values().iterator();
 
-      while (iterator2.hasNext()) {
-         ((FramebufferWrapper)iterator2.next()).findTarget((PostEffectProcessor)this.shader);
+      while (shader149.hasNext()) {
+         ((FramebufferWrapper)shader149.next()).findTarget((PostEffectProcessor)this.shader);
       }
 
       this.initCallback.accept(this);
    }
 
    @Override
-   public void render(float f) {
+   public void render(float shader150) {
       PostEffectProcessor postEffectProcessor = this.getShaderEffect();
       if (postEffectProcessor != null) {
          RenderSystem.disableBlend();
          RenderSystem.disableDepthTest();
          RenderSystem.resetTextureMatrix();
-         postEffectProcessor.render(f);
+         postEffectProcessor.render(shader150);
          MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
          RenderSystem.disableBlend();
          RenderSystem.blendFunc(770, 771);
@@ -82,28 +82,28 @@ public final class ResettableManagedShaderEffect extends ResettableManagedShader
    }
 
    @Override
-   public void setUniformValue(String str, int n) {
-      this.findUniform1i(str).set(n);
+   public void setUniformValue(String str, int shader151) {
+      this.findUniform1i(str).set(shader151);
    }
 
    @Override
-   public void setUniformValue(String str, float f) {
-      this.findUniform1f(str).set(f);
+   public void setUniformValue(String str, float shader152) {
+      this.findUniform1f(str).set(shader152);
    }
 
    @Override
-   public void setUniformValue(String str, float f, float f2) {
-      this.findUniform2f(str).set(f, f2);
+   public void setUniformValue(String str, float shader153, float shader154) {
+      this.findUniform2f(str).set(shader153, shader154);
    }
 
    @Override
-   public void setUniformValue(String str, float f, float f2, float f3) {
-      this.findUniform3f(str).set(f, f2, f3);
+   public void setUniformValue(String str, float shader155, float shader156, float shader157) {
+      this.findUniform3f(str).set(shader155, shader156, shader157);
    }
 
    @Override
-   public void setUniformValue(String str, float f, float f2, float f3, float f4) {
-      this.findUniform4f(str).set(f, f2, f3, f4);
+   public void setUniformValue(String str, float shader158, float shader159, float shader160, float shader161) {
+      this.findUniform4f(str).set(shader158, shader159, shader160, shader161);
    }
 
    @Override

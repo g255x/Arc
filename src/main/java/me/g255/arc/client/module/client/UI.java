@@ -7,11 +7,11 @@ import net.minecraft.util.math.MathHelper;
 import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.event.TickEntitiesPreEvent;
 import me.g255.arc.client.gui.DrawScreenScreen;
-import me.g255.arc.client.model.UnidentifiedOption4;
+import me.g255.arc.client.model.FrameStyle;
 import me.g255.arc.client.model.render.AstolfoMioMode;
 import me.g255.arc.client.model.render.Easing;
 import me.g255.arc.client.model.render.OffGradientMode;
-import me.g255.arc.client.model.render.UnidentifiedOption3;
+import me.g255.arc.client.model.render.FadeButtonMode;
 import me.g255.arc.client.module.ClientModule;
 import me.g255.arc.client.module.ColorHelper3;
 import me.g255.arc.client.module.ModuleCategory;
@@ -21,439 +21,439 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.UIHelper;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 import me.g255.arc.client.utils.render.ColorUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class UI extends ClientModule {
-   public static int a_;
-   public static float b;
+   public static int module23;
+   public static float module24;
    public static DrawScreenScreen drawScreenScreen;
    public static UI INSTANCE;
-   private UnidentifiedHelper7 unidentifiedHelper7 = b(Easing.BACK_OUT);
+   private EasingAnimation unidentifiedHelper7 = createSetting98(Easing.BACK_OUT);
    Setting style = this.registerSetting(new EnumSetting("Style", "Theme", AstolfoMioMode.Astolfo, AstolfoMioMode.values()));
-   Setting blur = this.registerSetting(new BooleanSetting("Blur", "Adds a blur background to the panels", false));
+   Setting module25 = this.registerSetting(new BooleanSetting("Blur", "Adds a blur background to the panels", false));
    Setting scale = this.registerSetting(new NumberSetting("Scale", "UI Scale", 0.5F, 1.0F, 2.0F));
    Setting buttonHeight = this.registerSetting(new NumberSetting("ButtonHeight", "The button height", 0, 4, 6));
    Setting scrollSpeed = this.registerSetting(new NumberSetting("ScrollSpeed", "The speed of GUI scrolling", 5, 30, 100));
    Setting sounds = this.registerSetting(new BooleanSetting("Sounds", "Click sounds", true));
    Setting descriptions = this.registerSetting(new BooleanSetting("Descriptions", "Shows feature descriptions", true));
-   Setting tips = this.registerSetting(new BooleanSetting("Tips", "Shows tips", true));
+   Setting module28 = this.registerSetting(new BooleanSetting("Tips", "Shows tips", true));
    Setting lowerCase = this.registerSetting(new BooleanSetting("LowerCase", "All text to lowercase", false));
-   Setting gear = this.registerSetting(new BooleanSetting("Gear", "Draw the gear", false));
+   Setting module26 = this.registerSetting(new BooleanSetting("Gear", "Draw the gear", false));
    Setting grayText = this.registerSetting(new BooleanSetting("GrayText", "Gray text for disabled module", false));
    Setting lightTheme = this.registerSetting(new BooleanSetting("LightTheme", "Black text", false, UI::isLightThemeVisible));
    public Setting backGround = this.registerSetting(createColorSetting("BackGround", "The background color", new Color(37, 37, 37), this::isBackGroundVisible));
    public Setting frame = this.registerSetting(createColorSetting("Frame", "The frame color", new Color(26, 26, 26), this::isFrameVisible));
    public Setting outline = this.registerSetting(new BooleanSetting("Outline", "Draw frame outline", false, this::isOutlineVisible));
-   public Setting icon = this.registerSetting(new BooleanSetting("Icon", "Draw module category icon", false, this::isIconVisible));
+   public Setting module27 = this.registerSetting(new BooleanSetting("Icon", "Draw module category icon", false, this::isIconVisible));
    public Setting interval = this.registerSetting(new BooleanSetting("Interval", "Add interval", false, this::isIntervalVisible));
    public Setting moduleButton = this.registerSetting(new BooleanSetting("ModuleButton", "Draw module button", true, this::isModuleButtonVisible));
-   public Setting fadeButton = this.registerSetting(new EnumSetting("FadeButton", "Gradient", UnidentifiedOption3.a_, UnidentifiedOption3.values(), this::isFadeButtonVisible));
-   public Setting frameStyle = this.registerSetting(new EnumSetting("FrameStyle", "Style", UnidentifiedOption4.a_, UnidentifiedOption4.values(), this::isFrameStyleVisible));
-   Setting tintStart = this.registerSetting(createColorSetting("TintStart", "Tint 1", p(50), false));
-   Setting tintMid = this.registerSetting(createColorSetting("TintMid", "Tint 2", p(100), false));
-   Setting tintEnd = this.registerSetting(createColorSetting("TintEnd", "Tint 3", p(255), true));
-   Setting rainbow = this.registerSetting(new EnumSetting("Rainbow", "The rendering mode for rainbow", OffGradientMode.OFF, OffGradientMode.values()));
+   public Setting fadeButton = this.registerSetting(new EnumSetting("FadeButton", "Gradient", FadeButtonMode.UNIDENTIFIEDOPTION3, FadeButtonMode.values(), this::isFadeButtonVisible));
+   public Setting frameStyle = this.registerSetting(new EnumSetting("FrameStyle", "Style", FrameStyle.otherUNIDENTIFIEDOPTION4, FrameStyle.values(), this::isFrameStyleVisible));
+   Setting tintStart = this.registerSetting(createColorSetting("TintStart", "Tint 1", createSetting128(50), false));
+   Setting tintMid = this.registerSetting(createColorSetting("TintMid", "Tint 2", createSetting128(100), false));
+   Setting tintEnd = this.registerSetting(createColorSetting("TintEnd", "Tint 3", createSetting128(255), true));
+   Setting rainbow = this.registerSetting(new EnumSetting("Rainbow", "The rendering mode for rainbow", OffGradientMode.OFFGRADIENTMODE, OffGradientMode.values()));
    Setting speed = this.registerSetting(new NumberSetting("Speed", "The speed for the rainbow color cycling", 0.1F, 50.0F, 100.0F, this::isSpeedVisible));
    Setting saturation = this.registerSetting(new NumberSetting("Saturation", "The saturation of rainbow colors", 0, 35, 100, this::isSaturationVisible));
    Setting brightness = this.registerSetting(new NumberSetting("Brightness", "The brightness of rainbow colors", 0, 100, 100, this::isBrightnessVisible));
    Setting difference = this.registerSetting(new NumberSetting("Difference", "The difference offset for rainbow colors", 0.1F, 5.0F, 40.0F, this::isDifferenceVisible));
-   public static final Color G = new Color(37, 37, 37);
-   public static final Color H = new Color(26, 26, 26);
+   public static final Color setting28 = new Color(37, 37, 37);
+   public static final Color setting29 = new Color(26, 26, 26);
 
    public UI() {
       super("UI", "Opens the clickgui screen", ModuleCategory.CLIENT, 344);
       INSTANCE = this;
    }
 
-   public static UI atK() {
+   public static UI createSetting81() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null && client.world != null) {
-         DrawScreenScreen.b = (Float)this.scale.atx();
-         a_ = (Integer)this.buttonHeight.atx() + 1;
-         b = 1.5F + ((Integer)this.buttonHeight.atx()).intValue() / 2.0F;
-         this.unidentifiedHelper7 = new UnidentifiedHelper7(false, '\u0000', 300.0F, 496665058, '楚', Easing.BACK_OUT);
-         this.unidentifiedHelper7.qV(true);
-         this.unidentifiedHelper7.rc();
-         DrawScreenScreen.h = false;
-         DrawScreenScreen.i = false;
-         DrawScreenScreen.f = false;
-         DrawScreenScreen.g = false;
+         DrawScreenScreen.targetColor = (Float)this.scale.getValue();
+         module23 = (Integer)this.buttonHeight.getValue() + 1;
+         module24 = 1.5F + ((Integer)this.buttonHeight.getValue()).intValue() / 2.0F;
+         this.unidentifiedHelper7 = new EasingAnimation(false, '\u0000', 300.0F, 496665058, '楚', Easing.BACK_OUT);
+         this.unidentifiedHelper7.setReverse(true);
+         this.unidentifiedHelper7.setTimestamp3();
+         DrawScreenScreen.targetIsTexture = false;
+         DrawScreenScreen.prevIsTexture = false;
+         DrawScreenScreen.otherIsTexture = false;
+         DrawScreenScreen.nextIsTexture = false;
          if (drawScreenScreen == null) {
             drawScreenScreen = new DrawScreenScreen(this);
-            Bootstrap.clientPaths.aof();
+            Bootstrap.clientPaths.getThread();
          }
 
          DrawScreenScreen drawScreenScreen2 = drawScreenScreen;
          client.setScreen(drawScreenScreen2);
       } else {
-         this.awc();
+         this.disable();
       }
    }
 
    @EventListener
-   public void atL(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void setEvent18(TickEntitiesPreEvent tickEntitiesPreEvent) {
       if (!(client.currentScreen instanceof DrawScreenScreen)) {
-         this.awc();
+         this.disable();
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (client.player != null && client.world != null) {
          if (drawScreenScreen != null) {
-            Bootstrap.clientPaths.aoe();
+            Bootstrap.clientPaths.findConfig();
          }
 
-         MinecraftClient temp = client;
-         Runnable runnable = UI::aun;
-         temp.execute(runnable);
+         MinecraftClient color102 = client;
+         Runnable runnable = UI::getWidget18;
+         color102.execute(runnable);
       }
    }
 
-   public static Color atM() {
-      return (Color)INSTANCE.tintStart.atx();
+   public static Color getColor18() {
+      return (Color)INSTANCE.tintStart.getValue();
    }
 
-   public static Color atN() {
-      return (Color)INSTANCE.tintMid.atx();
+   public static Color getColor19() {
+      return (Color)INSTANCE.tintMid.getValue();
    }
 
-   public static Color atO() {
-      return (Color)INSTANCE.tintEnd.atx();
+   public static Color computeColor24() {
+      return (Color)INSTANCE.tintEnd.getValue();
    }
 
-   public static Color atP() {
-      return aum().QB();
+   public static Color computeColor25() {
+      return getWidget17().createColor2();
    }
 
-   public int atQ(int n) {
-      return ColorHelper3.auO().auW((int)(n * this.auj())).getRGB();
+   public int computeColor26(int color103) {
+      return ColorHelper3.getInstance().createSetting89((int)(color103 * this.getMouse2())).getRGB();
    }
 
-   public int atR(float f2) {
-      return ColorHelper3.auO().auW((int)(100.0F * f2 * this.auj())).getRGB();
+   public int computeColor27(float color104) {
+      return ColorHelper3.getInstance().createSetting89((int)(100.0F * color104 * this.getMouse2())).getRGB();
    }
 
-   public int atS(int n, float f) {
-      return ColorHelper3.auO().auW((int)(n * f * this.auj())).getRGB();
+   public int computeColor28(int color105, float color106) {
+      return ColorHelper3.getInstance().createSetting89((int)(color105 * color106 * this.getMouse2())).getRGB();
    }
 
-   public int atT() {
-      return a_;
+   public int computeColor29() {
+      return module23;
    }
 
-   public float atU() {
-      return b;
+   public float computeColor30() {
+      return module24;
    }
 
-   public int atV(int n) {
-      float f2 = this.auj();
-      if (f2 == 1.0F) {
-         return n;
+   public int getValue70(int value90) {
+      float index78 = this.getMouse2();
+      if (index78 == 1.0F) {
+         return value90;
       }
 
-      float f3 = n >> 24 & 0xFF;
-      f2 = Math.clamp(f2, 0.0F, 1.0F);
-      return Math.max(0, (int)(f3 * f2)) << 24 | n & 16777215;
+      float color107 = value90 >> 24 & 0xFF;
+      index78 = Math.clamp(index78, 0.0F, 1.0F);
+      return Math.max(0, (int)(color107 * index78)) << 24 | value90 & 16777215;
    }
 
-   public int atW(double d) {
-      switch (UIHelper.a[((OffGradientMode)this.rainbow.atx()).ordinal()]) {
+   public int getColor20(double color108) {
+      switch (UIHelper.targetIndex[((OffGradientMode)this.rainbow.getValue()).ordinal()]) {
          case 1:
-            return ColorHelper3.auO().auX();
+            return ColorHelper3.getInstance().createSetting90();
          case 2:
-            return this.aua(1.0);
+            return this.getSetting35(1.0);
          case 3:
-            return this.aua(d);
+            return this.getSetting35(color108);
          case 4:
-            return this.atX(d);
+            return this.createSetting82(color108);
          case 5:
-            return this.atZ(d);
+            return this.getSetting33(color108);
          case 6:
-            return this.atY(d);
+            return this.computeSetting29(color108);
          default:
             throw new MatchException(null, null);
       }
    }
 
-   private int atX(double d) {
-      double temp = (double)System.currentTimeMillis() * ((Float)this.speed.atx()).floatValue() + d * 500.0;
-      Setting setting2 = this.difference;
-      temp %= 30000.0F / ((Float)setting2.atx() / 100.0F);
-      setting2 = this.difference;
-      float f2 = (float)(temp / (30000.0F / ((Float)setting2.atx() / 16.6667F))) % 2.0F;
-      if (f2 < 0.0F) {
-         f2 += 2.0F;
+   private int createSetting82(double setting231) {
+      double setting232 = (double)System.currentTimeMillis() * ((Float)this.speed.getValue()).floatValue() + setting231 * 500.0;
+      Setting setting233 = this.difference;
+      setting232 %= 30000.0F / ((Float)setting233.getValue() / 100.0F);
+      setting233 = this.difference;
+      float setting234 = (float)(setting232 / (30000.0F / ((Float)setting233.getValue() / 16.6667F))) % 2.0F;
+      if (setting234 < 0.0F) {
+         setting234 += 2.0F;
       }
 
-      return ColorUtils.iA(MathHelper.clamp(1.0F - Math.abs(f2 - 1.0F), 0.0F, 1.0F), ColorHelper3.auO().auU(), ColorHelper3.auO().auT()).getRGB();
+      return ColorUtils.createColor38(MathHelper.clamp(1.0F - Math.abs(setting234 - 1.0F), 0.0F, 1.0F), ColorHelper3.getInstance().createSetting87(), ColorHelper3.getInstance().createSetting86()).getRGB();
    }
 
-   private int atY(double d) {
-      double temp = (double)System.currentTimeMillis() * ((Float)this.speed.atx()).floatValue() + d * 500.0;
-      Setting setting2 = this.difference;
-      temp %= 30000.0F / ((Float)setting2.atx() / 200.0F);
-      setting2 = this.difference;
-      float f2 = (float)(temp / (30000.0F / ((Float)setting2.atx() / 40.0F))) % 1.0F;
-      if (f2 > 0.5) {
-         f2 = 0.5F - (f2 - 0.5F);
+   private int computeSetting29(double setting235) {
+      double setting236 = (double)System.currentTimeMillis() * ((Float)this.speed.getValue()).floatValue() + setting235 * 500.0;
+      Setting setting237 = this.difference;
+      setting236 %= 30000.0F / ((Float)setting237.getValue() / 200.0F);
+      setting237 = this.difference;
+      float setting238 = (float)(setting236 / (30000.0F / ((Float)setting237.getValue() / 40.0F))) % 1.0F;
+      if (setting238 > 0.5) {
+         setting238 = 0.5F - (setting238 - 0.5F);
       }
 
-      float f3 = ((Integer)this.saturation.atx()).intValue() / 100.0F;
-      float f4 = ((Integer)this.brightness.atx()).intValue() / 100.0F;
-      float f5 = f3;
-      return Color.HSBtoRGB(f2, f5, f4);
+      float setting239 = ((Integer)this.saturation.getValue()).intValue() / 100.0F;
+      float setting240 = ((Integer)this.brightness.getValue()).intValue() / 100.0F;
+      float setting241 = setting239;
+      return Color.HSBtoRGB(setting238, setting241, setting240);
    }
 
-   private int atZ(double d) {
-      double temp = (double)System.currentTimeMillis() * ((Float)this.speed.atx()).floatValue() + d * 500.0;
-      Setting setting2 = this.difference;
-      temp %= 30000.0F / ((Float)setting2.atx() / 200.0F);
-      setting2 = this.difference;
-      float f2 = (float)(temp / (30000.0F / ((Float)setting2.atx() / 40.0F))) % 1.0F;
-      if (f2 > 0.5) {
-         f2 = 0.5F - (f2 - 0.5F);
+   private int getSetting33(double setting242) {
+      double setting243 = (double)System.currentTimeMillis() * ((Float)this.speed.getValue()).floatValue() + setting242 * 500.0;
+      Setting setting244 = this.difference;
+      setting243 %= 30000.0F / ((Float)setting244.getValue() / 200.0F);
+      setting244 = this.difference;
+      float setting245 = (float)(setting243 / (30000.0F / ((Float)setting244.getValue() / 40.0F))) % 1.0F;
+      if (setting245 > 0.5) {
+         setting245 = 0.5F - (setting245 - 0.5F);
       }
 
-      f2 += 0.5F;
-      float f3 = ((Integer)this.saturation.atx()).intValue() / 100.0F;
-      float f4 = ((Integer)this.brightness.atx()).intValue() / 100.0F;
-      float f5 = f3;
-      return Color.HSBtoRGB(f2, f5, f4);
+      setting245 += 0.5F;
+      float setting246 = ((Integer)this.saturation.getValue()).intValue() / 100.0F;
+      float setting247 = ((Integer)this.brightness.getValue()).intValue() / 100.0F;
+      float setting248 = setting246;
+      return Color.HSBtoRGB(setting245, setting248, setting247);
    }
 
-   private int aua(double d) {
-      double temp = (double)System.currentTimeMillis() * ((Float)this.speed.atx()).floatValue() + d * 500.0;
-      Setting setting2 = this.difference;
-      temp %= 30000.0F / ((Float)setting2.atx() / 100.0F);
-      setting2 = this.difference;
-      float f2 = (float)(temp / (30000.0F / ((Float)setting2.atx() / 20.0F)));
-      float f3 = ((Integer)this.saturation.atx()).intValue() / 100.0F;
-      float f4 = ((Integer)this.brightness.atx()).intValue() / 100.0F;
-      float f5 = f3;
-      return Color.HSBtoRGB(f2, f5, f4);
+   private int getSetting35(double setting249) {
+      double setting250 = (double)System.currentTimeMillis() * ((Float)this.speed.getValue()).floatValue() + setting249 * 500.0;
+      Setting setting251 = this.difference;
+      setting250 %= 30000.0F / ((Float)setting251.getValue() / 100.0F);
+      setting251 = this.difference;
+      float setting252 = (float)(setting250 / (30000.0F / ((Float)setting251.getValue() / 20.0F)));
+      float setting253 = ((Integer)this.saturation.getValue()).intValue() / 100.0F;
+      float setting254 = ((Integer)this.brightness.getValue()).intValue() / 100.0F;
+      float setting255 = setting253;
+      return Color.HSBtoRGB(setting252, setting255, setting254);
    }
 
-   public boolean aub() {
-      return (Boolean)this.blur.atx();
+   public boolean isSetting39() {
+      return (Boolean)this.module25.getValue();
    }
 
-   public boolean auc() {
-      return (Boolean)this.sounds.atx();
+   public boolean isColor19() {
+      return (Boolean)this.sounds.getValue();
    }
 
-   public boolean aud() {
-      return (Boolean)this.lowerCase.atx();
+   public boolean isFlag39() {
+      return (Boolean)this.lowerCase.getValue();
    }
 
-   public boolean aue() {
-      return (Boolean)this.grayText.atx();
+   public boolean isFlag40() {
+      return (Boolean)this.grayText.getValue();
    }
 
-   public static boolean auf() {
-      boolean flag;
-      if (aum() == AstolfoMioMode.Custom && (Boolean)INSTANCE.lightTheme.atx()) {
-         flag = true;
+   public static boolean isFlag41() {
+      boolean isFlag104;
+      if (getWidget17() == AstolfoMioMode.Custom && (Boolean)INSTANCE.lightTheme.getValue()) {
+         isFlag104 = true;
       } else {
-         flag = false;
+         isFlag104 = false;
       }
 
-      return flag;
+      return isFlag104;
    }
 
-   public boolean aug() {
-      return (Boolean)this.gear.atx();
+   public boolean isFlag42() {
+      return (Boolean)this.module26.getValue();
    }
 
-   public boolean auh() {
-      return (Boolean)this.tips.atx();
+   public boolean isFlag43() {
+      return (Boolean)this.module28.getValue();
    }
 
-   public boolean aui() {
-      return (Boolean)this.descriptions.atx();
+   public boolean isFlag44() {
+      return (Boolean)this.descriptions.getValue();
    }
 
-   public float auj() {
-      return (float)this.unidentifiedHelper7.qW();
+   public float getMouse2() {
+      return (float)this.unidentifiedHelper7.getEasedProgress();
    }
 
-   public float auk() {
-      return (float)this.unidentifiedHelper7.qW();
+   public float getMouse3() {
+      return (float)this.unidentifiedHelper7.getEasedProgress();
    }
 
-   public int aul() {
-      return (Integer)this.scrollSpeed.atx();
+   public int getWidget16() {
+      return (Integer)this.scrollSpeed.getValue();
    }
 
-   public static AstolfoMioMode aum() {
-      return (AstolfoMioMode)INSTANCE.style.atx();
+   public static AstolfoMioMode getWidget17() {
+      return (AstolfoMioMode)INSTANCE.style.getValue();
    }
 
-   private static void aun() {
+   private static void getWidget18() {
       if (client.currentScreen instanceof DrawScreenScreen) {
          client.player.closeScreen();
       }
    }
 
    private Boolean isDifferenceVisible() {
-      boolean flag;
-      if (this.rainbow.atx() != OffGradientMode.OFF) {
-         flag = true;
+      boolean lastIsWidget;
+      if (this.rainbow.getValue() != OffGradientMode.OFFGRADIENTMODE) {
+         lastIsWidget = true;
       } else {
-         flag = false;
+         lastIsWidget = false;
       }
 
-      return flag;
+      return lastIsWidget;
    }
 
    private Boolean isBrightnessVisible() {
-      boolean flag;
-      if (this.rainbow.atx() != OffGradientMode.OFF && this.rainbow.atx() != OffGradientMode.GRADIENT) {
-         flag = true;
+      boolean isFlag105;
+      if (this.rainbow.getValue() != OffGradientMode.OFFGRADIENTMODE && this.rainbow.getValue() != OffGradientMode.GRADIENT) {
+         isFlag105 = true;
       } else {
-         flag = false;
+         isFlag105 = false;
       }
 
-      return flag;
+      return isFlag105;
    }
 
    private Boolean isSaturationVisible() {
-      boolean flag;
-      if (this.rainbow.atx() != OffGradientMode.OFF && this.rainbow.atx() != OffGradientMode.GRADIENT) {
-         flag = true;
+      boolean targetIsSpeed;
+      if (this.rainbow.getValue() != OffGradientMode.OFFGRADIENTMODE && this.rainbow.getValue() != OffGradientMode.GRADIENT) {
+         targetIsSpeed = true;
       } else {
-         flag = false;
+         targetIsSpeed = false;
       }
 
-      return flag;
+      return targetIsSpeed;
    }
 
    private Boolean isSpeedVisible() {
-      boolean flag;
-      if (this.rainbow.atx() != OffGradientMode.OFF) {
-         flag = true;
+      boolean prevIsSpeed;
+      if (this.rainbow.getValue() != OffGradientMode.OFFGRADIENTMODE) {
+         prevIsSpeed = true;
       } else {
-         flag = false;
+         prevIsSpeed = false;
       }
 
-      return flag;
+      return prevIsSpeed;
    }
 
    private Boolean isFrameStyleVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isFlag106;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isFlag106 = true;
       } else {
-         flag = false;
+         isFlag106 = false;
       }
 
-      return flag;
+      return isFlag106;
    }
 
    private Boolean isFadeButtonVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom && (Boolean)this.moduleButton.atx()) {
-         flag = true;
+      boolean isFlag107;
+      if (this.style.getValue() == AstolfoMioMode.Custom && (Boolean)this.moduleButton.getValue()) {
+         isFlag107 = true;
       } else {
-         flag = false;
+         isFlag107 = false;
       }
 
-      return flag;
+      return isFlag107;
    }
 
    private Boolean isModuleButtonVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isDelay;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isDelay = true;
       } else {
-         flag = false;
+         isDelay = false;
       }
 
-      return flag;
+      return isDelay;
    }
 
    private Boolean isIntervalVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean otherIsDelay;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         otherIsDelay = true;
       } else {
-         flag = false;
+         otherIsDelay = false;
       }
 
-      return flag;
+      return otherIsDelay;
    }
 
    private Boolean isIconVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isFlag108;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isFlag108 = true;
       } else {
-         flag = false;
+         isFlag108 = false;
       }
 
-      return flag;
+      return isFlag108;
    }
 
    private Boolean isOutlineVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isFlag109;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isFlag109 = true;
       } else {
-         flag = false;
+         isFlag109 = false;
       }
 
-      return flag;
+      return isFlag109;
    }
 
    private Boolean isFrameVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isFlag110;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isFlag110 = true;
       } else {
-         flag = false;
+         isFlag110 = false;
       }
 
-      return flag;
+      return isFlag110;
    }
 
    private Boolean isBackGroundVisible() {
-      boolean flag;
-      if (this.style.atx() == AstolfoMioMode.Custom) {
-         flag = true;
+      boolean isFlag111;
+      if (this.style.getValue() == AstolfoMioMode.Custom) {
+         isFlag111 = true;
       } else {
-         flag = false;
+         isFlag111 = false;
       }
 
-      return flag;
+      return isFlag111;
    }
 
    private static Boolean isLightThemeVisible() {
       return false;
    }
 
-   private static MatchException p() {
+   private static MatchException createSetting127() {
       return new MatchException(null, null);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, true, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting256, Color color, Supplier supplier) {
+      return new ColorSetting(str, setting256, color, true, false, supplier);
    }
 
-   private static UnidentifiedHelper7 b(Easing easing) {
-      return new UnidentifiedHelper7(false, '\u0000', 300.0F, 496665058, '楚', easing);
+   private static EasingAnimation createSetting98(Easing easing) {
+      return new EasingAnimation(false, '\u0000', 300.0F, 496665058, '楚', easing);
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, boolean flag) {
-      return new ColorSetting(str, str2, color, true, flag);
+   private static ColorSetting createColorSetting(String str, String setting257, Color color, boolean isSetting111) {
+      return new ColorSetting(str, setting257, color, true, isSetting111);
    }
 
-   private static Color p(int n) {
-      return new Color(0, 0, 0, n);
+   private static Color createSetting128(int setting258) {
+      return new Color(0, 0, 0, setting258);
    }
 }

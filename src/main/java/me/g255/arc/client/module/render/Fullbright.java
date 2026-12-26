@@ -23,24 +23,24 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class Fullbright extends ClientModule {
    Setting mode = this.registerSetting(new EnumSetting("Mode", "Mode for world brightness", FullbrightLightGammaMode.GAMMA, FullbrightLightGammaMode.values()));
    Setting lightColor = this.registerSetting(createColorSetting("LightColor", "The color of the light", Color.WHITE, this::isLightColorVisible));
-   public static boolean b;
+   public static boolean isModule77;
 
    public Fullbright() {
       super("Fullbright", "Brightens the world", ModuleCategory.RENDER);
    }
 
    @Override
-   public void awd() {
-      if (client.player != null && client.world != null && this.mode.atx() == FullbrightLightGammaMode.POTION) {
-         ClientPlayerEntity temp = client.player;
-         StatusEffectInstance statusEffectInstance = a(StatusEffects.NIGHT_VISION);
-         temp.addStatusEffect(statusEffectInstance);
+   public void onDisable() {
+      if (client.player != null && client.world != null && this.mode.getValue() == FullbrightLightGammaMode.POTION) {
+         ClientPlayerEntity setting737 = client.player;
+         StatusEffectInstance statusEffectInstance = createSetting55(StatusEffects.NIGHT_VISION);
+         setting737.addStatusEffect(statusEffectInstance);
       }
    }
 
    @Override
-   public void awe() {
-      if (client.player != null && client.world != null && this.mode.atx() == FullbrightLightGammaMode.POTION) {
+   public void enable() {
+      if (client.player != null && client.world != null && this.mode.getValue() == FullbrightLightGammaMode.POTION) {
          RegistryEntry registryEntry = StatusEffects.NIGHT_VISION;
          client.player.removeStatusEffect(registryEntry);
       }
@@ -48,33 +48,33 @@ public class Fullbright extends ClientModule {
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      this.awe();
-      this.awd();
+      this.enable();
+      this.onDisable();
    }
 
    @EventListener
    public void onUpdateEvent3(UpdateEvent3 updateEvent3) {
-      if (this.mode.atx() == FullbrightLightGammaMode.GAMMA) {
-         updateEvent3.aim();
-         updateEvent3.aiY();
+      if (this.mode.getValue() == FullbrightLightGammaMode.GAMMA) {
+         updateEvent3.cancel();
+         updateEvent3.getEvent38();
       }
    }
 
    @EventListener
    public void onUpdateEvent2(UpdateEvent2 updateEvent2) {
-      if (this.mode.atx() == FullbrightLightGammaMode.LIGHT) {
-         updateEvent2.aim();
-         Color color = (Color)this.lightColor.atx();
+      if (this.mode.getValue() == FullbrightLightGammaMode.LIGHT) {
+         updateEvent2.cancel();
+         Color color = (Color)this.lightColor.getValue();
          updateEvent2.setColor(new Color(color.getBlue(), color.getGreen(), color.getRed()));
       }
    }
 
    @EventListener
-   public void ajk(UnknownEvent3 unknownEvent3) {
+   public void setSetting5(UnknownEvent3 unknownEvent3) {
       if (client.player != null
          && this.mode == unknownEvent3.getSetting()
-         && unknownEvent3.getEventPhase() == EventPhase.POST
-         && this.mode.atx() != FullbrightLightGammaMode.POTION) {
+         && unknownEvent3.getEventPhase() == EventPhase.otherEVENT
+         && this.mode.getValue() != FullbrightLightGammaMode.POTION) {
          RegistryEntry registryEntry = StatusEffects.NIGHT_VISION;
          client.player.removeStatusEffect(registryEntry);
       }
@@ -82,32 +82,32 @@ public class Fullbright extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (this.mode.atx() == FullbrightLightGammaMode.POTION) {
+      if (this.mode.getValue() == FullbrightLightGammaMode.POTION) {
          RegistryEntry registryEntry = StatusEffects.NIGHT_VISION;
          if (!client.player.hasStatusEffect(registryEntry)) {
-            ClientPlayerEntity temp = client.player;
-            StatusEffectInstance statusEffectInstance = a(StatusEffects.NIGHT_VISION);
-            temp.addStatusEffect(statusEffectInstance);
+            ClientPlayerEntity event1438 = client.player;
+            StatusEffectInstance statusEffectInstance = createSetting55(StatusEffects.NIGHT_VISION);
+            event1438.addStatusEffect(statusEffectInstance);
          }
       }
    }
 
    private Boolean isLightColorVisible() {
-      boolean flag;
-      if (this.mode.atx() == FullbrightLightGammaMode.LIGHT) {
-         flag = true;
+      boolean isSetting225;
+      if (this.mode.getValue() == FullbrightLightGammaMode.LIGHT) {
+         isSetting225 = true;
       } else {
-         flag = false;
+         isSetting225 = false;
       }
 
-      return flag;
+      return isSetting225;
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Color color, Supplier supplier) {
-      return new ColorSetting(str, str2, color, false, false, supplier);
+   private static ColorSetting createColorSetting(String str, String setting738, Color color, Supplier supplier) {
+      return new ColorSetting(str, setting738, color, false, false, supplier);
    }
 
-   private static StatusEffectInstance a(RegistryEntry registryEntry) {
+   private static StatusEffectInstance createSetting55(RegistryEntry registryEntry) {
       return new StatusEffectInstance(registryEntry, -1, 0);
    }
 }

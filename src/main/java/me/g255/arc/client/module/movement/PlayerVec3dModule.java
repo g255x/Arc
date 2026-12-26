@@ -12,80 +12,80 @@ import me.g255.arc.client.event.player.GetRotationVectorHookEvent;
 import me.g255.arc.client.mixin.FireworkRocketEntityMixin;
 import me.g255.arc.client.module.ClientModule;
 import me.g255.arc.client.module.ModuleCategory;
-import me.g255.arc.client.utils.UnidentifiedHelper12;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper20;
-import me.g255.arc.client.utils.movement.UnidentifiedUtils7;
+import me.g255.arc.client.utils.MutableVec3d;
+import me.g255.arc.client.utils.movement.MovementState;
+import me.g255.arc.client.utils.movement.FastMathUtils;
 import me.g255.arc.client.utils.world.BlockPosHelper;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public final class PlayerVec3dModule extends ClientModule {
    private static PlayerVec3dModule INSTANCE;
-   UnidentifiedHelper12 unidentifiedHelper12 = p(0.0, 0.0, 0.0);
-   UnidentifiedHelper12 unidentifiedHelper122 = p(0.0, 0.0, 0.0);
-   public static boolean cl;
+   MutableVec3d unidentifiedHelper12 = createPosition50(0.0, 0.0, 0.0);
+   MutableVec3d unidentifiedHelper122 = createPosition50(0.0, 0.0, 0.0);
+   public static boolean isModule58;
 
    public PlayerVec3dModule() {
       super("GrimTest", "Allows you to change the acceleration of your firework", ModuleCategory.MOVEMENT);
       INSTANCE = this;
    }
 
-   public static PlayerVec3dModule FM() {
+   public static PlayerVec3dModule computeEvent17() {
       return INSTANCE;
    }
 
    @EventListener(priority = -99999)
-   public void FN(UnidentifiedHelper20 unidentifiedHelper20) {
-      double temp = unidentifiedHelper20.aqO() - client.player.lastX;
-      double d2 = unidentifiedHelper20.aqQ() - client.player.lastBaseY;
-      double d3 = temp;
-      this.unidentifiedHelper12 = p(d3, d2, unidentifiedHelper20.aqS() - client.player.lastZ);
-      this.unidentifiedHelper122 = p(client.player.getVelocity().x, client.player.getVelocity().y, client.player.getVelocity().z);
+   public void createEvent15(MovementState unidentifiedHelper20) {
+      double event1202 = unidentifiedHelper20.getAmount26() - client.player.lastX;
+      double event1203 = unidentifiedHelper20.getAmount27() - client.player.lastBaseY;
+      double event1204 = event1202;
+      this.unidentifiedHelper12 = createPosition50(event1204, event1203, unidentifiedHelper20.getAmount28() - client.player.lastZ);
+      this.unidentifiedHelper122 = createPosition50(client.player.getVelocity().x, client.player.getVelocity().y, client.player.getVelocity().z);
    }
 
-   private float FO() {
+   private float createEvent16() {
       GetRotationVectorHookEvent getRotationVectorHookEvent = new GetRotationVectorHookEvent(client.player, client.player.getYaw(), client.player.getPitch());
-      EventBusImpl.INSTANCE.rC(getRotationVectorHookEvent);
-      return getRotationVectorHookEvent.aik() ? getRotationVectorHookEvent.c : client.player.getPitch();
+      EventBusImpl.INSTANCE.computeEvent2(getRotationVectorHookEvent);
+      return getRotationVectorHookEvent.isCancelled() ? getRotationVectorHookEvent.event37 : client.player.getPitch();
    }
 
-   private Vec3d FP() {
+   private Vec3d createEvent17() {
       GetRotationVectorHookEvent getRotationVectorHookEvent = new GetRotationVectorHookEvent(client.player, client.player.getYaw(), client.player.getPitch());
-      EventBusImpl.INSTANCE.rC(getRotationVectorHookEvent);
-      return getRotationVectorHookEvent.aik() ? getRotationVectorHookEvent.nF() : client.player.getRotationVector();
+      EventBusImpl.INSTANCE.computeEvent2(getRotationVectorHookEvent);
+      return getRotationVectorHookEvent.isCancelled() ? getRotationVectorHookEvent.createEvent73() : client.player.getRotationVector();
    }
 
-   public UnidentifiedHelper12 FQ(float f2, float f3) {
-      float f4 = f3 * (float) (Math.PI / 180.0);
-      float f5 = -f2 * (float) (Math.PI / 180.0);
-      float f6 = MathHelper.cos(f5);
-      float f7 = MathHelper.sin(f5);
-      float f8 = MathHelper.cos(f4);
-      float f9 = MathHelper.sin(f4);
-      return p(f7 * f8, -f9, f6 * f8);
+   public MutableVec3d createEvent18(float event1205, float event1206) {
+      float event1207 = event1206 * (float) (Math.PI / 180.0);
+      float event1208 = -event1205 * (float) (Math.PI / 180.0);
+      float event1209 = MathHelper.cos(event1208);
+      float event1210 = MathHelper.sin(event1208);
+      float event1211 = MathHelper.cos(event1207);
+      float event1212 = MathHelper.sin(event1207);
+      return createPosition50(event1210 * event1211, -event1212, event1209 * event1211);
    }
 
    @EventListener
    public void onMove(MoveEvent moveEvent) {
-      if (this.FS()) {
-         moveEvent.aim();
-         Vec3d vec = this.FP();
-         UnidentifiedHelper12 unidentifiedHelper123 = this.FT(this.FU(this.unidentifiedHelper122, p(vec.x, vec.y, vec.z)));
-         moveEvent.ym(unidentifiedHelper123.a_);
-         moveEvent.yo(unidentifiedHelper123.b_);
-         moveEvent.yq(unidentifiedHelper123.c);
-         moveEvent.aim();
+      if (this.isEvent7()) {
+         moveEvent.cancel();
+         Vec3d vec = this.createEvent17();
+         MutableVec3d unidentifiedHelper123 = this.computeVector(this.computeVelocity2(this.unidentifiedHelper122, createPosition50(vec.x, vec.y, vec.z)));
+         moveEvent.createVector42(unidentifiedHelper123.movement18);
+         moveEvent.getValue98(unidentifiedHelper123.movement20);
+         moveEvent.getValue99(unidentifiedHelper123.movement21);
+         moveEvent.cancel();
       }
    }
 
-   private boolean FS() {
-      Iterator iterator2 = client.world.getEntities().iterator();
+   private boolean isEvent7() {
+      Iterator event1213 = client.world.getEntities().iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2 instanceof FireworkRocketEntity
-            && ((FireworkRocketEntityMixin)entity2).hookWasShotByEntity()
-            && ((FireworkRocketEntityMixin)entity2).hookGetShooter() == client.player) {
+      while (event1213.hasNext()) {
+         Entity event1214 = (Entity)event1213.next();
+         if (event1214 instanceof FireworkRocketEntity
+            && ((FireworkRocketEntityMixin)event1214).hookWasShotByEntity()
+            && ((FireworkRocketEntityMixin)event1214).hookGetShooter() == client.player) {
             return true;
          }
       }
@@ -93,82 +93,82 @@ public final class PlayerVec3dModule extends ClientModule {
       return false;
    }
 
-   public UnidentifiedHelper12 FT(UnidentifiedHelper12 unidentifiedHelper123) {
-      Vec3d vec = this.FP();
-      UnidentifiedHelper12 unidentifiedHelper124 = this.FQ(client.player.lastYaw, client.player.lastPitch);
-      double d2 = Math.min(-0.05, vec.getX()) + Math.min(-0.05, unidentifiedHelper124.Qg());
-      double d3 = Math.min(-0.05, vec.getY()) + Math.min(-0.05, unidentifiedHelper124.Qh());
-      double d4 = Math.min(-0.05, vec.getZ()) + Math.min(-0.05, unidentifiedHelper124.Qi());
-      double d5 = Math.max(0.05, vec.getX()) + Math.max(0.05, unidentifiedHelper124.Qg());
-      double d6 = Math.max(0.05, vec.getY()) + Math.max(0.05, unidentifiedHelper124.Qh());
-      double d7 = Math.max(0.05, vec.getZ()) + Math.max(0.05, unidentifiedHelper124.Qi());
-      d2 *= 1.7;
-      d3 *= 1.7;
-      d4 *= 1.7;
-      d5 *= 1.7;
-      d6 *= 1.7;
-      d7 *= 1.7;
-      d2 = Math.max(-1.7, d2);
-      d3 = Math.max(-1.7, d3);
-      d4 = Math.max(-1.7, d4);
-      d5 = Math.min(1.7, d5);
-      d6 = Math.min(1.7, d6);
-      d7 = Math.min(1.7, d7);
-      BlockPosHelper blockPosHelper = n(d2, d3, d4, d5, d6, d7);
-      UnidentifiedHelper12 unidentifiedHelper125 = unidentifiedHelper123.Qq(49902194132505L);
-      UnidentifiedHelper12 unidentifiedHelper126 = unidentifiedHelper123.Qq(49902194132505L);
+   public MutableVec3d computeVector(MutableVec3d unidentifiedHelper123) {
+      Vec3d vec = this.createEvent17();
+      MutableVec3d unidentifiedHelper124 = this.createEvent18(client.player.lastYaw, client.player.lastPitch);
+      double position285 = Math.min(-0.05, vec.getX()) + Math.min(-0.05, unidentifiedHelper124.getAmount10());
+      double position286 = Math.min(-0.05, vec.getY()) + Math.min(-0.05, unidentifiedHelper124.getAmount11());
+      double position287 = Math.min(-0.05, vec.getZ()) + Math.min(-0.05, unidentifiedHelper124.getAmount12());
+      double position288 = Math.max(0.05, vec.getX()) + Math.max(0.05, unidentifiedHelper124.getAmount10());
+      double position289 = Math.max(0.05, vec.getY()) + Math.max(0.05, unidentifiedHelper124.getAmount11());
+      double position290 = Math.max(0.05, vec.getZ()) + Math.max(0.05, unidentifiedHelper124.getAmount12());
+      position285 *= 1.7;
+      position286 *= 1.7;
+      position287 *= 1.7;
+      position288 *= 1.7;
+      position289 *= 1.7;
+      position290 *= 1.7;
+      position285 = Math.max(-1.7, position285);
+      position286 = Math.max(-1.7, position286);
+      position287 = Math.max(-1.7, position287);
+      position288 = Math.min(1.7, position288);
+      position289 = Math.min(1.7, position289);
+      position290 = Math.min(1.7, position290);
+      BlockPosHelper blockPosHelper = createPosition48(position285, position286, position287, position288, position289, position290);
+      MutableVec3d unidentifiedHelper125 = unidentifiedHelper123.getValue39(49902194132505L);
+      MutableVec3d unidentifiedHelper126 = unidentifiedHelper123.getValue39(49902194132505L);
       BlockPosHelper blockPosHelper2 = new BlockPosHelper(unidentifiedHelper125, unidentifiedHelper126);
-      blockPosHelper2.pU();
-      double d8 = Math.min(0.0, blockPosHelper.a_ - unidentifiedHelper123.Qg());
-      double d9 = Math.min(0.0, blockPosHelper.b - unidentifiedHelper123.Qh());
-      double d10 = Math.min(0.0, blockPosHelper.c - unidentifiedHelper123.Qi());
-      double d11 = Math.max(0.0, blockPosHelper.d - unidentifiedHelper123.Qg());
-      double d12 = Math.max(0.0, blockPosHelper.e - unidentifiedHelper123.Qh());
-      double d13 = Math.max(0.0, blockPosHelper.f - unidentifiedHelper123.Qi());
-      blockPosHelper2.pV(d8, d9, d10);
-      blockPosHelper2.pW(d11, d12, d13);
-      Vec3d vec2 = this.FP().multiply(10.0);
-      return UnidentifiedUtils7.akD(2363386304566L, p(vec2.x, vec2.y, vec2.z), blockPosHelper2.pY(), blockPosHelper2.pX());
+      blockPosHelper2.computePosition27();
+      double position291 = Math.min(0.0, blockPosHelper.currentPosition - unidentifiedHelper123.getAmount10());
+      double position292 = Math.min(0.0, blockPosHelper.lastPosition - unidentifiedHelper123.getAmount11());
+      double position293 = Math.min(0.0, blockPosHelper.firstPosition - unidentifiedHelper123.getAmount12());
+      double position294 = Math.max(0.0, blockPosHelper.tempPosition - unidentifiedHelper123.getAmount10());
+      double position295 = Math.max(0.0, blockPosHelper.newPosition - unidentifiedHelper123.getAmount11());
+      double position296 = Math.max(0.0, blockPosHelper.oldPosition - unidentifiedHelper123.getAmount12());
+      blockPosHelper2.getPosition14(position291, position292, position293);
+      blockPosHelper2.getPosition15(position294, position295, position296);
+      Vec3d position297 = this.createEvent17().multiply(10.0);
+      return FastMathUtils.createPosition19(2363386304566L, createPosition50(position297.x, position297.y, position297.z), blockPosHelper2.createValue65(), blockPosHelper2.createPosition51());
    }
 
-   public UnidentifiedHelper12 FU(UnidentifiedHelper12 unidentifiedHelper123, UnidentifiedHelper12 unidentifiedHelper124) {
-      float f2 = UnidentifiedUtils7.akG(this.FO());
-      double d2 = Math.sqrt(unidentifiedHelper124.Qg() * unidentifiedHelper124.Qg() + unidentifiedHelper124.Qi() * unidentifiedHelper124.Qi());
-      double d3 = unidentifiedHelper123.Qq(49902194132505L).Qk().Qt();
-      double d4 = unidentifiedHelper124.Qt();
-      double d5 = Math.cos(f2);
-      d5 = (float)(d5 * d5 * Math.min(1.0, d4 / 0.4));
-      double d6 = 0.08;
+   public MutableVec3d computeVelocity2(MutableVec3d unidentifiedHelper123, MutableVec3d unidentifiedHelper124) {
+      float velocity37 = FastMathUtils.getPosition11(this.createEvent16());
+      double velocity38 = Math.sqrt(unidentifiedHelper124.getAmount10() * unidentifiedHelper124.getAmount10() + unidentifiedHelper124.getAmount12() * unidentifiedHelper124.getAmount12());
+      double velocity39 = unidentifiedHelper123.getValue39(49902194132505L).getValue33().getDistance2();
+      double velocity40 = unidentifiedHelper124.getDistance2();
+      double velocity41 = Math.cos(velocity37);
+      velocity41 = (float)(velocity41 * velocity41 * Math.min(1.0, velocity40 / 0.4));
+      double velocity42 = 0.08;
       if (client.player.getVelocity().getY() <= 0.0) {
          RegistryEntry registryEntry = StatusEffects.SLOW_FALLING;
          if (client.player.hasStatusEffect(registryEntry)) {
-            d6 = Math.min(0.08, 0.01);
+            velocity42 = Math.min(0.08, 0.01);
          }
       }
 
-      unidentifiedHelper123.Qn(0.0, d6 * (-1.0 + d5 * 0.75), '\u0000', 72181216, 0.0, (short)20956);
-      if (unidentifiedHelper123.Qh() < 0.0 && d2 > 0.0) {
-         double d7 = unidentifiedHelper123.Qh() * -0.1 * d5;
-         unidentifiedHelper123.Qn(unidentifiedHelper124.Qg() * d7 / d2, d7, '\u0000', 72181216, unidentifiedHelper124.Qi() * d7 / d2, (short)20956);
+      unidentifiedHelper123.getValue36(0.0, velocity42 * (-1.0 + velocity41 * 0.75), '\u0000', 72181216, 0.0, (short)20956);
+      if (unidentifiedHelper123.getAmount11() < 0.0 && velocity38 > 0.0) {
+         double velocity43 = unidentifiedHelper123.getAmount11() * -0.1 * velocity41;
+         unidentifiedHelper123.getValue36(unidentifiedHelper124.getAmount10() * velocity43 / velocity38, velocity43, '\u0000', 72181216, unidentifiedHelper124.getAmount12() * velocity43 / velocity38, (short)20956);
       }
 
-      if (f2 < 0.0F && d2 > 0.0) {
-         double d8 = d3 * -UnidentifiedUtils7.akI(f2) * 0.04;
-         unidentifiedHelper123.Qn(-unidentifiedHelper124.Qg() * d8 / d2, d8 * 3.2, '\u0000', 72181216, -unidentifiedHelper124.Qi() * d8 / d2, (short)20956);
+      if (velocity37 < 0.0F && velocity38 > 0.0) {
+         double position298 = velocity39 * -FastMathUtils.getAmount23(velocity37) * 0.04;
+         unidentifiedHelper123.getValue36(-unidentifiedHelper124.getAmount10() * position298 / velocity38, position298 * 3.2, '\u0000', 72181216, -unidentifiedHelper124.getAmount12() * position298 / velocity38, (short)20956);
       }
 
-      if (d2 > 0.0) {
-         unidentifiedHelper123.Qn((unidentifiedHelper124.Qg() / d2 * d3 - unidentifiedHelper123.Qg()) * 0.1, 0.0, '\u0000', 72181216, (unidentifiedHelper124.Qi() / d2 * d3 - unidentifiedHelper123.Qi()) * 0.1, (short)20956);
+      if (velocity38 > 0.0) {
+         unidentifiedHelper123.getValue36((unidentifiedHelper124.getAmount10() / velocity38 * velocity39 - unidentifiedHelper123.getAmount10()) * 0.1, 0.0, '\u0000', 72181216, (unidentifiedHelper124.getAmount12() / velocity38 * velocity39 - unidentifiedHelper123.getAmount12()) * 0.1, (short)20956);
       }
 
       return unidentifiedHelper123;
    }
 
-   private static BlockPosHelper n(double d2, double d3, double d4, double d5, double d6, double d7) {
-      return new BlockPosHelper(d2, d3, d4, d5, d6, 585733871, d7);
+   private static BlockPosHelper createPosition48(double position299, double position300, double position301, double position302, double position303, double position304) {
+      return new BlockPosHelper(position299, position300, position301, position302, position303, 585733871, position304);
    }
 
-   private static UnidentifiedHelper12 p(double d2, double d3, double d4) {
-      return new UnidentifiedHelper12(d2, d3, d4);
+   private static MutableVec3d createPosition50(double position305, double position306, double position307) {
+      return new MutableVec3d(position305, position306, position307);
    }
 }

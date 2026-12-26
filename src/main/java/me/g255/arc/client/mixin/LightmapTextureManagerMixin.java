@@ -33,33 +33,33 @@ public class LightmapTextureManagerMixin {
    private MinecraftClient client;
 
    @WrapOperation(method = "update(F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/texture/NativeImage;setColor(III)V"))
-   private void hookUpdate(NativeImage nativeImage, int n, int n2, int n3, Operation operation) {
-      UpdateEvent3 updateEvent3 = new UpdateEvent3(n3);
-      EventBusImpl.INSTANCE.rC(updateEvent3);
-      if (updateEvent3.aik()) {
-         nativeImage.setColor(n, n2, updateEvent3.aiX());
+   private void hookUpdate(NativeImage nativeImage, int event625, int event626, int event627, Operation operation) {
+      UpdateEvent3 updateEvent3 = new UpdateEvent3(event627);
+      EventBusImpl.INSTANCE.computeEvent2(updateEvent3);
+      if (updateEvent3.isCancelled()) {
+         nativeImage.setColor(event625, event626, updateEvent3.getEvent37());
       } else {
-         operation.call(new Object[]{nativeImage, n, n2, n3});
+         operation.call(new Object[]{nativeImage, event625, event626, event627});
       }
    }
 
    @Inject(method = "update(F)V", at = @At("HEAD"), cancellable = true)
-   private void hookUpdate(float f, CallbackInfo callbackInfo) {
+   private void hookUpdate(float event628, CallbackInfo callbackInfo) {
       UpdateEvent2 updateEvent2 = new UpdateEvent2();
-      EventBusImpl.INSTANCE.rC(updateEvent2);
+      EventBusImpl.INSTANCE.computeEvent2(updateEvent2);
       Color color = updateEvent2.getColor();
-      if (updateEvent2.aik()) {
+      if (updateEvent2.isCancelled()) {
          if (this.dirty) {
             this.dirty = false;
             this.client.getProfiler().push("lightTex");
             ClientWorld world2 = this.client.world;
             if (world2 != null) {
-               for (int n = 0; n < 16; n++) {
-                  for (int n2 = 0; n2 < 16; n2++) {
-                     if (n2 < 15) {
-                        this.image.setColor(n2, n, color.getRGB());
+               for (int index68 = 0; index68 < 16; index68++) {
+                  for (int index69 = 0; index69 < 16; index69++) {
+                     if (index69 < 15) {
+                        this.image.setColor(index69, index68, color.getRGB());
                      } else {
-                        this.image.setColor(n2, n, -1);
+                        this.image.setColor(index69, index68, -1);
                      }
                   }
                }

@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface BufferBuilderStorageMixin {
    @Accessor("entityVertexConsumers")
    @Mutable
-   void hookSetEntityVertexConsumers(Immediate var1);
+   void hookSetEntityVertexConsumers(Immediate entity10);
 }

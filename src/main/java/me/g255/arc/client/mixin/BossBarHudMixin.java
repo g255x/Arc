@@ -14,8 +14,8 @@ public class BossBarHudMixin {
    @Inject(method = "render(Lnet/minecraft/client/gui/DrawContext;)V", at = @At("HEAD"), cancellable = true)
    private void hookRender(DrawContext context, CallbackInfo callbackInfo) {
       RenderEvent4 renderEvent4 = new RenderEvent4(context);
-      EventBusImpl.INSTANCE.rC(renderEvent4);
-      if (renderEvent4.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent4);
+      if (renderEvent4.isCancelled()) {
          callbackInfo.cancel();
       }
    }

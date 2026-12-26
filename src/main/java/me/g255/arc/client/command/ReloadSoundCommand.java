@@ -6,20 +6,20 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class ReloadSoundCommand extends ClientCommand {
-   public static boolean o;
+   public static boolean oldIsCommand;
 
    public ReloadSoundCommand() {
-      super("ReloadSound", "Reloads the Minecraft sound system", aep("reloadsound"));
+      super("ReloadSound", "Reloads the Minecraft sound system", literal("reloadsound"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(ReloadSoundCommand::eU);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(ReloadSoundCommand::executeCommand30);
    }
 
-   private static int eU(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand30(CommandContext commandContext) throws CommandSyntaxException {
       client.getSoundManager().reloadSounds();
-      ChatUtils.UB("Reloaded the SoundSystem");
+      ChatUtils.sendMessage("Reloaded the SoundSystem");
       return 1;
    }
 }

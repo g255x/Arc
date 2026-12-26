@@ -3,28 +3,28 @@ package me.g255.arc.client.event.player;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetRotationVectorHookEvent extends Event {
    public LivingEntity living;
-   public float b;
-   public float c;
+   public float event36;
+   public float event37;
 
-   public GetRotationVectorHookEvent(LivingEntity living2, float f, float f2) {
+   public GetRotationVectorHookEvent(LivingEntity living2, float event199, float event200) {
       this.living = living2;
-      this.b = f;
-      this.c = f2;
+      this.event36 = event199;
+      this.event37 = event200;
    }
 
-   public final Vec3d nF() {
-      float f = this.c * (float) (Math.PI / 180.0);
-      float f2 = -this.b * (float) (Math.PI / 180.0);
-      float f3 = MathHelper.cos(f2);
-      float f4 = MathHelper.sin(f2);
-      float f5 = MathHelper.cos(f);
-      float f6 = MathHelper.sin(f);
-      return new Vec3d(f4 * f5, -f6, f3 * f5);
+   public final Vec3d createEvent73() {
+      float event201 = this.event37 * (float) (Math.PI / 180.0);
+      float event202 = -this.event36 * (float) (Math.PI / 180.0);
+      float event203 = MathHelper.cos(event202);
+      float event204 = MathHelper.sin(event202);
+      float vector7 = MathHelper.cos(event201);
+      float vector8 = MathHelper.sin(event201);
+      return new Vec3d(event204 * vector7, -vector8, event203 * vector7);
    }
 }

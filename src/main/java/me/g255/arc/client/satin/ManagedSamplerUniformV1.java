@@ -20,21 +20,21 @@ public final class ManagedSamplerUniformV1 extends ManagedSamplerUniformBase {
    }
 
    @Override
-   public void set(int n) {
-      this.set(Integer.valueOf(n));
+   public void set(int shader74) {
+      this.set(Integer.valueOf(shader74));
    }
 
    @Override
-   protected void set(Object obj) {
+   protected void set(Object shader75) {
       SamplerAccess[] samplerAccesss = this.targets;
-      if (samplerAccesss.length > 0 && this.cachedValue != obj) {
-         int n = samplerAccesss.length;
+      if (samplerAccesss.length > 0 && this.cachedValue != shader75) {
+         int shader76 = samplerAccesss.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            ((ShaderProgram)samplerAccesss[n2]).addSampler(this.name, obj);
+         for (int index250 = 0; index250 < shader76; index250++) {
+            ((ShaderProgram)samplerAccesss[index250]).addSampler(this.name, shader75);
          }
 
-         this.cachedValue = obj;
+         this.cachedValue = shader75;
       }
    }
 }

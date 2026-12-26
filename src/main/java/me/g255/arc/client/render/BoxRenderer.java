@@ -8,414 +8,414 @@ import net.minecraft.util.math.Vec3d;
 import me.g255.arc.client.Mc;
 import me.g255.arc.client.model.render.ShapeMode;
 import me.g255.arc.client.model.render.LinesTrianglesMode;
-import me.g255.arc.client.model.render.UnidentifiedOption;
-import me.g255.arc.client.utils.render.UnidentifiedHelper16;
-import me.g255.arc.client.utils.render.UnidentifiedUtils10;
+import me.g255.arc.client.model.render.ShaderUniformType;
+import me.g255.arc.client.utils.render.ColorManagerRenderHook;
+import me.g255.arc.client.utils.render.ColorManagerHolder;
 import me.g255.arc.client.utils.render.Vec3dGameRendererHelper;
 import me.g255.arc.client.utils.world.BoxRendererDirectionUtils;
 
 public class BoxRenderer {
-   public final Vec3dGameRendererHelper vec3dGameRendererHelper = new UnidentifiedHelper16(
-      UnidentifiedUtils10.colorManager, LinesTrianglesMode.Lines, UnidentifiedOption.Vec3, UnidentifiedOption.Color
+   public final Vec3dGameRendererHelper vec3dGameRendererHelper = new ColorManagerRenderHook(
+      ColorManagerHolder.colorManager, LinesTrianglesMode.Lines, ShaderUniformType.newCOLOR, ShaderUniformType.Color
    );
-   public final Vec3dGameRendererHelper vec3dGameRendererHelper2 = new UnidentifiedHelper16(
-      UnidentifiedUtils10.colorManager, LinesTrianglesMode.Triangles, UnidentifiedOption.Vec3, UnidentifiedOption.Color
+   public final Vec3dGameRendererHelper vec3dGameRendererHelper2 = new ColorManagerRenderHook(
+      ColorManagerHolder.colorManager, LinesTrianglesMode.Triangles, ShaderUniformType.newCOLOR, ShaderUniformType.Color
    );
 
-   public void YF() {
-      this.vec3dGameRendererHelper.px();
-      this.vec3dGameRendererHelper2.px();
+   public void createMatrix4() {
+      this.vec3dGameRendererHelper.createVector31();
+      this.vec3dGameRendererHelper2.createVector31();
    }
 
-   public void YG() {
-      this.vec3dGameRendererHelper.pG();
-      this.vec3dGameRendererHelper2.pG();
+   public void createMatrix5() {
+      this.vec3dGameRendererHelper.createValue64();
+      this.vec3dGameRendererHelper2.createValue64();
    }
 
-   public void YH(MatrixStack matrices) {
-      this.vec3dGameRendererHelper.pI(matrices);
-      this.vec3dGameRendererHelper2.pI(matrices);
+   public void renderMatrix13(MatrixStack matrices) {
+      this.vec3dGameRendererHelper.renderMatrix40(matrices);
+      this.vec3dGameRendererHelper2.renderMatrix40(matrices);
    }
 
-   public void YI(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2) {
+   public void computeMatrix8(double matrix339, double matrix340, double matrix341, double matrix342, double matrix343, double matrix344, Color color, Color matrix345) {
       this.vec3dGameRendererHelper
-         .pC(this.vec3dGameRendererHelper.py(d, d2, d3).pA(color).pB(), this.vec3dGameRendererHelper.py(d4, d5, d6).pA(color2).pB());
+         .putIndex(this.vec3dGameRendererHelper.putPosition(matrix339, matrix340, matrix341).computeColor35(color).nextVertexIndex(), this.vec3dGameRendererHelper.putPosition(matrix342, matrix343, matrix344).computeColor35(matrix345).nextVertexIndex());
    }
 
-   public void YJ(double d, double d2, double d3, double d4, double d5, double d6, Color color) {
-      this.YI(d, d2, d3, d4, d5, d6, color, color);
+   public void computeMatrix9(double matrix346, double matrix347, double matrix348, double matrix349, double matrix350, double matrix351, Color color) {
+      this.computeMatrix8(matrix346, matrix347, matrix348, matrix349, matrix350, matrix351, color, color);
    }
 
-   public void YK(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2, double d7) {
-      d7 /= 250.0;
+   public void computeColor9(double color456, double color457, double color458, double color459, double color460, double color461, Color color, Color color462, double color463) {
+      color463 /= 250.0;
       Vec3d vec = Mc.client.gameRenderer.getCamera().getPos();
-      double d8 = d4 - d;
-      double d9 = d5 - d2;
-      double d10 = d6 - d3;
-      double d11 = (d + d4) * 0.5 - vec.x;
-      double d12 = (d2 + d5) * 0.5 - vec.y;
-      double d13 = (d3 + d6) * 0.5 - vec.z;
-      double d14 = d9 * d13 - d10 * d12;
-      double d15 = d10 * d11 - d8 * d13;
-      double d16 = d8 * d12 - d9 * d11;
-      double d17 = Math.sqrt(d14 * d14 + d15 * d15 + d16 * d16);
-      if (d17 < 1.0E-10) {
-         if (Math.abs(d9) < 0.9) {
-            d14 = d10;
-            d15 = 0.0;
-            d16 = -d8;
+      double color464 = color459 - color456;
+      double color465 = color460 - color457;
+      double color466 = color461 - color458;
+      double color467 = (color456 + color459) * 0.5 - vec.x;
+      double color468 = (color457 + color460) * 0.5 - vec.y;
+      double color469 = (color458 + color461) * 0.5 - vec.z;
+      double color470 = color465 * color469 - color466 * color468;
+      double color471 = color466 * color467 - color464 * color469;
+      double vector204 = color464 * color468 - color465 * color467;
+      double vector205 = Math.sqrt(color470 * color470 + color471 * color471 + vector204 * vector204);
+      if (vector205 < 1.0E-10) {
+         if (Math.abs(color465) < 0.9) {
+            color470 = color466;
+            color471 = 0.0;
+            vector204 = -color464;
          } else {
-            d14 = 0.0;
-            d15 = -d10;
-            d16 = d9;
+            color470 = 0.0;
+            color471 = -color466;
+            vector204 = color465;
          }
 
-         d17 = Math.sqrt(d14 * d14 + d15 * d15 + d16 * d16);
-         if (d17 < 1.0E-10) {
+         vector205 = Math.sqrt(color470 * color470 + color471 * color471 + vector204 * vector204);
+         if (vector205 < 1.0E-10) {
             return;
          }
       }
 
-      double d18 = d7 * 0.5;
-      double d19 = d14 / d17 * d18;
-      double d20 = d15 / d17 * d18;
-      double d21 = d16 / d17 * d18;
+      double color472 = color463 * 0.5;
+      double color473 = color470 / vector205 * color472;
+      double color474 = color471 / vector205 * color472;
+      double color475 = vector204 / vector205 * color472;
       this.vec3dGameRendererHelper2
-         .pD(
-            this.vec3dGameRendererHelper2.py(d - d19, d2 - d20, d3 - d21).pA(color).pB(),
-            this.vec3dGameRendererHelper2.py(d + d19, d2 + d20, d3 + d21).pA(color).pB(),
-            this.vec3dGameRendererHelper2.py(d4 + d19, d5 + d20, d6 + d21).pA(color2).pB(),
-            this.vec3dGameRendererHelper2.py(d4 - d19, d5 - d20, d6 - d21).pA(color2).pB()
+         .getValue91(
+            this.vec3dGameRendererHelper2.putPosition(color456 - color473, color457 - color474, color458 - color475).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color456 + color473, color457 + color474, color458 + color475).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color459 + color473, color460 + color474, color461 + color475).computeColor35(color462).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color459 - color473, color460 - color474, color461 - color475).computeColor35(color462).nextVertexIndex()
          );
    }
 
-   public void YL(double d, double d2, double d3, double d4, double d5, double d6, Color color, double d7) {
-      this.YK(d, d2, d3, d4, d5, d6, color, color, d7);
+   public void computeColor10(double color476, double color477, double color478, double color479, double color480, double color481, Color color, double color482) {
+      this.computeColor9(color476, color477, color478, color479, color480, color481, color, color, color482);
    }
 
-   public void YM(short s, double d, double d2, double d3, double d4, double d5, double d6, int n, Color color, int n2) {
+   public void computeColor11(short color483, double color484, double color485, double color486, double color487, double color488, double color489, int color490, Color color, int color491) {
       if (color.getAlpha() > 0) {
-         int n3 = this.vec3dGameRendererHelper.py(d, d2, d3).pA(color).pB();
-         int n4 = this.vec3dGameRendererHelper.py(d, d2, d6).pA(color).pB();
-         int n5 = this.vec3dGameRendererHelper.py(d4, d2, d3).pA(color).pB();
-         int n6 = this.vec3dGameRendererHelper.py(d4, d2, d6).pA(color).pB();
-         int n7 = this.vec3dGameRendererHelper.py(d, d5, d3).pA(color).pB();
-         int n8 = this.vec3dGameRendererHelper.py(d, d5, d6).pA(color).pB();
-         int n9 = this.vec3dGameRendererHelper.py(d4, d5, d3).pA(color).pB();
-         int n10 = this.vec3dGameRendererHelper.py(d4, d5, d6).pA(color).pB();
-         if (n2 == 0) {
-            this.vec3dGameRendererHelper.pC(n3, n7);
-            this.vec3dGameRendererHelper.pC(n4, n8);
-            this.vec3dGameRendererHelper.pC(n5, n9);
-            this.vec3dGameRendererHelper.pC(n6, n10);
-            this.vec3dGameRendererHelper.pC(n3, n4);
-            this.vec3dGameRendererHelper.pC(n5, n6);
-            this.vec3dGameRendererHelper.pC(n3, n5);
-            this.vec3dGameRendererHelper.pC(n4, n6);
-            this.vec3dGameRendererHelper.pC(n7, n8);
-            this.vec3dGameRendererHelper.pC(n9, n10);
-            this.vec3dGameRendererHelper.pC(n7, n9);
-            this.vec3dGameRendererHelper.pC(n8, n10);
+         int color492 = this.vec3dGameRendererHelper.putPosition(color484, color485, color486).computeColor35(color).nextVertexIndex();
+         int color493 = this.vec3dGameRendererHelper.putPosition(color484, color485, color489).computeColor35(color).nextVertexIndex();
+         int color494 = this.vec3dGameRendererHelper.putPosition(color487, color485, color486).computeColor35(color).nextVertexIndex();
+         int color495 = this.vec3dGameRendererHelper.putPosition(color487, color485, color489).computeColor35(color).nextVertexIndex();
+         int color496 = this.vec3dGameRendererHelper.putPosition(color484, color488, color486).computeColor35(color).nextVertexIndex();
+         int color497 = this.vec3dGameRendererHelper.putPosition(color484, color488, color489).computeColor35(color).nextVertexIndex();
+         int color498 = this.vec3dGameRendererHelper.putPosition(color487, color488, color486).computeColor35(color).nextVertexIndex();
+         int color499 = this.vec3dGameRendererHelper.putPosition(color487, color488, color489).computeColor35(color).nextVertexIndex();
+         if (color491 == 0) {
+            this.vec3dGameRendererHelper.putIndex(color492, color496);
+            this.vec3dGameRendererHelper.putIndex(color493, color497);
+            this.vec3dGameRendererHelper.putIndex(color494, color498);
+            this.vec3dGameRendererHelper.putIndex(color495, color499);
+            this.vec3dGameRendererHelper.putIndex(color492, color493);
+            this.vec3dGameRendererHelper.putIndex(color494, color495);
+            this.vec3dGameRendererHelper.putIndex(color492, color494);
+            this.vec3dGameRendererHelper.putIndex(color493, color495);
+            this.vec3dGameRendererHelper.putIndex(color496, color497);
+            this.vec3dGameRendererHelper.putIndex(color498, color499);
+            this.vec3dGameRendererHelper.putIndex(color496, color498);
+            this.vec3dGameRendererHelper.putIndex(color497, color499);
          } else {
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)32) && BoxRendererDirectionUtils.Xl(n2, (byte)8)) {
-               this.vec3dGameRendererHelper.pC(n3, n7);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)32) && BoxRendererDirectionUtils.isFlag28(color491, (byte)8)) {
+               this.vec3dGameRendererHelper.putIndex(color492, color496);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)32) && BoxRendererDirectionUtils.Xl(n2, (byte)16)) {
-               this.vec3dGameRendererHelper.pC(n4, n8);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)32) && BoxRendererDirectionUtils.isFlag28(color491, (byte)16)) {
+               this.vec3dGameRendererHelper.putIndex(color493, color497);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)64) && BoxRendererDirectionUtils.Xl(n2, (byte)8)) {
-               this.vec3dGameRendererHelper.pC(n5, n9);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)64) && BoxRendererDirectionUtils.isFlag28(color491, (byte)8)) {
+               this.vec3dGameRendererHelper.putIndex(color494, color498);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)64) && BoxRendererDirectionUtils.Xl(n2, (byte)16)) {
-               this.vec3dGameRendererHelper.pC(n6, n10);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)64) && BoxRendererDirectionUtils.isFlag28(color491, (byte)16)) {
+               this.vec3dGameRendererHelper.putIndex(color495, color499);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)32) && BoxRendererDirectionUtils.Xl(n2, (byte)4)) {
-               this.vec3dGameRendererHelper.pC(n3, n4);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)32) && BoxRendererDirectionUtils.isFlag28(color491, (byte)4)) {
+               this.vec3dGameRendererHelper.putIndex(color492, color493);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)64) && BoxRendererDirectionUtils.Xl(n2, (byte)4)) {
-               this.vec3dGameRendererHelper.pC(n5, n6);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)64) && BoxRendererDirectionUtils.isFlag28(color491, (byte)4)) {
+               this.vec3dGameRendererHelper.putIndex(color494, color495);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)8) && BoxRendererDirectionUtils.Xl(n2, (byte)4)) {
-               this.vec3dGameRendererHelper.pC(n3, n5);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)8) && BoxRendererDirectionUtils.isFlag28(color491, (byte)4)) {
+               this.vec3dGameRendererHelper.putIndex(color492, color494);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)16) && BoxRendererDirectionUtils.Xl(n2, (byte)4)) {
-               this.vec3dGameRendererHelper.pC(n4, n6);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)16) && BoxRendererDirectionUtils.isFlag28(color491, (byte)4)) {
+               this.vec3dGameRendererHelper.putIndex(color493, color495);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)32) && BoxRendererDirectionUtils.Xl(n2, (byte)2)) {
-               this.vec3dGameRendererHelper.pC(n7, n8);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)32) && BoxRendererDirectionUtils.isFlag28(color491, (byte)2)) {
+               this.vec3dGameRendererHelper.putIndex(color496, color497);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)64) && BoxRendererDirectionUtils.Xl(n2, (byte)2)) {
-               this.vec3dGameRendererHelper.pC(n9, n10);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)64) && BoxRendererDirectionUtils.isFlag28(color491, (byte)2)) {
+               this.vec3dGameRendererHelper.putIndex(color498, color499);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)8) && BoxRendererDirectionUtils.Xl(n2, (byte)2)) {
-               this.vec3dGameRendererHelper.pC(n7, n9);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)8) && BoxRendererDirectionUtils.isFlag28(color491, (byte)2)) {
+               this.vec3dGameRendererHelper.putIndex(color496, color498);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n2, (byte)16) && BoxRendererDirectionUtils.Xl(n2, (byte)2)) {
-               this.vec3dGameRendererHelper.pC(n8, n10);
+            if (BoxRendererDirectionUtils.isFlag28(color491, (byte)16) && BoxRendererDirectionUtils.isFlag28(color491, (byte)2)) {
+               this.vec3dGameRendererHelper.putIndex(color497, color499);
             }
          }
 
-         this.vec3dGameRendererHelper.pF();
+         this.vec3dGameRendererHelper.createValue63();
       }
    }
 
-   public void YN(int n, int n2, int n3, Color color, long l, int n4) {
-      long temp = 45206904086668L ^ l ^ 48059560027898L;
-      int temp2 = (int)((45206904086668L ^ l ^ 48059560027898L) >>> 48);
-      int n5 = (int)((45206904086668L ^ l ^ 48059560027898L) << 16 >>> 48);
-      int n6 = (int)(temp << 32 >>> 32);
-      this.YM((short)n5, n, n2, n3, n + 1, n2 + 1, n3 + 1, n6, color, n4);
+   public void getColor5(int color500, int color501, int color502, Color color, long color503, int color504) {
+      long color505 = 45206904086668L ^ color503 ^ 48059560027898L;
+      int color506 = (int)((45206904086668L ^ color503 ^ 48059560027898L) >>> 48);
+      int color507 = (int)((45206904086668L ^ color503 ^ 48059560027898L) << 16 >>> 48);
+      int color508 = (int)(color505 << 32 >>> 32);
+      this.computeColor11((short)color507, color500, color501, color502, color500 + 1, color501 + 1, color502 + 1, color508, color, color504);
    }
 
-   public void YO(
-      double d,
-      double d2,
-      double d3,
-      double d4,
-      double d5,
-      double d6,
-      double d7,
-      double d8,
-      double d9,
-      double d10,
-      double d11,
-      double d12,
+   public void getColor6(
+      double color509,
+      double color510,
+      double color511,
+      double color512,
+      double color513,
+      double color514,
+      double color515,
+      double color516,
+      double color517,
+      double color518,
+      double color519,
+      double color520,
       Color color,
-      Color color2,
-      Color color3,
-      Color color4
+      Color color521,
+      Color color522,
+      Color color523
    ) {
       this.vec3dGameRendererHelper2
-         .pD(
-            this.vec3dGameRendererHelper2.py(d, d2, d3).pA(color4).pB(),
-            this.vec3dGameRendererHelper2.py(d4, d5, d6).pA(color).pB(),
-            this.vec3dGameRendererHelper2.py(d7, d8, d9).pA(color2).pB(),
-            this.vec3dGameRendererHelper2.py(d10, d11, d12).pA(color3).pB()
+         .getValue91(
+            this.vec3dGameRendererHelper2.putPosition(color509, color510, color511).computeColor35(color523).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color512, color513, color514).computeColor35(color).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color515, color516, color517).computeColor35(color521).nextVertexIndex(),
+            this.vec3dGameRendererHelper2.putPosition(color518, color519, color520).computeColor35(color522).nextVertexIndex()
          );
    }
 
-   public void YP(
-      double d,
-      double d2,
-      double d3,
-      double d4,
-      double d5,
-      double d6,
-      double d7,
-      double d8,
-      double d9,
-      double d10,
-      double d11,
-      double d12,
+   public void getColor7(
+      double color524,
+      double color525,
+      double color526,
+      double color527,
+      double color528,
+      double color529,
+      double color530,
+      double color531,
+      double color532,
+      double color533,
+      double color534,
+      double color535,
       Color color
    ) {
-      this.YO(d, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, color, color, color, color);
+      this.getColor6(color524, color525, color526, color527, color528, color529, color530, color531, color532, color533, color534, color535, color, color, color, color);
    }
 
-   public void YQ(double d, double d2, double d3, double d4, double d5, double d6, Color color) {
-      this.YP(d, d2, d3, d, d5, d3, d4, d5, d6, d4, d2, d6, color);
+   public void getColor8(double color536, double color537, double color538, double color539, double color540, double color541, Color color) {
+      this.getColor7(color536, color537, color538, color536, color540, color538, color539, color540, color541, color539, color537, color541, color);
    }
 
-   public void YR(double d, double d2, double d3, double d4, double d5, Color color) {
-      this.YP(d, d2, d3, d, d2, d5, d4, d2, d5, d4, d2, d3, color);
+   public void getColor9(double color542, double color543, double color544, double color545, double color546, Color color) {
+      this.getColor7(color542, color543, color544, color542, color543, color546, color545, color543, color546, color545, color543, color544, color);
    }
 
-   public void YS(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2) {
-      this.YO(d, d2, d3, d, d5, d3, d4, d5, d6, d4, d2, d6, color, color, color2, color2);
+   public void getColor10(double color547, double color548, double color549, double color550, double color551, double color552, Color color, Color color553) {
+      this.getColor6(color547, color548, color549, color547, color551, color549, color550, color551, color552, color550, color548, color552, color, color, color553, color553);
    }
 
-   public void YT(
-      double d,
-      double d2,
-      double d3,
-      double d4,
-      double d5,
-      double d6,
-      double d7,
-      double d8,
-      double d9,
-      double d10,
-      double d11,
-      double d12,
+   public void getColor11(
+      double color554,
+      double color555,
+      double color556,
+      double color557,
+      double color558,
+      double color559,
+      double color560,
+      double color561,
+      double color562,
+      double color563,
+      double color564,
+      double color565,
       Color color,
-      Color color2,
+      Color color566,
       ShapeMode shapeMode
    ) {
-      if (shapeMode.KK()) {
-         int n = this.vec3dGameRendererHelper.py(d, d2, d3).pA(color2).pB();
-         int n2 = this.vec3dGameRendererHelper.py(d4, d5, d6).pA(color2).pB();
-         int n3 = this.vec3dGameRendererHelper.py(d7, d8, d9).pA(color2).pB();
-         int n4 = this.vec3dGameRendererHelper.py(d10, d11, d12).pA(color2).pB();
-         this.vec3dGameRendererHelper.pC(n, n2);
-         this.vec3dGameRendererHelper.pC(n2, n3);
-         this.vec3dGameRendererHelper.pC(n3, n4);
-         this.vec3dGameRendererHelper.pC(n4, n);
+      if (shapeMode.isSide()) {
+         int color567 = this.vec3dGameRendererHelper.putPosition(color554, color555, color556).computeColor35(color566).nextVertexIndex();
+         int color568 = this.vec3dGameRendererHelper.putPosition(color557, color558, color559).computeColor35(color566).nextVertexIndex();
+         int color569 = this.vec3dGameRendererHelper.putPosition(color560, color561, color562).computeColor35(color566).nextVertexIndex();
+         int color570 = this.vec3dGameRendererHelper.putPosition(color563, color564, color565).computeColor35(color566).nextVertexIndex();
+         this.vec3dGameRendererHelper.putIndex(color567, color568);
+         this.vec3dGameRendererHelper.putIndex(color568, color569);
+         this.vec3dGameRendererHelper.putIndex(color569, color570);
+         this.vec3dGameRendererHelper.putIndex(color570, color567);
       }
 
-      if (shapeMode.KL()) {
-         this.YP(d, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, color);
+      if (shapeMode.isSide2()) {
+         this.getColor7(color554, color555, color556, color557, color558, color559, color560, color561, color562, color563, color564, color565, color);
       }
    }
 
-   public void YU(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2, ShapeMode shapeMode) {
-      this.YT(d, d2, d3, d, d5, d3, d4, d5, d6, d4, d2, d6, color, color2, shapeMode);
+   public void computeColor12(double color571, double color572, double color573, double color574, double color575, double color576, Color color, Color color577, ShapeMode shapeMode) {
+      this.getColor11(color571, color572, color573, color571, color575, color573, color574, color575, color576, color574, color572, color576, color, color577, shapeMode);
    }
 
-   public void YV(double d, double d2, double d3, double d4, double d5, Color color, Color color2, ShapeMode shapeMode) {
-      this.YT(d, d2, d3, d, d2, d5, d4, d2, d5, d4, d2, d3, color, color2, shapeMode);
+   public void computeColor13(double color578, double color579, double color580, double color581, double color582, Color color, Color color583, ShapeMode shapeMode) {
+      this.getColor11(color578, color579, color580, color578, color579, color582, color581, color579, color582, color581, color579, color580, color, color583, shapeMode);
    }
 
-   public void YW(double d, double d2, double d3, double d4, double d5, double d6, Color color, int n) {
+   public void computeColor14(double color584, double color585, double color586, double color587, double color588, double color589, Color color, int color590) {
       if (color.getAlpha() > 0) {
-         int n2 = this.vec3dGameRendererHelper2.py(d, d2, d3).pA(color).pB();
-         int n3 = this.vec3dGameRendererHelper2.py(d, d2, d6).pA(color).pB();
-         int n4 = this.vec3dGameRendererHelper2.py(d4, d2, d3).pA(color).pB();
-         int n5 = this.vec3dGameRendererHelper2.py(d4, d2, d6).pA(color).pB();
-         int n6 = this.vec3dGameRendererHelper2.py(d, d5, d3).pA(color).pB();
-         int n7 = this.vec3dGameRendererHelper2.py(d, d5, d6).pA(color).pB();
-         int n8 = this.vec3dGameRendererHelper2.py(d4, d5, d3).pA(color).pB();
-         int n9 = this.vec3dGameRendererHelper2.py(d4, d5, d6).pA(color).pB();
-         if (n == 0) {
-            this.vec3dGameRendererHelper2.pD(n2, n3, n7, n6);
-            this.vec3dGameRendererHelper2.pD(n4, n8, n9, n5);
-            this.vec3dGameRendererHelper2.pD(n2, n6, n8, n4);
-            this.vec3dGameRendererHelper2.pD(n3, n5, n9, n7);
-            this.vec3dGameRendererHelper2.pD(n2, n4, n5, n3);
-            this.vec3dGameRendererHelper2.pD(n6, n7, n9, n8);
+         int color591 = this.vec3dGameRendererHelper2.putPosition(color584, color585, color586).computeColor35(color).nextVertexIndex();
+         int color592 = this.vec3dGameRendererHelper2.putPosition(color584, color585, color589).computeColor35(color).nextVertexIndex();
+         int color593 = this.vec3dGameRendererHelper2.putPosition(color587, color585, color586).computeColor35(color).nextVertexIndex();
+         int color594 = this.vec3dGameRendererHelper2.putPosition(color587, color585, color589).computeColor35(color).nextVertexIndex();
+         int color595 = this.vec3dGameRendererHelper2.putPosition(color584, color588, color586).computeColor35(color).nextVertexIndex();
+         int color596 = this.vec3dGameRendererHelper2.putPosition(color584, color588, color589).computeColor35(color).nextVertexIndex();
+         int color597 = this.vec3dGameRendererHelper2.putPosition(color587, color588, color586).computeColor35(color).nextVertexIndex();
+         int color598 = this.vec3dGameRendererHelper2.putPosition(color587, color588, color589).computeColor35(color).nextVertexIndex();
+         if (color590 == 0) {
+            this.vec3dGameRendererHelper2.getValue91(color591, color592, color596, color595);
+            this.vec3dGameRendererHelper2.getValue91(color593, color597, color598, color594);
+            this.vec3dGameRendererHelper2.getValue91(color591, color595, color597, color593);
+            this.vec3dGameRendererHelper2.getValue91(color592, color594, color598, color596);
+            this.vec3dGameRendererHelper2.getValue91(color591, color593, color594, color592);
+            this.vec3dGameRendererHelper2.getValue91(color595, color596, color598, color597);
          } else {
-            if (BoxRendererDirectionUtils.Xl(n, (byte)32)) {
-               this.vec3dGameRendererHelper2.pD(n2, n3, n7, n6);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)32)) {
+               this.vec3dGameRendererHelper2.getValue91(color591, color592, color596, color595);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n, (byte)64)) {
-               this.vec3dGameRendererHelper2.pD(n4, n8, n9, n5);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)64)) {
+               this.vec3dGameRendererHelper2.getValue91(color593, color597, color598, color594);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n, (byte)8)) {
-               this.vec3dGameRendererHelper2.pD(n2, n6, n8, n4);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)8)) {
+               this.vec3dGameRendererHelper2.getValue91(color591, color595, color597, color593);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n, (byte)16)) {
-               this.vec3dGameRendererHelper2.pD(n3, n5, n9, n7);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)16)) {
+               this.vec3dGameRendererHelper2.getValue91(color592, color594, color598, color596);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n, (byte)4)) {
-               this.vec3dGameRendererHelper2.pD(n2, n4, n5, n3);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)4)) {
+               this.vec3dGameRendererHelper2.getValue91(color591, color593, color594, color592);
             }
 
-            if (BoxRendererDirectionUtils.Xl(n, (byte)2)) {
-               this.vec3dGameRendererHelper2.pD(n6, n7, n9, n8);
+            if (BoxRendererDirectionUtils.isFlag28(color590, (byte)2)) {
+               this.vec3dGameRendererHelper2.getValue91(color595, color596, color598, color597);
             }
          }
 
-         this.vec3dGameRendererHelper2.pF();
+         this.vec3dGameRendererHelper2.createValue63();
       }
    }
 
-   public void YX(int n, int n2, int n3, Color color, int n4) {
-      this.YW(n, n2, n3, n + 1, n2 + 1, n3 + 1, color, n4);
+   public void getColor12(int color599, int color600, int color601, Color color, int color602) {
+      this.computeColor14(color599, color600, color601, color599 + 1, color600 + 1, color601 + 1, color, color602);
    }
 
-   public void YY(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2, ShapeMode shapeMode, int n) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, d, d2, d3, d4, d5, d6, -109391825, color2, n);
+   public void getColor13(double color603, double color604, double color605, double color606, double color607, double color608, Color color, Color color609, ShapeMode shapeMode, int color610) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, color603, color604, color605, color606, color607, color608, -109391825, color609, color610);
       }
 
-      if (shapeMode.KL()) {
-         this.YW(d, d2, d3, d4, d5, d6, color, n);
-      }
-   }
-
-   public void YZ(BlockPos pos, Color color, Color color2, ShapeMode shapeMode) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, -109391825, color2, 0);
-      }
-
-      if (shapeMode.KL()) {
-         this.YW(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, color, 0);
+      if (shapeMode.isSide2()) {
+         this.computeColor14(color603, color604, color605, color606, color607, color608, color, color610);
       }
    }
 
-   public void Za(Box box, Color color, Color color2, ShapeMode shapeMode, int n) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, -109391825, color2, n);
+   public void computeColor15(BlockPos pos, Color color, Color color611, ShapeMode shapeMode) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, -109391825, color611, 0);
       }
 
-      if (shapeMode.KL()) {
-         this.YW(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, color, n);
-      }
-   }
-
-   public void Zb(double d, double d2, double d3, double d4, double d5, double d6, Color color, Color color2, ShapeMode shapeMode) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, d, d2, d3, d4, d5, d6, -109391825, color2, 0);
-      }
-
-      if (shapeMode.KL()) {
-         this.YW(d, d2, d3, d4, d5, d6, color, 0);
+      if (shapeMode.isSide2()) {
+         this.computeColor14(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, color, 0);
       }
    }
 
-   public void Zc(BlockPos pos, Color color, Color color2, ShapeMode shapeMode) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, -109391825, color2, 0);
+   public void computeColor16(Box box, Color color, Color color612, ShapeMode shapeMode, int color613) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, -109391825, color612, color613);
       }
 
-      if (shapeMode.KL()) {
-         this.YW(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, color, 0);
-      }
-   }
-
-   public void Zd(Box box, Color color, Color color2, ShapeMode shapeMode) {
-      if (shapeMode.KK()) {
-         this.YM((short)15019, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, -109391825, color2, 0);
-      }
-
-      if (shapeMode.KL()) {
-         this.YW(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, color, 0);
+      if (shapeMode.isSide2()) {
+         this.computeColor14(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, color, color613);
       }
    }
 
-   public void Ze(Box box, ShapeMode shapeMode, Color color, Color color2) {
-      double d = box.minX;
-      double d2 = box.minY;
-      double d3 = box.minZ;
-      double d4 = box.maxX;
-      double d5 = box.maxY;
-      double d6 = box.maxZ;
-      if (shapeMode.KK()) {
-         this.YI(d, d2, d3, d, d5, d3, color2, color);
-         this.YI(d, d2, d6, d, d5, d6, color2, color);
-         this.YI(d4, d2, d3, d4, d5, d3, color2, color);
-         this.YI(d4, d2, d6, d4, d5, d6, color2, color);
-         this.YJ(d, d2, d3, d4, d2, d3, color2);
-         this.YJ(d, d5, d3, d4, d5, d3, color);
-         this.YJ(d, d2, d6, d4, d2, d6, color2);
-         this.YJ(d, d5, d6, d4, d5, d6, color);
-         this.YJ(d, d2, d3, d, d2, d6, color2);
-         this.YJ(d, d5, d3, d, d5, d6, color);
-         this.YJ(d4, d2, d3, d4, d2, d6, color2);
-         this.YJ(d4, d5, d3, d4, d5, d6, color);
+   public void getColor14(double color614, double color615, double color616, double color617, double color618, double color619, Color color, Color color620, ShapeMode shapeMode) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, color614, color615, color616, color617, color618, color619, -109391825, color620, 0);
       }
 
-      if (shapeMode.KL()) {
-         this.YP(d, d5, d3, d, d5, d6, d4, d5, d6, d4, d5, d3, color);
-         this.YP(d, d2, d3, d, d2, d6, d4, d2, d6, d4, d2, d3, color2);
-         this.YS(d, d2, d3, d4, d5, d3, color, color2);
-         this.YS(d, d2, d6, d4, d5, d6, color, color2);
-         this.YS(d, d2, d3, d, d5, d6, color, color2);
-         this.YS(d4, d2, d3, d4, d5, d6, color, color2);
+      if (shapeMode.isSide2()) {
+         this.computeColor14(color614, color615, color616, color617, color618, color619, color, 0);
+      }
+   }
+
+   public void computeColor17(BlockPos pos, Color color, Color color621, ShapeMode shapeMode) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, -109391825, color621, 0);
+      }
+
+      if (shapeMode.isSide2()) {
+         this.computeColor14(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1, color, 0);
+      }
+   }
+
+   public void computeColor18(Box box, Color color, Color color622, ShapeMode shapeMode) {
+      if (shapeMode.isSide()) {
+         this.computeColor11((short)15019, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, -109391825, color622, 0);
+      }
+
+      if (shapeMode.isSide2()) {
+         this.computeColor14(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, color, 0);
+      }
+   }
+
+   public void getColor15(Box box, ShapeMode shapeMode, Color color, Color color623) {
+      double color624 = box.minX;
+      double color625 = box.minY;
+      double color626 = box.minZ;
+      double color627 = box.maxX;
+      double color628 = box.maxY;
+      double color629 = box.maxZ;
+      if (shapeMode.isSide()) {
+         this.computeMatrix8(color624, color625, color626, color624, color628, color626, color623, color);
+         this.computeMatrix8(color624, color625, color629, color624, color628, color629, color623, color);
+         this.computeMatrix8(color627, color625, color626, color627, color628, color626, color623, color);
+         this.computeMatrix8(color627, color625, color629, color627, color628, color629, color623, color);
+         this.computeMatrix9(color624, color625, color626, color627, color625, color626, color623);
+         this.computeMatrix9(color624, color628, color626, color627, color628, color626, color);
+         this.computeMatrix9(color624, color625, color629, color627, color625, color629, color623);
+         this.computeMatrix9(color624, color628, color629, color627, color628, color629, color);
+         this.computeMatrix9(color624, color625, color626, color624, color625, color629, color623);
+         this.computeMatrix9(color624, color628, color626, color624, color628, color629, color);
+         this.computeMatrix9(color627, color625, color626, color627, color625, color629, color623);
+         this.computeMatrix9(color627, color628, color626, color627, color628, color629, color);
+      }
+
+      if (shapeMode.isSide2()) {
+         this.getColor7(color624, color628, color626, color624, color628, color629, color627, color628, color629, color627, color628, color626, color);
+         this.getColor7(color624, color625, color626, color624, color625, color629, color627, color625, color629, color627, color625, color626, color623);
+         this.getColor10(color624, color625, color626, color627, color628, color626, color, color623);
+         this.getColor10(color624, color625, color629, color627, color628, color629, color, color623);
+         this.getColor10(color624, color625, color626, color624, color628, color629, color, color623);
+         this.getColor10(color627, color625, color626, color627, color628, color629, color, color623);
       }
    }
 }

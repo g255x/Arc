@@ -59,7 +59,7 @@ import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper21;
+import me.g255.arc.client.utils.movement.MovementRotation;
 import me.g255.arc.client.utils.render.WorldUtils;
 import me.g255.arc.client.utils.world.BlockUtils;
 import me.g255.arc.client.utils.world.BoxUtils;
@@ -67,9 +67,9 @@ import me.g255.arc.client.utils.world.DirectionUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Velocity extends Module5 {
-   private static final int[] a = new int[]{1, 0, -1};
-   private static final double[] b = new double[]{0.3, -0.3};
-   private static final double c = 0.001;
+   private static final int[] setting88 = new int[]{1, 0, -1};
+   private static final double[] setting89 = new double[]{0.3, -0.3};
+   private static final double setting90 = 0.001;
    private static Velocity INSTANCE;
    Setting knockback = this.registerSetting(new BooleanSetting("Knockback", "Removes player knockback velocity", true));
    Setting explosion = this.registerSetting(new BooleanSetting("Explosion", "Removes player explosion velocity", true));
@@ -90,7 +90,7 @@ public class Velocity extends Module5 {
    Setting noPushBlocks = this.registerSetting(new BooleanSetting("NoPush-Blocks", "Prevents being pushed out of blocks", true));
    Setting noPushLiquids = this.registerSetting(new BooleanSetting("NoPush-Liquids", "Prevents being pushed by flowing liquids", true));
    Setting noPushFishhook = this.registerSetting(new BooleanSetting("NoPush-Fishhook", "Prevents being pulled by fishing rod hooks", true));
-   private boolean w;
+   private boolean isSetting78;
    private boolean x;
    public Stopwatch stopwatch = new StopwatchImpl();
 
@@ -99,19 +99,19 @@ public class Velocity extends Module5 {
       INSTANCE = this;
    }
 
-   public static Velocity amX() {
+   public static Velocity createSetting76() {
       return INSTANCE;
    }
 
-   public static boolean amY() {
-      return amZ(client.player, client.player.getBoundingBox());
+   public static boolean isVelocity2() {
+      return isVelocity3(client.player, client.player.getBoundingBox());
    }
 
-   public static boolean amZ(Entity entity2, Box box) {
-      BlockCollisionSpliterator blockCollisionSpliterator = a(client.world, entity2, box, new BiFunction() {
+   public static boolean isVelocity3(Entity velocity100, Box box) {
+      BlockCollisionSpliterator blockCollisionSpliterator = createVelocity(client.world, velocity100, box, new BiFunction() {
          @Override
          public Object apply(Object box, Object var2x) {
-            return Velocity.anv((Mutable)box, (VoxelShape)var2x);
+            return Velocity.getEvent40((Mutable)box, (VoxelShape)var2x);
          }
       });
 
@@ -125,73 +125,73 @@ public class Velocity extends Module5 {
    }
 
    @Override
-   public String hy() {
-      if (this.mode.atx() == VelocityNormalGrimMode.NORMAL) {
-         Object[] temp = new Object[2];
-         Setting setting2 = this.horizontal;
-         DecimalFormat decimalFormat = bo;
-         Object[] objs = temp;
-         temp = temp;
-         Object[] temp2 = objs;
-         DecimalFormat temp3 = decimalFormat;
-         Object obj = setting2.atx();
-         temp2[0] = temp3.format(obj);
-         setting2 = this.vertical;
-         decimalFormat = bo;
-         objs = temp;
-         Object[] objs2 = temp;
-         temp = objs;
-         DecimalFormat temp4 = decimalFormat;
-         Object obj2 = setting2.atx();
-         temp[1] = temp4.format(obj2);
-         return String.format("H:%s%%, V:%s%%", objs2);
+   public String getModuleInfo() {
+      if (this.mode.getValue() == VelocityNormalGrimMode.NORMAL) {
+         Object[] setting587 = new Object[2];
+         Setting setting588 = this.horizontal;
+         DecimalFormat decimalFormat = module12;
+         Object[] setting589 = setting587;
+         setting587 = setting587;
+         Object[] setting590 = setting589;
+         DecimalFormat setting591 = decimalFormat;
+         Object setting592 = setting588.getValue();
+         setting590[0] = setting591.format(setting592);
+         setting588 = this.vertical;
+         decimalFormat = module12;
+         setting589 = setting587;
+         Object[] setting593 = setting587;
+         setting587 = setting589;
+         DecimalFormat setting594 = decimalFormat;
+         Object setting595 = setting588.getValue();
+         setting587[1] = setting594.format(setting595);
+         return String.format("H:%s%%, V:%s%%", setting593);
       } else {
-         return DirectionUtils.apW((Enum)this.mode.atx());
+         return DirectionUtils.getWorld2((Enum)this.mode.getValue());
       }
    }
 
    @Override
-   public void awe() {
-      if (this.w) {
-         if (this.mode.atx() == VelocityNormalGrimMode.GRIM) {
-            ServerManager temp = Managers.serverManager;
-            Full full = new Full(
+   public void enable() {
+      if (this.isSetting78) {
+         if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY) {
+            ServerManager packet296 = Managers.serverManager;
+            Full packet297 = new Full(
                client.player.getX(), client.player.getY(), client.player.getZ(), client.player.lastYaw, client.player.lastPitch, client.player.isOnGround()
             );
-            temp.iO('\uf560', full);
-            BlockPos pos = this.ani();
+            packet296.sendPacket('\uf560', packet297);
+            BlockPos pos = this.createEvent45();
             if (pos != null) {
                PlayerActionC2SPacket playerActionC2SPacket = new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, pos, client.player.getHorizontalFacing().getOpposite());
                client.getNetworkHandler().sendPacket((Packet)playerActionC2SPacket);
             }
          }
 
-         this.w = false;
+         this.isSetting78 = false;
       }
    }
 
-   public boolean ana(ExplosionS2CPacket explosionS2CPacket) {
-      if ((Boolean)this.explosion.atx()) {
+   public boolean isPacket16(ExplosionS2CPacket explosionS2CPacket) {
+      if ((Boolean)this.explosion.getValue()) {
          if (explosionS2CPacket.getPlayerVelocityX() == 0.0F
             && explosionS2CPacket.getPlayerVelocityZ() == 0.0F
             && (explosionS2CPacket.getPlayerVelocityY() == 0.0F || explosionS2CPacket.getPlayerVelocityY() < 0.0F && client.player.isOnGround())) {
             return false;
          }
 
-         if ((Boolean)this.onlyPhased.atx() && !amY()) {
+         if ((Boolean)this.onlyPhased.getValue() && !isVelocity2()) {
             return false;
          }
 
-         int n;
-         if ((n = ((VelocityNormalGrimMode)this.mode.atx()).ordinal()) != 0) {
-            if (n == 1) {
-               if (!Managers.antiCheatManager.Uh(((Integer)this.lagPause.atx()).intValue())) {
+         int setting596;
+         if ((setting596 = ((VelocityNormalGrimMode)this.mode.getValue()).ordinal()) != 0) {
+            if (setting596 == 1) {
+               if (!Managers.antiCheatManager.isPosition30(((Integer)this.lagPause.getValue()).intValue())) {
                   return false;
                }
 
-               if (amY() || this.ani() != null || (Boolean)this.staticSetting.atx() && anr()) {
+               if (isVelocity2() || this.createEvent45() != null || (Boolean)this.staticSetting.getValue() && isVelocity5()) {
                   if (!this.x) {
-                     this.w = true;
+                     this.isSetting78 = true;
                   }
 
                   return true;
@@ -200,21 +200,21 @@ public class Velocity extends Module5 {
                return false;
             }
          } else {
-            if ((Float)this.horizontal.atx() == 0.0F && (Float)this.vertical.atx() == 0.0F) {
+            if ((Float)this.horizontal.getValue() == 0.0F && (Float)this.vertical.getValue() == 0.0F) {
                return true;
             }
 
-            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityX(explosionS2CPacket.getPlayerVelocityX() * ((Float)this.horizontal.atx() / 100.0F));
-            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityY(explosionS2CPacket.getPlayerVelocityY() * ((Float)this.vertical.atx() / 100.0F));
-            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityZ(explosionS2CPacket.getPlayerVelocityZ() * ((Float)this.horizontal.atx() / 100.0F));
+            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityX(explosionS2CPacket.getPlayerVelocityX() * ((Float)this.horizontal.getValue() / 100.0F));
+            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityY(explosionS2CPacket.getPlayerVelocityY() * ((Float)this.vertical.getValue() / 100.0F));
+            ((ExplosionS2CPacketMixin)explosionS2CPacket).setPlayerVelocityZ(explosionS2CPacket.getPlayerVelocityZ() * ((Float)this.horizontal.getValue() / 100.0F));
          }
       }
 
       return false;
    }
 
-   public boolean anb(EntityVelocityUpdateS2CPacket entityVelocityUpdateS2CPacket) {
-      if (!(Boolean)this.knockback.atx()) {
+   public boolean isPacket17(EntityVelocityUpdateS2CPacket entityVelocityUpdateS2CPacket) {
+      if (!(Boolean)this.knockback.getValue()) {
          return false;
       }
 
@@ -225,32 +225,32 @@ public class Velocity extends Module5 {
       if (entityVelocityUpdateS2CPacket.getVelocityX() != 0.0
          || entityVelocityUpdateS2CPacket.getVelocityZ() != 0.0
          || entityVelocityUpdateS2CPacket.getVelocityY() != 0.0 && (!(entityVelocityUpdateS2CPacket.getVelocityY() < 0.0) || !client.player.isOnGround())) {
-         if ((Boolean)this.onlyPhased.atx()) {
-            if (!amY() && (!(Boolean)this.trapped.atx() || !this.anl())) {
+         if ((Boolean)this.onlyPhased.getValue()) {
+            if (!isVelocity2() && (!(Boolean)this.trapped.getValue() || !this.isPosition47())) {
                return false;
             }
 
-            if ((Boolean)this.groundOnly.atx() && !client.player.isOnGround()) {
+            if ((Boolean)this.groundOnly.getValue() && !client.player.isOnGround()) {
                return false;
             }
          }
 
-         int n;
-         if ((n = ((VelocityNormalGrimMode)this.mode.atx()).ordinal()) != 0) {
-            if (n != 1) {
+         int setting597;
+         if ((setting597 = ((VelocityNormalGrimMode)this.mode.getValue()).ordinal()) != 0) {
+            if (setting597 != 1) {
                return false;
             }
 
-            if (!Managers.antiCheatManager.Uh(((Integer)this.lagPause.atx()).intValue()) && this.stopwatch.afq((Number)this.pearlPass.atx())) {
+            if (!Managers.antiCheatManager.isPosition30(((Integer)this.lagPause.getValue()).intValue()) && this.stopwatch.hasElapsed((Number)this.pearlPass.getValue())) {
                return false;
             }
 
-            if (amY() || this.ani() != null || (Boolean)this.staticSetting.atx() && anr()) {
+            if (isVelocity2() || this.createEvent45() != null || (Boolean)this.staticSetting.getValue() && isVelocity5()) {
                if (!this.x) {
-                  this.w = true;
+                  this.isSetting78 = true;
                }
 
-               if ((Boolean)this.resetVelocity.atx()) {
+               if ((Boolean)this.resetVelocity.getValue()) {
                   ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityX(0);
                   ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityY(0);
                   ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityZ(0);
@@ -262,14 +262,14 @@ public class Velocity extends Module5 {
                return false;
             }
          } else {
-            if ((Float)this.horizontal.atx() != 0.0F || (Float)this.vertical.atx() != 0.0F) {
-               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityX((int)(entityVelocityUpdateS2CPacket.getVelocityX() * ((Float)this.horizontal.atx() / 100.0F)));
-               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityY((int)(entityVelocityUpdateS2CPacket.getVelocityY() * ((Float)this.vertical.atx() / 100.0F)));
-               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityZ((int)(entityVelocityUpdateS2CPacket.getVelocityZ() * ((Float)this.horizontal.atx() / 100.0F)));
+            if ((Float)this.horizontal.getValue() != 0.0F || (Float)this.vertical.getValue() != 0.0F) {
+               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityX((int)(entityVelocityUpdateS2CPacket.getVelocityX() * ((Float)this.horizontal.getValue() / 100.0F)));
+               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityY((int)(entityVelocityUpdateS2CPacket.getVelocityY() * ((Float)this.vertical.getValue() / 100.0F)));
+               ((EntityVelocityUpdateS2CPacketMixin)entityVelocityUpdateS2CPacket).setVelocityZ((int)(entityVelocityUpdateS2CPacket.getVelocityZ() * ((Float)this.horizontal.getValue() / 100.0F)));
                return false;
             }
 
-            if (!(Boolean)this.resetVelocity.atx()) {
+            if (!(Boolean)this.resetVelocity.getValue()) {
                return true;
             }
 
@@ -279,69 +279,69 @@ public class Velocity extends Module5 {
             return false;
          }
       } else {
-         return !(Boolean)this.resetVelocity.atx();
+         return !(Boolean)this.resetVelocity.getValue();
       }
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof EntityVelocityUpdateS2CPacket) {
-            if (this.anb((EntityVelocityUpdateS2CPacket)packet2)) {
-               channelRead0Event.aim();
+         Packet event1291 = channelRead0Event.getPacket();
+         if (event1291 instanceof EntityVelocityUpdateS2CPacket) {
+            if (this.isPacket17((EntityVelocityUpdateS2CPacket)event1291)) {
+               channelRead0Event.cancel();
             }
          } else {
-            packet2 = channelRead0Event.getPacket();
-            if (packet2 instanceof ExplosionS2CPacket) {
-               if (this.ana((ExplosionS2CPacket)packet2)) {
-                  MinecraftClient temp = client;
-                  final ExplosionS2CPacket explosionS2CPacket = (ExplosionS2CPacket)packet2;
+            event1291 = channelRead0Event.getPacket();
+            if (event1291 instanceof ExplosionS2CPacket) {
+               if (this.isPacket16((ExplosionS2CPacket)event1291)) {
+                  MinecraftClient event1292 = client;
+                  final ExplosionS2CPacket explosionS2CPacket = (ExplosionS2CPacket)event1291;
                   Runnable runnable = new Runnable() {
                      @Override
                      public void run() {
-                        Velocity.anu(explosionS2CPacket);
+                        Velocity.computeEvent60(explosionS2CPacket);
                      }
                   };
-                  temp.executeSync(runnable);
-                  channelRead0Event.aim();
+                  event1292.executeSync(runnable);
+                  channelRead0Event.cancel();
                }
             } else {
-               packet2 = channelRead0Event.getPacket();
-               if (packet2 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)packet2).getStatus() == 31 && (Boolean)this.noPushFishhook.atx()) {
-                  EntityStatusS2CPacket entityStatusS2CPacket = (EntityStatusS2CPacket)packet2;
+               event1291 = channelRead0Event.getPacket();
+               if (event1291 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)event1291).getStatus() == 31 && (Boolean)this.noPushFishhook.getValue()) {
+                  EntityStatusS2CPacket entityStatusS2CPacket = (EntityStatusS2CPacket)event1291;
                   ClientWorld world2 = client.world;
-                  Entity entity2 = entityStatusS2CPacket.getEntity((World)world2);
-                  if (entity2 instanceof FishingBobberEntity && ((FishingBobberEntity)entity2).getHookedEntity() == client.player) {
-                     channelRead0Event.aim();
+                  Entity event1293 = entityStatusS2CPacket.getEntity((World)world2);
+                  if (event1293 instanceof FishingBobberEntity && ((FishingBobberEntity)event1293).getHookedEntity() == client.player) {
+                     channelRead0Event.cancel();
                   }
                } else {
-                  packet2 = channelRead0Event.getPacket();
-                  if (packet2 instanceof BundleS2CPacket) {
-                     BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)packet2;
+                  event1291 = channelRead0Event.getPacket();
+                  if (event1291 instanceof BundleS2CPacket) {
+                     BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)event1291;
                      ArrayList arrayList = new ArrayList();
-                     Iterator iterator2 = bundleS2CPacket.getPackets().iterator();
+                     Iterator event1294 = bundleS2CPacket.getPackets().iterator();
 
-                     while (iterator2.hasNext()) {
-                        Packet packet3 = (Packet)iterator2.next();
-                        if (packet3 instanceof EntityVelocityUpdateS2CPacket) {
-                           if (this.anb((EntityVelocityUpdateS2CPacket)packet3)) {
+                     while (event1294.hasNext()) {
+                        Packet event1295 = (Packet)event1294.next();
+                        if (event1295 instanceof EntityVelocityUpdateS2CPacket) {
+                           if (this.isPacket17((EntityVelocityUpdateS2CPacket)event1295)) {
                               continue;
                            }
-                        } else if (packet3 instanceof ExplosionS2CPacket && this.ana((ExplosionS2CPacket)packet3)) {
+                        } else if (event1295 instanceof ExplosionS2CPacket && this.isPacket16((ExplosionS2CPacket)event1295)) {
                            MinecraftClient client2 = client;
-                           final ExplosionS2CPacket explosionS2CPacket2 = (ExplosionS2CPacket)packet3;
+                           final ExplosionS2CPacket explosionS2CPacket2 = (ExplosionS2CPacket)event1295;
                            Runnable runnable2 = new Runnable() {
                               @Override
                               public void run() {
-                                 Velocity.ant(explosionS2CPacket2);
+                                 Velocity.computeEvent59(explosionS2CPacket2);
                               }
                            };
                            client2.executeSync(runnable2);
                            continue;
                         }
 
-                        arrayList.add(packet3);
+                        arrayList.add(event1295);
                      }
 
                      ((BundlePacketMixin)bundleS2CPacket).setIterable(arrayList);
@@ -353,160 +353,160 @@ public class Velocity extends Module5 {
    }
 
    @EventListener
-   public void and(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.onlyPhased.atx() && (Boolean)this.noRotation.atx() && amY()) {
-         Managers.movementTracker.Mh(new UnidentifiedHelper21(999, client.player.lastYaw, 89.0F));
+   public void setEvent15(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.onlyPhased.getValue() && (Boolean)this.noRotation.getValue() && isVelocity2()) {
+         Managers.movementTracker.computeMouse(new MovementRotation(999, client.player.lastYaw, 89.0F));
       }
 
-      if (this.w) {
-         if (this.mode.atx() == VelocityNormalGrimMode.GRIM && (Boolean)this.grimPacket.atx()) {
-            ServerManager temp = Managers.serverManager;
-            Full full = new Full(
+      if (this.isSetting78) {
+         if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY && (Boolean)this.grimPacket.getValue()) {
+            ServerManager event1296 = Managers.serverManager;
+            Full event1297 = new Full(
                client.player.getX(), client.player.getY(), client.player.getZ(), client.player.lastYaw, client.player.lastPitch, client.player.isOnGround()
             );
-            temp.iO('\uf560', full);
-            BlockPos pos = this.ani();
+            event1296.sendPacket('\uf560', event1297);
+            BlockPos pos = this.createEvent45();
             if (pos != null) {
                PlayerActionC2SPacket playerActionC2SPacket = new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, pos, client.player.getHorizontalFacing().getOpposite());
                client.getNetworkHandler().sendPacket((Packet)playerActionC2SPacket);
             }
          }
 
-         this.w = false;
+         this.isSetting78 = false;
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.POST) {
+      if (tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
          this.x = false;
-         this.anp(client.player.getX() - client.player.getWidth() * 0.35, client.player.getZ() + client.player.getWidth() * 0.35);
-         this.anp(client.player.getX() - client.player.getWidth() * 0.35, client.player.getZ() - client.player.getWidth() * 0.35);
-         this.anp(client.player.getX() + client.player.getWidth() * 0.35, client.player.getZ() - client.player.getWidth() * 0.35);
-         this.anp(client.player.getX() + client.player.getWidth() * 0.35, client.player.getZ() + client.player.getWidth() * 0.35);
+         this.createPosition30(client.player.getX() - client.player.getWidth() * 0.35, client.player.getZ() + client.player.getWidth() * 0.35);
+         this.createPosition30(client.player.getX() - client.player.getWidth() * 0.35, client.player.getZ() - client.player.getWidth() * 0.35);
+         this.createPosition30(client.player.getX() + client.player.getWidth() * 0.35, client.player.getZ() - client.player.getWidth() * 0.35);
+         this.createPosition30(client.player.getX() + client.player.getWidth() * 0.35, client.player.getZ() + client.player.getWidth() * 0.35);
       }
    }
 
    @EventListener
    public void onPushAwayFrom(PushAwayFromEvent pushAwayFromEvent) {
-      if ((Boolean)this.noPushEntities.atx()) {
-         Entity temp = pushAwayFromEvent.getEntity();
-         ClientPlayerEntity player2 = client.player;
-         if (temp.equals(player2)) {
-            pushAwayFromEvent.aim();
+      if ((Boolean)this.noPushEntities.getValue()) {
+         Entity event1298 = pushAwayFromEvent.getEntity();
+         ClientPlayerEntity event1299 = client.player;
+         if (event1298.equals(event1299)) {
+            pushAwayFromEvent.cancel();
          }
       }
    }
 
    @EventListener
    public void onPushOutOfBlocks(PushOutOfBlocksEvent pushOutOfBlocksEvent) {
-      if ((Boolean)this.noPushBlocks.atx()) {
-         pushOutOfBlocksEvent.aim();
+      if ((Boolean)this.noPushBlocks.getValue()) {
+         pushOutOfBlocksEvent.cancel();
       }
    }
 
    @EventListener
    public void onIsPushedByFluids(IsPushedByFluidsEvent isPushedByFluidsEvent) {
-      if ((Boolean)this.noPushLiquids.atx()) {
-         isPushedByFluidsEvent.aim();
+      if ((Boolean)this.noPushLiquids.getValue()) {
+         isPushedByFluidsEvent.cancel();
       }
    }
 
-   private BlockPos ani() {
-      if (!(Boolean)this.grimPacket.atx()) {
+   private BlockPos createEvent45() {
+      if (!(Boolean)this.grimPacket.getValue()) {
          return null;
       }
 
       Box box = client.player.getBoundingBox().expand(0.001);
       Mutable mutable = new Mutable();
-      double[] ds = b;
-      int temp = ds.length;
-      int n = 0;
-      double d = ds[0];
-      double[] ds2 = b;
-      temp = ds2.length;
-      int n2 = 0;
+      double[] packet298 = setting89;
+      int packet299 = packet298.length;
+      int packet300 = 0;
+      double packet301 = packet298[0];
+      double[] packet302 = setting89;
+      packet299 = packet302.length;
+      int box40 = 0;
 
       while (true) {
-         double d2 = ds2[n2];
+         double index189 = packet302[box40];
          Mutable mutable2 = mutable;
-         double temp2 = client.player.getX() + d;
-         double d3 = client.player.getZ() + d2;
-         double d4 = client.player.getY();
-         double d5 = temp2;
-         mutable2.set(d5, d4, d3);
-         byte b2;
-         if ((Boolean)this.allowLag.atx()) {
-            b2 = -1;
+         double index190 = client.player.getX() + packet301;
+         double index191 = client.player.getZ() + index189;
+         double position333 = client.player.getY();
+         double position334 = index190;
+         mutable2.set(position334, position333, index191);
+         byte position335;
+         if ((Boolean)this.allowLag.getValue()) {
+            position335 = -1;
          } else {
-            b2 = 0;
+            position335 = 0;
          }
 
-         for (int n3 = b2; n3 <= 2; n3++) {
-            BlockPos pos = this.anj(mutable, n3, box);
+         for (int position336 = position335; position336 <= 2; position336++) {
+            BlockPos pos = this.createPosition26(mutable, position336, box);
             if (pos != null) {
                return pos;
             }
          }
 
-         n2++;
+         box40++;
 
-         while (n2 >= 2) {
-            if (++n >= 2) {
+         while (box40 >= 2) {
+            if (++packet300 >= 2) {
                return null;
             }
 
-            d = ds[n];
-            ds2 = b;
-            temp = ds2.length;
-            n2 = 0;
+            packet301 = packet298[packet300];
+            packet302 = setting89;
+            packet299 = packet302.length;
+            box40 = 0;
          }
       }
    }
 
-   private BlockPos anj(BlockPos pos, int n, Box box) {
+   private BlockPos createPosition26(BlockPos pos, int position337, Box box) {
       Mutable mutable = new Mutable();
-      int[] ns = a;
-      int temp = ns.length;
-      int n2 = 0;
-      int n3 = ns[0];
-      int[] ns2 = a;
-      temp = ns2.length;
-      int n4 = 0;
+      int[] position338 = setting88;
+      int position339 = position338.length;
+      int position340 = 0;
+      int position341 = position338[0];
+      int[] position342 = setting88;
+      position339 = position342.length;
+      int position343 = 0;
 
       while (true) {
-         int n5 = ns2[n4];
+         int position344 = position342[position343];
          Mutable mutable2 = mutable;
-         int temp2 = pos.getX() + n3;
-         int temp3 = pos.getY() + n;
-         int n6 = pos.getZ() + n5;
-         int n7 = temp3;
-         int n8 = temp2;
-         mutable2.set(n8, n7, n6);
-         if (this.ank(mutable, box)) {
+         int position345 = pos.getX() + position341;
+         int position346 = pos.getY() + position337;
+         int position347 = pos.getZ() + position344;
+         int position348 = position346;
+         int position349 = position345;
+         mutable2.set(position349, position348, position347);
+         if (this.isPosition46(mutable, box)) {
             return mutable.toImmutable();
          }
 
-         n4++;
+         position343++;
 
-         while (n4 >= 3) {
-            if (++n2 >= 3) {
+         while (position343 >= 3) {
+            if (++position340 >= 3) {
                return null;
             }
 
-            n3 = ns[n2];
-            ns2 = a;
-            temp = ns2.length;
-            n4 = 0;
+            position341 = position338[position340];
+            position342 = setting88;
+            position339 = position342.length;
+            position343 = 0;
          }
       }
    }
 
-   private boolean ank(BlockPos pos, Box box) {
+   private boolean isPosition46(BlockPos pos, Box box) {
       if (!client.world.isAir(pos) && (new Box(pos)).intersects(box)) {
-         BlockState temp = client.world.getBlockState(pos);
+         BlockState position350 = client.world.getBlockState(pos);
          ClientWorld world2 = client.world;
-         if (temp.isFullCube((BlockView)world2, pos) && !BlockUtils.TP(pos)) {
+         if (position350.isFullCube((BlockView)world2, pos) && !BlockUtils.isPosition24(pos)) {
             return true;
          }
       }
@@ -514,38 +514,38 @@ public class Velocity extends Module5 {
       return false;
    }
 
-   private boolean anl() {
+   private boolean isPosition47() {
       BlockPos pos = client.player.getBlockPos();
-      int n = client.player.isCrawling() ? 1 : 2;
-      BlockPos pos2 = pos.up(n);
-      if (client.world.getBlockState(pos2).isReplaceable()) {
+      int position351 = client.player.isCrawling() ? 1 : 2;
+      BlockPos position352 = pos.up(position351);
+      if (client.world.getBlockState(position352).isReplaceable()) {
          return false;
       }
 
-      Predicate predicate = obj -> ans((BlockPos)obj);
-      return this.anm(client.player).stream().noneMatch(predicate);
+      Predicate predicate = position353 -> isVelocity6((BlockPos)position353);
+      return this.createPosition27(client.player).stream().noneMatch(predicate);
    }
 
-   public List anm(PlayerEntity player2) {
-      return this.ann(player2);
+   public List createPosition27(PlayerEntity position354) {
+      return this.createPosition28(position354);
    }
 
-   public List ann(PlayerEntity player2) {
+   public List createPosition28(PlayerEntity position355) {
       ArrayList arrayList = new ArrayList();
-      List list = this.ano(player2);
-      Iterator iterator2 = list.iterator();
+      List list = this.createPosition29(position355);
+      Iterator position356 = list.iterator();
 
-      while (iterator2.hasNext()) {
-         BlockPos pos = (BlockPos)iterator2.next();
+      while (position356.hasNext()) {
+         BlockPos pos = (BlockPos)position356.next();
          Direction[] directions = Direction.values();
-         int n = directions.length;
+         int position357 = directions.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            Direction direction = directions[n2];
+         for (int index192 = 0; index192 < position357; index192++) {
+            Direction direction = directions[index192];
             if (direction.getAxis().isHorizontal()) {
-               BlockPos pos2 = pos.offset(direction);
-               if (!arrayList.contains(pos2) && !list.contains(pos2)) {
-                  arrayList.add(pos2);
+               BlockPos position358 = pos.offset(direction);
+               if (!arrayList.contains(position358) && !list.contains(position358)) {
+                  arrayList.add(position358);
                }
             }
          }
@@ -554,50 +554,50 @@ public class Velocity extends Module5 {
       return arrayList;
    }
 
-   public List ano(PlayerEntity player2) {
-      BlockPos pos = WorldUtils.MX(player2, false);
-      return new ArrayList(BoxUtils.jD(player2.getBoundingBox(), pos));
+   public List createPosition29(PlayerEntity position359) {
+      BlockPos pos = WorldUtils.createPosition8(position359, false);
+      return new ArrayList(BoxUtils.createPosition44(position359.getBoundingBox(), pos));
    }
 
-   private void anp(double d, double d2) {
-      BlockPos pos = BlockPos.ofFloored(d, client.player.getY(), d2);
-      if (this.anq(pos)) {
-         double d3 = d - pos.getX();
-         double d4 = d2 - pos.getZ();
+   private void createPosition30(double position360, double position361) {
+      BlockPos pos = BlockPos.ofFloored(position360, client.player.getY(), position361);
+      if (this.isVelocity4(pos)) {
+         double position362 = position360 - pos.getX();
+         double position363 = position361 - pos.getZ();
          Direction[] directions = new Direction[]{Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
-         int n = directions.length;
+         int position364 = directions.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            Direction direction = directions[n2];
-            double d5 = direction.getAxis().choose(d3, 0.0, d4);
-            double d6;
+         for (int index193 = 0; index193 < position364; index193++) {
+            Direction direction = directions[index193];
+            double position365 = direction.getAxis().choose(position362, 0.0, position363);
+            double position366;
             if (direction.getDirection() == AxisDirection.POSITIVE) {
-               d6 = 1.0 - d5;
+               position366 = 1.0 - position365;
             } else {
-               d6 = d5;
+               position366 = position365;
             }
 
-            if (d6 < Double.MAX_VALUE && !this.anq(pos.offset(direction))) {
+            if (position366 < Double.MAX_VALUE && !this.isVelocity4(pos.offset(direction))) {
                label38:
                while (true) {
-                  double d7 = d6;
-                  Direction direction2 = direction;
+                  double position367 = position366;
+                  Direction position368 = direction;
 
-                  while (++n2 < n) {
-                     direction = directions[n2];
-                     d5 = direction.getAxis().choose(d3, 0.0, d4);
+                  while (++index193 < position364) {
+                     direction = directions[index193];
+                     position365 = direction.getAxis().choose(position362, 0.0, position363);
                      if (direction.getDirection() == AxisDirection.POSITIVE) {
-                        d6 = 1.0 - d5;
+                        position366 = 1.0 - position365;
                      } else {
-                        d6 = d5;
+                        position366 = position365;
                      }
 
-                     if (d6 < d7 && !this.anq(pos.offset(direction))) {
+                     if (position366 < position367 && !this.isVelocity4(pos.offset(direction))) {
                         continue label38;
                      }
                   }
 
-                  if (direction2 != null) {
+                  if (position368 != null) {
                      this.x = true;
                   }
 
@@ -608,205 +608,205 @@ public class Velocity extends Module5 {
       }
    }
 
-   private boolean anq(BlockPos pos) {
+   private boolean isVelocity4(BlockPos pos) {
       Box box = client.player.getBoundingBox();
-      Box box2 = (new Box(pos.getX(), box.minY, pos.getZ(), pos.getX() + 1.0, box.maxY, pos.getZ() + 1.0)).contract(1.0E-7);
-      World temp = client.player.getWorld();
-      ClientPlayerEntity player2 = client.player;
-      return temp.canCollide((Entity)player2, box2);
+      Box velocity101 = (new Box(pos.getX(), box.minY, pos.getZ(), pos.getX() + 1.0, box.maxY, pos.getZ() + 1.0)).contract(1.0E-7);
+      World velocity102 = client.player.getWorld();
+      ClientPlayerEntity velocity103 = client.player;
+      return velocity102.canCollide((Entity)velocity103, velocity101);
    }
 
-   public static boolean anr() {
-      boolean flag;
+   public static boolean isVelocity5() {
+      boolean currentIsVelocity;
       if (client.player.getVelocity().getX() == 0.0 && client.player.isOnGround() && client.player.getVelocity().getZ() == 0.0) {
-         flag = true;
+         currentIsVelocity = true;
       } else {
-         flag = false;
+         currentIsVelocity = false;
       }
 
-      return flag;
+      return currentIsVelocity;
    }
 
-   static boolean ans(BlockPos pos) {
-      ClientWorld temp = client.world;
-      boolean flag = client.player.isCrawling();
-      ClientWorld world2 = temp;
+   static boolean isVelocity6(BlockPos pos) {
+      ClientWorld velocity104 = client.world;
+      boolean isPosition92 = client.player.isCrawling();
+      ClientWorld world2 = velocity104;
       ClientWorld world3;
-      BlockPos pos2;
-      if (flag) {
-         temp = world2;
-         pos2 = pos;
-         world3 = temp;
+      BlockPos position369;
+      if (isPosition92) {
+         velocity104 = world2;
+         position369 = pos;
+         world3 = velocity104;
       } else {
-         temp = world2;
-         pos2 = pos.up();
-         world3 = temp;
+         velocity104 = world2;
+         position369 = pos.up();
+         world3 = velocity104;
       }
 
-      temp = world3;
-      BlockPos pos3 = pos2;
-      return temp.getBlockState(pos3).isReplaceable();
+      velocity104 = world3;
+      BlockPos event1300 = position369;
+      return velocity104.getBlockState(event1300).isReplaceable();
    }
 
-   static void ant(ExplosionS2CPacket explosionS2CPacket) {
-      ClientWorldMixin2 temp = (ClientWorldMixin2)client.world;
-      double temp2 = explosionS2CPacket.getX();
-      double temp3 = explosionS2CPacket.getY();
-      double temp4 = explosionS2CPacket.getZ();
+   static void computeEvent59(ExplosionS2CPacket explosionS2CPacket) {
+      ClientWorldMixin2 event1301 = (ClientWorldMixin2)client.world;
+      double event1302 = explosionS2CPacket.getX();
+      double event1303 = explosionS2CPacket.getY();
+      double event1304 = explosionS2CPacket.getZ();
       Reference reference = SoundEvents.ENTITY_GENERIC_EXPLODE;
-      double d = temp4;
-      double d2 = temp3;
-      double d3 = temp2;
-      temp = temp;
-      SoundEvent temp5 = (SoundEvent)reference.value();
+      double event1305 = event1304;
+      double event1306 = event1303;
+      double event1307 = event1302;
+      event1301 = event1301;
+      SoundEvent event1308 = (SoundEvent)reference.value();
       Random random = random2;
       SoundCategory soundCategory = SoundCategory.BLOCKS;
-      SoundEvent soundEvent = temp5;
-      d = d;
-      d2 = d2;
-      d3 = d3;
-      ClientWorldMixin2 clientWorldMixin2 = temp;
-      float f = (1.0F + (random.nextFloat() - random2.nextFloat()) * 0.2F) * 0.7F;
-      long l = random2.nextLong();
-      float f2 = f;
-      d = d;
-      d2 = d2;
-      d3 = d3;
-      clientWorldMixin2.hookPlaySound(d3, d2, d, soundEvent, soundCategory, 4.0F, f2, false, l);
+      SoundEvent soundEvent = event1308;
+      event1305 = event1305;
+      event1306 = event1306;
+      event1307 = event1307;
+      ClientWorldMixin2 clientWorldMixin2 = event1301;
+      float event1309 = (1.0F + (random.nextFloat() - random2.nextFloat()) * 0.2F) * 0.7F;
+      long event1310 = random2.nextLong();
+      float event1311 = event1309;
+      event1305 = event1305;
+      event1306 = event1306;
+      event1307 = event1307;
+      clientWorldMixin2.hookPlaySound(event1307, event1306, event1305, soundEvent, soundCategory, 4.0F, event1311, false, event1310);
    }
 
-   static void anu(ExplosionS2CPacket explosionS2CPacket) {
-      ClientWorldMixin2 temp = (ClientWorldMixin2)client.world;
-      double temp2 = explosionS2CPacket.getX();
-      double temp3 = explosionS2CPacket.getY();
-      double temp4 = explosionS2CPacket.getZ();
+   static void computeEvent60(ExplosionS2CPacket explosionS2CPacket) {
+      ClientWorldMixin2 event1312 = (ClientWorldMixin2)client.world;
+      double event1313 = explosionS2CPacket.getX();
+      double event1314 = explosionS2CPacket.getY();
+      double event1315 = explosionS2CPacket.getZ();
       Reference reference = SoundEvents.ENTITY_GENERIC_EXPLODE;
-      double d = temp4;
-      double d2 = temp3;
-      double d3 = temp2;
-      temp = temp;
-      SoundEvent temp5 = (SoundEvent)reference.value();
+      double event1316 = event1315;
+      double event1317 = event1314;
+      double event1318 = event1313;
+      event1312 = event1312;
+      SoundEvent event1319 = (SoundEvent)reference.value();
       Random random = random2;
       SoundCategory soundCategory = SoundCategory.BLOCKS;
-      SoundEvent soundEvent = temp5;
-      d = d;
-      d2 = d2;
-      d3 = d3;
-      ClientWorldMixin2 clientWorldMixin2 = temp;
-      float f = (1.0F + (random.nextFloat() - random2.nextFloat()) * 0.2F) * 0.7F;
-      long l = random2.nextLong();
-      float f2 = f;
-      d = d;
-      d2 = d2;
-      d3 = d3;
-      clientWorldMixin2.hookPlaySound(d3, d2, d, soundEvent, soundCategory, 4.0F, f2, false, l);
+      SoundEvent soundEvent = event1319;
+      event1316 = event1316;
+      event1317 = event1317;
+      event1318 = event1318;
+      ClientWorldMixin2 clientWorldMixin2 = event1312;
+      float event1320 = (1.0F + (random.nextFloat() - random2.nextFloat()) * 0.2F) * 0.7F;
+      long event1321 = random2.nextLong();
+      float event1322 = event1320;
+      event1316 = event1316;
+      event1317 = event1317;
+      event1318 = event1318;
+      clientWorldMixin2.hookPlaySound(event1318, event1317, event1316, soundEvent, soundCategory, 4.0F, event1322, false, event1321);
    }
 
-   static VoxelShape anv(Mutable mutable, VoxelShape voxelShape) {
+   static VoxelShape getEvent40(Mutable mutable, VoxelShape voxelShape) {
       return voxelShape;
    }
 
    private Boolean isNoRotationVisible() {
-      return (Boolean)this.onlyPhased.atx();
+      return (Boolean)this.onlyPhased.getValue();
    }
 
    private Boolean isTrappedVisible() {
-      return (Boolean)this.onlyPhased.atx();
+      return (Boolean)this.onlyPhased.getValue();
    }
 
    private Boolean isGroundOnlyVisible() {
-      return (Boolean)this.onlyPhased.atx();
+      return (Boolean)this.onlyPhased.getValue();
    }
 
    private Boolean isPearlPassVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.GRIM) {
-         flag = true;
+      boolean lastIsVelocity;
+      if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY) {
+         lastIsVelocity = true;
       } else {
-         flag = false;
+         lastIsVelocity = false;
       }
 
-      return flag;
+      return lastIsVelocity;
    }
 
    private Boolean isLagPauseVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.GRIM) {
-         flag = true;
+      boolean firstIsVelocity;
+      if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY) {
+         firstIsVelocity = true;
       } else {
-         flag = false;
+         firstIsVelocity = false;
       }
 
-      return flag;
+      return firstIsVelocity;
    }
 
    private Boolean isAllowLagVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.GRIM && (Boolean)this.grimPacket.atx()) {
-         flag = true;
+      boolean isPacket60;
+      if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY && (Boolean)this.grimPacket.getValue()) {
+         isPacket60 = true;
       } else {
-         flag = false;
+         isPacket60 = false;
       }
 
-      return flag;
+      return isPacket60;
    }
 
    private Boolean isGrimPacketVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.GRIM) {
-         flag = true;
+      boolean isSetting167;
+      if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY) {
+         isSetting167 = true;
       } else {
-         flag = false;
+         isSetting167 = false;
       }
 
-      return flag;
+      return isSetting167;
    }
 
    private Boolean isStaticSettingVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.GRIM) {
-         flag = true;
+      boolean isSetting168;
+      if (this.mode.getValue() == VelocityNormalGrimMode.VELOCITY) {
+         isSetting168 = true;
       } else {
-         flag = false;
+         isSetting168 = false;
       }
 
-      return flag;
+      return isSetting168;
    }
 
    private Boolean isResetVelocityVisible() {
-      boolean flag;
-      if (((Float)this.horizontal.atx() != 0.0F || (Float)this.vertical.atx() != 0.0F) && this.mode.atx() != VelocityNormalGrimMode.GRIM) {
-         flag = false;
+      boolean tempIsVelocity;
+      if (((Float)this.horizontal.getValue() != 0.0F || (Float)this.vertical.getValue() != 0.0F) && this.mode.getValue() != VelocityNormalGrimMode.VELOCITY) {
+         tempIsVelocity = false;
       } else {
-         flag = true;
+         tempIsVelocity = true;
       }
 
-      return flag;
+      return tempIsVelocity;
    }
 
    private Boolean isVerticalVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.NORMAL) {
-         flag = true;
+      boolean newIsVelocity;
+      if (this.mode.getValue() == VelocityNormalGrimMode.NORMAL) {
+         newIsVelocity = true;
       } else {
-         flag = false;
+         newIsVelocity = false;
       }
 
-      return flag;
+      return newIsVelocity;
    }
 
    private Boolean isHorizontalVisible() {
-      boolean flag;
-      if (this.mode.atx() == VelocityNormalGrimMode.NORMAL) {
-         flag = true;
+      boolean oldIsVelocity;
+      if (this.mode.getValue() == VelocityNormalGrimMode.NORMAL) {
+         oldIsVelocity = true;
       } else {
-         flag = false;
+         oldIsVelocity = false;
       }
 
-      return flag;
+      return oldIsVelocity;
    }
 
-   private static BlockCollisionSpliterator a(CollisionView collisionView, Entity entity2, Box box, BiFunction biFunction) {
-      return new BlockCollisionSpliterator(collisionView, entity2, box, false, biFunction);
+   private static BlockCollisionSpliterator createVelocity(CollisionView collisionView, Entity velocity105, Box box, BiFunction biFunction) {
+      return new BlockCollisionSpliterator(collisionView, velocity105, box, false, biFunction);
    }
 }

@@ -25,28 +25,28 @@ import me.g255.arc.client.utils.world.CollisionUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AntiCrawl extends ClientModule {
-   Setting selection = this.registerSetting(new EnumSetting("Selection", "How to use the blocks setting", AntiCrawlWhitelistBlacklistMode.All, AntiCrawlWhitelistBlacklistMode.values()));
+   Setting selection = this.registerSetting(new EnumSetting("Selection", "How to use the blocks setting", AntiCrawlWhitelistBlacklistMode.ANTICRAWLWHITELISTBLACKLISTMODE, AntiCrawlWhitelistBlacklistMode.values()));
    Setting whitelist = this.registerSetting(new BlockListSetting("Whitelist", "Valid block whitelist", Blocks.OBSIDIAN, Blocks.ENDER_CHEST, Blocks.CRYING_OBSIDIAN, Blocks.NETHERITE_BLOCK));
    Setting blacklist = this.registerSetting(new BlockListSetting("Blacklist", "Valid block blacklist", Blocks.FIRE));
    Setting whileSetting = this.registerSetting(new EnumSetting("While", "Mining in some case", AntiCrawlCrawlingMiningMode.Crawling, AntiCrawlCrawlingMiningMode.values()));
    Setting priority = this.registerSetting(new NumberSetting("Priority", "Priority of anti crawl mining", 0, 10, 10));
-   public static boolean el;
+   public static boolean nextIsSurroundBlock;
 
    public AntiCrawl() {
       super("AntiCrawl", "Auto mine target blocks", ModuleCategory.COMBAT);
    }
 
    @Override
-   public void awe() {
-      BlockPosBoxMultitask speedMine = BlockPosBoxMultitask.alv();
+   public void enable() {
+      BlockPosBoxMultitask speedMine = BlockPosBoxMultitask.createSetting74();
       if (speedMine != null) {
          speedMine.setAntiCrawlTarget(null);
       }
    }
 
    @EventListener
-   public void ahH(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.alv();
+   public void setMineTarget2(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.createSetting74();
       if (blockPosBoxMultitask == null) {
          return;
       }
@@ -55,49 +55,49 @@ public class AntiCrawl extends ClientModule {
    }
 
    private void scanCrawlTarget(BlockPosBoxMultitask blockPosBoxMultitask) {
-      Iterator iterator2 = WorldUtils.MY().iterator();
+      Iterator mineTarget4 = WorldUtils.createPosition9().iterator();
 
-      while (iterator2.hasNext()) {
-         BlockPos pos = (BlockPos)iterator2.next();
-         if (BlockUtils.TP(pos) && CollisionUtils.aiy(client.player, new Box(pos))) {
+      while (mineTarget4.hasNext()) {
+         BlockPos pos = (BlockPos)mineTarget4.next();
+         if (BlockUtils.isPosition24(pos) && CollisionUtils.isBox4(client.player, new Box(pos))) {
             return;
          }
 
-         if (this.whileSetting.atx() == AntiCrawlCrawlingMiningMode.Always
+         if (this.whileSetting.getValue() == AntiCrawlCrawlingMiningMode.Always
             || client.player.isCrawling()
-            || this.whileSetting.atx() == AntiCrawlCrawlingMiningMode.Smart) {
-            Iterator iterator3 = WorldUtils.Na().iterator();
+            || this.whileSetting.getValue() == AntiCrawlCrawlingMiningMode.Smart) {
+            Iterator mineTarget5 = WorldUtils.createVector14().iterator();
 
-            while (iterator3.hasNext()) {
-               BlockPos pos2 = (BlockPos)iterator3.next();
-               if (this.ahI(pos2)) {
-                  ClientWorld temp = client.world;
-                  BlockPos pos3 = pos2.down();
-                  if (temp.isAir(pos3) && blockPosBoxMultitask.alH(pos2, (Integer)this.priority.atx())) {
-                     blockPosBoxMultitask.setAntiCrawlTarget(pos2);
+            while (mineTarget5.hasNext()) {
+               BlockPos mineTarget6 = (BlockPos)mineTarget5.next();
+               if (this.isTarget5(mineTarget6)) {
+                  ClientWorld mineTarget7 = client.world;
+                  BlockPos mineTarget8 = mineTarget6.down();
+                  if (mineTarget7.isAir(mineTarget8) && blockPosBoxMultitask.isSetting25(mineTarget6, (Integer)this.priority.getValue())) {
+                     blockPosBoxMultitask.setAntiCrawlTarget(mineTarget6);
                      return;
                   }
                }
             }
          }
 
-         if (this.whileSetting.atx() == AntiCrawlCrawlingMiningMode.Always || client.player.isCrawling()) {
-            Iterator iterator4 = WorldUtils.Na().iterator();
+         if (this.whileSetting.getValue() == AntiCrawlCrawlingMiningMode.Always || client.player.isCrawling()) {
+            Iterator mineTarget9 = WorldUtils.createVector14().iterator();
 
-            while (iterator4.hasNext()) {
-               BlockPos pos4 = (BlockPos)iterator4.next();
-               if (this.ahI(pos4) && blockPosBoxMultitask.alH(pos4, (Integer)this.priority.atx())) {
-                  blockPosBoxMultitask.setAntiCrawlTarget(pos4);
+            while (mineTarget9.hasNext()) {
+               BlockPos mineTarget10 = (BlockPos)mineTarget9.next();
+               if (this.isTarget5(mineTarget10) && blockPosBoxMultitask.isSetting25(mineTarget10, (Integer)this.priority.getValue())) {
+                  blockPosBoxMultitask.setAntiCrawlTarget(mineTarget10);
                   return;
                }
             }
-         } else if (this.whileSetting.atx() == AntiCrawlCrawlingMiningMode.Mining) {
-            Iterator iterator5 = WorldUtils.Na().iterator();
+         } else if (this.whileSetting.getValue() == AntiCrawlCrawlingMiningMode.Mining) {
+            Iterator mineTarget11 = WorldUtils.createVector14().iterator();
 
-            while (iterator5.hasNext()) {
-               BlockPos pos5 = (BlockPos)iterator5.next();
-               if (this.ahI(pos5) && Managers.breakManager.Ru(pos5.down()) && blockPosBoxMultitask.alH(pos5, (Integer)this.priority.atx())) {
-                  blockPosBoxMultitask.setAntiCrawlTarget(pos5);
+            while (mineTarget11.hasNext()) {
+               BlockPos mineTarget12 = (BlockPos)mineTarget11.next();
+               if (this.isTarget5(mineTarget12) && Managers.breakManager.isDistance9(mineTarget12.down()) && blockPosBoxMultitask.isSetting25(mineTarget12, (Integer)this.priority.getValue())) {
+                  blockPosBoxMultitask.setAntiCrawlTarget(mineTarget12);
                   return;
                }
             }
@@ -105,8 +105,8 @@ public class AntiCrawl extends ClientModule {
       }
    }
 
-   public boolean ahI(BlockPos pos) {
-      if (!CollisionUtils.aiy(client.player, new Box(pos))) {
+   public boolean isTarget5(BlockPos pos) {
+      if (!CollisionUtils.isBox4(client.player, new Box(pos))) {
          return false;
       }
 
@@ -119,17 +119,17 @@ public class AntiCrawl extends ClientModule {
          return false;
       }
 
-      if (this.selection.atx() == AntiCrawlWhitelistBlacklistMode.Blacklist) {
-         boolean flag;
-         if (!((List)this.blacklist.atx()).contains(block2)) {
-            flag = true;
+      if (this.selection.getValue() == AntiCrawlWhitelistBlacklistMode.Blacklist) {
+         boolean isPosition73;
+         if (!((List)this.blacklist.getValue()).contains(block2)) {
+            isPosition73 = true;
          } else {
-            flag = false;
+            isPosition73 = false;
          }
 
-         return flag;
+         return isPosition73;
       } else {
-         return this.selection.atx() == AntiCrawlWhitelistBlacklistMode.Whitelist ? ((List)this.whitelist.atx()).contains(block2) : true;
+         return this.selection.getValue() == AntiCrawlWhitelistBlacklistMode.Whitelist ? ((List)this.whitelist.getValue()).contains(block2) : true;
       }
    }
 }

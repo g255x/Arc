@@ -3,52 +3,52 @@ package me.g255.arc.client.event.render;
 import net.minecraft.client.gui.DrawContext;
 
 import net.minecraft.text.Text;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderHeldItemTooltipEvent extends DrawContextEvent {
-   private int a;
-   private int c;
+   private int event71;
+   private int event72;
    private Text text;
-   public static boolean bt;
+   public static boolean isEvent124;
 
-   public RenderHeldItemTooltipEvent(DrawContext context, Text text2) {
+   public RenderHeldItemTooltipEvent(DrawContext context, Text event252) {
       super(context);
-      this.text = text2;
+      this.text = event252;
    }
 
-   public boolean gB() {
-      boolean flag;
-      if (this.a != 0 && this.c != 0) {
-         flag = true;
+   public boolean isEvent25() {
+      boolean isEvent168;
+      if (this.event71 != 0 && this.event72 != 0) {
+         isEvent168 = true;
       } else {
-         flag = false;
+         isEvent168 = false;
       }
 
-      return flag;
+      return isEvent168;
    }
 
-   public int gC() {
-      return this.a;
+   public int getValue76() {
+      return this.event71;
    }
 
-   public void gD(int n) {
-      this.a = n;
+   public void getValue77(int value70) {
+      this.event71 = value70;
    }
 
-   public int gE() {
-      return this.c;
+   public int computeValue10() {
+      return this.event72;
    }
 
-   public void gF(int n) {
-      this.c = n;
+   public void setValue5(int value71) {
+      this.event72 = value71;
    }
 
    public Text getText() {
       return this.text;
    }
 
-   public void setText(Text text2) {
-      this.text = text2;
+   public void setText(Text targetText) {
+      this.text = targetText;
    }
 }

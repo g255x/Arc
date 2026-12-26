@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface RenderPhaseMixin2 {
    @Mutable
    @Accessor("beginAction")
-   void hookSetBeginAction(Runnable var1);
+   void hookSetBeginAction(Runnable otherAction);
 
    @Mutable
    @Accessor("endAction")
-   void hookSetEndAction(Runnable var1);
+   void hookSetEndAction(Runnable nextAction);
 }

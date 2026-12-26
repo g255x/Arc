@@ -32,9 +32,9 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.chat.ChatUtils;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper20;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper21;
-import me.g255.arc.client.utils.movement.UnidentifiedUtils;
+import me.g255.arc.client.utils.movement.MovementState;
+import me.g255.arc.client.utils.movement.MovementRotation;
+import me.g255.arc.client.utils.movement.BaritoneUtils;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
@@ -49,59 +49,59 @@ public class ElytraRoam extends ClientModule {
    Setting minSpeed = this.registerSetting(new NumberSetting("MinSpeed", "Min glide speed", 10.0F, 25.0F, 70.0F, this::isMinSpeedVisible));
    Setting height = this.registerSetting(new NumberSetting("Height", "The altitude you are at", -50.0F, 300.0F, 500.0F, this::isHeightVisible));
    Setting obstaclePasser = new BooleanSetting("ObstaclePasser", "Passes obstacles and resets fly using Baritone", false);
-   private boolean k;
-   private boolean l;
-   private int m;
-   private boolean n;
-   private float o;
+   private boolean isSetting62;
+   private boolean isSetting63;
+   private int setting73;
+   private boolean isSetting64;
+   private float setting74;
    private Vec3d vec;
-   public static boolean ey;
+   public static boolean isSetting61;
 
    public ElytraRoam() {
       super("ElytraRoam", "", ModuleCategory.MOVEMENT);
       elytraRoam = this;
-      if (Bootstrap.NV()) {
+      if (Bootstrap.isMouse()) {
          this.registerSetting(this.obstaclePasser);
       }
    }
 
-   public static ElytraRoam ZG() {
+   public static ElytraRoam getSetting20() {
       return elytraRoam;
    }
 
    @Override
-   public void awe() {
-      if ((Boolean)this.obstaclePasser.atx() && Bootstrap.NV()) {
-         UnidentifiedUtils.eQ();
+   public void enable() {
+      if ((Boolean)this.obstaclePasser.getValue() && Bootstrap.isMouse()) {
+         BaritoneUtils.setSetting9();
       }
    }
 
    @Override
-   protected void awd() {
+   protected void onDisable() {
       if (client.player != null) {
-         this.l = client.player.isOnGround();
+         this.isSetting63 = client.player.isOnGround();
       } else {
-         this.l = true;
+         this.isSetting63 = true;
       }
    }
 
    @EventListener
    public void onTickEvent4(TickEvent4 tickEvent4) {
-      if ((Boolean)this.packetArmor.atx()) {
-         tickEvent4.aim();
+      if ((Boolean)this.packetArmor.getValue()) {
+         tickEvent4.cancel();
       }
    }
 
    @Override
-   public String hy() {
-      return ((ElytraRoamBouncePitch40Mode)this.mode.atx()).name();
+   public String getModuleInfo() {
+      return ((ElytraRoamBouncePitch40Mode)this.mode.getValue()).name();
    }
 
    @EventListener(priority = -100)
    public void onTick_Pre(Tick_PreEvent tickPreEvent) {
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Bounce) {
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Bounce) {
          client.player.input.jumping = false;
-         if ((Boolean)this.autoForward.atx() && !this.l) {
+         if ((Boolean)this.autoForward.getValue() && !this.isSetting63) {
             client.player.input.movementForward = 1.0F;
             client.player.input.movementSideways = 0.0F;
          }
@@ -109,95 +109,95 @@ public class ElytraRoam extends ClientModule {
    }
 
    @EventListener
-   public void ZJ(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (client.player != null && client.world != null && (!Bootstrap.NV() || !UnidentifiedUtils.eP())) {
-         if (Bootstrap.NV() && (Boolean)this.obstaclePasser.atx()) {
-            if (!UnidentifiedUtils.eS()) {
-               ChatUtils.UC(Formatting.RED + "Please enable FreeLook in Baritone to use ObstaclePasser!", 5005);
+   public void computeEvent47(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (client.player != null && client.world != null && (!Bootstrap.isMouse() || !BaritoneUtils.isMovement7())) {
+         if (Bootstrap.isMouse() && (Boolean)this.obstaclePasser.getValue()) {
+            if (!BaritoneUtils.isSetting43()) {
+               ChatUtils.sendMessageWithId(Formatting.RED + "Please enable FreeLook in Baritone to use ObstaclePasser!", 5005);
                return;
             }
 
             if (client.player.horizontalCollision) {
-               this.l = client.player.isOnGround();
-               Vec3d vec2 = client.player.getPos();
-               Vec3d vec3 = RotationUtils.nS(0.0F, client.player.getYaw());
-               int n2 = 3;
+               this.isSetting63 = client.player.isOnGround();
+               Vec3d event1114 = client.player.getPos();
+               Vec3d chat75 = RotationUtils.createVector30(0.0F, client.player.getYaw());
+               int chat76 = 3;
 
                BlockPos pos;
                label136: {
                   do {
-                     double temp = vec3.x * n2;
-                     double d = vec3.z * n2;
-                     double d2 = temp;
-                     BlockPos pos2 = BlockPos.ofFloored((Position)vec2.add(d2, 0.0, d));
-                     if (client.world.getBlockState(pos2).isAir()) {
+                     double yaw69 = chat75.x * chat76;
+                     double yaw70 = chat75.z * chat76;
+                     double yaw71 = yaw69;
+                     BlockPos yaw72 = BlockPos.ofFloored((Position)event1114.add(yaw71, 0.0, yaw70));
+                     if (client.world.getBlockState(yaw72).isAir()) {
                         ClientWorld world2 = client.world;
-                        BlockPos pos3 = pos2.up();
-                        if (world2.getBlockState(pos3).isAir()) {
-                           pos = pos2;
-                           if (pos2 != null) {
+                        BlockPos position283 = yaw72.up();
+                        if (world2.getBlockState(position283).isAir()) {
+                           pos = yaw72;
+                           if (yaw72 != null) {
                               break label136;
                            }
                            break;
                         }
                      }
-                  } while (++n2 < 64);
+                  } while (++chat76 < 64);
 
-                  double d3 = vec3.x * 200.0;
-                  double d4 = vec3.z * 200.0;
-                  double d5 = d3;
-                  pos = BlockPos.ofFloored((Position)vec2.add(d5, 0.0, d4));
+                  double movement71 = chat75.x * 200.0;
+                  double movement72 = chat75.z * 200.0;
+                  double movement73 = movement71;
+                  pos = BlockPos.ofFloored((Position)event1114.add(movement73, 0.0, movement72));
                }
 
-               UnidentifiedUtils.eR(pos.getX(), pos.getY(), pos.getZ());
+               BaritoneUtils.setSetting10(pos.getX(), pos.getY(), pos.getZ());
                return;
             }
          }
 
-         Managers.movementTracker.a_ = true;
-         int n3;
-         if ((n3 = ((ElytraRoamBouncePitch40Mode)this.mode.atx()).ordinal()) != 0) {
-            if (n3 == 1 && this.vec != null) {
-               double d6 = Math.hypot(client.player.getX() - this.vec.getX(), client.player.getZ() - this.vec.getZ()) * 72.0;
-               if (!(client.player.getY() < ((Float)this.height.atx()).floatValue())) {
-                  this.n = true;
-               } else if (!(d6 < ((Float)this.minSpeed.atx()).floatValue())) {
-                  if (d6 > ((Float)this.maxSpeed.atx()).floatValue()) {
-                     this.n = false;
+         Managers.movementTracker.isModule11 = true;
+         int speed4;
+         if ((speed4 = ((ElytraRoamBouncePitch40Mode)this.mode.getValue()).ordinal()) != 0) {
+            if (speed4 == 1 && this.vec != null) {
+               double speed5 = Math.hypot(client.player.getX() - this.vec.getX(), client.player.getZ() - this.vec.getZ()) * 72.0;
+               if (!(client.player.getY() < ((Float)this.height.getValue()).floatValue())) {
+                  this.isSetting64 = true;
+               } else if (!(speed5 < ((Float)this.minSpeed.getValue()).floatValue())) {
+                  if (speed5 > ((Float)this.maxSpeed.getValue()).floatValue()) {
+                     this.isSetting64 = false;
                   }
                } else {
-                  this.n = true;
+                  this.isSetting64 = true;
                }
 
-               if (!this.n) {
-                  this.o -= 3.0F;
+               if (!this.isSetting64) {
+                  this.setting74 -= 3.0F;
                } else {
-                  this.o += 3.0F;
+                  this.setting74 += 3.0F;
                }
 
-               this.o = MathHelper.clamp(this.o, -40.0F, 40.0F);
-               if (!Follower.dM().dS() && client.player.isFallFlying()) {
-                  Managers.movementTracker.Mh(new UnidentifiedHelper21(114514, client.player.getYaw(),this.o));
+               this.setting74 = MathHelper.clamp(this.setting74, -40.0F, 40.0F);
+               if (!Follower.createSetting104().isSprint() && client.player.isFallFlying()) {
+                  Managers.movementTracker.computeMouse(new MovementRotation(114514, client.player.getYaw(),this.setting74));
                }
 
                if (!client.player.isTouchingWater() && !client.player.isOnGround()) {
                   EquipmentSlot equipmentSlot = EquipmentSlot.CHEST;
-                  ItemStack temp2 = client.player.getEquippedStack(equipmentSlot);
-                  Item item2 = Items.ELYTRA;
-                  if (!temp2.isOf(item2)) {
-                     if ((Boolean)this.packetArmor.atx()) {
-                        int n4 = this.ZK();
-                        if (n4 != -1) {
-                           if (!Follower.dM().dS()) {
-                              Managers.movementTracker.Mh(new UnidentifiedHelper21(114514, client.player.getYaw(),this.o));
+                  ItemStack packet227 = client.player.getEquippedStack(equipmentSlot);
+                  Item packet228 = Items.ELYTRA;
+                  if (!packet227.isOf(packet228)) {
+                     if ((Boolean)this.packetArmor.getValue()) {
+                        int packet229 = this.computeSlot17();
+                        if (packet229 != -1) {
+                           if (!Follower.createSetting104().isSprint()) {
+                              Managers.movementTracker.computeMouse(new MovementRotation(114514, client.player.getYaw(),this.setting74));
                            }
 
-                           this.ZL(n4);
+                           this.computeWidget8(packet229);
                         }
                      }
                   } else if (!client.player.isFallFlying()) {
-                     if (!Follower.dM().dS()) {
-                        Managers.movementTracker.Mh(new UnidentifiedHelper21(114514, client.player.getYaw(),this.o));
+                     if (!Follower.createSetting104().isSprint()) {
+                        Managers.movementTracker.computeMouse(new MovementRotation(114514, client.player.getYaw(),this.setting74));
                      }
 
                      ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING);
@@ -207,29 +207,29 @@ public class ElytraRoam extends ClientModule {
                }
             }
          } else {
-            if (!Follower.dM().dS()) {
-               Managers.movementTracker.Mh(new UnidentifiedHelper21(114514, client.player.getYaw(),(Float)this.pitch.atx()));
+            if (!Follower.createSetting104().isSprint()) {
+               Managers.movementTracker.computeMouse(new MovementRotation(114514, client.player.getYaw(),(Float)this.pitch.getValue()));
             }
 
             if (!client.player.isOnGround()) {
-               this.m++;
+               this.setting73++;
             } else {
-               this.m = 0;
+               this.setting73 = 0;
             }
 
-            if (this.l) {
+            if (this.isSetting63) {
                if (client.player.isOnGround()) {
                   client.player.jump();
                   return;
                }
 
-               this.l = false;
+               this.isSetting63 = false;
             }
 
-            if (this.k) {
+            if (this.isSetting62) {
                ClientCommandC2SPacket clientCommandC2SPacket2 = new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING);
                client.getNetworkHandler().sendPacket((Packet)clientCommandC2SPacket2);
-               this.k = false;
+               this.isSetting62 = false;
             }
 
             if (client.player.getHungerManager().getFoodLevel() > 6.0F) {
@@ -239,16 +239,16 @@ public class ElytraRoam extends ClientModule {
             if (!client.player.isTouchingWater()) {
                EquipmentSlot equipmentSlot2 = EquipmentSlot.CHEST;
                ItemStack stack = client.player.getEquippedStack(equipmentSlot2);
-               Item item3 = Items.ELYTRA;
-               if (!stack.isOf(item3)) {
-                  if ((Boolean)this.packetArmor.atx()) {
-                     int n5 = this.ZK();
-                     if (n5 != -1) {
+               Item packet230 = Items.ELYTRA;
+               if (!stack.isOf(packet230)) {
+                  if ((Boolean)this.packetArmor.getValue()) {
+                     int packet231 = this.computeSlot17();
+                     if (packet231 != -1) {
                         if (client.player.isOnGround()) {
                            client.player.jump();
                         }
 
-                        this.ZL(n5);
+                        this.computeWidget8(packet231);
                      }
                   }
                } else {
@@ -258,7 +258,7 @@ public class ElytraRoam extends ClientModule {
 
                   if (!client.player.isFallFlying()) {
                      if (client.player.isOnGround()) {
-                        this.k = true;
+                        this.isSetting62 = true;
                      } else {
                         ClientCommandC2SPacket clientCommandC2SPacket3 = new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING);
                         client.getNetworkHandler().sendPacket((Packet)clientCommandC2SPacket3);
@@ -272,141 +272,141 @@ public class ElytraRoam extends ClientModule {
       }
    }
 
-   private int ZK() {
-      int n2 = 0;
+   private int computeSlot17() {
+      int slot361 = 0;
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n2;
-         if (temp.getStack(n3).getItem() instanceof ElytraItem) {
-            return n2;
+         PlayerInventory slot362 = client.player.getInventory();
+         int slot363 = slot361;
+         if (slot362.getStack(slot363).getItem() instanceof ElytraItem) {
+            return slot361;
          }
-      } while (++n2 < 36);
+      } while (++slot361 < 36);
 
       return -1;
    }
 
-   private void ZL(int n2) {
+   private void computeWidget8(int widget288) {
       if (!client.player.isFallFlying()) {
-         if (n2 >= 9) {
-            ClientPlayerEntity player2 = client.player;
+         if (widget288 >= 9) {
+            ClientPlayerEntity widget289 = client.player;
             SlotActionType slotActionType = SlotActionType.SWAP;
-            int n3 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n3, n2, 8, slotActionType, (PlayerEntity)player2);
-            ClientPlayerEntity player3 = client.player;
+            int widget290 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(widget290, widget288, 8, slotActionType, (PlayerEntity)widget289);
+            ClientPlayerEntity packet232 = client.player;
             SlotActionType slotActionType2 = SlotActionType.SWAP;
-            int n4 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n4, 6, 8, slotActionType2, (PlayerEntity)player3);
+            int packet233 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(packet233, 6, 8, slotActionType2, (PlayerEntity)packet232);
          } else {
-            ClientPlayerEntity player4 = client.player;
+            ClientPlayerEntity packet234 = client.player;
             SlotActionType slotActionType3 = SlotActionType.SWAP;
-            int n5 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n5, 6, n2, slotActionType3, (PlayerEntity)player4);
+            int packet235 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(packet235, 6, widget288, slotActionType3, (PlayerEntity)packet234);
          }
 
          ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket(client.player, Mode.START_FALL_FLYING);
          client.getNetworkHandler().sendPacket((Packet)clientCommandC2SPacket);
          client.player.startFallFlying();
-         if (n2 >= 9) {
-            ClientPlayerEntity player5 = client.player;
+         if (widget288 >= 9) {
+            ClientPlayerEntity packet236 = client.player;
             SlotActionType slotActionType4 = SlotActionType.SWAP;
-            int n6 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n6, 6, 8, slotActionType4, (PlayerEntity)player5);
-            ClientPlayerEntity player6 = client.player;
+            int packet237 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(packet237, 6, 8, slotActionType4, (PlayerEntity)packet236);
+            ClientPlayerEntity packet238 = client.player;
             SlotActionType slotActionType5 = SlotActionType.SWAP;
-            int n7 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n7, n2, 8, slotActionType5, (PlayerEntity)player6);
+            int event1115 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(event1115, widget288, 8, slotActionType5, (PlayerEntity)packet238);
          } else {
-            ClientPlayerEntity player7 = client.player;
+            ClientPlayerEntity event1116 = client.player;
             SlotActionType slotActionType6 = SlotActionType.SWAP;
-            int n8 = client.player.currentScreenHandler.syncId;
-            client.interactionManager.clickSlot(n8, 6, n2, slotActionType6, (PlayerEntity)player7);
+            int event1117 = client.player.currentScreenHandler.syncId;
+            client.interactionManager.clickSlot(event1117, 6, widget288, slotActionType6, (PlayerEntity)event1116);
          }
       }
    }
 
    @EventListener(priority = -1)
-   public void ZM(UnidentifiedHelper20 unidentifiedHelper20) {
+   public void createEvent32(MovementState unidentifiedHelper20) {
       this.vec = new Vec3d(client.player.lastX, client.player.lastBaseY, client.player.lastZ);
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Bounce && !this.l && (Boolean)this.lagBoost.atx() && this.m > 1 && !client.player.isTouchingWater()) {
-         double d = client.player.getY() - client.player.prevY;
-         if ((!(d > 0.3) || !(d < 0.5)) && (!(d >= 0.0) || !(d < 0.1))) {
-            unidentifiedHelper20.are();
-            unidentifiedHelper20.aqR(unidentifiedHelper20.aqQ() + 2.5 * (client.player.age % 3 + 1));
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Bounce && !this.isSetting63 && (Boolean)this.lagBoost.getValue() && this.setting73 > 1 && !client.player.isTouchingWater()) {
+         double event1118 = client.player.getY() - client.player.prevY;
+         if ((!(event1118 > 0.3) || !(event1118 < 0.5)) && (!(event1118 >= 0.0) || !(event1118 < 0.1))) {
+            unidentifiedHelper20.getValue67();
+            unidentifiedHelper20.getValue58(unidentifiedHelper20.getAmount27() + 2.5 * (client.player.age % 3 + 1));
          }
       }
    }
 
    @EventListener
-   public void ZN(UnknownEvent7 unknownEvent7) {
-      if ((Boolean)this.packetArmor.atx()) {
-         unknownEvent7.aim();
+   public void computeEvent48(UnknownEvent7 unknownEvent7) {
+      if ((Boolean)this.packetArmor.getValue()) {
+         unknownEvent7.cancel();
       }
    }
 
    private Boolean isHeightVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Pitch40) {
-         flag = true;
+      boolean isEvent219;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Pitch40) {
+         isEvent219 = true;
       } else {
-         flag = false;
+         isEvent219 = false;
       }
 
-      return flag;
+      return isEvent219;
    }
 
    private Boolean isMinSpeedVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Pitch40) {
-         flag = true;
+      boolean firstIsSpeed;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Pitch40) {
+         firstIsSpeed = true;
       } else {
-         flag = false;
+         firstIsSpeed = false;
       }
 
-      return flag;
+      return firstIsSpeed;
    }
 
    private Boolean isMaxSpeedVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Pitch40) {
-         flag = true;
+      boolean tempIsSpeed;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Pitch40) {
+         tempIsSpeed = true;
       } else {
-         flag = false;
+         tempIsSpeed = false;
       }
 
-      return flag;
+      return tempIsSpeed;
    }
 
    private Boolean isLagBoostVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Bounce) {
-         flag = true;
+      boolean isFlag131;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Bounce) {
+         isFlag131 = true;
       } else {
-         flag = false;
+         isFlag131 = false;
       }
 
-      return flag;
+      return isFlag131;
    }
 
    private Boolean isAutoForwardVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Bounce) {
-         flag = true;
+      boolean isFlag132;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Bounce) {
+         isFlag132 = true;
       } else {
-         flag = false;
+         isFlag132 = false;
       }
 
-      return flag;
+      return isFlag132;
    }
 
    private Boolean isPitchVisible() {
-      boolean flag;
-      if (this.mode.atx() == ElytraRoamBouncePitch40Mode.Bounce) {
-         flag = true;
+      boolean isFlag133;
+      if (this.mode.getValue() == ElytraRoamBouncePitch40Mode.Bounce) {
+         isFlag133 = true;
       } else {
-         flag = false;
+         isFlag133 = false;
       }
 
-      return flag;
+      return isFlag133;
    }
 }

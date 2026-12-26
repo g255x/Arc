@@ -7,42 +7,42 @@ public enum WindowsLinuxMode {
    LINUX_SOLARIS,
    OTHER;
 
-   private static final WindowsLinuxMode[] f = fe();
+   private static final WindowsLinuxMode[] value3 = createValue58();
 
-   public boolean fb() {
-      boolean flag;
+   public boolean isFlag49() {
+      boolean isFlag100;
       if (this != LINUX && this != LINUX_SOLARIS) {
-         flag = false;
+         isFlag100 = false;
       } else {
-         flag = true;
+         isFlag100 = true;
       }
 
-      return flag;
+      return isFlag100;
    }
 
-   public boolean fc() {
-      boolean flag;
+   public boolean isFlag50() {
+      boolean isFlag101;
       if (this == MAC_OS) {
-         flag = true;
+         isFlag101 = true;
       } else {
-         flag = false;
+         isFlag101 = false;
       }
 
-      return flag;
+      return isFlag101;
    }
 
-   public boolean fd() {
-      boolean flag;
+   public boolean isFlag51() {
+      boolean isFlag102;
       if (this == WINDOWS) {
-         flag = true;
+         isFlag102 = true;
       } else {
-         flag = false;
+         isFlag102 = false;
       }
 
-      return flag;
+      return isFlag102;
    }
 
-   private static WindowsLinuxMode[] fe() {
+   private static WindowsLinuxMode[] createValue58() {
       return new WindowsLinuxMode[]{WINDOWS, LINUX, MAC_OS, LINUX_SOLARIS, OTHER};
    }
 }

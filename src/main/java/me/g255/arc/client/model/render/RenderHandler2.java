@@ -1,9 +1,9 @@
 package me.g255.arc.client.model.render;
 
 import net.minecraft.client.gl.Framebuffer;
-import me.g255.arc.client.api.UnidentifiedInterface9;
+import me.g255.arc.client.api.MixinAccessorMarker;
 
-@UnidentifiedInterface9
+@MixinAccessorMarker
 public interface RenderHandler2 {
-   void ajQ(String var1, Framebuffer var2);
+   void createFramebuffer(String framebuffer35, Framebuffer framebuffer36);
 }

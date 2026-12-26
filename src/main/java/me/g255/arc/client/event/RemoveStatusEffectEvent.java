@@ -4,7 +4,7 @@ import net.minecraft.registry.entry.RegistryEntry;
 
 public class RemoveStatusEffectEvent extends StatusEffectInstanceEvent {
    private final RegistryEntry registryEntry;
-   public static boolean bb;
+   public static boolean isEvent52;
 
    public RemoveStatusEffectEvent(RegistryEntry registryEntry2) {
       super(null);

@@ -4,9 +4,9 @@ public enum FastSwimVanillaNormalMode {
    VANILLA,
    NORMAL;
 
-   private static final FastSwimVanillaNormalMode[] c = oK();
+   private static final FastSwimVanillaNormalMode[] tempMovement = createMovement28();
 
-   private static FastSwimVanillaNormalMode[] oK() {
+   private static FastSwimVanillaNormalMode[] createMovement28() {
       return new FastSwimVanillaNormalMode[]{VANILLA, NORMAL};
    }
 }

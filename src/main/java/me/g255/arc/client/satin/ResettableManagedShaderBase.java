@@ -42,7 +42,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
       }
    }
 
-   protected abstract void logInitError(IOException var1);
+   protected abstract void logInitError(IOException shader138);
 
    protected void initialize(ResourceFactory resourceFactory) throws IOException {
       this.release();
@@ -51,7 +51,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
       this.setup(client2.getWindow().getFramebufferWidth(), client2.getWindow().getFramebufferHeight());
    }
 
-   protected abstract AutoCloseable parseShader(ResourceFactory var1, MinecraftClient var2, Identifier var3) throws IOException;
+   protected abstract AutoCloseable parseShader(ResourceFactory shader139, MinecraftClient shader140, Identifier shader141) throws IOException;
 
    public void release() {
       if (this.isInitialized()) {
@@ -71,7 +71,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
       return this.allUniforms;
    }
 
-   protected abstract boolean setupUniform(ManagedUniformBase var1, AutoCloseable var2);
+   protected abstract boolean setupUniform(ManagedUniformBase shader142, AutoCloseable shader143);
 
    public boolean isInitialized() {
       return this.shader != null;
@@ -85,7 +85,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
       return this.location;
    }
 
-   protected ManagedUniformBase manageUniform(Map map, Function function2, String str, String str2) {
+   protected ManagedUniformBase manageUniform(Map map, Function function2, String str, String shader144) {
       ManagedUniformBase managedUniformBase = (ManagedUniformBase)map.get(str);
       if (managedUniformBase != null) {
          return managedUniformBase;
@@ -93,7 +93,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
 
       ManagedUniformBase managedUniformBase2 = (ManagedUniformBase)function2.apply(str);
       if (this.shader != null && !this.setupUniform(managedUniformBase2, this.shader)) {
-         LogUtils.getLogger().warn("No {} found with name {} in shader {}", new Object[]{str2, str, this.location});
+         LogUtils.getLogger().warn("No {} found with name {} in shader {}", new Object[]{shader144, str, this.location});
       }
 
       map.put(str, managedUniformBase2);
@@ -191,7 +191,7 @@ public abstract class ResettableManagedShaderBase implements UniformFinder {
       }, str, "uniform");
    }
 
-   public abstract void setup(int var1, int var2);
+   public abstract void setup(int shader145, int shader146);
 
    @Override
    public String toString() {

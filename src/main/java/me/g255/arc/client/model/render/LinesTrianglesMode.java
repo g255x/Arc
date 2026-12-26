@@ -4,18 +4,18 @@ public enum LinesTrianglesMode {
    Lines(2),
    Triangles(3);
 
-   public final int c;
-   private static final LinesTrianglesMode[] d = eZ();
+   public final int value37;
+   private static final LinesTrianglesMode[] value38 = createValue56();
 
-   LinesTrianglesMode(int n) {
-      this.c = n;
+   LinesTrianglesMode(int value89) {
+      this.value37 = value89;
    }
 
-   public int eY() {
+   public int createValue55() {
       return this == Lines ? 1 : 4;
    }
 
-   private static LinesTrianglesMode[] eZ() {
+   private static LinesTrianglesMode[] createValue56() {
       return new LinesTrianglesMode[]{Lines, Triangles};
    }
 }

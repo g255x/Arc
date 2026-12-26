@@ -10,9 +10,9 @@ public abstract class ManagedUniformBase {
       this.name = str;
    }
 
-   public abstract boolean findUniformTargets(List var1);
+   public abstract boolean findUniformTargets(List shader129);
 
-   public abstract boolean findUniformTarget(ShaderProgram var1);
+   public abstract boolean findUniformTarget(ShaderProgram shader130);
 
    public String getName() {
       return this.name;

@@ -14,7 +14,7 @@ public class ItemFrameEntityRendererMixin {
    @WrapOperation(method = "render(Lnet/minecraft/entity/decoration/ItemFrameEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;isEmpty()Z"))
    private boolean redirectIsEmpty(ItemStack stack, Operation operation) {
       IsEmptyEvent isEmptyEvent = new IsEmptyEvent();
-      EventBusImpl.INSTANCE.rC(isEmptyEvent);
-      return isEmptyEvent.aik() ? true : (Boolean)operation.call(new Object[]{stack});
+      EventBusImpl.INSTANCE.computeEvent2(isEmptyEvent);
+      return isEmptyEvent.isCancelled() ? true : (Boolean)operation.call(new Object[]{stack});
    }
 }

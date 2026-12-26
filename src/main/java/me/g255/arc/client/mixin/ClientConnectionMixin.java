@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(ClientConnection.class)
 public interface ClientConnectionMixin {
    @Invoker("sendInternal")
-   void hookSendInternal(Packet var1, @Nullable PacketCallbacks var2, boolean var3);
+   void hookSendInternal(Packet packet48, @Nullable PacketCallbacks packet49, boolean firstIsPacket);
 }

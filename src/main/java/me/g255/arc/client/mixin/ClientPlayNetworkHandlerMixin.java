@@ -34,8 +34,8 @@ public abstract class ClientPlayNetworkHandlerMixin implements PacketHandler {
    @Inject(method = "sendChatMessage(Ljava/lang/String;)V", at = @At("HEAD"), cancellable = true)
    private void hookSendChatMessage(String str, CallbackInfo callbackInfo) {
       SendChatMessageEvent sendChatMessageEvent = new SendChatMessageEvent(str);
-      EventBusImpl.INSTANCE.rC(sendChatMessageEvent);
-      if (sendChatMessageEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(sendChatMessageEvent);
+      if (sendChatMessageEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -43,33 +43,33 @@ public abstract class ClientPlayNetworkHandlerMixin implements PacketHandler {
    @Inject(method = "onEntityEquipmentUpdate(Lnet/minecraft/network/packet/s2c/play/EntityEquipmentUpdateS2CPacket;)V", at = @At("TAIL"))
    private void hookOnEntityEquipmentUpdate(EntityEquipmentUpdateS2CPacket entityEquipmentUpdateS2CPacket, CallbackInfo callbackInfo) {
       OnEntityEquipmentUpdateEvent onEntityEquipmentUpdateEvent = new OnEntityEquipmentUpdateEvent(entityEquipmentUpdateS2CPacket);
-      EventBusImpl.INSTANCE.rC(onEntityEquipmentUpdateEvent);
+      EventBusImpl.INSTANCE.computeEvent2(onEntityEquipmentUpdateEvent);
    }
 
    @Inject(method = "onGameJoin(Lnet/minecraft/network/packet/s2c/play/GameJoinS2CPacket;)V", at = @At("TAIL"))
    private void hookOnGameJoin(GameJoinS2CPacket gameJoinS2CPacket, CallbackInfo callbackInfo) {
       OnGameJoinEvent onGameJoinEvent = new OnGameJoinEvent();
-      EventBusImpl.INSTANCE.rC(onGameJoinEvent);
+      EventBusImpl.INSTANCE.computeEvent2(onGameJoinEvent);
    }
 
    @Inject(method = "onChunkData(Lnet/minecraft/network/packet/s2c/play/ChunkDataS2CPacket;)V", at = @At("RETURN"))
    private void hookOnChunkData(ChunkDataS2CPacket chunkDataS2CPacket, CallbackInfo callbackInfo) {
       OnChunkDataEvent onChunkDataEvent = new OnChunkDataEvent(chunkDataS2CPacket);
-      EventBusImpl.INSTANCE.rC(onChunkDataEvent);
+      EventBusImpl.INSTANCE.computeEvent2(onChunkDataEvent);
    }
 
    @Inject(method = "onPlayerPositionLook(Lnet/minecraft/network/packet/s2c/play/PlayerPositionLookS2CPacket;)V", at = @At("HEAD"), cancellable = true)
    private void onPlayerPositionLook(PlayerPositionLookS2CPacket playerPositionLookS2CPacket, CallbackInfo callbackInfo) {
       NetworkThreadUtils.forceMainThread(playerPositionLookS2CPacket, (ClientPlayNetworkHandler)(Object)this, Mc.client);
       PlayerPositionLookEvent playerPositionLookEvent = new PlayerPositionLookEvent(playerPositionLookS2CPacket);
-      EventBusImpl.INSTANCE.rC(playerPositionLookEvent);
-      if (playerPositionLookEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(playerPositionLookEvent);
+      if (playerPositionLookEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
 
    @Override
-   public void jG(Packet packet2) {
-      ((ClientConnectionMixin)this.getConnection()).hookSendInternal(packet2, null, true);
+   public void createEvent4(Packet event475) {
+      ((ClientConnectionMixin)this.getConnection()).hookSendInternal(event475, null, true);
    }
 }

@@ -217,16 +217,16 @@ import me.g255.arc.client.module.render.Zoom;
 
 public final class ModuleManager {
    private final Map map;
-   private static final String c = "Registered {} modules!";
+   private static final String waypoint = "Registered {} modules!";
 
    public ModuleManager() {
       LinkedHashMap linkedHashMap = new LinkedHashMap();
       this.map = Collections.synchronizedMap(linkedHashMap);
-      this.XG();
+      this.createColor20();
    }
 
-   private void XG() {
-      this.XH(
+   private void createColor20() {
+      this.createModule7(
          new PearlBlocker(),
          new PotionTracker(),
          new AutoEZ(),
@@ -405,7 +405,7 @@ public final class ModuleManager {
          new Blocker(),
          new SpearFix()
       );
-      this.XI(
+      this.createModule8(
          new HUDLegacy(),
          new PlayerModelHud(),
          new BackpackHud(),
@@ -429,23 +429,23 @@ public final class ModuleManager {
          new ModuleManagerScreenHelper(),
          new Items()
       );
-      if (Bootstrap.NV()) {
-         this.XJ(new ModuleManagerColorHelper());
+      if (Bootstrap.isMouse()) {
+         this.getModule6(new ModuleManagerColorHelper());
       }
 
-      Iterator iterator2 = this.XM().iterator();
+      Iterator module268 = this.createModule11().iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj = iterator2.next();
-         if (obj instanceof ClientModule) {
-            Managers.playerScreenManager.akr(((ClientModule)obj).awi());
+      while (module268.hasNext()) {
+         Object module269 = module268.next();
+         if (module269 instanceof ClientModule) {
+            Managers.playerScreenManager.setMovement(((ClientModule)module269).computeSetting2());
          }
       }
 
-      Bootstrap.Oa("Registered {} modules!", this.map.size());
+      Bootstrap.createValue15("Registered {} modules!", this.map.size());
    }
 
-   private void XH(ModuleBase... value) {
+   private void createModule7(ModuleBase... value) {
       Comparator comparator = Comparator.comparing(new Function() {
          @Override
          public Object apply(Object value) {
@@ -455,11 +455,11 @@ public final class ModuleManager {
       Arrays.sort(value, comparator);
 
       for (ModuleBase moduleBase : value) {
-         this.XJ(moduleBase);
+         this.getModule6(moduleBase);
       }
    }
 
-   private void XI(RenderModule... value) {
+   private void createModule8(RenderModule... value) {
       Comparator comparator = Comparator.comparing(new Function() {
          @Override
          public Object apply(Object value) {
@@ -469,28 +469,28 @@ public final class ModuleManager {
       Arrays.sort(value, comparator);
 
       for (RenderModule renderModule : value) {
-         this.XJ(renderModule);
-         Managers.drawMatrixManager.Hx(renderModule);
+         this.getModule6(renderModule);
+         Managers.drawMatrixManager.createValue11(renderModule);
       }
    }
 
-   public void XJ(ModuleBase moduleBase) {
-      Map temp = this.map;
-      String str = moduleBase.Kn();
-      temp.put(str, moduleBase);
+   public void getModule6(ModuleBase moduleBase) {
+      Map module270 = this.map;
+      String str = moduleBase.getConfigKey();
+      module270.put(str, moduleBase);
    }
 
-   public void XK(ModuleBase moduleBase) {
-      Map temp = this.map;
-      String str = moduleBase.Kn();
-      temp.remove(str);
+   public void createModule9(ModuleBase moduleBase) {
+      Map module271 = this.map;
+      String str = moduleBase.getConfigKey();
+      module271.remove(str);
    }
 
-   public ModuleBase XL(String str) {
+   public ModuleBase createModule10(String str) {
       return (ModuleBase)this.map.get(str);
    }
 
-   public List XM() {
+   public List createModule11() {
       return new ArrayList(this.map.values());
    }
 }

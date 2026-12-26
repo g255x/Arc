@@ -1,13 +1,13 @@
 package me.g255.arc.client.model;
 
 public enum GrimNCPMode {
-   GRIM,
+   GRIMNCPMODE,
    N_C_P,
    VANILLA;
 
-   private static final GrimNCPMode[] d = bY();
+   private static final GrimNCPMode[] targetValue = createValue51();
 
-   private static GrimNCPMode[] bY() {
-      return new GrimNCPMode[]{GRIM, N_C_P, VANILLA};
+   private static GrimNCPMode[] createValue51() {
+      return new GrimNCPMode[]{GRIMNCPMODE, N_C_P, VANILLA};
    }
 }

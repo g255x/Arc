@@ -22,23 +22,23 @@ public final class ManagedSamplerUniformV2 extends ManagedSamplerUniformBase imp
    }
 
    @Override
-   public void set(int n) {
-      this.set(() -> n);
+   public void set(int framebuffer65) {
+      this.set(() -> framebuffer65);
    }
 
    @Override
-   protected void set(Object obj) {
-      this.set((IntSupplier)obj);
+   protected void set(Object shader77) {
+      this.set((IntSupplier)shader77);
    }
 
    @Override
    public void set(IntSupplier intSupplier) {
       SamplerAccess[] samplerAccesss = this.targets;
       if (samplerAccesss.length > 0 && this.cachedValue != intSupplier) {
-         int n = samplerAccesss.length;
+         int shader78 = samplerAccesss.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            ((JsonEffectShaderProgram)samplerAccesss[n2]).bindSampler(this.name, intSupplier);
+         for (int index251 = 0; index251 < shader78; index251++) {
+            ((JsonEffectShaderProgram)samplerAccesss[index251]).bindSampler(this.name, intSupplier);
          }
 
          this.cachedValue = intSupplier;

@@ -23,24 +23,24 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
  * 与游戏语言解耦；两份表都没有的 key 才回落到 {@code Text.translatable}（原版文案）。
  */
 public class TextManager {
-   public static final Map a_ = new HashMap();
-   private static final Map EN = new HashMap();
-   private static final Map ZH = new HashMap();
+   public static final Map event129 = new HashMap();
+   private static final Map event126 = new HashMap();
+   private static final Map event127 = new HashMap();
    private static boolean tablesAttempted;
-   private static final long a = 0L;
+   private static final long event128 = 0L;
 
    public TextManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
    public void onOnInitFinished(OnInitFinishedEvent onInitFinishedEvent) {
-      a_.clear();
+      event129.clear();
    }
 
    /** 设置里的 Chinese 开关 */
    private static boolean chinese() {
-      ColorHelper3 settings = ColorHelper3.auO();
+      ColorHelper3 settings = ColorHelper3.getInstance();
       return settings != null && settings.chinese();
    }
 
@@ -57,8 +57,8 @@ public class TextManager {
          return;
       }
 
-      readTable(client2, "en_us.json", EN);
-      readTable(client2, "zh_cn.json", ZH);
+      readTable(client2, "en_us.json", event126);
+      readTable(client2, "zh_cn.json", event127);
    }
 
    private static void readTable(MinecraftClient client2, String str, Map map) {
@@ -79,44 +79,44 @@ public class TextManager {
       }
    }
 
-   public static String aip(String str) {
+   public static String computeConfig11(String str) {
       loadTables();
 
-      boolean flag = chinese();
-      Object obj = (flag ? ZH : EN).get(str);
-      if (obj != null) {
-         return (String)obj;
+      boolean isFlag84 = chinese();
+      Object value78 = (isFlag84 ? event127 : event126).get(str);
+      if (value78 != null) {
+         return (String)value78;
       }
 
-      String str2 = (flag ? "zh|" : "en|") + str;
-      if (a_.containsKey(str2)) {
-         return (String)a_.get(str2);
+      String currentText = (isFlag84 ? "zh|" : "en|") + str;
+      if (event129.containsKey(currentText)) {
+         return (String)event129.get(currentText);
       }
 
-      String str3 = Text.translatable(str).getString();
-      a_.put(str2, str3);
-      return str3;
+      String lastText = Text.translatable(str).getString();
+      event129.put(currentText, lastText);
+      return lastText;
    }
 
    /**
     * 枚举选项的显示名：中文模式下查 {@code arc-enum-<名字>} 词表，
     * 查不到（或英文模式）就原样返回，绝不把 key 漏到界面上。
     */
-   public static String bip(String str) {
+   public static String computeText2(String str) {
       if (str == null || str.isEmpty() || !chinese()) {
          return str;
       }
 
       loadTables();
-      Object obj = ZH.get("arc-enum-" + normalizeEnumName(str));
-      return obj != null ? (String)obj : str;
+      Object value79 = event127.get("arc-enum-" + normalizeEnumName(str));
+      return value79 != null ? (String)value79 : str;
    }
 
    /**
     * 带枚举类型的显示名。混淆过的枚举常量（a_ / b / c）只靠名字无法区分含义，
     * 所以先查 {@code arc-enum-<枚举类名>-<常量名>}，再退回通用词表，最后用调用方给的兜底文本。
     */
-   public static String bip(Enum enumValue, String fallback) {
+   public static String computeText(Enum enumValue, String fallback) {
       if (enumValue == null) {
          return fallback == null ? "" : fallback;
       }
@@ -128,18 +128,18 @@ public class TextManager {
       loadTables();
       String name = normalizeEnumName(enumValue.name());
       String className = normalizeEnumName(enumValue.getDeclaringClass().getSimpleName());
-      Object obj = ZH.get("arc-enum-" + className + "-" + name);
-      if (obj == null) {
-         obj = ZH.get("arc-enum-" + name);
+      Object index62 = event127.get("arc-enum-" + className + "-" + name);
+      if (index62 == null) {
+         index62 = event127.get("arc-enum-" + name);
       }
-      return obj != null ? (String)obj : (fallback == null ? enumValue.name() : fallback);
+      return index62 != null ? (String)index62 : (fallback == null ? enumValue.name() : fallback);
    }
 
    private static String normalizeEnumName(String str) {
-      String str2 = str.toLowerCase().replace('_', '-');
-      while (str2.endsWith("-")) {
-         str2 = str2.substring(0, str2.length() - 1);
+      String index63 = str.toLowerCase().replace('_', '-');
+      while (index63.endsWith("-")) {
+         index63 = index63.substring(0, index63.length() - 1);
       }
-      return str2;
+      return index63;
    }
 }

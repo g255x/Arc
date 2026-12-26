@@ -41,76 +41,76 @@ public abstract class ItemEntityRendererMixin extends EntityRenderer {
 
    @Unique
    private static int getRenderedAmount(ItemStack stack) {
-      int n = stack.getCount();
-      if (n <= 1) {
+      int entity12 = stack.getCount();
+      if (entity12 <= 1) {
          return 1;
-      } else if (n <= 16) {
+      } else if (entity12 <= 16) {
          return 2;
-      } else if (n <= 32) {
+      } else if (entity12 <= 32) {
          return 3;
       } else {
-         return n <= 48 ? 4 : 5;
+         return entity12 <= 48 ? 4 : 5;
       }
    }
 
    @Inject(method = "render(Lnet/minecraft/entity/ItemEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"), cancellable = true)
-   private void hookRender(ItemEntity itemEntity, float f, float f2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, CallbackInfo callbackInfo) {
+   private void hookRender(ItemEntity itemEntity, float event608, float event609, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event610, CallbackInfo callbackInfo) {
       RenderEvent7 renderEvent7 = new RenderEvent7(itemEntity);
-      EventBusImpl.INSTANCE.rC(renderEvent7);
-      if (renderEvent7.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent7);
+      if (renderEvent7.isCancelled()) {
          callbackInfo.cancel();
       }
    }
 
    @Inject(method = "render*", at = @At("HEAD"), cancellable = true)
-   public void render(ItemEntity itemEntity, float f, float f2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, CallbackInfo callbackInfo) {
-      if (NoRender.ff().awg() && NoRender.ff().items.atx() == FastHideMode.FAST) {
+   public void render(ItemEntity itemEntity, float event611, float event612, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event613, CallbackInfo callbackInfo) {
+      if (NoRender.createSetting109().isEnabled() && NoRender.createSetting109().items.getValue() == FastHideMode.nextMOVEMENT) {
          matrices.push();
          ItemStack stack = itemEntity.getStack();
-         long l = stack.isEmpty() ? 187L : Item.getRawId(stack.getItem()) + stack.getDamage();
-         this.random.setSeed(l);
+         long event614 = stack.isEmpty() ? 187L : Item.getRawId(stack.getItem()) + stack.getDamage();
+         this.random.setSeed(event614);
          BakedModel bakedModel = this.itemRenderer.getModel(stack, itemEntity.getWorld(), null, itemEntity.getId());
-         boolean flag = bakedModel.hasDepth();
-         this.shadowRadius = (Boolean)NoRender.ff().castShadow.atx() ? 0.15F : 0.0F;
-         float f3 = MathHelper.sin((itemEntity.getItemAge() + f2) / 10.0F + itemEntity.uniqueOffset) * 0.1F + 0.1F;
-         float f4 = bakedModel.getTransformation().getTransformation(ModelTransformationMode.GROUND).scale.y();
-         matrices.translate(0.0F, f3 + 0.25F * f4, 0.0F);
+         boolean tempIsMatrix = bakedModel.hasDepth();
+         this.shadowRadius = (Boolean)NoRender.createSetting109().castShadow.getValue() ? 0.15F : 0.0F;
+         float matrix166 = MathHelper.sin((itemEntity.getItemAge() + event612) / 10.0F + itemEntity.uniqueOffset) * 0.1F + 0.1F;
+         float matrix167 = bakedModel.getTransformation().getTransformation(ModelTransformationMode.GROUND).scale.y();
+         matrices.translate(0.0F, matrix166 + 0.25F * matrix167, 0.0F);
          matrices.multiply(this.dispatcher.getRotation());
-         float f5 = bakedModel.getTransformation().ground.scale.x();
-         float f6 = bakedModel.getTransformation().ground.scale.y();
-         float f7 = bakedModel.getTransformation().ground.scale.z();
-         int n2 = getRenderedAmount(stack);
-         if (!flag) {
-            float f8 = -0.0F * (n2 - 1) * 0.5F * f5;
-            float f9 = -0.0F * (n2 - 1) * 0.5F * f6;
-            float f10 = -0.09375F * (n2 - 1) * 0.5F * f7;
-            matrices.translate(f8, f9, f10);
+         float yaw2 = bakedModel.getTransformation().ground.scale.x();
+         float yaw3 = bakedModel.getTransformation().ground.scale.y();
+         float yaw4 = bakedModel.getTransformation().ground.scale.z();
+         int yaw5 = getRenderedAmount(stack);
+         if (!tempIsMatrix) {
+            float yaw6 = -0.0F * (yaw5 - 1) * 0.5F * yaw2;
+            float yaw7 = -0.0F * (yaw5 - 1) * 0.5F * yaw3;
+            float yaw8 = -0.09375F * (yaw5 - 1) * 0.5F * yaw4;
+            matrices.translate(yaw6, yaw7, yaw8);
          }
 
-         for (int n3 = 0; n3 < n2; n3++) {
+         for (int index67 = 0; index67 < yaw5; index67++) {
             matrices.push();
-            if (n3 > 0) {
-               if (flag) {
-                  float f11 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
-                  float f12 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
-                  float f13 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
-                  matrices.translate(f11, f12, f13);
+            if (index67 > 0) {
+               if (tempIsMatrix) {
+                  float texture18 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                  float texture19 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                  float texture20 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F;
+                  matrices.translate(texture18, texture19, texture20);
                } else {
-                  float f14 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
-                  float f15 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
-                  matrices.translate(f14, f15, 0.0F);
+                  float texture21 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
+                  float texture22 = (this.random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
+                  matrices.translate(texture21, texture22, 0.0F);
                }
             }
 
-            this.itemRenderer.renderItem(stack, ModelTransformationMode.GROUND, false, matrices, vertexConsumerProvider, n, OverlayTexture.DEFAULT_UV, bakedModel);
+            this.itemRenderer.renderItem(stack, ModelTransformationMode.GROUND, false, matrices, vertexConsumerProvider, event613, OverlayTexture.DEFAULT_UV, bakedModel);
             matrices.pop();
-            if (!flag) {
-               matrices.translate(0.0F * f5, 0.0F * f6, 0.0425F * f7);
+            if (!tempIsMatrix) {
+               matrices.translate(0.0F * yaw2, 0.0F * yaw3, 0.0425F * yaw4);
             }
          }
 
          matrices.pop();
-         super.render(itemEntity, f, f2, matrices, vertexConsumerProvider, n);
+         super.render(itemEntity, event611, event612, matrices, vertexConsumerProvider, event613);
          callbackInfo.cancel();
       }
    }

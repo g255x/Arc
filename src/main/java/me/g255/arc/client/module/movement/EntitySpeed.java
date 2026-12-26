@@ -34,74 +34,74 @@ public class EntitySpeed extends ClientModule {
    }
 
    @Override
-   public String hy() {
-      DecimalFormat temp = h();
-      Object obj = this.speed.atx();
-      return temp.format(obj);
+   public String getModuleInfo() {
+      DecimalFormat setting552 = createEvent3();
+      Object setting553 = this.speed.getValue();
+      return setting552.format(setting553);
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
          if (client.player.isRiding() && client.player.getControllingVehicle() != null) {
-            double d = Math.cos(Math.toRadians(client.player.getYaw() + 90.0F));
-            double d2 = Math.sin(Math.toRadians(client.player.getYaw() + 90.0F));
-            BlockPos pos = BlockPos.ofFloored(client.player.getX() + 2.0 * d, client.player.getY() - 1.0, client.player.getZ() + 2.0 * d2);
-            BlockPos pos2 = BlockPos.ofFloored(client.player.getX() + 2.0 * d, client.player.getY() - 2.0, client.player.getZ() + 2.0 * d2);
-            if ((Boolean)this.antiStuck.atx()
+            double event1123 = Math.cos(Math.toRadians(client.player.getYaw() + 90.0F));
+            double event1124 = Math.sin(Math.toRadians(client.player.getYaw() + 90.0F));
+            BlockPos pos = BlockPos.ofFloored(client.player.getX() + 2.0 * event1123, client.player.getY() - 1.0, client.player.getZ() + 2.0 * event1124);
+            BlockPos event1125 = BlockPos.ofFloored(client.player.getX() + 2.0 * event1123, client.player.getY() - 2.0, client.player.getZ() + 2.0 * event1124);
+            if ((Boolean)this.antiStuck.getValue()
                && !client.player.getControllingVehicle().isOnGround()
                && !client.world.getBlockState(pos).blocksMovement()
-               && !client.world.getBlockState(pos2).blocksMovement()) {
-               this.stopwatch.afr(29432, 5265492, (byte)40);
+               && !client.world.getBlockState(event1125).blocksMovement()) {
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
 
-            BlockPos pos3 = BlockPos.ofFloored(client.player.getX() + 2.0 * d, client.player.getY(), client.player.getZ() + 2.0 * d2);
-            if ((Boolean)this.antiStuck.atx() && client.world.getBlockState(pos3).blocksMovement()) {
-               this.stopwatch.afr(29432, 5265492, (byte)40);
+            BlockPos movement74 = BlockPos.ofFloored(client.player.getX() + 2.0 * event1123, client.player.getY(), client.player.getZ() + 2.0 * event1124);
+            if ((Boolean)this.antiStuck.getValue() && client.world.getBlockState(movement74).blocksMovement()) {
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
 
-            BlockPos pos4 = BlockPos.ofFloored(client.player.getX() + d, client.player.getY() + 1.0, client.player.getZ() + d2);
-            if ((Boolean)this.antiStuck.atx() && client.world.getBlockState(pos4).blocksMovement()) {
-               this.stopwatch.afr(29432, 5265492, (byte)40);
+            BlockPos firstJump = BlockPos.ofFloored(client.player.getX() + event1123, client.player.getY() + 1.0, client.player.getZ() + event1124);
+            if ((Boolean)this.antiStuck.getValue() && client.world.getBlockState(firstJump).blocksMovement()) {
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                return;
             }
 
             if (client.player.input.jumping) {
-               this.stopwatch.afr(29432, 5265492, (byte)40);
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
             }
 
-            if (this.stopwatch.afq(10000) || !(Boolean)this.antiStuck.atx()) {
-               if (!client.player.getControllingVehicle().isTouchingWater() || client.player.input.jumping || !this.stopwatch.afq(1000)) {
+            if (this.stopwatch.hasElapsed(10000) || !(Boolean)this.antiStuck.getValue()) {
+               if (!client.player.getControllingVehicle().isTouchingWater() || client.player.input.jumping || !this.stopwatch.hasElapsed(1000)) {
                   if (client.player.getControllingVehicle().isOnGround()) {
-                     Entity temp = client.player.getControllingVehicle();
-                     ClientPlayerEntity player2 = client.player;
-                     double d3 = client.player.getVelocity().x;
-                     Entity entity2 = temp;
-                     double d4 = player2.getVelocity().z;
-                     entity2.setVelocity(d3, 0.4, d4);
+                     Entity velocity20 = client.player.getControllingVehicle();
+                     ClientPlayerEntity velocity21 = client.player;
+                     double velocity22 = client.player.getVelocity().x;
+                     Entity velocity23 = velocity20;
+                     double velocity24 = velocity21.getVelocity().z;
+                     velocity23.setVelocity(velocity22, 0.4, velocity24);
                   }
 
-                  Entity entity3 = client.player.getControllingVehicle();
-                  ClientPlayerEntity player3 = client.player;
-                  double d5 = client.player.getVelocity().x;
-                  Entity entity4 = entity3;
-                  double d6 = player3.getVelocity().z;
-                  entity4.setVelocity(d5, -0.4, d6);
+                  Entity velocity25 = client.player.getControllingVehicle();
+                  ClientPlayerEntity velocity26 = client.player;
+                  double velocity27 = client.player.getVelocity().x;
+                  Entity packet239 = velocity25;
+                  double packet240 = velocity26.getVelocity().z;
+                  packet239.setVelocity(velocity27, -0.4, packet240);
                }
 
-               if ((Boolean)this.strict.atx()) {
-                  ClientPlayerEntity player4 = client.player;
+               if ((Boolean)this.strict.getValue()) {
+                  ClientPlayerEntity packet241 = client.player;
                   ServerManager serverManager2 = Managers.serverManager;
-                  Entity temp2 = player4.getControllingVehicle();
+                  Entity packet242 = packet241.getControllingVehicle();
                   Hand hand = Hand.MAIN_HAND;
-                  Entity entity5 = temp2;
-                  serverManager2.iO('\uf560', PlayerInteractEntityC2SPacket.interact(entity5, false, hand));
+                  Entity event1126 = packet242;
+                  serverManager2.sendPacket('\uf560', PlayerInteractEntityC2SPacket.interact(event1126, false, hand));
                }
 
-               this.dY((Float)this.speed.atx(), d, d2);
-               this.stopwatch.afr(29432, 5265492, (byte)40);
+               this.setEvent19((Float)this.speed.getValue(), event1123, event1124);
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
             }
          }
       }
@@ -110,35 +110,35 @@ public class EntitySpeed extends ClientModule {
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.player.isRiding() && !client.options.sneakKey.isPressed() && client.player.getControllingVehicle() != null) {
-         if ((Boolean)this.strict.atx()) {
+         if ((Boolean)this.strict.getValue()) {
             if (channelRead0Event.getPacket() instanceof EntityPassengersSetS2CPacket) {
-               channelRead0Event.aim();
+               channelRead0Event.cancel();
             } else if (channelRead0Event.getPacket() instanceof PlayerPositionLookS2CPacket) {
-               channelRead0Event.aim();
+               channelRead0Event.cancel();
             }
          }
       }
    }
 
-   private void dY(float f, double d, double d2) {
+   private void setEvent19(float event1127, double event1128, double event1129) {
       Vec3d vec = client.player.getControllingVehicle().getVelocity();
-      float f2 = client.player.input.movementForward;
-      float f3 = client.player.input.movementSideways;
-      if (f2 == 0.0F && f3 == 0.0F) {
-         Entity entity2 = client.player.getControllingVehicle();
-         double d3 = vec.y;
-         entity2.setVelocity(0.0, d3, 0.0);
+      float event1130 = client.player.input.movementForward;
+      float event1131 = client.player.input.movementSideways;
+      if (event1130 == 0.0F && event1131 == 0.0F) {
+         Entity velocity28 = client.player.getControllingVehicle();
+         double velocity29 = vec.y;
+         velocity28.setVelocity(0.0, velocity29, 0.0);
       } else {
-         Entity temp = client.player.getControllingVehicle();
-         double temp2 = f2 * f * d + f3 * f * d2;
-         double d4 = f2 * f * d2 - f3 * f * d;
-         double d5 = vec.y;
-         double d6 = temp2;
-         temp.setVelocity(d6, d5, d4);
+         Entity velocity30 = client.player.getControllingVehicle();
+         double velocity31 = event1130 * event1127 * event1128 + event1131 * event1127 * event1129;
+         double velocity32 = event1130 * event1127 * event1129 - event1131 * event1127 * event1128;
+         double velocity33 = vec.y;
+         double velocity34 = velocity31;
+         velocity30.setVelocity(velocity34, velocity33, velocity32);
       }
    }
 
-   private static DecimalFormat h() {
+   private static DecimalFormat createEvent3() {
       return new DecimalFormat("0.0");
    }
 }

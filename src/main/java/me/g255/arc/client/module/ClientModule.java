@@ -1,37 +1,37 @@
 package me.g255.arc.client.module;
 
 import net.minecraft.sound.SoundEvent;
-import me.g255.arc.client.api.UnidentifiedInterface15;
+import me.g255.arc.client.api.HiddenToggleable;
 import me.g255.arc.client.manager.Managers;
 import me.g255.arc.client.manager.SoundManager;
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.BooleanSetting4;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 import me.g255.arc.client.utils.chat.ChatUtils;
-import me.g255.arc.client.utils.render.UnidentifiedHelper9;
+import me.g255.arc.client.utils.render.SmoothedValue;
 
-public class ClientModule extends ModuleBase implements UnidentifiedInterface15 {
-   public final UnidentifiedHelper9 unidentifiedHelper9 = new UnidentifiedHelper9();
-   public final UnidentifiedHelper9 unidentifiedHelper92 = new UnidentifiedHelper9();
-   public String text2_2 = "";
+public class ClientModule extends ModuleBase implements HiddenToggleable {
+   public final SmoothedValue unidentifiedHelper9 = new SmoothedValue();
+   public final SmoothedValue unidentifiedHelper92 = new SmoothedValue();
+   public String module9 = "";
    Setting settingSetting1 = this.registerSetting(new BooleanSetting4("Enabled", "The module enabled state", false));
    Setting booleanSetting1 = this.registerSetting(new BooleanSetting("Hidden", "The hidden state of the module in the arraylist", false, ClientModule::isBooleanSetting1Visible));
    Setting booleanSetting2 = this.registerSetting(new BooleanSetting("Notify", "Notifies you when the module is toggled in chat", true, ClientModule::isBooleanSetting2Visible));
    Setting settingSetting2;
-   public static boolean cj;
-   private static boolean g;
+   public static boolean isModule13;
+   private static boolean isModule14;
 
-   public ClientModule(String str, String str2, ModuleCategory moduleCategory) {
-      super(str, str2, moduleCategory);
-      KeybindSetting keybindSetting = new KeybindSetting("Keybind", "The keybind to toggle the module", e(this.Kn(), this::awa));
+   public ClientModule(String str, String module280, ModuleCategory moduleCategory) {
+      super(str, module280, moduleCategory);
+      KeybindSetting keybindSetting = new KeybindSetting("Keybind", "The keybind to toggle the module", createModule19(this.getConfigKey(), this::getSetting2));
       this.settingSetting2 = this.registerSetting(keybindSetting);
    }
 
-   public ClientModule(String str, String str2, ModuleCategory moduleCategory, Integer integer) {
-      this(str, str2, moduleCategory);
-      this.awf(integer);
+   public ClientModule(String str, String module281, ModuleCategory moduleCategory, Integer integer) {
+      this(str, module281, moduleCategory);
+      this.setKeybind(integer);
    }
 
    public Setting getBooleanSetting1() {
@@ -39,87 +39,87 @@ public class ClientModule extends ModuleBase implements UnidentifiedInterface15 
    }
 
    @Override
-   public boolean WS() {
-      return (Boolean)this.booleanSetting1.atx();
+   public boolean isHidden() {
+      return (Boolean)this.booleanSetting1.getValue();
    }
 
    @Override
-   public void WT(boolean flag) {
-      this.booleanSetting1.aty(flag);
+   public void setHidden(boolean isSetting107) {
+      this.booleanSetting1.setValue(isSetting107);
    }
 
-   public void awa() {
-      if (client.world != null && ColorHelper3.auO().auS()) {
-         SoundManager temp = Managers.soundManager;
-         boolean flag = this.awg();
-         SoundManager soundManager2 = temp;
+   public void getSetting2() {
+      if (client.world != null && ColorHelper3.getInstance().isSetting38()) {
+         SoundManager setting200 = Managers.soundManager;
+         boolean isSetting108 = this.isEnabled();
+         SoundManager soundManager2 = setting200;
          SoundManager soundManager3;
          SoundEvent soundEvent;
-         if (flag) {
-            temp = soundManager2;
-            soundEvent = SoundManager.h;
-            soundManager3 = temp;
+         if (isSetting108) {
+            setting200 = soundManager2;
+            soundEvent = SoundManager.event125;
+            soundManager3 = setting200;
          } else {
-            temp = soundManager2;
-            soundEvent = SoundManager.g;
-            soundManager3 = temp;
+            setting200 = soundManager2;
+            soundEvent = SoundManager.event124;
+            soundManager3 = setting200;
          }
 
-         soundManager3.jg(soundEvent);
+         soundManager3.createEvent63(soundEvent);
       }
 
-      if (this.awg()) {
-         this.awc();
+      if (this.isEnabled()) {
+         this.disable();
       } else {
-         this.awb();
+         this.computeSetting();
       }
    }
 
-   public void awb() {
-      this.settingSetting1.aty(true);
-      this.awd();
-      if ((Boolean)this.booleanSetting2.atx() && client.world != null) {
-         ChatUtils.UC("§2[+] §f" + this.OO(), this.hashCode());
+   public void computeSetting() {
+      this.settingSetting1.setValue(true);
+      this.onDisable();
+      if ((Boolean)this.booleanSetting2.getValue() && client.world != null) {
+         ChatUtils.sendMessageWithId("§2[+] §f" + this.getLocalizedModuleName(), this.hashCode());
       }
    }
 
-   public void awc() {
-      this.settingSetting1.aty(false);
-      this.awe();
-      if ((Boolean)this.booleanSetting2.atx() && client.world != null) {
-         ChatUtils.UC("§4[-] §f" + this.OO(), this.hashCode());
+   public void disable() {
+      this.settingSetting1.setValue(false);
+      this.enable();
+      if ((Boolean)this.booleanSetting2.getValue() && client.world != null) {
+         ChatUtils.sendMessageWithId("§4[-] §f" + this.getLocalizedModuleName(), this.hashCode());
       }
    }
 
-   protected void awd() {
+   protected void onDisable() {
    }
 
-   public void awe() {
+   public void enable() {
    }
 
-   public void awf(int n) {
+   public void setKeybind(int setting201) {
       this.settingSetting2.setConfigContainer(this);
-      ((KeybindSetting)this.settingSetting2).aT(n);
+      ((KeybindSetting)this.settingSetting2).computeSetting20(setting201);
    }
 
-   public boolean awg() {
-      return (Boolean)this.settingSetting1.atx();
+   public boolean isEnabled() {
+      return (Boolean)this.settingSetting1.getValue();
    }
 
    public Setting getSettingSetting2() {
       return this.settingSetting2;
    }
 
-   public UnidentifiedHelper17 awi() {
-      return (UnidentifiedHelper17)this.settingSetting2.atx();
+   public KeybindAction computeSetting2() {
+      return (KeybindAction)this.settingSetting2.getValue();
    }
 
-   public boolean awj() {
-      return (Boolean)this.booleanSetting2.atx();
+   public boolean isModule4() {
+      return (Boolean)this.booleanSetting2.getValue();
    }
 
-   public void awk(boolean flag) {
-      this.booleanSetting2.aty(flag);
+   public void getModule(boolean isModule108) {
+      this.booleanSetting2.setValue(isModule108);
    }
 
    private static Boolean isBooleanSetting2Visible() {
@@ -132,20 +132,20 @@ public class ClientModule extends ModuleBase implements UnidentifiedInterface15 
       return false;
    }
 
-   private static UnidentifiedHelper17 e(String str, Runnable runnable) {
-      return new UnidentifiedHelper17(str, -1, runnable);
+   private static KeybindAction createModule19(String str, Runnable runnable) {
+      return new KeybindAction(str, -1, runnable);
    }
 
-   public static void a(boolean flag) {
-      g = flag;
+   public static void createSetting56(boolean isSetting109) {
+      isModule14 = isSetting109;
    }
 
-   public static boolean D() {
+   public static boolean isFlag10() {
       return false;
    }
 
-   public static boolean E() {
-      D();
+   public static boolean isFlag13() {
+      isFlag10();
       return true;
    }
 }

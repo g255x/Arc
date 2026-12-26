@@ -15,7 +15,7 @@ import me.g255.arc.client.config.Vec3dConfigContainer;
 import me.g255.arc.client.manager.Managers;
 
 public class ClientPathsFileHelper extends FileBase {
-   public static boolean g;
+   public static boolean nextIsWaypoint;
 
    public ClientPathsFileHelper(Path path) {
       super(path, "waypoints");
@@ -23,65 +23,65 @@ public class ClientPathsFileHelper extends FileBase {
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    @Override
-   public void aoP() {
-      ClientPathsFileHelper temp = this;
+   public void load() {
+      ClientPathsFileHelper waypoint5 = this;
 
       Path path;
       JsonArray jsonArray;
       try {
-         path = temp.getPath();
-         Path path2 = path;
+         path = waypoint5.getPath();
+         Path file17 = path;
          LinkOption[] linkOptions = new LinkOption[0];
-         if (!Files.exists(path2, linkOptions)) {
-            Path path3 = path;
+         if (!Files.exists(file17, linkOptions)) {
+            Path config130 = path;
             FileAttribute[] fileAttributes = new FileAttribute[0];
-            Files.createFile(path3, fileAttributes);
+            Files.createFile(config130, fileAttributes);
          }
 
          jsonArray = new JsonArray();
-         Iterator iterator2 = Managers.unidentifiedHelper19.getList().iterator();
+         Iterator waypoint6 = Managers.unidentifiedHelper19.getList().iterator();
 
-         while (iterator2.hasNext()) {
-            Vec3dConfigContainer vec3dConfigContainer = (Vec3dConfigContainer)iterator2.next();
-            if (vec3dConfigContainer instanceof UnidentifiedHelper14) {
-               jsonArray.add(vec3dConfigContainer.LT(25681, 44222, '\u218e'));
+         while (waypoint6.hasNext()) {
+            Vec3dConfigContainer vec3dConfigContainer = (Vec3dConfigContainer)waypoint6.next();
+            if (vec3dConfigContainer instanceof WaypointConfig) {
+               jsonArray.add(vec3dConfigContainer.encodeConfigValue(25681, 44222, '\u218e'));
             }
          }
       } catch (IOException ioException) {
-         Bootstrap.Ob("Could not save file for waypoints.json!");
+         Bootstrap.logError("Could not save file for waypoints.json!");
          ioException.printStackTrace();
          return;
       }
 
-      temp = this;
-      Path temp2 = path;
+      waypoint5 = this;
+      Path waypoint7 = path;
 
       try {
-         temp.aoM(temp2, this.aoI(jsonArray));
+         waypoint5.createIndex9(waypoint7, this.getConfig2(jsonArray));
       } catch (IOException ioException2) {
-         Bootstrap.Ob("Could not save file for waypoints.json!");
+         Bootstrap.logError("Could not save file for waypoints.json!");
          ioException2.printStackTrace();
       }
    }
 
    @Override
-   public void aoQ() {
+   public void save() {
       try {
          Path path = this.getPath();
          if (!Files.exists(path, new LinkOption[0])) {
             return;
          }
 
-         String str = this.aoH(path);
-         JsonArray jsonArray = this.aoK(str);
+         String str = this.createFile6(path);
+         JsonArray jsonArray = this.getConfig4(str);
          if (jsonArray != null) {
-            Iterator iterator2 = jsonArray.asList().iterator();
+            Iterator config131 = jsonArray.asList().iterator();
 
-            while (iterator2.hasNext()) {
-               JsonObject jsonObject = ((JsonElement)iterator2.next()).getAsJsonObject();
+            while (config131.hasNext()) {
+               JsonObject jsonObject = ((JsonElement)config131.next()).getAsJsonObject();
                if (jsonObject.has("tag") && jsonObject.has("dimension") && jsonObject.has("ip")) {
-                  Managers.unidentifiedHelper19.akQ(
-                     new UnidentifiedHelper14(
+                  Managers.unidentifiedHelper19.createConfig11(
+                     new WaypointConfig(
                         jsonObject.get("tag").getAsString(),
                         jsonObject.get("ip").getAsString(),
                         jsonObject.get("dimension").getAsInt(),
@@ -94,7 +94,7 @@ public class ClientPathsFileHelper extends FileBase {
             }
          }
       } catch (IOException ioException) {
-         Bootstrap.Ob("Could not read file for waypoints.json!");
+         Bootstrap.logError("Could not read file for waypoints.json!");
          ioException.printStackTrace();
       }
    }

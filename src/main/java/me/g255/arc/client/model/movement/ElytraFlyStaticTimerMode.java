@@ -3,11 +3,11 @@ package me.g255.arc.client.model.movement;
 public enum ElytraFlyStaticTimerMode {
    Static,
    Timer,
-   Tick;
+   targetMOVEMENT;
 
-   private static final ElytraFlyStaticTimerMode[] d = bk();
+   private static final ElytraFlyStaticTimerMode[] nextMovement = createMovement18();
 
-   private static ElytraFlyStaticTimerMode[] bk() {
-      return new ElytraFlyStaticTimerMode[]{Static, Timer, Tick};
+   private static ElytraFlyStaticTimerMode[] createMovement18() {
+      return new ElytraFlyStaticTimerMode[]{Static, Timer, targetMOVEMENT};
    }
 }

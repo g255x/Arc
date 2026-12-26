@@ -24,7 +24,7 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
  */
 public class VClip extends ClientModule {
    private final Setting mode = this.registerSetting(
-      new EnumSetting("Mode", "How the vertical clip is performed", VClipMode.Jump, VClipMode.values()));
+      new EnumSetting("Mode", "How the vertical clip is performed", VClipMode.JUMP, VClipMode.values()));
    private final Setting upBlocks = this.registerSetting(
       new NumberSetting("UpBlocks", "Blocks to move up in Teleport mode", 0.0F, 5.0F, 50.0F));
 
@@ -36,22 +36,22 @@ public class VClip extends ClientModule {
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       this.pending = true;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.pending = false;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (!this.pending || tickPreEvent.getEventPhase() != EventPhase.POST) {
+      if (!this.pending || tickPreEvent.getEventPhase() != EventPhase.otherEVENT) {
          return;
       }
 
-      if (!this.awg() || client.player == null || client.world == null) {
+      if (!this.isEnabled() || client.player == null || client.world == null) {
          return;
       }
 
@@ -60,7 +60,7 @@ public class VClip extends ClientModule {
       try {
          this.perform();
       } finally {
-         this.awc();
+         this.disable();
       }
    }
 
@@ -68,36 +68,36 @@ public class VClip extends ClientModule {
       double x = client.player.getX();
       double y = client.player.getY();
       double z = client.player.getZ();
-      VClipMode vClipMode = (VClipMode)this.mode.atx();
+      VClipMode vClipMode = (VClipMode)this.mode.getValue();
 
       switch (vClipMode) {
          case Teleport -> {
-            double target = y + ((Number)this.upBlocks.atx()).doubleValue();
+            double target = y + ((Number)this.upBlocks.getValue()).doubleValue();
             client.player.setPosition(x, target, z);
-            this.send(x, client.player.getY(), z, true);
+            this.setPacket7(x, client.player.getY(), z, true);
          }
-         case Jump -> {
-            this.send(x, y + 0.4199999868869781, z, false);
-            this.send(x, y + 0.7531999805212017, z, false);
+         case JUMP -> {
+            this.setPacket7(x, y + 0.4199999868869781, z, false);
+            this.setPacket7(x, y + 0.7531999805212017, z, false);
             client.player.setPosition(x, y + 1.0, z);
-            this.send(x, client.player.getY(), z, true);
+            this.setPacket7(x, client.player.getY(), z, true);
          }
          default -> {
             // Glitch：Y 取整 → 下移 0.005 → 再下移 1.5 格，制造位置差异让服务端放行
             double rounded = Math.round(y);
             boolean onGround = client.player.isOnGround();
-            this.send(x, rounded, z, onGround);
+            this.setPacket7(x, rounded, z, onGround);
             rounded -= 0.005;
             client.player.setPosition(x, rounded, z);
-            this.send(x, rounded, z, onGround);
+            this.setPacket7(x, rounded, z, onGround);
             rounded -= 1.5;
             client.player.setPosition(x, rounded, z);
-            this.send(x, rounded, z, onGround);
+            this.setPacket7(x, rounded, z, onGround);
          }
       }
    }
 
-   private void send(double x, double y, double z, boolean onGround) {
+   private void setPacket7(double x, double y, double z, boolean onGround) {
       if (client.getNetworkHandler() == null) {
          return;
       }

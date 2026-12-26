@@ -16,29 +16,29 @@ public class Chests extends DrawRenderModule {
    }
 
    @Override
-   public void adb() {
-      int n = 0;
-      int n2 = 0;
-      Iterator iterator2 = CollisionUtils.aiv().iterator();
+   public void onPreRender() {
+      int entity15 = 0;
+      int entity16 = 0;
+      Iterator entity17 = CollisionUtils.getPosition9().iterator();
 
-      while (iterator2.hasNext()) {
-         BlockEntity blockEntity = (BlockEntity)iterator2.next();
+      while (entity17.hasNext()) {
+         BlockEntity blockEntity = (BlockEntity)entity17.next();
          if (blockEntity instanceof ChestBlockEntity) {
             BlockState state2 = blockEntity.getCachedState();
             EnumProperty enumProperty = ChestBlock.CHEST_TYPE;
             if (state2.contains((Property)enumProperty)) {
                EnumProperty enumProperty2 = ChestBlock.CHEST_TYPE;
                if ((ChestType)state2.get((Property)enumProperty2) == ChestType.SINGLE) {
-                  n++;
+                  entity15++;
                } else {
-                  n2++;
+                  entity16++;
                }
             }
          }
       }
 
-      Object[] objs = new Object[]{n + n2 / 2};
-      this.text = String.format("Chests §f%d", objs);
-      super.adb();
+      Object[] prevBlock = new Object[]{entity15 + entity16 / 2};
+      this.text = String.format("Chests §f%d", prevBlock);
+      super.onPreRender();
    }
 }

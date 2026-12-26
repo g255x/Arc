@@ -16,29 +16,29 @@ import me.g255.arc.client.setting.Setting;
 
 public class ModuleManagerScreenHelper extends DrawRenderModule {
    Setting setting_1;
-   Setting setting2;
-   int c;
+   Setting setting10;
+   int setting9;
 
    public ModuleManagerScreenHelper() {
       super("EffectIndicator", "");
       this.setting_1 = this.registerSetting(new BooleanSetting("PotionCount", "", true));
-      this.setting2 = this.registerSetting(new BooleanSetting("LevelCheck", "", true, this.setting_1::atx));
-      this.c = 0;
+      this.setting10 = this.registerSetting(new BooleanSetting("LevelCheck", "", true, this.setting_1::getValue));
+      this.setting9 = 0;
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
       StringBuilder stringBuilder = new StringBuilder();
-      if ((Boolean)this.setting_1.atx()) {
-         this.c = this.oP(StatusEffects.RESISTANCE);
-         if (this.c > 0) {
+      if ((Boolean)this.setting_1.getValue()) {
+         this.setting9 = this.computeWidget15(StatusEffects.RESISTANCE);
+         if (this.setting9 > 0) {
             stringBuilder.append("Pots: ");
-            stringBuilder.append(this.c);
+            stringBuilder.append(this.setting9);
          }
       }
 
       if (client.player.hasStatusEffect(StatusEffects.RESISTANCE)
-         && (!(Boolean)this.setting2.atx() || client.player.getStatusEffect(StatusEffects.RESISTANCE).getAmplifier() > 0)) {
+         && (!(Boolean)this.setting10.getValue() || client.player.getStatusEffect(StatusEffects.RESISTANCE).getAmplifier() > 0)) {
          stringBuilder.append(" ");
          stringBuilder.append("Resistance: ");
          stringBuilder.append(client.player.getStatusEffect(StatusEffects.RESISTANCE).getDuration() / 20 + 1);
@@ -57,50 +57,50 @@ public class ModuleManagerScreenHelper extends DrawRenderModule {
       }
 
       this.text = stringBuilder.toString().trim();
-      super.adb();
+      super.onPreRender();
    }
 
    @Override
-   public void adn(DrawContext context) {
-      if (!(this.adl() < 6.0F)) {
-         super.adn(context);
+   public void renderWithRoundedCorners(DrawContext context) {
+      if (!(this.getCornerOffsetX() < 6.0F)) {
+         super.renderWithRoundedCorners(context);
       }
    }
 
    @Override
-   public float adl() {
-      float f = super.adl();
-      return f < 10.0F && client.currentScreen instanceof DrawBufferScreen ? 10.0F : f;
+   public float getCornerOffsetX() {
+      float widget276 = super.getCornerOffsetX();
+      return widget276 < 10.0F && client.currentScreen instanceof DrawBufferScreen ? 10.0F : widget276;
    }
 
    @Override
-   public float adm() {
-      float f = super.adm();
-      return f < 10.0F && client.currentScreen instanceof DrawBufferScreen ? 10.0F : f;
+   public float getCornerOffsetY() {
+      float widget277 = super.getCornerOffsetY();
+      return widget277 < 10.0F && client.currentScreen instanceof DrawBufferScreen ? 10.0F : widget277;
    }
 
-   public int oP(RegistryEntry registryEntry) {
-      int n = 0;
-      int n2 = 0;
+   public int computeWidget15(RegistryEntry registryEntry) {
+      int widget278 = 0;
+      int widget279 = 0;
 
       do {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n2;
-         ItemStack stack = temp.getStack(n3);
+         PlayerInventory widget280 = client.player.getInventory();
+         int widget281 = widget279;
+         ItemStack stack = widget280.getStack(widget281);
          if (stack.getItem() == net.minecraft.item.Items.SPLASH_POTION) {
             PotionContentsComponent potionContentsComponent = PotionContentsComponent.DEFAULT;
             ComponentType componentType = DataComponentTypes.POTION_CONTENTS;
-            Iterator iterator2 = ((PotionContentsComponent)stack.getOrDefault(componentType, potionContentsComponent)).getEffects().iterator();
+            Iterator slot356 = ((PotionContentsComponent)stack.getOrDefault(componentType, potionContentsComponent)).getEffects().iterator();
 
-            while (iterator2.hasNext()) {
-               if (((StatusEffectInstance)iterator2.next()).getEffectType() == registryEntry) {
-                  n++;
+            while (slot356.hasNext()) {
+               if (((StatusEffectInstance)slot356.next()).getEffectType() == registryEntry) {
+                  widget278++;
                   break;
                }
             }
          }
-      } while (++n2 < 45);
+      } while (++widget279 < 45);
 
-      return n;
+      return widget278;
    }
 }

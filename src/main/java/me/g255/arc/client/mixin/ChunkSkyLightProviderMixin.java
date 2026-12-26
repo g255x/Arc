@@ -11,10 +11,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(ChunkSkyLightProvider.class)
 public class ChunkSkyLightProviderMixin {
    @Inject(method = "method_51531", at = @At("HEAD"), cancellable = true)
-   private void hookRecalculateLevel(long l, long l2, int n, CallbackInfo callbackInfo) {
+   private void hookRecalculateLevel(long event450, long event451, int event452, CallbackInfo callbackInfo) {
       RecalculateLevelEvent recalculateLevelEvent = new RecalculateLevelEvent();
-      EventBusImpl.INSTANCE.rC(recalculateLevelEvent);
-      if (recalculateLevelEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(recalculateLevelEvent);
+      if (recalculateLevelEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

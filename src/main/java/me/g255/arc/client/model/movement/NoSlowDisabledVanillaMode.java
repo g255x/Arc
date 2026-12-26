@@ -3,12 +3,12 @@ package me.g255.arc.client.model.movement;
 public enum NoSlowDisabledVanillaMode {
    Disabled,
    Vanilla,
-   Grim,
+   MOVEMENT2,
    GrimMineable;
 
-   private static final NoSlowDisabledVanillaMode[] e = ep();
+   private static final NoSlowDisabledVanillaMode[] movement3 = createMovement20();
 
-   private static NoSlowDisabledVanillaMode[] ep() {
-      return new NoSlowDisabledVanillaMode[]{Disabled, Vanilla, Grim, GrimMineable};
+   private static NoSlowDisabledVanillaMode[] createMovement20() {
+      return new NoSlowDisabledVanillaMode[]{Disabled, Vanilla, MOVEMENT2, GrimMineable};
    }
 }

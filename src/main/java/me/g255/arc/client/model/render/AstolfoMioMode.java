@@ -1,167 +1,167 @@
 package me.g255.arc.client.model.render;
 
 import java.awt.Color;
-import me.g255.arc.client.model.UnidentifiedOption4;
+import me.g255.arc.client.model.FrameStyle;
 import me.g255.arc.client.module.client.UI;
 import me.g255.arc.client.utils.render.ColorUtils;
 
 public enum AstolfoMioMode {
    Astolfo {
-      public static boolean v;
+      public static boolean otherIsModule;
 
       @Override
-      public boolean Qv() {
+      public boolean isModule3() {
          return true;
       }
 
       @Override
-      public boolean Qw() {
+      public boolean isColor2() {
          return true;
       }
 
       @Override
-      public boolean Qx() {
+      public boolean isColor3() {
          return true;
       }
 
       @Override
-      public UnidentifiedOption3 Qy() {
-         return UnidentifiedOption3.a_;
+      public FadeButtonMode createColor3() {
+         return FadeButtonMode.UNIDENTIFIEDOPTION3;
       }
 
       @Override
-      public boolean Qz() {
+      public boolean isColor4() {
          return false;
       }
 
       @Override
-      public Color QA() {
-         return UI.G;
+      public Color createColor() {
+         return UI.setting28;
       }
 
       @Override
-      public Color QB() {
-         return UI.H;
+      public Color createColor2() {
+         return UI.setting29;
       }
 
       @Override
-      public boolean QC() {
+      public boolean isColor() {
          return false;
       }
    },
-   Mio {
+   targetCOLOR {
       @Override
-      public boolean Qv() {
+      public boolean isModule3() {
          return false;
       }
 
       @Override
-      public boolean Qw() {
+      public boolean isColor2() {
          return false;
       }
 
       @Override
-      public boolean Qx() {
+      public boolean isColor3() {
          return false;
       }
 
       @Override
-      public UnidentifiedOption3 Qy() {
-         return UnidentifiedOption3.a_;
+      public FadeButtonMode createColor3() {
+         return FadeButtonMode.UNIDENTIFIEDOPTION3;
       }
 
       @Override
-      public boolean Qz() {
+      public boolean isColor4() {
          return false;
       }
 
       @Override
-      public Color QA() {
-         return a(ColorUtils.iG(UI.INSTANCE.atW(0.0), 60));
+      public Color createColor() {
+         return colorFromInt(ColorUtils.createColor43(UI.INSTANCE.getColor20(0.0), 60));
       }
 
       @Override
-      public Color QB() {
-         return a(ColorUtils.iG(UI.INSTANCE.atW(0.0), 180));
+      public Color createColor2() {
+         return colorFromInt(ColorUtils.createColor43(UI.INSTANCE.getColor20(0.0), 180));
       }
 
       @Override
-      public boolean QC() {
+      public boolean isColor() {
          return false;
       }
 
-      private static Color a(int var0) {
-         return new Color(var0, true);
+      private static Color colorFromInt(int color93) {
+         return new Color(color93, true);
       }
    },
    Custom {
       @Override
-      public boolean Qv() {
-         return (Boolean)UI.INSTANCE.outline.atx();
+      public boolean isModule3() {
+         return (Boolean)UI.INSTANCE.outline.getValue();
       }
 
       @Override
-      public boolean Qw() {
-         return (Boolean)UI.INSTANCE.icon.atx();
+      public boolean isColor2() {
+         return (Boolean)UI.INSTANCE.module27.getValue();
       }
 
       @Override
-      public boolean Qx() {
-         return (Boolean)UI.INSTANCE.moduleButton.atx();
+      public boolean isColor3() {
+         return (Boolean)UI.INSTANCE.moduleButton.getValue();
       }
 
       @Override
-      public UnidentifiedOption3 Qy() {
-         return (UnidentifiedOption3)UI.INSTANCE.fadeButton.atx();
+      public FadeButtonMode createColor3() {
+         return (FadeButtonMode)UI.INSTANCE.fadeButton.getValue();
       }
 
       @Override
-      public boolean Qz() {
-         return (Boolean)UI.INSTANCE.interval.atx();
+      public boolean isColor4() {
+         return (Boolean)UI.INSTANCE.interval.getValue();
       }
 
       @Override
-      public Color QA() {
-         return (Color)UI.INSTANCE.backGround.atx();
+      public Color createColor() {
+         return (Color)UI.INSTANCE.backGround.getValue();
       }
 
       @Override
-      public Color QB() {
-         return (Color)UI.INSTANCE.frame.atx();
+      public Color createColor2() {
+         return (Color)UI.INSTANCE.frame.getValue();
       }
 
       @Override
-      public boolean QC() {
-         boolean var1;
-         if (UI.INSTANCE.frameStyle.atx() == UnidentifiedOption4.b) {
-            var1 = true;
+      public boolean isColor() {
+         boolean firstIsColor;
+         if (UI.INSTANCE.frameStyle.getValue() == FrameStyle.UNIDENTIFIEDOPTION4) {
+            firstIsColor = true;
          } else {
-            var1 = false;
+            firstIsColor = false;
          }
 
-         return var1;
+         return firstIsColor;
       }
    };
 
-   private static final AstolfoMioMode[] d = QD();
+   private static final AstolfoMioMode[] value27 = createColor12();
 
-   public abstract boolean Qv();
+   public abstract boolean isModule3();
 
-   public abstract boolean Qw();
+   public abstract boolean isColor2();
 
-   public abstract boolean Qx();
+   public abstract boolean isColor3();
 
-   public abstract UnidentifiedOption3 Qy();
+   public abstract FadeButtonMode createColor3();
 
-   public abstract boolean Qz();
+   public abstract boolean isColor4();
 
-   public abstract Color QA();
+   public abstract Color createColor();
 
-   public abstract Color QB();
+   public abstract Color createColor2();
 
-   public abstract boolean QC();
+   public abstract boolean isColor();
 
-   private static AstolfoMioMode[] QD() {
-      return new AstolfoMioMode[]{Astolfo, Mio, Custom};
+   private static AstolfoMioMode[] createColor12() {
+      return new AstolfoMioMode[]{Astolfo, targetCOLOR, Custom};
    }
 }

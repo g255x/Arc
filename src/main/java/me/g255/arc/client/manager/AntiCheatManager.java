@@ -16,78 +16,78 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public final class AntiCheatManager {
    public final StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   private final int[] b = new int[4];
+   private final int[] newModule = new int[4];
    private PositionTimeMS positionTimeMS;
-   private int d;
-   private boolean e;
-   private static final String c = "Server is running GrimAC.";
+   private int oldModule;
+   private boolean newIsModule;
+   private static final String event100 = "Server is running GrimAC.";
 
    public AntiCheatManager() {
-      EventBusImpl.INSTANCE.rD(this);
-      Arrays.fill(this.b, -1);
+      EventBusImpl.INSTANCE.computeEvent3(this);
+      Arrays.fill(this.newModule, -1);
    }
 
-   public boolean Uc() {
-      return this.stopwatchImpl.afq(HitResultWorldHelper.Sq().Sz() * 50.0F);
+   public boolean isEvent10() {
+      return this.stopwatchImpl.hasElapsed(HitResultWorldHelper.getInstance().getSetting19() * 50.0F);
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      Packet packet2 = channelRead0Event.getPacket();
-      if (packet2 instanceof CommonPingS2CPacket) {
-         if (this.d > 3) {
+      Packet event313 = channelRead0Event.getPacket();
+      if (event313 instanceof CommonPingS2CPacket) {
+         if (this.oldModule > 3) {
             return;
          }
 
-         int n = ((CommonPingS2CPacket)packet2).getParameter();
-         this.b[this.d] = n;
-         this.d++;
-         if (this.d == 4) {
-            this.Uf();
+         int event314 = ((CommonPingS2CPacket)event313).getParameter();
+         this.newModule[this.oldModule] = event314;
+         this.oldModule++;
+         if (this.oldModule == 4) {
+            this.getEvent26();
          }
       } else {
-         packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof PlayerPositionLookS2CPacket) {
+         event313 = channelRead0Event.getPacket();
+         if (event313 instanceof PlayerPositionLookS2CPacket) {
             Vec3d vec = new Vec3d(
-               ((PlayerPositionLookS2CPacket)packet2).getX(), ((PlayerPositionLookS2CPacket)packet2).getY(), ((PlayerPositionLookS2CPacket)packet2).getZ()
+               ((PlayerPositionLookS2CPacket)event313).getX(), ((PlayerPositionLookS2CPacket)event313).getY(), ((PlayerPositionLookS2CPacket)event313).getZ()
             );
-            this.positionTimeMS = new PositionTimeMS(vec, System.currentTimeMillis(), ((PlayerPositionLookS2CPacket)packet2).getTeleportId());
+            this.positionTimeMS = new PositionTimeMS(vec, System.currentTimeMillis(), ((PlayerPositionLookS2CPacket)event313).getTeleportId());
          }
       }
    }
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      Arrays.fill(this.b, -1);
-      this.d = 0;
-      this.e = false;
+      Arrays.fill(this.newModule, -1);
+      this.oldModule = 0;
+      this.newIsModule = false;
    }
 
-   private void Uf() {
-      int n = 0;
+   private void getEvent26() {
+      int event315 = 0;
 
-      while (this.b[n] == -n) {
-         if (++n >= 4) {
+      while (this.newModule[event315] == -event315) {
+         if (++event315 >= 4) {
             break;
          }
       }
 
-      this.e = true;
-      Bootstrap.NZ("Server is running GrimAC.");
+      this.newIsModule = true;
+      Bootstrap.logInfo("Server is running GrimAC.");
    }
 
-   public boolean Ug() {
-      return this.e;
+   public boolean isPosition29() {
+      return this.newIsModule;
    }
 
-   public boolean Uh(long l) {
-      boolean flag;
-      if (this.positionTimeMS != null && this.positionTimeMS.bf() >= l) {
-         flag = true;
+   public boolean isPosition30(long position20) {
+      boolean isPosition69;
+      if (this.positionTimeMS != null && this.positionTimeMS.getPosition13() >= position20) {
+         isPosition69 = true;
       } else {
-         flag = false;
+         isPosition69 = false;
       }
 
-      return flag;
+      return isPosition69;
    }
 }

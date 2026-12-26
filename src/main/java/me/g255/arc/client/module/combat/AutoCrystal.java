@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import me.g255.arc.client.utils.combat.UnidentifiedUtils3;
+import me.g255.arc.client.utils.combat.RoundingUtils;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -99,9 +99,9 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.ConcurrentLinkedDeque;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.UnidentifiedHelper22;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
-import me.g255.arc.client.utils.combat.UnidentifiedHelper11;
+import me.g255.arc.client.utils.TickStopwatch;
+import me.g255.arc.client.utils.EasingAnimation;
+import me.g255.arc.client.utils.combat.AttackWindowCounter;
 import me.g255.arc.client.utils.player.EnchantmentUtils;
 import me.g255.arc.client.utils.player.RotationUtils;
 import me.g255.arc.client.utils.player.StackSlotHelper;
@@ -117,34 +117,34 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoCrystal extends Multitask {
-   private static final Box a = new Box(-1.0, 0.0, -1.0, 1.0, 2.0, 1.0);
+   private static final Box crystal10 = new Box(-1.0, 0.0, -1.0, 1.0, 2.0, 1.0);
    private static AutoCrystal INSTANCE;
    public final Stopwatch stopwatch = new StopwatchImpl();
    public final Map map = new HashMap();
    private final StopwatchImpl stopwatchImpl = new StopwatchImpl();
    private final Stopwatch stopwatch2 = new StopwatchImpl();
    private final Stopwatch stopwatch3 = new StopwatchImpl();
-   private final Stopwatch stopwatch4 = new UnidentifiedHelper22();
+   private final Stopwatch stopwatch4 = new TickStopwatch();
    private final Deque deque = new ConcurrentLinkedDeque();
-   private final Map map2 = Collections.synchronizedMap(new ConcurrentHashMap());
-   private final Map map3 = Collections.synchronizedMap(new ConcurrentHashMap());
-   private final UnidentifiedHelper11 unidentifiedHelper11 = new UnidentifiedHelper11();
-   private final Map map4 = new HashMap();
+   private final Map crystal12 = Collections.synchronizedMap(new ConcurrentHashMap());
+   private final Map crystal13 = Collections.synchronizedMap(new ConcurrentHashMap());
+   private final AttackWindowCounter unidentifiedHelper11 = new AttackWindowCounter();
+   private final Map crystal14 = new HashMap();
    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
    public BlockPos pos;
-   public double o;
-   public double p;
-   Setting page = this.registerSetting(new EnumSetting("Page", "The pages", AutoCrystalPlaceBreakMode.PLACE, AutoCrystalPlaceBreakMode.values()));
+   public double crystal15;
+   public double crystal16;
+   Setting crystal17 = this.registerSetting(new EnumSetting("Page", "The pages", AutoCrystalPlaceBreakMode.PLACE, AutoCrystalPlaceBreakMode.values()));
    Setting place = this.registerSetting(new BooleanSetting("Place", "Places crystals to damage enemies. Place settings will only function if this setting is enabled", true, this::isPlaceVisible));
    Setting placeDelay = this.registerSetting(new NumberSetting("PlaceDelay", "Delay to place crystals", 0.0F, 100.0F, 1000.0F, this::isPlaceDelayVisible));
    Setting placeRange = this.registerSetting(new NumberSetting("PlaceRange", "Range to place crystals", 0.1F, 4.0F, 6.0F, this::isPlaceRangeVisible));
    Setting placeWallRange = this.registerSetting(new NumberSetting("PlaceWallRange", "Range to place crystals through walls", 0.1F, 4.0F, 6.0F, this::isPlaceWallRangeVisible));
-   Setting swap = this.registerSetting(new EnumSetting("Swap", "Swaps to an end crystal before placing if the player is not holding one", AutoCrystalNormalSilentMode.OFF, AutoCrystalNormalSilentMode.values(), this::isSwapVisible));
+   Setting crystal18 = this.registerSetting(new EnumSetting("Swap", "Swaps to an end crystal before placing if the player is not holding one", AutoCrystalNormalSilentMode.firstCRYSTAL, AutoCrystalNormalSilentMode.values(), this::isSwapVisible));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values(), this::isSwapActionVisible));
    Setting placements = this.registerSetting(
       new EnumSetting("Placements", "Version standard for placing end crystals", AutoCrystalNativeProtocolMode.NATIVE, AutoCrystalNativeProtocolMode.values(), this::isPlacementsVisible)
    );
-   Setting sequential = this.registerSetting(new EnumSetting("Sequential", "Places a crystal after spawn", AutoCrystalNormalStrictMode.NONE, AutoCrystalNormalStrictMode.values(), this::isSequentialVisible));
+   Setting sequential = this.registerSetting(new EnumSetting("Sequential", "Places a crystal after spawn", AutoCrystalNormalStrictMode.tempCRYSTAL, AutoCrystalNormalStrictMode.values(), this::isSequentialVisible));
    Setting forcePlace = this.registerSetting(new BooleanSetting("ForcePlace", "Allow min damage", false, this::isForcePlaceVisible));
    Setting minHealth = this.registerSetting(new NumberSetting("MinHealth", "If target's health lower than this", 0.1F, 4.0F, 36.0F, this::isMinHealthVisible));
    Setting forceDamage = this.registerSetting(new NumberSetting("ForceDamage", "Turned to this", 0.1F, 2.0F, 36.0F, this::isForceDamageVisible));
@@ -164,12 +164,12 @@ public class AutoCrystal extends Multitask {
    Setting breakWallRange = this.registerSetting(new NumberSetting("BreakWallRange", "Range to break crystals through walls", 0.1F, 4.0F, 6.0F, this::isBreakWallRangeVisible));
    Setting breakSwing = this.registerSetting(new EnumSetting("BreakSwing", "Swing side for attack crystal", SwingMode.Normal, SwingMode.values(), this::isBreakSwingVisible));
    Setting rotate = this.registerSetting(new EnumSetting("Rotate", "Rotate before placing and breaking", AutoCrystalNonePlaceMode.NORMAL, AutoCrystalNonePlaceMode.values(), this::isRotateVisible));
-   Setting yawStep = this.registerSetting(new EnumSetting("YawStep", "Rotates yaw over multiple ticks to prevent certain rotation flags in NCP", AutoCrystalFullSemiMode.OFF, AutoCrystalFullSemiMode.values(), this::isYawStepVisible));
+   Setting yawStep = this.registerSetting(new EnumSetting("YawStep", "Rotates yaw over multiple ticks to prevent certain rotation flags in NCP", AutoCrystalFullSemiMode.targetCRYSTAL, AutoCrystalFullSemiMode.values(), this::isYawStepVisible));
    Setting yawStepLimit = this.registerSetting(new NumberSetting("YawStep-Limit", "Maximum yaw rotation in degrees for one tick", 1, 180, 180, DefaultDegreesMode.DEGREES, this::isYawStepLimitVisible));
    Setting whileUsing = this.registerSetting(new BooleanSetting("WhileUsing", "Allows actions while using items", false, this::isWhileUsingVisible));
    Setting whileMining = this.registerSetting(new BooleanSetting("WhileMining", "Allows attacking while mining blocks", true, this::isWhileMiningVisible));
    Setting swapPenalty = this.registerSetting(new NumberSetting("SwapPenalty", "Delay for attacking after swapping items which prevents NCP flags", 0.0F, 0.0F, 10.0F, this::isSwapPenaltyVisible));
-   Setting shieldMode = this.registerSetting(new EnumSetting("ShieldMode", "How to consider shields", AutoCrystalNoneBypassMode.None, AutoCrystalNoneBypassMode.values(), this::isShieldModeVisible));
+   Setting shieldMode = this.registerSetting(new EnumSetting("ShieldMode", "How to consider shields", AutoCrystalNoneBypassMode.prevCRYSTAL, AutoCrystalNoneBypassMode.values(), this::isShieldModeVisible));
    Setting surroundFucker = this.registerSetting(new BooleanSetting("SurroundFucker", "That seems to be effective, right?", false, this::isSurroundFuckerVisible));
    Setting antiSurround = this.registerSetting(new BooleanSetting("AntiSurround", "Places on mining blocks that when broken, can be placed on to damage enemies. Instantly destroys items spawned from breaking block and allows faster placing", false, this::isAntiSurroundVisible));
    Setting prePlacement = this.registerSetting(new BooleanSetting("PrePlacement", "Places on surrounding blocks to block place", false, this::isPrePlacementVisible));
@@ -209,10 +209,10 @@ public class AutoCrystal extends Multitask {
    Setting baseDelay = this.registerSetting(new NumberSetting("Base-Delay", "Delay to place base", 1, 4, 20, this::isBaseDelayVisible));
    Setting maxOverride = this.registerSetting(new NumberSetting("MaxOverride", "Base can be placed when the crystal damage is below the set value", 0.0F, 6.0F, 36.0F, this::isMaxOverrideVisible));
    Setting baseSwapAction = this.registerSetting(new EnumSetting("Base-SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values(), this::isBaseSwapActionVisible));
-   public Setting render = this.registerSetting(new EnumSetting("Render", "Renders the current placement", SliderFadeMode.FADE, SliderFadeMode.values(), this::isRenderVisible));
-   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.Both, ShapeMode.values(), this::isBoxModeVisible));
-   public Setting line = this.registerSetting(new ColorSetting("Line", "The box color", c(100), this::isLineVisible));
-   public Setting side = this.registerSetting(new ColorSetting("Side", "The fill color", c(70), this::isSideVisible));
+   public Setting render = this.registerSetting(new EnumSetting("Render", "Renders the current placement", SliderFadeMode.SLIDERFADEMODE, SliderFadeMode.values(), this::isRenderVisible));
+   public Setting boxMode = this.registerSetting(new EnumSetting("BoxMode", "Box rendering mode", ShapeMode.SIDE, ShapeMode.values(), this::isBoxModeVisible));
+   public Setting line = this.registerSetting(new ColorSetting("Line", "The box color", createCrystal19(100), this::isLineVisible));
+   public Setting side = this.registerSetting(new ColorSetting("Side", "The fill color", createCrystal19(70), this::isSideVisible));
    Setting width = this.registerSetting(new NumberSetting("Width", "The line width of the highlight", 0.1F, 1.0F, 5.0F, this::isWidthVisible));
    public Setting shrink = this.registerSetting(new BooleanSetting("Shrink", "Shrink", false, this::isShrinkVisible));
    public Setting sliderSpeed = this.registerSetting(new NumberSetting("SliderSpeed", "Slider speed", 0.1, 0.5, 1.0, this::isSliderSpeedVisible));
@@ -226,72 +226,72 @@ public class AutoCrystal extends Multitask {
    Setting damage = this.registerSetting(new BooleanSetting("Damage", "Displayed content", true, this::isDamageVisible));
    Setting breakMs = this.registerSetting(new BooleanSetting("BreakMs", "Displayed content", false, this::isBreakMsVisible));
    Setting suffix = this.registerSetting(new BooleanSetting("Suffix", ":)", true, this::isSuffixVisible));
-   Setting cps = this.registerSetting(new BooleanSetting("CPS", "crystal per second", false, this::isCpsVisible));
+   Setting crystal11 = this.registerSetting(new BooleanSetting("CPS", "crystal per second", false, this::isCpsVisible));
    StackSlotHelper stackSlotHelper = null;
    private DamageDataAttackTarget damageDataAttackTarget;
    private DamageDataAttackTarget damageDataAttackTarget2;
    private Vec3d vec;
-   private boolean bl;
-   private boolean bm;
+   private boolean lastIsCrystal;
+   private boolean firstIsCrystal;
 
    public AutoCrystal() {
       super("AutoCrystal", "Attacks entities with end crystals", ModuleCategory.COMBAT, 750);
-      this.OK(this.breakSetting);
-      EventBusImpl.INSTANCE.rD(new AutoCrystalVec3dBlockPosManager());
+      this.getSetting5(this.breakSetting);
+      EventBusImpl.INSTANCE.computeEvent3(new AutoCrystalVec3dBlockPosManager());
       INSTANCE = this;
    }
 
-   public static AutoCrystal sc() {
+   public static AutoCrystal createCrystal23() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      Entity entity2 = this.sd();
-      if (entity2 == null) {
-         return super.hy();
+   public String getModuleInfo() {
+      Entity crystal153 = this.createDamage3();
+      if (crystal153 == null) {
+         return super.getModuleInfo();
       }
 
       StringBuilder stringBuilder = new StringBuilder();
-      if ((Boolean)this.targetName.atx()) {
-         stringBuilder.append(entity2.getName().getString());
+      if ((Boolean)this.targetName.getValue()) {
+         stringBuilder.append(crystal153.getName().getString());
       }
 
-      if ((Boolean)this.damage.atx()) {
+      if ((Boolean)this.damage.getValue()) {
          if (!stringBuilder.isEmpty()) {
             stringBuilder.append(", ");
          }
 
-         stringBuilder.append(UnidentifiedUtils3.rx(this.o, 1));
+         stringBuilder.append(RoundingUtils.createScale(this.crystal15, 1));
       }
 
-      if ((Boolean)this.breakMs.atx()) {
+      if ((Boolean)this.breakMs.getValue()) {
          if (!stringBuilder.isEmpty()) {
             stringBuilder.append(", ");
          }
 
-         Object obj;
-         if (this.stopwatchImpl.afq(((Float)this.breakDelay.atx()).floatValue() + 2000.0F)) {
-            obj = Integer.valueOf(0);
+         Object timestamp19;
+         if (this.stopwatchImpl.hasElapsed(((Float)this.breakDelay.getValue()).floatValue() + 2000.0F)) {
+            timestamp19 = Integer.valueOf(0);
          } else {
-            obj = this.tg() + ((Boolean)this.suffix.atx() ? "ms" : "");
+            timestamp19 = this.computeCrystal14() + ((Boolean)this.suffix.getValue() ? "ms" : "");
          }
 
-         stringBuilder.append(obj);
+         stringBuilder.append(timestamp19);
       }
 
-      if ((Boolean)this.cps.atx()) {
+      if ((Boolean)this.crystal11.getValue()) {
          if (!stringBuilder.isEmpty()) {
             stringBuilder.append(", ");
          }
 
-         stringBuilder.append(this.unidentifiedHelper11.Lo());
+         stringBuilder.append(this.unidentifiedHelper11.createMovement2());
       }
 
       return stringBuilder.toString();
    }
 
-   public Entity sd() {
+   public Entity createDamage3() {
       DamageDataAttackTarget damageDataAttackTarget3 = this.damageDataAttackTarget2;
       if (this.damageDataAttackTarget != null) {
          return this.damageDataAttackTarget.attackTarget();
@@ -301,138 +301,138 @@ public class AutoCrystal extends Multitask {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.pos = null;
       this.damageDataAttackTarget = null;
       this.damageDataAttackTarget2 = null;
       this.vec = null;
       this.stackSlotHelper = null;
-      this.map2.clear();
-      this.map4.clear();
-      this.map3.clear();
+      this.crystal12.clear();
+      this.crystal14.clear();
+      this.crystal13.clear();
       this.deque.clear();
       this.map.clear();
    }
 
    @EventListener
    public void onDisconnect(DisconnectEvent disconnectEvent) {
-      this.awe();
+      this.enable();
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (client.player != null && client.world != null && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.POST) {
-         if ((Boolean)this.asynchronous.atx()) {
-            ExecutorService temp = this.executorService;
-            Runnable runnable = this::tp;
-            temp.submit(runnable);
+      if (client.player != null && client.world != null && !client.player.isSpectator() && tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
+         if ((Boolean)this.asynchronous.getValue()) {
+            ExecutorService surroundBlock28 = this.executorService;
+            Runnable runnable = this::computeCrystal17;
+            surroundBlock28.submit(runnable);
          }
       }
    }
 
    @EventListener
-   public void sg(BlockPosEvent blockPosEvent) {
-      if (blockPosEvent.getEventPhase() != EventPhase.POST || !(Boolean)this.surroundFucker.atx()) {
+   public void createCrystal24(BlockPosEvent blockPosEvent) {
+      if (blockPosEvent.getEventPhase() != EventPhase.otherEVENT || !(Boolean)this.surroundFucker.getValue()) {
          return;
       }
 
-      this.stackSlotHelper = new StackSlotHelper(Items.END_CRYSTAL, (SwapMode)this.swapAction.atx()).LK();
-      if (!this.stackSlotHelper.LL()) {
+      this.stackSlotHelper = new StackSlotHelper(Items.END_CRYSTAL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+      if (!this.stackSlotHelper.isSlotValid()) {
          return;
       }
 
       Vec3d vec = blockPosEvent.getPos().toBottomCenterPos();
-      BlockPos pos2 = blockPosEvent.getPos().down();
-      if (!this.sX(pos2) || !this.sH(pos2)) {
+      BlockPos crystal154 = blockPosEvent.getPos().down();
+      if (!this.isSurroundBlock10(crystal154) || !this.isCrystal28(crystal154)) {
          return;
       }
 
-      BlockPos pos3 = pos2.up();
-      if (this.placements.atx() == AutoCrystalNativeProtocolMode.PROTOCOL && !client.world.isAir(pos3.up())) {
+      BlockPos crystal155 = crystal154.up();
+      if (this.placements.getValue() == AutoCrystalNativeProtocolMode.PROTOCOL && !client.world.isAir(crystal155.up())) {
          return;
       }
 
-      Box box = new Box(pos2.up().toBottomCenterPos(), pos2.up(3).toBottomCenterPos());
-      Iterator iterator2 = client.world.getOtherEntities((Entity)null, box).iterator();
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!entity2.isAlive() || entity2 instanceof ItemEntity) {
+      Box box = new Box(crystal154.up().toBottomCenterPos(), crystal154.up(3).toBottomCenterPos());
+      Iterator crystal156 = client.world.getOtherEntities((Entity)null, box).iterator();
+      while (crystal156.hasNext()) {
+         Entity crystal157 = (Entity)crystal156.next();
+         if (!crystal157.isAlive() || crystal157 instanceof ItemEntity) {
             continue;
          }
 
-         if (!(entity2 instanceof EndCrystalEntity)) {
+         if (!(crystal157 instanceof EndCrystalEntity)) {
             return;
          }
 
-         EndCrystalEntity endCrystalEntity = (EndCrystalEntity)entity2;
-         Integer integer = (Integer)this.map4.get(Integer.valueOf(endCrystalEntity.getId()));
-         double d = this.sw(client.player, endCrystalEntity.getPos(), (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false);
-         if ((Boolean)this.safety.atx() && this.sO(d)) {
+         EndCrystalEntity endCrystalEntity = (EndCrystalEntity)crystal157;
+         Integer integer = (Integer)this.crystal14.get(Integer.valueOf(endCrystalEntity.getId()));
+         double crystal158 = this.createCrystal27(client.player, endCrystalEntity.getPos(), (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false);
+         if ((Boolean)this.safety.getValue() && this.isDamage11(crystal158)) {
             return;
          }
 
-         if (!this.sD(endCrystalEntity)) {
+         if (!this.isCrystal27(endCrystalEntity)) {
             return;
          }
 
-         if (integer != null && (float)integer.intValue() > (Float)this.attackLimit.atx() * 10.0F) {
+         if (integer != null && (float)integer.intValue() > (Float)this.attackLimit.getValue() * 10.0F) {
             return;
          }
       }
 
-      if (!this.sC(vec)) {
+      if (!this.isCrystal26(vec)) {
          return;
       }
 
-      double d2 = this.sy(client.player, pos2, (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false);
-      if (this.sO(d2)) {
+      double target10 = this.createCrystal29(client.player, crystal154, (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false);
+      if (this.isDamage11(target10)) {
          return;
       }
 
-      Iterator iterator3 = client.world.getEntities().iterator();
-      while (iterator3.hasNext()) {
-         Entity entity3 = (Entity)iterator3.next();
-         if (!(entity3 instanceof LivingEntity)) {
+      Iterator targetTick = client.world.getEntities().iterator();
+      while (targetTick.hasNext()) {
+         Entity friend9 = (Entity)targetTick.next();
+         if (!(friend9 instanceof LivingEntity)) {
             continue;
          }
 
-         LivingEntity living = (LivingEntity)entity3;
-         if (!entity3.isAlive() || entity3 == client.player || !this.sW(entity3)) {
+         LivingEntity living = (LivingEntity)friend9;
+         if (!friend9.isAlive() || friend9 == client.player || !this.isPosition59(friend9)) {
             continue;
          }
 
-         if (Managers.friendManager.awt(entity3.getName())) {
+         if (Managers.friendManager.isColor23(friend9.getName())) {
             continue;
          }
 
-         if ((Boolean)this.ignoreNakeds.atx() && WorldUtils.NO(living)) {
+         if ((Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2(living)) {
             continue;
          }
 
-         if (vec.squaredDistanceTo(entity3.getPos()) > 144.0) {
+         if (vec.squaredDistanceTo(friend9.getPos()) > 144.0) {
             continue;
          }
 
-         if (client.player.squaredDistanceTo(entity3) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+         if (client.player.squaredDistanceTo(friend9) > (double)((Float)this.enemyRange.getValue() * (Float)this.enemyRange.getValue())) {
             continue;
          }
 
-         double d3 = this.sy(entity3, pos2, (Boolean)this.blockDestruction.atx(), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx());
-         if (this.damageDataAttackTarget2 != null && d3 <= this.damageDataAttackTarget2.damage() - 1.0) {
+         double distance72 = this.createCrystal29(friend9, crystal154, (Boolean)this.blockDestruction.getValue(), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue());
+         if (this.damageDataAttackTarget2 != null && distance72 <= this.damageDataAttackTarget2.damage() - 1.0) {
             continue;
          }
 
-         if (d3 <= (double)((Float)this.minDamage.atx()).floatValue()) {
+         if (distance72 <= (double)((Float)this.minDamage.getValue()).floatValue()) {
             continue;
          }
 
-         this.th(living, pos2);
+         this.setRange(living, crystal154);
          return;
       }
    }
 
    @EventListener
-   public void sh(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void createCrystal25(TickEntitiesPreEvent tickEntitiesPreEvent) {
       if (client.player == null || client.world == null) {
          return;
       }
@@ -441,157 +441,157 @@ public class AutoCrystal extends Multitask {
          return;
       }
 
-      this.stackSlotHelper = new StackSlotHelper(Items.END_CRYSTAL, (SwapMode)this.swapAction.atx()).LK();
+      this.stackSlotHelper = new StackSlotHelper(Items.END_CRYSTAL, (SwapMode)this.swapAction.getValue()).findTargetSlot();
       this.pos = null;
       ArrayList arrayList = Lists.newArrayList(client.world.getEntities());
-      this.damageDataAttackTarget = this.sB(arrayList);
-      if (!(Boolean)this.asynchronous.atx()) {
-         if ((Boolean)this.place.atx() && this.sU() && AntiWeakness.INSTANCE.js()) {
-            this.damageDataAttackTarget2 = this.sG(this.tc(this.ti()), arrayList);
+      this.damageDataAttackTarget = this.computeCrystal7(arrayList);
+      if (!(Boolean)this.asynchronous.getValue()) {
+         if ((Boolean)this.place.getValue() && this.isCrystal31() && AntiWeakness.INSTANCE.isEvent26()) {
+            this.damageDataAttackTarget2 = this.createDistance11(this.createCrystal31(this.computeCrystal15()), arrayList);
          } else {
             this.damageDataAttackTarget2 = null;
          }
       }
 
       DamageDataAttackTarget damageDataAttackTarget3 = this.damageDataAttackTarget2;
-      if (this.damageDataAttackTarget == null && damageDataAttackTarget3 != null && (!damageDataAttackTarget3.antiSurround() || (Boolean)this.resetCrystal.atx())) {
-         EndCrystalEntity endCrystalEntity = this.tb(damageDataAttackTarget3.blockPos().up());
+      if (this.damageDataAttackTarget == null && damageDataAttackTarget3 != null && (!damageDataAttackTarget3.antiSurround() || (Boolean)this.resetCrystal.getValue())) {
+         EndCrystalEntity endCrystalEntity = this.createCrystal30(damageDataAttackTarget3.blockPos().up());
          if (endCrystalEntity == null) {
-            endCrystalEntity = this.tb(damageDataAttackTarget3.blockPos().up(2));
+            endCrystalEntity = this.createCrystal30(damageDataAttackTarget3.blockPos().up(2));
          }
 
          if (endCrystalEntity != null && !endCrystalEntity.getBlockPos().equals(damageDataAttackTarget3.blockPos().up())) {
-            double d = this.sw(
-               client.player, endCrystalEntity.getPos(), (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false
+            double crystal159 = this.createCrystal27(
+               client.player, endCrystalEntity.getPos(), (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false
             );
-            if (!(Boolean)this.safety.atx() || !this.sO(d)) {
+            if (!(Boolean)this.safety.getValue() || !this.isDamage11(crystal159)) {
                this.damageDataAttackTarget = new DamageDataAttackTarget(
-                  endCrystalEntity, damageDataAttackTarget3.attackTarget(), damageDataAttackTarget3.damage(), d, endCrystalEntity.getBlockPos().down(), false, null
+                  endCrystalEntity, damageDataAttackTarget3.attackTarget(), damageDataAttackTarget3.damage(), crystal159, endCrystalEntity.getBlockPos().down(), false, null
                );
             }
          }
       }
 
-      if ((Boolean)this.inhibit.atx() && this.damageDataAttackTarget != null && this.map2.containsKey(Integer.valueOf(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getId()))) {
-         float f2;
-         if ((double)((Float)this.attackDelay.atx()).floatValue() > 0.0) {
-            float f3 = 50.0F / Math.max(1.0F, (float)((Integer)this.attackFactor.atx()).intValue());
-            f2 = ((Float)this.attackDelay.atx()).floatValue() * f3;
+      if ((Boolean)this.inhibit.getValue() && this.damageDataAttackTarget != null && this.crystal12.containsKey(Integer.valueOf(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getId()))) {
+         float crystal160;
+         if ((double)((Float)this.attackDelay.getValue()).floatValue() > 0.0) {
+            float crystal161 = 50.0F / Math.max(1.0F, (float)((Integer)this.attackFactor.getValue()).intValue());
+            crystal160 = ((Float)this.attackDelay.getValue()).floatValue() * crystal161;
          } else {
-            f2 = ((Float)this.breakDelay.atx()).floatValue();
+            crystal160 = ((Float)this.breakDelay.getValue()).floatValue();
          }
 
-         this.stopwatchImpl.afP(Float.valueOf(f2 + 100.0F));
-         this.map2.remove(Integer.valueOf(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getId()));
+         this.stopwatchImpl.getTimestamp6(Float.valueOf(crystal160 + 100.0F));
+         this.crystal12.remove(Integer.valueOf(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getId()));
       }
 
-      float f4 = this.tf();
-      if ((Boolean)this.timeout.atx()) {
-         f4 = Math.max(((Float)this.minTimeout.atx()).floatValue() * 50.0F, (float)this.tg() + ((Float)this.breakTimeout.atx()).floatValue() * 50.0F);
+      float crystal162 = this.computeCrystal13();
+      if ((Boolean)this.timeout.getValue()) {
+         crystal162 = Math.max(((Float)this.minTimeout.getValue()).floatValue() * 50.0F, (float)this.computeCrystal14() + ((Float)this.breakTimeout.getValue()).floatValue() * 50.0F);
       }
 
-      this.bl = this.damageDataAttackTarget != null && (double)((Float)this.attackDelay.atx()).floatValue() <= 0.0 && this.stopwatchImpl.afq(Float.valueOf(f4));
-      if (this.damageDataAttackTarget != null && ((AutoCrystalNonePlaceMode)this.rotate.atx()).afz()) {
-         Vec3d vec2 = this.sF(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getBoundingBox());
-         if (vec2 == null) {
-            vec2 = ((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getPos().add(0.0, 0.5, 0.0);
+      this.lastIsCrystal = this.damageDataAttackTarget != null && (double)((Float)this.attackDelay.getValue()).floatValue() <= 0.0 && this.stopwatchImpl.hasElapsed(Float.valueOf(crystal162));
+      if (this.damageDataAttackTarget != null && ((AutoCrystalNonePlaceMode)this.rotate.getValue()).isConfig2()) {
+         Vec3d crystal163 = this.createDistance10(((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getBoundingBox());
+         if (crystal163 == null) {
+            crystal163 = ((EndCrystalEntity)this.damageDataAttackTarget.damageData()).getPos().add(0.0, 0.5, 0.0);
          }
 
-         this.vec = vec2;
-      } else if (damageDataAttackTarget3 != null && ((AutoCrystalNonePlaceMode)this.rotate.atx()).afy()) {
-         Direction direction = PlacementUtils.Fi((BlockPos)damageDataAttackTarget3.damageData(), (double)((Float)this.placeRange.atx()).floatValue());
-         Vec3d vec3 = this.sI(damageDataAttackTarget3.blockPos(), direction);
-         if (vec3 == null) {
-            vec3 = damageDataAttackTarget3.blockPos().toCenterPos();
+         this.vec = crystal163;
+      } else if (damageDataAttackTarget3 != null && ((AutoCrystalNonePlaceMode)this.rotate.getValue()).isConfig()) {
+         Direction direction = PlacementUtils.computeDistance((BlockPos)damageDataAttackTarget3.damageData(), (double)((Float)this.placeRange.getValue()).floatValue());
+         Vec3d crystal164 = this.getRange(damageDataAttackTarget3.blockPos(), direction);
+         if (crystal164 == null) {
+            crystal164 = damageDataAttackTarget3.blockPos().toCenterPos();
          }
 
-         this.vec = vec3;
+         this.vec = crystal164;
       }
 
-      if (this.sT()) {
+      if (this.isMineTarget5()) {
          return;
       }
 
-      if (((AutoCrystalNonePlaceMode)this.rotate.atx()).afx() && this.vec != null && (damageDataAttackTarget3 == null || this.sU())) {
-         float[] fs = RotationUtils.nL(this.ti(), this.vec);
-         if (this.yawStep.atx() == AutoCrystalFullSemiMode.FULL || this.yawStep.atx() == AutoCrystalFullSemiMode.SEMI && this.bl) {
-            float f5 = Managers.movementTracker.Ms();
-            float f6 = f5 - fs[0];
-            float f7 = Math.abs(f6);
-            if (f7 > 180.0F) {
-               f6 += f6 > 0.0F ? -360.0F : 360.0F;
+      if (((AutoCrystalNonePlaceMode)this.rotate.getValue()).isCrystal15() && this.vec != null && (damageDataAttackTarget3 == null || this.isCrystal31())) {
+         float[] crystal165 = RotationUtils.createMovement27(this.computeCrystal15(), this.vec);
+         if (this.yawStep.getValue() == AutoCrystalFullSemiMode.otherCRYSTAL || this.yawStep.getValue() == AutoCrystalFullSemiMode.nextCRYSTAL && this.lastIsCrystal) {
+            float crystal166 = Managers.movementTracker.computeEvent32();
+            float crystal167 = crystal166 - crystal165[0];
+            float crystal168 = Math.abs(crystal167);
+            if (crystal168 > 180.0F) {
+               crystal167 += crystal167 > 0.0F ? -360.0F : 360.0F;
             }
 
-            int n = f6 > 0.0F ? -1 : 1;
-            float f8 = (float)(n * ((Integer)this.yawStepLimit.atx()).intValue());
-            float f9;
-            if (f7 <= (float)((Integer)this.yawStepLimit.atx()).intValue()) {
-               f9 = fs[0];
-               this.bm = true;
+            int crystal169 = crystal167 > 0.0F ? -1 : 1;
+            float crystal170 = (float)(crystal169 * ((Integer)this.yawStepLimit.getValue()).intValue());
+            float crystal171;
+            if (crystal168 <= (float)((Integer)this.yawStepLimit.getValue()).intValue()) {
+               crystal171 = crystal165[0];
+               this.firstIsCrystal = true;
                this.vec = null;
             } else {
-               f9 = f5 + f8;
-               this.bm = false;
+               crystal171 = crystal166 + crystal170;
+               this.firstIsCrystal = false;
             }
 
-            fs[0] = f9;
+            crystal165[0] = crystal171;
          } else {
-            this.bm = true;
+            this.firstIsCrystal = true;
             this.vec = null;
          }
 
-         this.ajM(fs[0], fs[1]);
+         this.getMovement2(crystal165[0], crystal165[1]);
       }
 
-      if ((this.ajO() || !this.bm) && ((AutoCrystalNonePlaceMode)this.rotate.atx()).afx()) {
+      if ((this.isMovement() || !this.firstIsCrystal) && ((AutoCrystalNonePlaceMode)this.rotate.getValue()).isCrystal15()) {
          return;
       }
 
-      Hand hand = this.te();
+      Hand hand = this.createCrystal33();
       if (this.damageDataAttackTarget != null) {
          this.pos = this.damageDataAttackTarget.blockPos();
-         this.o = this.damageDataAttackTarget.damage();
-         this.p = this.damageDataAttackTarget.selfDamage();
-         if (this.bl) {
-            this.sp((EndCrystalEntity)this.damageDataAttackTarget.damageData(), hand);
-            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+         this.crystal15 = this.damageDataAttackTarget.damage();
+         this.crystal16 = this.damageDataAttackTarget.selfDamage();
+         if (this.lastIsCrystal) {
+            this.computeCrystal10((EndCrystalEntity)this.damageDataAttackTarget.damageData(), hand);
+            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
          }
       }
 
-      boolean flag = this.stopwatch2.afq((Number)this.placeDelay.atx());
-      if (damageDataAttackTarget3 == null || !flag) {
+      boolean isCrystal52 = this.stopwatch2.hasElapsed((Number)this.placeDelay.getValue());
+      if (damageDataAttackTarget3 == null || !isCrystal52) {
          return;
       }
 
-      if (!this.sX((BlockPos)damageDataAttackTarget3.damageData())) {
+      if (!this.isSurroundBlock10((BlockPos)damageDataAttackTarget3.damageData())) {
          if (damageDataAttackTarget3.support() == null) {
             return;
          }
 
-         if (!this.stopwatch4.afq((Number)this.baseDelay.atx())) {
+         if (!this.stopwatch4.hasElapsed((Number)this.baseDelay.getValue())) {
             return;
          }
 
-         damageDataAttackTarget3.support().avN((Boolean)this.baseRotate.atx(), false, 3.0);
-         this.stopwatch4.afr(29432, 5265492, (byte)40);
+         damageDataAttackTarget3.support().computeSlot22((Boolean)this.baseRotate.getValue(), false, 3.0);
+         this.stopwatch4.resetStopwatch(29432, 5265492, (byte)40);
       }
 
       this.pos = (BlockPos)damageDataAttackTarget3.damageData();
-      this.o = damageDataAttackTarget3.damage();
-      this.p = damageDataAttackTarget3.selfDamage();
-      this.st((BlockPos)damageDataAttackTarget3.damageData(), hand);
-      this.stopwatch2.afr(29432, 5265492, (byte)40);
+      this.crystal15 = damageDataAttackTarget3.damage();
+      this.crystal16 = damageDataAttackTarget3.selfDamage();
+      this.computeCrystal12((BlockPos)damageDataAttackTarget3.damageData(), hand);
+      this.stopwatch2.resetStopwatch(29432, 5265492, (byte)40);
    }
 
    @EventListener
    public void onRun(RunEvent runEvent) {
       if (client.player != null) {
-         Hand hand = this.te();
-         if (((Float)this.attackDelay.atx()).floatValue() > 0.0) {
-            float f = 50.0F / Math.max(1.0F, ((Integer)this.attackFactor.atx()).intValue());
-            if (this.damageDataAttackTarget != null && this.stopwatchImpl.afq((Float)this.attackDelay.atx() * f)) {
-               this.sp((EndCrystalEntity)this.damageDataAttackTarget.damageData(), hand);
-               this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+         Hand hand = this.createCrystal33();
+         if (((Float)this.attackDelay.getValue()).floatValue() > 0.0) {
+            float crystal172 = 50.0F / Math.max(1.0F, ((Integer)this.attackFactor.getValue()).intValue());
+            if (this.damageDataAttackTarget != null && this.stopwatchImpl.hasElapsed((Float)this.attackDelay.getValue() * crystal172)) {
+               this.computeCrystal10((EndCrystalEntity)this.damageDataAttackTarget.damageData(), hand);
+               this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
             }
          }
       }
@@ -600,48 +600,48 @@ public class AutoCrystal extends Multitask {
    @EventListener(priority = Integer.MAX_VALUE)
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof BundleS2CPacket) {
-            Iterator iterator2 = ((BundleS2CPacket)packet2).getPackets().iterator();
+         Packet crystal173 = channelRead0Event.getPacket();
+         if (crystal173 instanceof BundleS2CPacket) {
+            Iterator event762 = ((BundleS2CPacket)crystal173).getPackets().iterator();
 
-            while (iterator2.hasNext()) {
-               Packet packet3 = (Packet)iterator2.next();
-               this.sk(packet3);
+            while (event762.hasNext()) {
+               Packet event763 = (Packet)event762.next();
+               this.computeCrystal9(event763);
             }
          } else {
-            this.sk(channelRead0Event.getPacket());
+            this.computeCrystal9(channelRead0Event.getPacket());
          }
       }
    }
 
-   private void sk(Packet packet2) {
-      if (packet2 instanceof ExplosionS2CPacket) {
-         Iterator iterator2 = Lists.newArrayList(client.world.getEntities()).iterator();
+   private void computeCrystal9(Packet crystal174) {
+      if (crystal174 instanceof ExplosionS2CPacket) {
+         Iterator crystal175 = Lists.newArrayList(client.world.getEntities()).iterator();
 
-         while (iterator2.hasNext()) {
-            Entity entity2 = (Entity)iterator2.next();
-            if (entity2 instanceof EndCrystalEntity) {
-               Entity temp = entity2;
-               double temp2 = ((ExplosionS2CPacket)packet2).getX();
-               double d2 = ((ExplosionS2CPacket)packet2).getZ();
-               double d3 = ((ExplosionS2CPacket)packet2).getY();
-               double d4 = temp2;
-               if (temp.squaredDistanceTo(d4, d3, d2) < 144.0) {
+         while (crystal175.hasNext()) {
+            Entity crystal176 = (Entity)crystal175.next();
+            if (crystal176 instanceof EndCrystalEntity) {
+               Entity crystal177 = crystal176;
+               double crystal178 = ((ExplosionS2CPacket)crystal174).getX();
+               double crystal179 = ((ExplosionS2CPacket)crystal174).getZ();
+               double crystal180 = ((ExplosionS2CPacket)crystal174).getY();
+               double crystal181 = crystal178;
+               if (crystal177.squaredDistanceTo(crystal181, crystal180, crystal179) < 144.0) {
                   MinecraftClient client2 = client;
-                  final Entity entity3 = entity2;
+                  final Entity crystal182 = crystal176;
                   Runnable runnable = new Runnable() {
                      @Override
                      public void run() {
-                        AutoCrystal.to(entity3);
+                        AutoCrystal.to(crystal182);
                      }
                   };
                   client2.executeSync(runnable);
-                  Map map5 = this.map4;
-                  Integer integer = entity2.getId();
-                  map5.remove(integer);
-                  Map map6 = this.map2;
-                  Integer integer2 = entity2.getId();
-                  Long longValue2 = (Long)map6.remove(integer2);
+                  Map crystal183 = this.crystal14;
+                  Integer integer = crystal176.getId();
+                  crystal183.remove(integer);
+                  Map crystal184 = this.crystal12;
+                  Integer integer2 = crystal176.getId();
+                  Long longValue2 = (Long)crystal184.remove(integer2);
                   if (longValue2 != null) {
                      Deque deque2 = this.deque;
                      Long longValue3 = System.currentTimeMillis() - longValue2;
@@ -652,35 +652,35 @@ public class AutoCrystal extends Multitask {
          }
       }
 
-      if (packet2 instanceof PlaySoundS2CPacket
-         && ((PlaySoundS2CPacket)packet2).getSound().value() == SoundEvents.ENTITY_GENERIC_EXPLODE.value()
-         && ((PlaySoundS2CPacket)packet2).getCategory() == SoundCategory.BLOCKS) {
-         Iterator iterator3 = Lists.newArrayList(client.world.getEntities()).iterator();
+      if (crystal174 instanceof PlaySoundS2CPacket
+         && ((PlaySoundS2CPacket)crystal174).getSound().value() == SoundEvents.ENTITY_GENERIC_EXPLODE.value()
+         && ((PlaySoundS2CPacket)crystal174).getCategory() == SoundCategory.BLOCKS) {
+         Iterator crystal185 = Lists.newArrayList(client.world.getEntities()).iterator();
 
-         while (iterator3.hasNext()) {
-            Entity entity4 = (Entity)iterator3.next();
-            if (entity4 instanceof EndCrystalEntity) {
-               Entity entity5 = entity4;
-               double d5 = ((PlaySoundS2CPacket)packet2).getX();
-               double d6 = ((PlaySoundS2CPacket)packet2).getZ();
-               double d7 = ((PlaySoundS2CPacket)packet2).getY();
-               double d8 = d5;
-               if (entity5.squaredDistanceTo(d8, d7, d6) < 144.0) {
+         while (crystal185.hasNext()) {
+            Entity crystal186 = (Entity)crystal185.next();
+            if (crystal186 instanceof EndCrystalEntity) {
+               Entity crystal187 = crystal186;
+               double crystal188 = ((PlaySoundS2CPacket)crystal174).getX();
+               double crystal189 = ((PlaySoundS2CPacket)crystal174).getZ();
+               double crystal190 = ((PlaySoundS2CPacket)crystal174).getY();
+               double crystal191 = crystal188;
+               if (crystal187.squaredDistanceTo(crystal191, crystal190, crystal189) < 144.0) {
                   MinecraftClient client3 = client;
-                  final Entity entity6 = entity4;
+                  final Entity crystal192 = crystal186;
                   Runnable runnable2 = new Runnable() {
                      @Override
                      public void run() {
-                        AutoCrystal.tn(entity6);
+                        AutoCrystal.createPacket68(crystal192);
                      }
                   };
                   client3.executeSync(runnable2);
-                  Map map7 = this.map4;
-                  Integer integer3 = entity4.getId();
-                  map7.remove(integer3);
-                  Map map8 = this.map2;
-                  Integer integer4 = entity4.getId();
-                  Long longValue4 = (Long)map8.remove(integer4);
+                  Map crystal193 = this.crystal14;
+                  Integer integer3 = crystal186.getId();
+                  crystal193.remove(integer3);
+                  Map crystal194 = this.crystal12;
+                  Integer integer4 = crystal186.getId();
+                  Long longValue4 = (Long)crystal194.remove(integer4);
                   if (longValue4 != null) {
                      Deque deque3 = this.deque;
                      Long longValue5 = System.currentTimeMillis() - longValue4;
@@ -691,17 +691,17 @@ public class AutoCrystal extends Multitask {
          }
       }
 
-      if (packet2 instanceof EntitiesDestroyS2CPacket) {
-         IntListIterator intListIterator = ((EntitiesDestroyS2CPacket)packet2).getEntityIds().iterator();
+      if (crystal174 instanceof EntitiesDestroyS2CPacket) {
+         IntListIterator intListIterator = ((EntitiesDestroyS2CPacket)crystal174).getEntityIds().iterator();
 
          while (intListIterator.hasNext()) {
-            int n2 = (Integer)intListIterator.next();
-            Map map9 = this.map4;
-            Integer integer5 = n2;
-            map9.remove(integer5);
-            map9 = this.map2;
-            Integer integer6 = n2;
-            Long longValue6 = (Long)map9.remove(integer6);
+            int packet91 = (Integer)intListIterator.next();
+            Map packet92 = this.crystal14;
+            Integer integer5 = packet91;
+            packet92.remove(integer5);
+            packet92 = this.crystal12;
+            Integer integer6 = packet91;
+            Long longValue6 = (Long)packet92.remove(integer6);
             if (longValue6 != null) {
                Deque deque4 = this.deque;
                Long longValue7 = System.currentTimeMillis() - longValue6;
@@ -713,96 +713,96 @@ public class AutoCrystal extends Multitask {
 
    @EventListener
    public void onAddEntity_2(AddEntity_2Event addEntity2Event) {
-      Entity entity2 = addEntity2Event.getEntity();
-      if (!(entity2 instanceof EndCrystalEntity)) {
+      Entity crystal195 = addEntity2Event.getEntity();
+      if (!(crystal195 instanceof EndCrystalEntity)) {
          return;
       }
 
-      EndCrystalEntity endCrystalEntity = (EndCrystalEntity)entity2;
+      EndCrystalEntity endCrystalEntity = (EndCrystalEntity)crystal195;
       Vec3d vec = endCrystalEntity.getPos();
-      BlockPos pos2 = BlockPos.ofFloored(vec.add(0.0, -1.0, 0.0));
-      Long long2 = (Long)this.map3.remove(pos2);
-      this.bl = long2 != null;
-      if (this.bl) {
-         this.unidentifiedHelper11.Ln();
+      BlockPos crystal196 = BlockPos.ofFloored(vec.add(0.0, -1.0, 0.0));
+      Long crystal197 = (Long)this.crystal13.remove(crystal196);
+      this.lastIsCrystal = crystal197 != null;
+      if (this.lastIsCrystal) {
+         this.unidentifiedHelper11.createTimestamp();
       }
 
-      if (!this.stopwatchImpl.afq((Number)this.instantDelay.atx())) {
+      if (!this.stopwatchImpl.hasElapsed((Number)this.instantDelay.getValue())) {
          return;
       }
 
-      if (!(Boolean)this.instant.atx()) {
+      if (!(Boolean)this.instant.getValue()) {
          return;
       }
 
-      if (this.bl && this.sd() != null) {
-         Hand hand = this.te();
-         this.sq(endCrystalEntity, hand);
-         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-         if (this.sequential.atx() == AutoCrystalNormalStrictMode.NORMAL) {
-            this.ss(hand);
+      if (this.lastIsCrystal && this.createDamage3() != null) {
+         Hand hand = this.createCrystal33();
+         this.computeCrystal11(endCrystalEntity, hand);
+         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+         if (this.sequential.getValue() == AutoCrystalNormalStrictMode.NORMAL) {
+            this.computeDamage7(hand);
          }
 
          return;
       }
 
-      if (!(Boolean)this.instantCalc.atx()) {
+      if (!(Boolean)this.instantCalc.getValue()) {
          return;
       }
 
-      if (!this.sC(vec)) {
+      if (!this.isCrystal26(vec)) {
          return;
       }
 
-      double d = this.sw(client.player, vec, (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false);
-      if (this.sO(d)) {
+      double crystal198 = this.createCrystal27(client.player, vec, (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false);
+      if (this.isDamage11(crystal198)) {
          return;
       }
 
-      Iterator iterator2 = client.world.getEntities().iterator();
-      while (iterator2.hasNext()) {
-         Entity entity3 = (Entity)iterator2.next();
-         if (entity3 == null || !entity3.isAlive() || entity3 == client.player || !this.sW(entity3)) {
+      Iterator friend10 = client.world.getEntities().iterator();
+      while (friend10.hasNext()) {
+         Entity crystal199 = (Entity)friend10.next();
+         if (crystal199 == null || !crystal199.isAlive() || crystal199 == client.player || !this.isPosition59(crystal199)) {
             continue;
          }
 
-         if (Managers.friendManager.awt(entity3.getName())) {
+         if (Managers.friendManager.isColor23(crystal199.getName())) {
             continue;
          }
 
-         if (entity3 instanceof LivingEntity && (Boolean)this.ignoreNakeds.atx() && WorldUtils.NO((LivingEntity)entity3)) {
+         if (crystal199 instanceof LivingEntity && (Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2((LivingEntity)crystal199)) {
             continue;
          }
 
-         if (vec.squaredDistanceTo(entity3.getPos()) > 144.0) {
+         if (vec.squaredDistanceTo(crystal199.getPos()) > 144.0) {
             continue;
          }
 
-         if (client.player.squaredDistanceTo(entity3) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+         if (client.player.squaredDistanceTo(crystal199) > (double)((Float)this.enemyRange.getValue() * (Float)this.enemyRange.getValue())) {
             continue;
          }
 
-         double d2 = this.sw(entity3, vec, (Boolean)this.blockDestruction.atx(), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx());
-         DamageDataAttackTarget damageDataAttackTarget3 = new DamageDataAttackTarget(endCrystalEntity, entity3, d2, d, endCrystalEntity.getBlockPos().down(), false, null);
-         boolean flag;
-         if (d2 > (double)((Float)this.instantDamage.atx()).floatValue()) {
-            flag = true;
-         } else if (this.damageDataAttackTarget != null && d2 >= this.damageDataAttackTarget.damage() && (Boolean)this.instantMax.atx()) {
-            flag = true;
+         double crystal200 = this.createCrystal27(crystal199, vec, (Boolean)this.blockDestruction.getValue(), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue());
+         DamageDataAttackTarget damageDataAttackTarget3 = new DamageDataAttackTarget(endCrystalEntity, crystal199, crystal200, crystal198, endCrystalEntity.getBlockPos().down(), false, null);
+         boolean isCrystal53;
+         if (crystal200 > (double)((Float)this.instantDamage.getValue()).floatValue()) {
+            isCrystal53 = true;
+         } else if (this.damageDataAttackTarget != null && crystal200 >= this.damageDataAttackTarget.damage() && (Boolean)this.instantMax.getValue()) {
+            isCrystal53 = true;
          } else {
-            flag = entity3 instanceof LivingEntity && this.sQ(damageDataAttackTarget3, (LivingEntity)entity3);
+            isCrystal53 = crystal199 instanceof LivingEntity && this.isTotem3(damageDataAttackTarget3, (LivingEntity)crystal199);
          }
 
-         this.bl = flag;
-         if (!this.bl) {
+         this.lastIsCrystal = isCrystal53;
+         if (!this.lastIsCrystal) {
             continue;
          }
 
-         Hand hand2 = this.te();
-         this.sq(endCrystalEntity, hand2);
-         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-         if (this.sequential.atx() == AutoCrystalNormalStrictMode.NORMAL) {
-            this.ss(hand2);
+         Hand crystal201 = this.createCrystal33();
+         this.computeCrystal11(endCrystalEntity, crystal201);
+         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+         if (this.sequential.getValue() == AutoCrystalNormalStrictMode.NORMAL) {
+            this.computeDamage7(crystal201);
          }
 
          return;
@@ -813,493 +813,493 @@ public class AutoCrystal extends Multitask {
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null) {
          if (sendImmediatelyEvent.getPacket() instanceof UpdateSelectedSlotC2SPacket) {
-            this.stopwatch3.afr(29432, 5265492, (byte)40);
+            this.stopwatch3.resetStopwatch(29432, 5265492, (byte)40);
          }
       }
    }
 
-   public boolean sn() {
-      boolean flag;
+   public boolean isEvent35() {
+      boolean isEvent205;
       if (this.damageDataAttackTarget != null) {
-         flag = true;
+         isEvent205 = true;
       } else {
-         flag = false;
+         isEvent205 = false;
       }
 
-      return flag;
+      return isEvent205;
    }
 
-   public boolean so() {
-      boolean flag;
-      if (this.damageDataAttackTarget2 != null && this.sU()) {
-         flag = true;
+   public boolean isCrystal33() {
+      boolean isCrystal54;
+      if (this.damageDataAttackTarget2 != null && this.isCrystal31()) {
+         isCrystal54 = true;
       } else {
-         flag = false;
+         isCrystal54 = false;
       }
 
-      return flag;
+      return isCrystal54;
    }
 
-   public void sp(EndCrystalEntity endCrystalEntity, Hand hand) {
-      if (!this.sS(hand)) {
-         if (AntiWeakness.INSTANCE.js()) {
-            this.sq(endCrystalEntity, hand);
-            if (this.sequential.atx() == AutoCrystalNormalStrictMode.STRICT) {
-               this.ss(hand);
+   public void computeCrystal10(EndCrystalEntity endCrystalEntity, Hand hand) {
+      if (!this.isMineTarget4(hand)) {
+         if (AntiWeakness.INSTANCE.isEvent26()) {
+            this.computeCrystal11(endCrystalEntity, hand);
+            if (this.sequential.getValue() == AutoCrystalNormalStrictMode.STRICT) {
+               this.computeDamage7(hand);
             }
          }
       }
    }
 
-   private void sq(EndCrystalEntity endCrystalEntity, Hand hand) {
-      if (((AutoCrystalNonePlaceMode)this.rotate.atx()).afA()) {
-         Vec3d vec2;
-         if (this.sF(endCrystalEntity.getBoundingBox()) != null) {
-            vec2 = this.sF(endCrystalEntity.getBoundingBox());
+   private void computeCrystal11(EndCrystalEntity endCrystalEntity, Hand hand) {
+      if (((AutoCrystalNonePlaceMode)this.rotate.getValue()).isPacket13()) {
+         Vec3d crystal202;
+         if (this.createDistance10(endCrystalEntity.getBoundingBox()) != null) {
+            crystal202 = this.createDistance10(endCrystalEntity.getBoundingBox());
          } else {
-            vec2 = endCrystalEntity.getPos().add(0.0, 0.5, 0.0);
+            crystal202 = endCrystalEntity.getPos().add(0.0, 0.5, 0.0);
          }
 
-         RotationUtils.nI(vec2);
+         RotationUtils.getModule10(crystal202);
       }
 
-      this.sr(endCrystalEntity.getId(), hand);
+      this.setCrystal2(endCrystalEntity.getId(), hand);
    }
 
-   private void sr(int n2, Hand hand) {
-      ItemStack stack = Managers.inventoryTracker.JW();
-      if (!HitResultWorldHelper.Sq().SA() && stack.getItem() instanceof SwordItem && EnchantmentUtils.VL(stack, Enchantments.KNOCKBACK) > 0) {
-         ClientPlayerEntity temp = client.player;
-         Vec3d vec2 = client.player.getVelocity().multiply(0.6, 1.0, 0.6);
-         temp.setVelocity(vec2);
+   private void setCrystal2(int crystal203, Hand hand) {
+      ItemStack stack = Managers.inventoryTracker.computeSlot12();
+      if (!HitResultWorldHelper.getInstance().getSetting8() && stack.getItem() instanceof SwordItem && EnchantmentUtils.createItemStack2(stack, Enchantments.KNOCKBACK) > 0) {
+         ClientPlayerEntity crystal204 = client.player;
+         Vec3d crystal205 = client.player.getVelocity().multiply(0.6, 1.0, 0.6);
+         crystal204.setVelocity(crystal205);
       }
 
-      this.stopwatch.afr(29432, 5265492, (byte)40);
-      Hand hand2;
+      this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+      Hand crystal206;
       if (hand != null) {
-         hand2 = hand;
+         crystal206 = hand;
       } else {
-         hand2 = Hand.MAIN_HAND;
+         crystal206 = Hand.MAIN_HAND;
       }
 
-      hand = hand2;
-      EndCrystalEntity endCrystalEntity = a(client.world);
-      endCrystalEntity.setId(n2);
+      hand = crystal206;
+      EndCrystalEntity endCrystalEntity = createCrystal14(client.world);
+      endCrystalEntity.setId(crystal203);
       EndCrystalEntity endCrystalEntity2 = endCrystalEntity;
-      boolean flag = client.player.isSneaking();
-      PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack((Entity)endCrystalEntity2, flag);
-      Managers.serverManager.iO('\uf560', playerInteractEntityC2SPacket);
-      Sprint.a = true;
-      ((SwingMode)this.breakSwing.atx()).avX(hand);
-      Map map5 = this.map2;
-      Integer temp2 = n2;
+      boolean isCrystal55 = client.player.isSneaking();
+      PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack((Entity)endCrystalEntity2, isCrystal55);
+      Managers.serverManager.sendPacket('\uf560', playerInteractEntityC2SPacket);
+      Sprint.isSetting75 = true;
+      ((SwingMode)this.breakSwing.getValue()).swingHand(hand);
+      Map crystal207 = this.crystal12;
+      Integer crystal208 = crystal203;
       Long longValue2 = System.currentTimeMillis();
-      Integer integer = temp2;
-      map5.put(integer, longValue2);
-      Map map6 = this.map4;
-      Integer integer2 = n2;
-      Integer integer3 = (Integer)map6.get(integer2);
+      Integer integer = crystal208;
+      crystal207.put(integer, longValue2);
+      Map crystal209 = this.crystal14;
+      Integer integer2 = crystal203;
+      Integer integer3 = (Integer)crystal209.get(integer2);
       if (integer3 != null) {
-         Map map7 = this.map4;
-         temp2 = n2;
+         Map timestamp20 = this.crystal14;
+         crystal208 = crystal203;
          Integer integer4 = integer3 + 1;
-         Integer integer5 = temp2;
-         map7.replace(integer5, integer4);
+         Integer integer5 = crystal208;
+         timestamp20.replace(integer5, integer4);
       } else {
-         Map map8 = this.map4;
-         temp2 = n2;
+         Map timestamp21 = this.crystal14;
+         crystal208 = crystal203;
          Integer integer6 = 1;
-         Integer integer7 = temp2;
-         map8.put(integer7, integer6);
+         Integer integer7 = crystal208;
+         timestamp21.put(integer7, integer6);
       }
 
-      Managers.antiCheatManager.stopwatchImpl.afr(29432, 5265492, (byte)40);
-      PlacementUtils.d = true;
+      Managers.antiCheatManager.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+      PlacementUtils.firstIsSurroundBlock = true;
    }
 
-   private void ss(Hand hand) {
+   private void computeDamage7(Hand hand) {
       DamageDataAttackTarget damageDataAttackTarget3 = this.damageDataAttackTarget2;
       if (damageDataAttackTarget3 != null) {
          if (damageDataAttackTarget3.support() == null) {
-            int n2;
-            if (FastLatency.Ov().awg()) {
-               n2 = (int)FastLatency.Ov().Oz();
+            int damage10;
+            if (FastLatency.createEvent26().isEnabled()) {
+               damage10 = (int)FastLatency.createEvent26().createEvent27();
             } else {
-               n2 = Managers.serverManager.iS();
+               damage10 = Managers.serverManager.computeFile();
             }
 
-            if (!Managers.serverManager.iY() || n2 >= 50) {
-               this.st(damageDataAttackTarget3.blockPos(), hand);
+            if (!Managers.serverManager.isFlag54() || damage10 >= 50) {
+               this.computeCrystal12(damageDataAttackTarget3.blockPos(), hand);
             }
          }
       }
    }
 
-   private void st(BlockPos pos2, Hand hand) {
-      if (!this.ajO() && this.bm || !((AutoCrystalNonePlaceMode)this.rotate.atx()).afx()) {
-         if (AntiWeakness.INSTANCE.js()) {
-            this.su(pos2, hand);
+   private void computeCrystal12(BlockPos crystal210, Hand hand) {
+      if (!this.isMovement() && this.firstIsCrystal || !((AutoCrystalNonePlaceMode)this.rotate.getValue()).isCrystal15()) {
+         if (AntiWeakness.INSTANCE.isEvent26()) {
+            this.getCrystal4(crystal210, hand);
          }
       }
    }
 
-   public void su(BlockPos pos2, Hand hand) {
-      if (!this.sT()) {
-         Direction direction = PlacementUtils.Fi(pos2, ((Float)this.placeRange.atx()).floatValue());
+   public void getCrystal4(BlockPos crystal211, Hand hand) {
+      if (!this.isMineTarget5()) {
+         Direction direction = PlacementUtils.computeDistance(crystal211, ((Float)this.placeRange.getValue()).floatValue());
          if (direction != null) {
-            Vec3d vec2;
-            if (this.sI(pos2, direction) != null) {
-               vec2 = this.sI(pos2, direction);
+            Vec3d range6;
+            if (this.getRange(crystal211, direction) != null) {
+               range6 = this.getRange(crystal211, direction);
             } else {
-               vec2 = pos2.toCenterPos();
+               range6 = crystal211.toCenterPos();
             }
 
-            BlockHitResult blockHitResult = a(vec2, direction, pos2);
-            if (this.te() != null) {
-               this.sv(blockHitResult, hand);
-               Map map5 = this.map3;
+            BlockHitResult blockHitResult = createCrystal(range6, direction, crystal211);
+            if (this.createCrystal33() != null) {
+               this.createCrystal26(blockHitResult, hand);
+               Map crystal212 = this.crystal13;
                Long longValue2 = System.currentTimeMillis();
-               map5.put(pos2, longValue2);
-            } else if (this.sz((AutoCrystalNormalSilentMode)this.swap.atx()) && hand != Hand.OFF_HAND && this.te() == null
-               || this.sA((SwapMode)this.swapAction.atx())) {
+               crystal212.put(crystal211, longValue2);
+            } else if (this.isCrystal34((AutoCrystalNormalSilentMode)this.crystal18.getValue()) && hand != Hand.OFF_HAND && this.createCrystal33() == null
+               || this.isCrystal25((SwapMode)this.swapAction.getValue())) {
                StackSlotHelper stackSlotHelper2 = this.stackSlotHelper;
-               if (stackSlotHelper2 == null || !stackSlotHelper2.LK().LL()) {
+               if (stackSlotHelper2 == null || !stackSlotHelper2.findTargetSlot().isSlotValid()) {
                   return;
                }
 
-               int n2 = Managers.inventoryTracker.JS();
-               stackSlotHelper2.LO(n2);
-               if (this.swap.atx() == AutoCrystalNormalSilentMode.NORMAL && this.swapAction.atx() == SwapMode.Hotbar) {
-                  PlayerInventory temp = client.player.getInventory();
-                  int n3 = stackSlotHelper2.LM();
-                  temp.selectedSlot = n3;
+               int crystal213 = Managers.inventoryTracker.getSelectedSlot();
+               stackSlotHelper2.swapToSlot(crystal213);
+               if (this.crystal18.getValue() == AutoCrystalNormalSilentMode.NORMAL && this.swapAction.getValue() == SwapMode.Hotbar) {
+                  PlayerInventory crystal214 = client.player.getInventory();
+                  int crystal215 = stackSlotHelper2.getSlot5();
+                  crystal214.selectedSlot = crystal215;
                }
 
-               this.sv(blockHitResult, Hand.MAIN_HAND);
-               Map map6 = this.map3;
+               this.createCrystal26(blockHitResult, Hand.MAIN_HAND);
+               Map crystal216 = this.crystal13;
                Long longValue3 = System.currentTimeMillis();
-               map6.put(pos2, longValue3);
-               if (this.swap.atx() == AutoCrystalNormalSilentMode.SILENT) {
-                  stackSlotHelper2.LP(n2);
+               crystal216.put(crystal211, longValue3);
+               if (this.crystal18.getValue() == AutoCrystalNormalSilentMode.SILENT) {
+                  stackSlotHelper2.swapToSlotWithMode(crystal213);
                }
             }
          }
       }
    }
 
-   private void sv(BlockHitResult blockHitResult, Hand hand) {
+   private void createCrystal26(BlockHitResult blockHitResult, Hand hand) {
       if (hand != null) {
-         this.stopwatch.afr(29432, 5265492, (byte)40);
-         if (((AutoCrystalNonePlaceMode)this.rotate.atx()).afA()) {
-            RotationUtils.nI(blockHitResult.getPos());
+         this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+         if (((AutoCrystalNonePlaceMode)this.rotate.getValue()).isPacket13()) {
+            RotationUtils.getModule10(blockHitResult.getPos());
          }
 
          final BlockHitResult blockHitResult2 = blockHitResult;
-         final Hand hand2 = hand;
-         Managers.serverManager.iQ(new SequencedPacketCreator() {
+         final Hand crystal217 = hand;
+         Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
             public Packet predict(int blockHitResult) {
-               return AutoCrystal.tm(hand2, blockHitResult2, blockHitResult);
+               return AutoCrystal.createCrystal35(crystal217, blockHitResult2, blockHitResult);
             }
          });
-         ((SwingMode)this.placeSwing.atx()).avX(hand);
+         ((SwingMode)this.placeSwing.getValue()).swingHand(hand);
       }
    }
 
-   private double sw(Entity entity2, Vec3d vec2, boolean flag, int n2, boolean flag2) {
-      return Vec3dEntityUtils.vM(entity2, vec2, flag, n2, flag2);
+   private double createCrystal27(Entity crystal218, Vec3d crystal219, boolean isCrystal56, int crystal220, boolean isCrystal57) {
+      return Vec3dEntityUtils.getPosition17(crystal218, crystal219, isCrystal56, crystal220, isCrystal57);
    }
 
-   private double sx(Entity entity2, BlockPos pos2, boolean flag, int n2, boolean flag2) {
-      return Vec3dEntityUtils.vN(entity2, this.sV(pos2), flag, n2, flag2, pos2);
+   private double createCrystal28(Entity crystal221, BlockPos crystal222, boolean isCrystal58, int crystal223, boolean isCrystal59) {
+      return Vec3dEntityUtils.getPosition18(crystal221, this.getPosition16(crystal222), isCrystal58, crystal223, isCrystal59, crystal222);
    }
 
-   private double sy(Entity entity2, BlockPos pos2, boolean flag, int n2, boolean flag2) {
-      return Vec3dEntityUtils.vS(entity2, this.sV(pos2), flag, new BlockPosHashSet(this, pos2), n2, flag2);
+   private double createCrystal29(Entity crystal224, BlockPos crystal225, boolean isCrystal60, int crystal226, boolean isCrystal61) {
+      return Vec3dEntityUtils.createDistance14(crystal224, this.getPosition16(crystal225), isCrystal60, new BlockPosHashSet(this, crystal225), crystal226, isCrystal61);
    }
 
-   private boolean sz(AutoCrystalNormalSilentMode autoCrystalNormalSilentMode) {
-      if (autoCrystalNormalSilentMode == AutoCrystalNormalSilentMode.OFF) {
+   private boolean isCrystal34(AutoCrystalNormalSilentMode autoCrystalNormalSilentMode) {
+      if (autoCrystalNormalSilentMode == AutoCrystalNormalSilentMode.firstCRYSTAL) {
          return false;
       }
 
-      boolean flag;
-      if (autoCrystalNormalSilentMode != AutoCrystalNormalSilentMode.SILENT && MainHand.hz().hB()) {
-         flag = false;
+      boolean isCrystal62;
+      if (autoCrystalNormalSilentMode != AutoCrystalNormalSilentMode.SILENT && MainHand.createSetting112().isTotem2()) {
+         isCrystal62 = false;
       } else {
-         flag = true;
+         isCrystal62 = true;
       }
 
-      return flag;
+      return isCrystal62;
    }
 
-   private boolean sA(SwapMode swapMode) {
-      boolean flag;
-      if (swapMode != SwapMode.Screen && swapMode != SwapMode.Pick) {
-         flag = false;
+   private boolean isCrystal25(SwapMode swapMode) {
+      boolean isCrystal63;
+      if (swapMode != SwapMode.Screen && swapMode != SwapMode.WIDGET) {
+         isCrystal63 = false;
       } else {
-         flag = true;
+         isCrystal63 = true;
       }
 
-      return flag;
+      return isCrystal63;
    }
 
-   private DamageDataAttackTarget sB(List list) {
+   private DamageDataAttackTarget computeCrystal7(List list) {
       if (list.isEmpty()) {
          return null;
       }
 
       DamageDataAttackTarget damageDataAttackTarget3 = null;
-      Iterator iterator2 = list.iterator();
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!(entity2 instanceof EndCrystalEntity)) {
+      Iterator crystal227 = list.iterator();
+      while (crystal227.hasNext()) {
+         Entity crystal228 = (Entity)crystal227.next();
+         if (!(crystal228 instanceof EndCrystalEntity)) {
             continue;
          }
 
-         EndCrystalEntity endCrystalEntity = (EndCrystalEntity)entity2;
-         if (!entity2.isAlive()) {
+         EndCrystalEntity endCrystalEntity = (EndCrystalEntity)crystal228;
+         if (!crystal228.isAlive()) {
             continue;
          }
 
-         Long long2 = (Long)this.map2.get(Integer.valueOf(entity2.getId()));
-         boolean flag = long2 != null && long2.longValue() < (long)this.tg();
-         if (endCrystalEntity.age < (Integer)this.ticksExisted.atx()) {
+         Long crystal229 = (Long)this.crystal12.get(Integer.valueOf(crystal228.getId()));
+         boolean isCrystal64 = crystal229 != null && crystal229.longValue() < (long)this.computeCrystal14();
+         if (endCrystalEntity.age < (Integer)this.ticksExisted.getValue()) {
             continue;
          }
 
-         if (flag && (Boolean)this.inhibit.atx()) {
+         if (isCrystal64 && (Boolean)this.inhibit.getValue()) {
             continue;
          }
 
-         if (!this.sD(endCrystalEntity)) {
+         if (!this.isCrystal27(endCrystalEntity)) {
             continue;
          }
 
-         double d = this.sw(client.player, entity2.getPos(), (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false);
-         boolean flag2 = this.sO(d);
-         if (flag2 && !(Boolean)this.safetyOverride.atx()) {
+         double crystal230 = this.createCrystal27(client.player, crystal228.getPos(), (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false);
+         boolean isCrystal65 = this.isDamage11(crystal230);
+         if (isCrystal65 && !(Boolean)this.safetyOverride.getValue()) {
             continue;
          }
 
-         Iterator iterator3 = list.iterator();
-         while (iterator3.hasNext()) {
-            Entity entity3 = (Entity)iterator3.next();
-            if (entity3 == null || !entity3.isAlive() || entity3 == client.player || !this.sW(entity3)) {
+         Iterator crystal231 = list.iterator();
+         while (crystal231.hasNext()) {
+            Entity friend11 = (Entity)crystal231.next();
+            if (friend11 == null || !friend11.isAlive() || friend11 == client.player || !this.isPosition59(friend11)) {
                continue;
             }
 
-            if (Managers.friendManager.awt(entity3.getName())) {
+            if (Managers.friendManager.isColor23(friend11.getName())) {
                continue;
             }
 
-            if (entity3 instanceof LivingEntity && (Boolean)this.ignoreNakeds.atx() && WorldUtils.NO((LivingEntity)entity3)) {
+            if (friend11 instanceof LivingEntity && (Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2((LivingEntity)friend11)) {
                continue;
             }
 
-            if (entity2.squaredDistanceTo(entity3) > 144.0) {
+            if (crystal228.squaredDistanceTo(friend11) > 144.0) {
                continue;
             }
 
-            if (client.player.squaredDistanceTo(entity3) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+            if (client.player.squaredDistanceTo(friend11) > (double)((Float)this.enemyRange.getValue() * (Float)this.enemyRange.getValue())) {
                continue;
             }
 
-            if (entity3 instanceof PlayerEntity && this.sK((PlayerEntity)entity3, entity2.getPos())) {
+            if (friend11 instanceof PlayerEntity && this.isCrystal29((PlayerEntity)friend11, crystal228.getPos())) {
                continue;
             }
 
-            double d2 = this.sw(entity3, entity2.getPos(), (Boolean)this.blockDestruction.atx(), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx());
-            if (entity3 instanceof LivingEntity) {
-               boolean flag3 = this.sL(flag2, d2, (LivingEntity)entity3);
-               if (this.sJ(d2, d, flag3) || flag3) {
+            double crystal232 = this.createCrystal27(friend11, crystal228.getPos(), (Boolean)this.blockDestruction.getValue(), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue());
+            if (friend11 instanceof LivingEntity) {
+               boolean isCrystal66 = this.isCrystal30(isCrystal65, crystal232, (LivingEntity)friend11);
+               if (this.isDamage9(crystal232, crystal230, isCrystal66) || isCrystal66) {
                   continue;
                }
             }
 
-            DamageDataAttackTarget damageDataAttackTarget4 = new DamageDataAttackTarget(endCrystalEntity, entity3, d2, d, endCrystalEntity.getBlockPos().down(), false, null);
-            if (damageDataAttackTarget3 == null || d2 > damageDataAttackTarget3.damage()) {
+            DamageDataAttackTarget damageDataAttackTarget4 = new DamageDataAttackTarget(endCrystalEntity, friend11, crystal232, crystal230, endCrystalEntity.getBlockPos().down(), false, null);
+            if (damageDataAttackTarget3 == null || crystal232 > damageDataAttackTarget3.damage()) {
                damageDataAttackTarget3 = damageDataAttackTarget4;
             }
          }
       }
 
-      return damageDataAttackTarget3 != null && !this.sM(damageDataAttackTarget3) ? damageDataAttackTarget3 : null;
+      return damageDataAttackTarget3 != null && !this.isDamage10(damageDataAttackTarget3) ? damageDataAttackTarget3 : null;
    }
 
-   private boolean sC(Vec3d vec2) {
-      Vec3d vec3 = this.sE(vec2);
-      double d2 = this.ti().distanceTo(vec3);
-      if (WorldUtils.Nj(vec3)) {
-         boolean flag;
-         if (d2 <= ((Float)this.breakRange.atx()).floatValue()) {
-            flag = true;
+   private boolean isCrystal26(Vec3d crystal233) {
+      Vec3d distance73 = this.createDistance9(crystal233);
+      double distance74 = this.computeCrystal15().distanceTo(distance73);
+      if (WorldUtils.isPacket9(distance73)) {
+         boolean tempIsDistance;
+         if (distance74 <= ((Float)this.breakRange.getValue()).floatValue()) {
+            tempIsDistance = true;
          } else {
-            flag = false;
+            tempIsDistance = false;
          }
 
-         return flag;
+         return tempIsDistance;
       } else {
-         boolean flag2;
-         if (d2 <= ((Float)this.breakWallRange.atx()).floatValue()) {
-            flag2 = true;
+         boolean isCrystal67;
+         if (distance74 <= ((Float)this.breakWallRange.getValue()).floatValue()) {
+            isCrystal67 = true;
          } else {
-            flag2 = false;
+            isCrystal67 = false;
          }
 
-         return flag2;
+         return isCrystal67;
       }
    }
 
-   private boolean sD(EndCrystalEntity endCrystalEntity) {
-      Vec3d vec2 = this.sF(endCrystalEntity.getBoundingBox());
-      double d2 = this.ti().distanceTo(vec2);
-      if (WorldUtils.Nk(endCrystalEntity)) {
-         boolean flag;
-         if (d2 <= ((Float)this.breakRange.atx()).floatValue()) {
-            flag = true;
+   private boolean isCrystal27(EndCrystalEntity endCrystalEntity) {
+      Vec3d crystal234 = this.createDistance10(endCrystalEntity.getBoundingBox());
+      double crystal235 = this.computeCrystal15().distanceTo(crystal234);
+      if (WorldUtils.isVector3(endCrystalEntity)) {
+         boolean isCrystal68;
+         if (crystal235 <= ((Float)this.breakRange.getValue()).floatValue()) {
+            isCrystal68 = true;
          } else {
-            flag = false;
+            isCrystal68 = false;
          }
 
-         return flag;
+         return isCrystal68;
       } else {
-         boolean flag2;
-         if (d2 <= ((Float)this.breakWallRange.atx()).floatValue()) {
-            flag2 = true;
+         boolean isCrystal69;
+         if (crystal235 <= ((Float)this.breakWallRange.getValue()).floatValue()) {
+            isCrystal69 = true;
          } else {
-            flag2 = false;
+            isCrystal69 = false;
          }
 
-         return flag2;
+         return isCrystal69;
       }
    }
 
-   public Vec3d sE(Vec3d vec2) {
-      Box box = a.offset(vec2);
-      return BoxUtils.jy(this.ti(), box);
+   public Vec3d createDistance9(Vec3d distance75) {
+      Box box = crystal10.offset(distance75);
+      return BoxUtils.createVector22(this.computeCrystal15(), box);
    }
 
-   public Vec3d sF(Box box) {
-      Vec3d vec2 = BoxUtils.jz(new Box(box.minX + 0.5, box.minY, box.minZ + 0.5, box.maxX - 0.5, box.minY, box.maxZ - 0.5));
-      return this.ti().distanceTo(vec2) <= ((Float)this.breakRange.atx()).floatValue() ? vec2 : BoxUtils.jz(box);
+   public Vec3d createDistance10(Box box) {
+      Vec3d distance76 = BoxUtils.createVector23(new Box(box.minX + 0.5, box.minY, box.minZ + 0.5, box.maxX - 0.5, box.minY, box.maxZ - 0.5));
+      return this.computeCrystal15().distanceTo(distance76) <= ((Float)this.breakRange.getValue()).floatValue() ? distance76 : BoxUtils.createVector23(box);
    }
 
-   private DamageDataAttackTarget sG(List list, List list2) {
-      if (list.isEmpty() || list2.isEmpty()) {
+   private DamageDataAttackTarget createDistance11(List list, List distance77) {
+      if (list.isEmpty() || distance77.isEmpty()) {
          return null;
       }
 
       ArrayList<DamageDataAttackTarget> arrayList = new ArrayList<>();
       DamageDataAttackTarget damageDataAttackTarget3 = null;
-      Iterator iterator2 = list.iterator();
-      while (iterator2.hasNext()) {
-         BlockPos pos2 = (BlockPos)iterator2.next();
-         if (!this.sY(pos2)) {
+      Iterator distance78 = list.iterator();
+      while (distance78.hasNext()) {
+         BlockPos surroundBlock29 = (BlockPos)distance78.next();
+         if (!this.isSurroundBlock11(surroundBlock29)) {
             continue;
          }
 
-         boolean flag = this.sX(pos2);
-         boolean flag2 = false;
+         boolean lastIsDamage = this.isSurroundBlock10(surroundBlock29);
+         boolean isSurroundBlock18 = false;
          BlockPosBlockItemHelper blockPosBlockItemHelper = null;
-         if (!flag) {
-            if (!(Boolean)this.support.atx()) {
+         if (!lastIsDamage) {
+            if (!(Boolean)this.support.getValue()) {
                continue;
             }
 
-            if (!this.stopwatch4.afq((Number)this.baseDelay.atx())) {
+            if (!this.stopwatch4.hasElapsed((Number)this.baseDelay.getValue())) {
                continue;
             }
 
-            blockPosBlockItemHelper = new BlockPosBlockItemHelper(pos2, Items.OBSIDIAN, (Boolean)this.airPlace.atx(), (SwapMode)this.baseSwapAction.atx());
-            if (!blockPosBlockItemHelper.avK((double)((Float)this.placeRange.atx()).floatValue(), false)) {
+            blockPosBlockItemHelper = new BlockPosBlockItemHelper(surroundBlock29, Items.OBSIDIAN, (Boolean)this.airPlace.getValue(), (SwapMode)this.baseSwapAction.getValue());
+            if (!blockPosBlockItemHelper.isSurroundBlock8((double)((Float)this.placeRange.getValue()).floatValue(), false)) {
                continue;
             }
 
-            flag2 = true;
+            isSurroundBlock18 = true;
          }
 
-         double d = this.sx(client.player, pos2, (Boolean)this.blockDestruction.atx(), (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0, false);
-         boolean flag3 = this.sO(d);
-         if (flag3 && !(Boolean)this.safetyOverride.atx()) {
+         double surroundBlock30 = this.createCrystal28(client.player, surroundBlock29, (Boolean)this.blockDestruction.getValue(), (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0, false);
+         boolean isSurroundBlock19 = this.isDamage11(surroundBlock30);
+         if (isSurroundBlock19 && !(Boolean)this.safetyOverride.getValue()) {
             continue;
          }
 
-         Iterator iterator3 = list2.iterator();
-         while (iterator3.hasNext()) {
-            Entity entity2 = (Entity)iterator3.next();
-            if (entity2 == null || !entity2.isAlive() || entity2 == client.player || !this.sW(entity2)) {
+         Iterator friend12 = distance77.iterator();
+         while (friend12.hasNext()) {
+            Entity surroundBlock31 = (Entity)friend12.next();
+            if (surroundBlock31 == null || !surroundBlock31.isAlive() || surroundBlock31 == client.player || !this.isPosition59(surroundBlock31)) {
                continue;
             }
 
-            if (Managers.friendManager.awt(entity2.getName())) {
+            if (Managers.friendManager.isColor23(surroundBlock31.getName())) {
                continue;
             }
 
-            if (entity2 instanceof LivingEntity && (Boolean)this.ignoreNakeds.atx() && WorldUtils.NO((LivingEntity)entity2)) {
+            if (surroundBlock31 instanceof LivingEntity && (Boolean)this.ignoreNakeds.getValue() && WorldUtils.isEntity2((LivingEntity)surroundBlock31)) {
                continue;
             }
 
-            if (pos2.getSquaredDistance(entity2.getPos()) > 144.0) {
+            if (surroundBlock29.getSquaredDistance(surroundBlock31.getPos()) > 144.0) {
                continue;
             }
 
-            if (client.player.squaredDistanceTo(entity2) > (double)((Float)this.enemyRange.atx() * (Float)this.enemyRange.atx())) {
+            if (client.player.squaredDistanceTo(surroundBlock31) > (double)((Float)this.enemyRange.getValue() * (Float)this.enemyRange.getValue())) {
                continue;
             }
 
-            boolean flag4 = false;
-            if ((Boolean)this.prePlacement.atx() && entity2 instanceof PlayerEntity) {
-               PlayerEntity player2 = (PlayerEntity)entity2;
-               if (!BlockUtils.TP(player2.getBlockPos()) && WorldUtils.Nb(player2, pos2.up(), false, false) && this.tb(pos2.up()) == null) {
-                  flag4 = true;
+            boolean isSurroundBlock20 = false;
+            if ((Boolean)this.prePlacement.getValue() && surroundBlock31 instanceof PlayerEntity) {
+               PlayerEntity surroundBlock32 = (PlayerEntity)surroundBlock31;
+               if (!BlockUtils.isPosition24(surroundBlock32.getBlockPos()) && WorldUtils.isPosition18(surroundBlock32, surroundBlock29.up(), false, false) && this.createCrystal30(surroundBlock29.up()) == null) {
+                  isSurroundBlock20 = true;
                }
             }
 
-            if ((Boolean)this.antiSurround.atx() && entity2 instanceof PlayerEntity) {
-               PlayerEntity player3 = (PlayerEntity)entity2;
-               if (!BlockUtils.TP(player3.getBlockPos())) {
+            if ((Boolean)this.antiSurround.getValue() && surroundBlock31 instanceof PlayerEntity) {
+               PlayerEntity surroundBlock33 = (PlayerEntity)surroundBlock31;
+               if (!BlockUtils.isPosition24(surroundBlock33.getBlockPos())) {
                   HashSet hashSet = new HashSet();
-                  BlockPos pos3 = BlockPosBoxMultitask.alv().alG();
-                  if (BlockPosBoxMultitask.alv().awg() && pos3 != null) {
-                     hashSet.add(pos3);
+                  BlockPos surroundBlock34 = BlockPosBoxMultitask.createSetting74().computeSetting25();
+                  if (BlockPosBoxMultitask.createSetting74().isEnabled() && surroundBlock34 != null) {
+                     hashSet.add(surroundBlock34);
                   }
 
-                  Iterator iterator4 = hashSet.iterator();
-                  while (iterator4.hasNext()) {
-                     BlockPos pos4 = (BlockPos)iterator4.next();
-                     boolean flag5 = WorldUtils.Nb(player3, pos4, true, true);
-                     if (pos2.equals(pos4) && flag5 && (Boolean)this.cevBomber.atx()) {
-                        double d2 = Vec3dEntityUtils.vS(player3, this.sV(pos4), (Boolean)this.blockDestruction.atx(), Set.of(pos4), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx());
-                        if (!(d2 < (double)((Float)this.cevDamage.atx()).floatValue())
-                           && this.tb(pos4.up()) == null
-                           && !((double)BlockPosBoxMultitask.alv().blockPosPlayerHelper2.d < (Double)this.miningProgress.atx() / 100.0)) {
-                           this.th(player3, pos4);
+                  Iterator surroundBlock35 = hashSet.iterator();
+                  while (surroundBlock35.hasNext()) {
+                     BlockPos mineTarget29 = (BlockPos)surroundBlock35.next();
+                     boolean oldIsMineTarget = WorldUtils.isPosition18(surroundBlock33, mineTarget29, true, true);
+                     if (surroundBlock29.equals(mineTarget29) && oldIsMineTarget && (Boolean)this.cevBomber.getValue()) {
+                        double mineTarget30 = Vec3dEntityUtils.createDistance14(surroundBlock33, this.getPosition16(mineTarget29), (Boolean)this.blockDestruction.getValue(), Set.of(mineTarget29), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue());
+                        if (!(mineTarget30 < (double)((Float)this.cevDamage.getValue()).floatValue())
+                           && this.createCrystal30(mineTarget29.up()) == null
+                           && !((double)BlockPosBoxMultitask.createSetting74().blockPosPlayerHelper2.module177 < (Double)this.miningProgress.getValue() / 100.0)) {
+                           this.setRange(surroundBlock33, mineTarget29);
                            break;
                         }
                      }
 
-                     if (!WorldUtils.Nb(player3, pos4, false, false)) {
+                     if (!WorldUtils.isPosition18(surroundBlock33, mineTarget29, false, false)) {
                         continue;
                      }
 
-                     Direction[] directions = BoxUtils.a_;
-                     for (int n2 = 0; n2 < directions.length; n2++) {
-                        BlockPos pos5 = pos4.offset(directions[n2]);
-                        if (pos2.equals(pos5.down())
-                           && !((double)BlockPosBoxMultitask.alv().blockPosPlayerHelper2.d < (Double)this.miningProgress.atx() / 100.0)
-                           && this.tb(pos2.up()) == null) {
-                           flag4 = true;
+                     Direction[] directions = BoxUtils.position8;
+                     for (int index91 = 0; index91 < directions.length; index91++) {
+                        BlockPos mineTarget31 = mineTarget29.offset(directions[index91]);
+                        if (surroundBlock29.equals(mineTarget31.down())
+                           && !((double)BlockPosBoxMultitask.createSetting74().blockPosPlayerHelper2.module177 < (Double)this.miningProgress.getValue() / 100.0)
+                           && this.createCrystal30(surroundBlock29.up()) == null) {
+                           isSurroundBlock20 = true;
                            break;
                         }
 
-                        BlockPos pos6 = pos4.down();
-                        Direction[] directions2 = BoxUtils.b;
-                        for (int n3 = 0; n3 < directions2.length; n3++) {
-                           BlockPos pos7 = pos6.offset(directions2[n3]);
-                           if (pos2.equals(pos7.down())
-                              && !((double)BlockPosBoxMultitask.alv().blockPosPlayerHelper2.d < (Double)this.miningProgress.atx() / 100.0)
-                              && this.tb(pos2.up()) == null) {
-                              flag4 = true;
+                        BlockPos mineTarget32 = mineTarget29.down();
+                        Direction[] directions2 = BoxUtils.position9;
+                        for (int index92 = 0; index92 < directions2.length; index92++) {
+                           BlockPos mineTarget33 = mineTarget32.offset(directions2[index92]);
+                           if (surroundBlock29.equals(mineTarget33.down())
+                              && !((double)BlockPosBoxMultitask.createSetting74().blockPosPlayerHelper2.module177 < (Double)this.miningProgress.getValue() / 100.0)
+                              && this.createCrystal30(surroundBlock29.up()) == null) {
+                              isSurroundBlock20 = true;
                               break;
                            }
                         }
@@ -1308,208 +1308,208 @@ public class AutoCrystal extends Multitask {
                }
             }
 
-            if (entity2 instanceof PlayerEntity && this.sK((PlayerEntity)entity2, pos2.up().toBottomCenterPos())) {
+            if (surroundBlock31 instanceof PlayerEntity && this.isCrystal29((PlayerEntity)surroundBlock31, surroundBlock29.up().toBottomCenterPos())) {
                continue;
             }
 
-            double d3 = this.sx(entity2, pos2, (Boolean)this.blockDestruction.atx(), (Integer)this.extrapolationTicks.atx(), (Boolean)this.assumeBestArmor.atx());
-            if (entity2 instanceof LivingEntity) {
-               boolean flag6 = this.sL(flag3, d3, (LivingEntity)entity2);
-               if (flag6 || !flag4 && this.sJ(d3, d, flag6)) {
+            double damage11 = this.createCrystal28(surroundBlock31, surroundBlock29, (Boolean)this.blockDestruction.getValue(), (Integer)this.extrapolationTicks.getValue(), (Boolean)this.assumeBestArmor.getValue());
+            if (surroundBlock31 instanceof LivingEntity) {
+               boolean firstIsDamage = this.isCrystal30(isSurroundBlock19, damage11, (LivingEntity)surroundBlock31);
+               if (firstIsDamage || !isSurroundBlock20 && this.isDamage9(damage11, surroundBlock30, firstIsDamage)) {
                   continue;
                }
             }
 
-            if (!flag2) {
-               DamageDataAttackTarget damageDataAttackTarget4 = new DamageDataAttackTarget(pos2, entity2, d3, d, pos2, flag4, null);
+            if (!isSurroundBlock18) {
+               DamageDataAttackTarget damageDataAttackTarget4 = new DamageDataAttackTarget(surroundBlock29, surroundBlock31, damage11, surroundBlock30, surroundBlock29, isSurroundBlock20, null);
                arrayList.add(damageDataAttackTarget4);
                if (damageDataAttackTarget3 == null
-                  || d3 > damageDataAttackTarget3.damage()
-                  || damageDataAttackTarget3.support() != null && d3 > (double)((Float)this.maxOverride.atx()).floatValue()) {
+                  || damage11 > damageDataAttackTarget3.damage()
+                  || damageDataAttackTarget3.support() != null && damage11 > (double)((Float)this.maxOverride.getValue()).floatValue()) {
                   damageDataAttackTarget3 = damageDataAttackTarget4;
                }
-            } else if (damageDataAttackTarget3 == null || d3 > damageDataAttackTarget3.damage()) {
-               damageDataAttackTarget3 = new DamageDataAttackTarget(pos2, entity2, d3, d, pos2, flag4, blockPosBlockItemHelper);
+            } else if (damageDataAttackTarget3 == null || damage11 > damageDataAttackTarget3.damage()) {
+               damageDataAttackTarget3 = new DamageDataAttackTarget(surroundBlock29, surroundBlock31, damage11, surroundBlock30, surroundBlock29, isSurroundBlock20, blockPosBlockItemHelper);
             }
          }
       }
 
-      if (damageDataAttackTarget3 != null && !this.sM(damageDataAttackTarget3)) {
+      if (damageDataAttackTarget3 != null && !this.isDamage10(damageDataAttackTarget3)) {
          return damageDataAttackTarget3;
       }
 
-      if (!(Boolean)this.antiSurround.atx()) {
+      if (!(Boolean)this.antiSurround.getValue()) {
          return null;
       }
 
-      Optional<DamageDataAttackTarget> optional = arrayList.stream().filter(DamageDataAttackTarget::antiSurround).min(Comparator.comparingDouble(AutoCrystal::tl));
+      Optional<DamageDataAttackTarget> optional = arrayList.stream().filter(DamageDataAttackTarget::antiSurround).min(Comparator.comparingDouble(AutoCrystal::createCrystal34));
       return optional.orElse(null);
    }
 
-   private boolean sH(BlockPos pos2) {
-      if (!this.sC(pos2.up().toBottomCenterPos())) {
+   private boolean isCrystal28(BlockPos crystal236) {
+      if (!this.isCrystal26(crystal236.up().toBottomCenterPos())) {
          return false;
       }
 
-      Direction direction = PlacementUtils.Fi(pos2, ((Float)this.placeRange.atx()).floatValue());
+      Direction direction = PlacementUtils.computeDistance(crystal236, ((Float)this.placeRange.getValue()).floatValue());
       if (direction == null) {
          return false;
       }
 
-      Vec3d vec2 = PlacementUtils.Fn(pos2, direction);
-      double d2 = this.ti().distanceTo(vec2);
-      if (WorldUtils.Nj(vec2)) {
-         boolean flag;
-         if (d2 <= ((Float)this.placeRange.atx()).floatValue()) {
-            flag = true;
+      Vec3d distance79 = PlacementUtils.computePosition4(crystal236, direction);
+      double distance80 = this.computeCrystal15().distanceTo(distance79);
+      if (WorldUtils.isPacket9(distance79)) {
+         boolean newIsDistance;
+         if (distance80 <= ((Float)this.placeRange.getValue()).floatValue()) {
+            newIsDistance = true;
          } else {
-            flag = false;
+            newIsDistance = false;
          }
 
-         return flag;
+         return newIsDistance;
       } else {
-         boolean flag2;
-         if (d2 <= ((Float)this.placeWallRange.atx()).floatValue()) {
-            flag2 = true;
+         boolean prevIsRange;
+         if (distance80 <= ((Float)this.placeWallRange.getValue()).floatValue()) {
+            prevIsRange = true;
          } else {
-            flag2 = false;
+            prevIsRange = false;
          }
 
-         return flag2;
+         return prevIsRange;
       }
    }
 
-   private Vec3d sI(BlockPos pos2, Direction direction) {
-      return direction == null ? null : PlacementUtils.Fn(pos2, direction);
+   private Vec3d getRange(BlockPos range7, Direction direction) {
+      return direction == null ? null : PlacementUtils.computePosition4(range7, direction);
    }
 
-   private boolean sJ(double d2, double d3, boolean flag) {
-      if (!flag && (Boolean)this.safetyOverride.atx()) {
+   private boolean isDamage9(double damage12, double damage13, boolean tempIsDamage) {
+      if (!tempIsDamage && (Boolean)this.safetyOverride.getValue()) {
          return false;
       }
 
-      boolean flag2;
-      if (d2 / d3 < ((Float)this.damageRatio.atx()).floatValue()) {
-         flag2 = true;
+      boolean isCrystal70;
+      if (damage12 / damage13 < ((Float)this.damageRatio.getValue()).floatValue()) {
+         isCrystal70 = true;
       } else {
-         flag2 = false;
+         isCrystal70 = false;
       }
 
-      return flag2;
+      return isCrystal70;
    }
 
-   private boolean sK(PlayerEntity player2, Vec3d vec2) {
-      if (this.shieldMode.atx() == AutoCrystalNoneBypassMode.None) {
+   private boolean isCrystal29(PlayerEntity crystal237, Vec3d crystal238) {
+      if (this.shieldMode.getValue() == AutoCrystalNoneBypassMode.prevCRYSTAL) {
          return false;
       }
 
-      DamageSource damageSource = client.world.getDamageSources().badRespawnPoint(vec2);
-      return player2.blockedByShield(damageSource);
+      DamageSource damageSource = client.world.getDamageSources().badRespawnPoint(crystal238);
+      return crystal237.blockedByShield(damageSource);
    }
 
-   private boolean sL(boolean flag, double d2, LivingEntity living) {
-      if ((Boolean)this.forcePlace.atx() && !(BoxEntityUtils.kE(living) > (Float)this.minHealth.atx()) && !PistonCrystal.z().awg()) {
-         if ((Boolean)this.armorBreaker.atx()) {
-            Iterator iterator2 = living.getArmorItems().iterator();
+   private boolean isCrystal30(boolean isCrystal71, double crystal239, LivingEntity living) {
+      if ((Boolean)this.forcePlace.getValue() && !(BoxEntityUtils.findDamage(living) > (Float)this.minHealth.getValue()) && !PistonCrystal.z().isEnabled()) {
+         if ((Boolean)this.armorBreaker.getValue()) {
+            Iterator crystal240 = living.getArmorItems().iterator();
 
-            while (iterator2.hasNext()) {
-               ItemStack stack = (ItemStack)iterator2.next();
-               int n2 = stack.getDamage();
-               int n3 = stack.getMaxDamage();
-               if ((float)(n3 - n2) / n3 * 100.0F > (Float)this.armorScale.atx()) {
+            while (crystal240.hasNext()) {
+               ItemStack stack = (ItemStack)crystal240.next();
+               int crystal241 = stack.getDamage();
+               int crystal242 = stack.getMaxDamage();
+               if ((float)(crystal242 - crystal241) / crystal242 * 100.0F > (Float)this.armorScale.getValue()) {
                   return false;
                }
             }
          }
 
-         boolean flag2;
-         if ((Boolean)this.safetyOverride.atx() && flag && d2 < BoxEntityUtils.kE(living) + 0.5) {
-            flag2 = true;
+         boolean newIsDamage;
+         if ((Boolean)this.safetyOverride.getValue() && isCrystal71 && crystal239 < BoxEntityUtils.findDamage(living) + 0.5) {
+            newIsDamage = true;
          } else {
-            flag2 = false;
+            newIsDamage = false;
          }
 
-         return flag2;
+         return newIsDamage;
       } else {
          return false;
       }
    }
 
-   private boolean sM(DamageDataAttackTarget damageDataAttackTarget3) {
-      double d2 = ((Float)this.minDamage.atx()).floatValue();
-      Entity entity2 = damageDataAttackTarget3.attackTarget();
-      if (entity2 instanceof LivingEntity) {
-         d2 = this.sN((LivingEntity)entity2);
-         if (this.sQ(damageDataAttackTarget3, (LivingEntity)entity2)) {
-            d2 = 1.5;
+   private boolean isDamage10(DamageDataAttackTarget damageDataAttackTarget3) {
+      double damage14 = ((Float)this.minDamage.getValue()).floatValue();
+      Entity damage15 = damageDataAttackTarget3.attackTarget();
+      if (damage15 instanceof LivingEntity) {
+         damage14 = this.computeCrystal8((LivingEntity)damage15);
+         if (this.isTotem3(damageDataAttackTarget3, (LivingEntity)damage15)) {
+            damage14 = 1.5;
          }
       }
 
-      boolean flag;
-      if (damageDataAttackTarget3.damage() < d2) {
-         flag = true;
+      boolean isCrystal72;
+      if (damageDataAttackTarget3.damage() < damage14) {
+         isCrystal72 = true;
       } else {
-         flag = false;
+         isCrystal72 = false;
       }
 
-      return flag;
+      return isCrystal72;
    }
 
-   private double sN(LivingEntity living) {
-      if ((Boolean)this.forcePlace.atx() && BoxEntityUtils.kE(living) <= (Float)this.minHealth.atx() && !PistonCrystal.z().awg()) {
-         return ((Float)this.forceDamage.atx()).floatValue();
+   private double computeCrystal8(LivingEntity living) {
+      if ((Boolean)this.forcePlace.getValue() && BoxEntityUtils.findDamage(living) <= (Float)this.minHealth.getValue() && !PistonCrystal.z().isEnabled()) {
+         return ((Float)this.forceDamage.getValue()).floatValue();
       }
 
-      if ((Boolean)this.armorBreaker.atx()) {
-         Iterator iterator2 = living.getArmorItems().iterator();
+      if ((Boolean)this.armorBreaker.getValue()) {
+         Iterator crystal243 = living.getArmorItems().iterator();
 
-         while (iterator2.hasNext()) {
-            ItemStack stack = (ItemStack)iterator2.next();
-            int n2 = stack.getDamage();
-            int n3 = stack.getMaxDamage();
-            if ((float)(n3 - n2) / n3 * 100.0F < (Float)this.armorScale.atx()) {
+         while (crystal243.hasNext()) {
+            ItemStack stack = (ItemStack)crystal243.next();
+            int crystal244 = stack.getDamage();
+            int crystal245 = stack.getMaxDamage();
+            if ((float)(crystal245 - crystal244) / crystal245 * 100.0F < (Float)this.armorScale.getValue()) {
                return 1.5;
             }
          }
       }
 
-      return ((Float)this.minDamage.atx()).floatValue();
+      return ((Float)this.minDamage.getValue()).floatValue();
    }
 
-   private boolean sO(double d2) {
+   private boolean isDamage11(double damage16) {
       if (!client.player.isCreative()) {
-         float f = client.player.getHealth() + client.player.getAbsorptionAmount();
-         if ((Boolean)this.safety.atx() && d2 >= f - 0.5F) {
+         float damage17 = client.player.getHealth() + client.player.getAbsorptionAmount();
+         if ((Boolean)this.safety.getValue() && damage16 >= damage17 - 0.5F) {
             return true;
          }
 
-         boolean flag;
-         if (d2 > ((Float)this.maxLocalDamage.atx()).floatValue()) {
-            flag = true;
+         boolean oldIsDamage;
+         if (damage16 > ((Float)this.maxLocalDamage.getValue()).floatValue()) {
+            oldIsDamage = true;
          } else {
-            flag = false;
+            oldIsDamage = false;
          }
 
-         return flag;
+         return oldIsDamage;
       } else {
          return false;
       }
    }
 
-   private boolean sP(double d2, LivingEntity living) {
+   private boolean isPacket25(double packet93, LivingEntity living) {
       if (living instanceof PlayerEntity) {
-         float f = BoxEntityUtils.kE((PlayerEntity)living);
-         if (f <= 2.0F && f - d2 < 0.5) {
-            long l = Managers.entityEntityStatusS2CPacketManager.acq((PlayerEntity)living);
-            if (l != -1L) {
-               boolean flag;
-               if (System.currentTimeMillis() - l <= 500L) {
-                  flag = true;
+         float packet94 = BoxEntityUtils.findDamage((PlayerEntity)living);
+         if (packet94 <= 2.0F && packet94 - packet93 < 0.5) {
+            long packet95 = Managers.entityEntityStatusS2CPacketManager.createEvent38((PlayerEntity)living);
+            if (packet95 != -1L) {
+               boolean isPacket37;
+               if (System.currentTimeMillis() - packet95 <= 500L) {
+                  isPacket37 = true;
                } else {
-                  flag = false;
+                  isPacket37 = false;
                }
 
-               return flag;
+               return isPacket37;
             }
          }
       }
@@ -1517,30 +1517,30 @@ public class AutoCrystal extends Multitask {
       return false;
    }
 
-   private boolean sQ(DamageDataAttackTarget damageDataAttackTarget3, LivingEntity living) {
-      return this.sR(damageDataAttackTarget3.damage(), living);
+   private boolean isTotem3(DamageDataAttackTarget damageDataAttackTarget3, LivingEntity living) {
+      return this.isTotem4(damageDataAttackTarget3.damage(), living);
    }
 
-   private boolean sR(double d2, LivingEntity living) {
-      if ((Boolean)this.lethalDamageTick.atx() && this.stopwatchImpl.afq(500)) {
+   private boolean isTotem4(double totem15, LivingEntity living) {
+      if ((Boolean)this.lethalDamageTick.getValue() && this.stopwatchImpl.hasElapsed(500)) {
          return true;
       }
 
-      if ((Boolean)this.lethalTotem.atx() && this.sP(d2, living)) {
+      if ((Boolean)this.lethalTotem.getValue() && this.isPacket25(totem15, living)) {
          return true;
       }
 
-      float f = living.getHealth() + living.getAbsorptionAmount();
-      if (d2 * (1.0F + (Float)this.lethalMultiplier.atx()) >= f + 0.5F) {
+      float totem16 = living.getHealth() + living.getAbsorptionAmount();
+      if (totem15 * (1.0F + (Float)this.lethalMultiplier.getValue()) >= totem16 + 0.5F) {
          return true;
       }
 
-      if ((Boolean)this.shulkers.atx() && living instanceof PlayerEntity) {
-         Iterator iterator2 = this.td(3.0, living.getPos()).iterator();
+      if ((Boolean)this.shulkers.getValue() && living instanceof PlayerEntity) {
+         Iterator totem17 = this.createCrystal32(3.0, living.getPos()).iterator();
 
-         while (iterator2.hasNext()) {
-            BlockPos pos2 = (BlockPos)iterator2.next();
-            if (client.world.getBlockState(pos2).getBlock() instanceof ShulkerBoxBlock) {
+         while (totem17.hasNext()) {
+            BlockPos slot282 = (BlockPos)totem17.next();
+            if (client.world.getBlockState(slot282).getBlock() instanceof ShulkerBoxBlock) {
                return true;
             }
          }
@@ -1549,66 +1549,66 @@ public class AutoCrystal extends Multitask {
       return false;
    }
 
-   private boolean sS(Hand hand) {
-      if (!this.stopwatch3.afq((Float)this.swapPenalty.atx() * 25.0F)) {
+   private boolean isMineTarget4(Hand hand) {
+      if (!this.stopwatch3.hasElapsed((Float)this.swapPenalty.getValue() * 25.0F)) {
          return true;
       } else {
-         return hand == Hand.MAIN_HAND ? this.sT() : false;
+         return hand == Hand.MAIN_HAND ? this.isMineTarget5() : false;
       }
    }
 
-   private boolean sT() {
-      boolean flag;
-      if (((Boolean)this.whileUsing.atx() || !this.RG()) && ((Boolean)this.whileMining.atx() || !client.interactionManager.isBreakingBlock()) && !Blink.bm()) {
-         flag = false;
+   private boolean isMineTarget5() {
+      boolean isCrystal73;
+      if (((Boolean)this.whileUsing.getValue() || !this.isDistance6()) && ((Boolean)this.whileMining.getValue() || !client.interactionManager.isBreakingBlock()) && !Blink.isSetting41()) {
+         isCrystal73 = false;
       } else {
-         flag = true;
+         isCrystal73 = true;
       }
 
-      return flag;
+      return isCrystal73;
    }
 
-   public boolean sU() {
-      if (!this.sT() && this.sz((AutoCrystalNormalSilentMode)this.swap.atx()) && this.stackSlotHelper != null && this.stackSlotHelper.LL()) {
+   public boolean isCrystal31() {
+      if (!this.isMineTarget5() && this.isCrystal34((AutoCrystalNormalSilentMode)this.crystal18.getValue()) && this.stackSlotHelper != null && this.stackSlotHelper.isSlotValid()) {
          return true;
       }
 
-      boolean flag;
-      if (this.te() != null) {
-         flag = true;
+      boolean isCrystal74;
+      if (this.createCrystal33() != null) {
+         isCrystal74 = true;
       } else {
-         flag = false;
+         isCrystal74 = false;
       }
 
-      return flag;
+      return isCrystal74;
    }
 
-   private Vec3d sV(BlockPos pos2) {
-      return pos2.up().toBottomCenterPos();
+   private Vec3d getPosition16(BlockPos position124) {
+      return position124.up().toBottomCenterPos();
    }
 
-   private boolean sW(Entity entity2) {
-      boolean flag;
-      if ((!(entity2 instanceof PlayerEntity) || !(Boolean)this.players.atx())
-         && (!BoxEntityUtils.kF(entity2) || !(Boolean)this.monsters.atx())
-         && (!BoxEntityUtils.kH(entity2) || !(Boolean)this.neutrals.atx())
-         && (!BoxEntityUtils.kI(entity2) || !(Boolean)this.animals.atx())) {
-         flag = false;
+   private boolean isPosition59(Entity position125) {
+      boolean isPosition75;
+      if ((!(position125 instanceof PlayerEntity) || !(Boolean)this.players.getValue())
+         && (!BoxEntityUtils.isDamage8(position125) || !(Boolean)this.monsters.getValue())
+         && (!BoxEntityUtils.isTarget7(position125) || !(Boolean)this.neutrals.getValue())
+         && (!BoxEntityUtils.isEntity18(position125) || !(Boolean)this.animals.getValue())) {
+         isPosition75 = false;
       } else {
-         flag = true;
+         isPosition75 = true;
       }
 
-      return flag;
+      return isPosition75;
    }
 
-   public boolean sX(BlockPos pos2) {
-      BlockState state = client.world.getBlockState(pos2);
-      BlockState temp = state;
+   public boolean isSurroundBlock10(BlockPos surroundBlock36) {
+      BlockState state = client.world.getBlockState(surroundBlock36);
+      BlockState surroundBlock37 = state;
       Block block2 = Blocks.OBSIDIAN;
-      if (!temp.isOf(block2)) {
-         temp = state;
+      if (!surroundBlock37.isOf(block2)) {
+         surroundBlock37 = state;
          Block block3 = Blocks.BEDROCK;
-         if (!temp.isOf(block3)) {
+         if (!surroundBlock37.isOf(block3)) {
             return false;
          }
       }
@@ -1616,30 +1616,30 @@ public class AutoCrystal extends Multitask {
       return true;
    }
 
-   public boolean sY(BlockPos pos2) {
-      boolean flag;
-      if (this.sZ(pos2) && this.sH(pos2)) {
-         flag = true;
+   public boolean isSurroundBlock11(BlockPos surroundBlock38) {
+      boolean isSurroundBlock21;
+      if (this.isCrystal32(surroundBlock38) && this.isCrystal28(surroundBlock38)) {
+         isSurroundBlock21 = true;
       } else {
-         flag = false;
+         isSurroundBlock21 = false;
       }
 
-      return flag;
+      return isSurroundBlock21;
    }
 
-   public boolean sZ(BlockPos pos2) {
-      BlockPos pos3 = pos2.up();
-      BlockState state = client.world.getBlockState(pos3);
-      if (this.placements.atx() == AutoCrystalNativeProtocolMode.PROTOCOL) {
-         ClientWorld temp = client.world;
-         BlockPos pos4 = pos3.up();
-         if (!temp.isAir(pos4)) {
+   public boolean isCrystal32(BlockPos crystal246) {
+      BlockPos crystal247 = crystal246.up();
+      BlockState state = client.world.getBlockState(crystal247);
+      if (this.placements.getValue() == AutoCrystalNativeProtocolMode.PROTOCOL) {
+         ClientWorld crystal248 = client.world;
+         BlockPos crystal249 = crystal247.up();
+         if (!crystal248.isAir(crystal249)) {
             return false;
          }
       }
 
-      EndCrystalEntity endCrystalEntity = this.tb(pos3);
-      if (!client.world.isAir(pos3)) {
+      EndCrystalEntity endCrystalEntity = this.createCrystal30(crystal247);
+      if (!client.world.isAir(crystal247)) {
          BlockState state2 = state;
          Block block2 = Blocks.FIRE;
          if (!state2.isOf(block2)) {
@@ -1648,47 +1648,47 @@ public class AutoCrystal extends Multitask {
 
          state2 = state;
          Block block3 = Blocks.FIRE;
-         if (state2.isOf(block3) && endCrystalEntity == null || endCrystalEntity != null && !endCrystalEntity.getBlockPos().equals(pos3)) {
+         if (state2.isOf(block3) && endCrystalEntity == null || endCrystalEntity != null && !endCrystalEntity.getBlockPos().equals(crystal247)) {
             return false;
          }
       }
 
-      boolean flag;
-      if (this.ta(pos2.up()) && this.ta(pos2.up(2))) {
-         flag = true;
+      boolean isCrystal75;
+      if (this.isCrystal35(crystal246.up()) && this.isCrystal35(crystal246.up(2))) {
+         isCrystal75 = true;
       } else {
-         flag = false;
+         isCrystal75 = false;
       }
 
-      return flag;
+      return isCrystal75;
    }
 
-   private boolean ta(BlockPos pos2) {
-      Box box = new Box(pos2);
+   private boolean isCrystal35(BlockPos crystal250) {
+      Box box = new Box(crystal250);
       List list = client.world.getOtherEntities((Entity)null, box);
-      Iterator iterator2 = list.iterator();
+      Iterator crystal251 = list.iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2.isAlive() && (!(entity2 instanceof ItemEntity) || !(Boolean)this.ignoreItem.atx() || entity2.age > 10)) {
-            if (!(entity2 instanceof EndCrystalEntity)) {
+      while (crystal251.hasNext()) {
+         Entity crystal252 = (Entity)crystal251.next();
+         if (crystal252.isAlive() && (!(crystal252 instanceof ItemEntity) || !(Boolean)this.ignoreItem.getValue() || crystal252.age > 10)) {
+            if (!(crystal252 instanceof EndCrystalEntity)) {
                return false;
             }
 
-            EndCrystalEntity endCrystalEntity = (EndCrystalEntity)entity2;
-            Integer integer = (Integer)this.map4.get(endCrystalEntity.getId());
-            boolean flag = (Boolean)this.blockDestruction.atx();
-            int n = (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0;
-            double d = this.sw(client.player, endCrystalEntity.getPos(), flag, n, false);
-            if ((Boolean)this.safety.atx() && this.sO(d)) {
+            EndCrystalEntity endCrystalEntity = (EndCrystalEntity)crystal252;
+            Integer integer = (Integer)this.crystal14.get(endCrystalEntity.getId());
+            boolean isCrystal76 = (Boolean)this.blockDestruction.getValue();
+            int crystal253 = (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0;
+            double crystal254 = this.createCrystal27(client.player, endCrystalEntity.getPos(), isCrystal76, crystal253, false);
+            if ((Boolean)this.safety.getValue() && this.isDamage11(crystal254)) {
                return false;
             }
 
-            if (!this.sD(endCrystalEntity)) {
+            if (!this.isCrystal27(endCrystalEntity)) {
                return false;
             }
 
-            if (integer != null && (float)integer.intValue() > (Float)this.attackLimit.atx() * 10.0F) {
+            if (integer != null && (float)integer.intValue() > (Float)this.attackLimit.getValue() * 10.0F) {
                return false;
             }
          }
@@ -1697,39 +1697,39 @@ public class AutoCrystal extends Multitask {
       return true;
    }
 
-   private EndCrystalEntity tb(BlockPos pos2) {
-      ClientWorld temp = client.world;
-      Box box = new Box(pos2);
-      Stream stream2 = temp.getOtherEntities((Entity)null, box).stream();
+   private EndCrystalEntity createCrystal30(BlockPos crystal255) {
+      ClientWorld crystal256 = client.world;
+      Box box = new Box(crystal255);
+      Stream stream2 = crystal256.getOtherEntities((Entity)null, box).stream();
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object pos2) {
-            return AutoCrystal.tk((Entity)pos2);
+         public boolean test(Object crystal257) {
+            return AutoCrystal.isCrystal36((Entity)crystal257);
          }
       };
       Stream stream3 = stream2.filter(predicate);
       Comparator comparator = Comparator.comparingDouble(new ToDoubleFunction() {
          @Override
-         public double applyAsDouble(Object pos2) {
-            return AutoCrystal.tj((Entity)pos2);
+         public double applyAsDouble(Object crystal258) {
+            return AutoCrystal.computeCrystal16((Entity)crystal258);
          }
       });
       return (EndCrystalEntity)stream3.min(comparator).orElse(null);
    }
 
-   private List tc(Vec3d vec2) {
-      double d2 = Math.ceil((Float)this.placeRange.atx() + 1.0F);
-      return this.td(d2, vec2);
+   private List createCrystal31(Vec3d crystal259) {
+      double crystal260 = Math.ceil((Float)this.placeRange.getValue() + 1.0F);
+      return this.createCrystal32(crystal260, crystal259);
    }
 
-   private List td(double d2, Vec3d vec2) {
+   private List createCrystal32(double crystal261, Vec3d crystal262) {
       ArrayList arrayList = new ArrayList();
 
-      for (double d3 = -d2; d3 <= d2; d3++) {
-         for (double d4 = -d2; d4 <= d2; d4++) {
-            for (double d5 = -d2; d5 <= d2; d5++) {
-               BlockPos pos2 = new BlockPos(new Vec3i((int)(vec2.getX() + d3), (int)(vec2.getY() + d4), (int)(vec2.getZ() + d5)));
-               arrayList.add(pos2);
+      for (double range8 = -crystal261; range8 <= crystal261; range8++) {
+         for (double range9 = -crystal261; range9 <= crystal261; range9++) {
+            for (double range10 = -crystal261; range10 <= crystal261; range10++) {
+               BlockPos slot283 = new BlockPos(new Vec3i((int)(crystal262.getX() + range8), (int)(crystal262.getY() + range9), (int)(crystal262.getZ() + range10)));
+               arrayList.add(slot283);
             }
          }
       }
@@ -1737,634 +1737,634 @@ public class AutoCrystal extends Multitask {
       return arrayList;
    }
 
-   private Hand te() {
+   private Hand createCrystal33() {
       ItemStack stack = client.player.getOffHandStack();
-      ItemStack stack2 = Managers.inventoryTracker.JW();
+      ItemStack crystal263 = Managers.inventoryTracker.computeSlot12();
       if (stack.getItem() instanceof EndCrystalItem) {
          return Hand.OFF_HAND;
       } else {
-         return stack2.getItem() instanceof EndCrystalItem ? Hand.MAIN_HAND : null;
+         return crystal263.getItem() instanceof EndCrystalItem ? Hand.MAIN_HAND : null;
       }
    }
 
-   public float tf() {
-      return (Float)this.breakDelay.atx();
+   public float computeCrystal13() {
+      return (Float)this.breakDelay.getValue();
    }
 
-   public int tg() {
+   public int computeCrystal14() {
       if (this.deque.isEmpty()) {
          return 0;
       }
 
-      float f = 0.0F;
+      float nextDelay = 0.0F;
       ArrayList arrayList = Lists.newArrayList(this.deque);
       if (!arrayList.isEmpty()) {
-         Iterator iterator2 = arrayList.iterator();
+         Iterator index93 = arrayList.iterator();
 
-         while (iterator2.hasNext()) {
-            float f2 = (float)((Long)iterator2.next()).longValue();
-            f += f2;
+         while (index93.hasNext()) {
+            float position126 = (float)((Long)index93.next()).longValue();
+            nextDelay += position126;
          }
 
-         f /= arrayList.size();
+         nextDelay /= arrayList.size();
       }
 
-      return (int)f;
+      return (int)nextDelay;
    }
 
-   public void th(LivingEntity living, BlockPos pos2) {
-      if (living != null && !living.isDead() && this.sH(pos2) && this.sX(pos2)) {
-         Vec3d vec = this.sV(pos2);
-         boolean flag = (Boolean)this.blockDestruction.atx();
-         Set set = Set.of(pos2);
-         int n = (Boolean)this.selfExtrapolate.atx() ? (Integer)this.extrapolationTicks.atx() : 0;
-         double d = Vec3dEntityUtils.vS(client.player, vec, flag, set, n, false);
-         if (!this.sO(d)) {
-            Hand hand = this.te();
-            Direction direction = PlacementUtils.Fi(pos2, ((Float)this.placeRange.atx()).floatValue());
-            Vec3d vec2 = this.sI(pos2, direction);
-            if (vec2 == null) {
-               vec2 = pos2.toCenterPos();
+   public void setRange(LivingEntity living, BlockPos range11) {
+      if (living != null && !living.isDead() && this.isCrystal28(range11) && this.isSurroundBlock10(range11)) {
+         Vec3d vec = this.getPosition16(range11);
+         boolean currentIsRange = (Boolean)this.blockDestruction.getValue();
+         Set set = Set.of(range11);
+         int yaw32 = (Boolean)this.selfExtrapolate.getValue() ? (Integer)this.extrapolationTicks.getValue() : 0;
+         double yaw33 = Vec3dEntityUtils.createDistance14(client.player, vec, currentIsRange, set, yaw32, false);
+         if (!this.isDamage11(yaw33)) {
+            Hand hand = this.createCrystal33();
+            Direction direction = PlacementUtils.computeDistance(range11, ((Float)this.placeRange.getValue()).floatValue());
+            Vec3d yaw34 = this.getRange(range11, direction);
+            if (yaw34 == null) {
+               yaw34 = range11.toCenterPos();
             }
 
-            RotationUtils.nI(vec2);
-            this.su(pos2, hand);
-            this.map.put(pos2, a((float)((Integer)this.fadeTime.atx()).intValue()));
-            this.pos = pos2;
+            RotationUtils.getModule10(yaw34);
+            this.getCrystal4(range11, hand);
+            this.map.put(range11, createCrystal2((float)((Integer)this.fadeTime.getValue()).intValue()));
+            this.pos = range11;
          }
       }
    }
 
-   private Vec3d ti() {
+   private Vec3d computeCrystal15() {
       return client.player.getEyePos();
    }
 
-   static double tj(Entity entity2) {
-      return client.player.distanceTo(entity2);
+   static double computeCrystal16(Entity crystal264) {
+      return client.player.distanceTo(crystal264);
    }
 
-   static boolean tk(Entity entity2) {
-      return entity2 instanceof EndCrystalEntity;
+   static boolean isCrystal36(Entity crystal265) {
+      return crystal265 instanceof EndCrystalEntity;
    }
 
-   static double tl(DamageDataAttackTarget damageDataAttackTarget3) {
-      ClientPlayerEntity temp = client.player;
-      Vec3d vec2 = damageDataAttackTarget3.blockPos().toCenterPos();
-      return temp.squaredDistanceTo(vec2);
+   static double createCrystal34(DamageDataAttackTarget damageDataAttackTarget3) {
+      ClientPlayerEntity crystal266 = client.player;
+      Vec3d crystal267 = damageDataAttackTarget3.blockPos().toCenterPos();
+      return crystal266.squaredDistanceTo(crystal267);
    }
 
-   static Packet tm(Hand hand, BlockHitResult blockHitResult, int n2) {
-      return new PlayerInteractBlockC2SPacket(hand, blockHitResult, n2);
+   static Packet createCrystal35(Hand hand, BlockHitResult blockHitResult, int crystal268) {
+      return new PlayerInteractBlockC2SPacket(hand, blockHitResult, crystal268);
    }
 
-   static void tn(Entity entity2) {
-      ClientWorld temp = client.world;
-      int temp2 = entity2.getId();
+   static void createPacket68(Entity packet96) {
+      ClientWorld packet97 = client.world;
+      int packet98 = packet96.getId();
       RemovalReason removalReason = RemovalReason.DISCARDED;
-      int n2 = temp2;
-      temp.removeEntity(n2, removalReason);
+      int packet99 = packet98;
+      packet97.removeEntity(packet99, removalReason);
    }
 
-   static void to(Entity entity2) {
-      ClientWorld temp = client.world;
-      int temp2 = entity2.getId();
+   static void to(Entity damage18) {
+      ClientWorld damage19 = client.world;
+      int damage20 = damage18.getId();
       RemovalReason removalReason = RemovalReason.DISCARDED;
-      int n2 = temp2;
-      temp.removeEntity(n2, removalReason);
+      int damage21 = damage20;
+      damage19.removeEntity(damage21, removalReason);
    }
 
-   private void tp() {
+   private void computeCrystal17() {
       ArrayList arrayList = Lists.newArrayList(client.world.getEntities());
-      if ((Boolean)this.place.atx() && this.sU() && AntiWeakness.INSTANCE.js()) {
-         this.damageDataAttackTarget2 = this.sG(this.tc(this.ti()), arrayList);
+      if ((Boolean)this.place.getValue() && this.isCrystal31() && AntiWeakness.INSTANCE.isEvent26()) {
+         this.damageDataAttackTarget2 = this.createDistance11(this.createCrystal31(this.computeCrystal15()), arrayList);
       } else {
          this.damageDataAttackTarget2 = null;
       }
    }
 
    private Boolean isCpsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isSuffixVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isBreakMsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isDamageVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isTargetNameVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isSelfDamageVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && (Boolean)this.renderDamage.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal77;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && (Boolean)this.renderDamage.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal77 = true;
       } else {
-         flag = false;
+         isCrystal77 = false;
       }
 
-      return flag;
+      return isCrystal77;
    }
 
    private Boolean isTargetDamageVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && (Boolean)this.renderDamage.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal78;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && (Boolean)this.renderDamage.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal78 = true;
       } else {
-         flag = false;
+         isCrystal78 = false;
       }
 
-      return flag;
+      return isCrystal78;
    }
 
    private Boolean isRenderDamageVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal79;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal79 = true;
       } else {
-         flag = false;
+         isCrystal79 = false;
       }
 
-      return flag;
+      return isCrystal79;
    }
 
    private Boolean isFadeTimeVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VI() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal80;
+      if (((SliderFadeMode)this.render.getValue()).isFlag26() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal80 = true;
       } else {
-         flag = false;
+         isCrystal80 = false;
       }
 
-      return flag;
+      return isCrystal80;
    }
 
    private Boolean isFadeSpeedVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VH() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal81;
+      if (((SliderFadeMode)this.render.getValue()).isFlag25() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal81 = true;
       } else {
-         flag = false;
+         isCrystal81 = false;
       }
 
-      return flag;
+      return isCrystal81;
    }
 
    private Boolean isStartFadeVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VH() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal82;
+      if (((SliderFadeMode)this.render.getValue()).isFlag25() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal82 = true;
       } else {
-         flag = false;
+         isCrystal82 = false;
       }
 
-      return flag;
+      return isCrystal82;
    }
 
    private Boolean isSliderSpeedVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VH() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal83;
+      if (((SliderFadeMode)this.render.getValue()).isFlag25() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal83 = true;
       } else {
-         flag = false;
+         isCrystal83 = false;
       }
 
-      return flag;
+      return isCrystal83;
    }
 
    private Boolean isShrinkVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VH() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal84;
+      if (((SliderFadeMode)this.render.getValue()).isFlag25() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal84 = true;
       } else {
-         flag = false;
+         isCrystal84 = false;
       }
 
-      return flag;
+      return isCrystal84;
    }
 
    private Boolean isWidthVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal85;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal85 = true;
       } else {
-         flag = false;
+         isCrystal85 = false;
       }
 
-      return flag;
+      return isCrystal85;
    }
 
    private Boolean isSideVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal86;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal86 = true;
       } else {
-         flag = false;
+         isCrystal86 = false;
       }
 
-      return flag;
+      return isCrystal86;
    }
 
    private Boolean isLineVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal87;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal87 = true;
       } else {
-         flag = false;
+         isCrystal87 = false;
       }
 
-      return flag;
+      return isCrystal87;
    }
 
    private Boolean isBoxModeVisible() {
-      boolean flag;
-      if (((SliderFadeMode)this.render.atx()).VG() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao()) {
-         flag = true;
+      boolean isCrystal88;
+      if (((SliderFadeMode)this.render.getValue()).isFlag24() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2()) {
+         isCrystal88 = true;
       } else {
-         flag = false;
+         isCrystal88 = false;
       }
 
-      return flag;
+      return isCrystal88;
    }
 
    private Boolean isRenderVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ao();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal2();
    }
 
    private Boolean isBaseSwapActionVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isMaxOverrideVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isBaseDelayVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isAirPlaceVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isBaseRotateVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isSupportVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).An();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag6();
    }
 
    private Boolean isShulkersVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isAnimalsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isNeutralsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isMonstersVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isPlayersVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isExtrapolationTicksVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isSelfExtrapolateVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isBlockDestructionVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isSafetyOverrideVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isSafetyVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isLethalDamageTickVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isLethalTotemVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isLethalMultiplierVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isAssumeBestArmorVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isIgnoreItemVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isInstantMaxVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isInstantDamageVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isInstantCalcVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isDamageRatioVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isMaxLocalDamageVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isMinDamageVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isIgnoreNakedsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isEnemyRangeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isAsynchronousVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Am();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag5();
    }
 
    private Boolean isArmorScaleVisible() {
-      boolean flag;
-      if ((Boolean)this.armorBreaker.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Al()) {
-         flag = true;
+      boolean isCrystal89;
+      if ((Boolean)this.armorBreaker.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4()) {
+         isCrystal89 = true;
       } else {
-         flag = false;
+         isCrystal89 = false;
       }
 
-      return flag;
+      return isCrystal89;
    }
 
    private Boolean isArmorBreakerVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isResetCrystalVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isMiningProgressVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isCevDamageVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isCevBomberVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isPrePlacementVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isAntiSurroundVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isSurroundFuckerVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isShieldModeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isSwapPenaltyVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isWhileMiningVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isWhileUsingVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Al();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag4();
    }
 
    private Boolean isYawStepLimitVisible() {
-      boolean flag;
-      if ((((AutoCrystalNonePlaceMode)this.rotate.atx()).afx() || this.rotate.atx() == AutoCrystalNonePlaceMode.GRIM)
-         && this.yawStep.atx() != AutoCrystalFullSemiMode.OFF
-         && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ak()) {
-         flag = true;
+      boolean isCrystal90;
+      if ((((AutoCrystalNonePlaceMode)this.rotate.getValue()).isCrystal15() || this.rotate.getValue() == AutoCrystalNonePlaceMode.lastCRYSTAL)
+         && this.yawStep.getValue() != AutoCrystalFullSemiMode.targetCRYSTAL
+         && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag3()) {
+         isCrystal90 = true;
       } else {
-         flag = false;
+         isCrystal90 = false;
       }
 
-      return flag;
+      return isCrystal90;
    }
 
    private Boolean isYawStepVisible() {
-      boolean flag;
-      if ((((AutoCrystalNonePlaceMode)this.rotate.atx()).afx() || this.rotate.atx() == AutoCrystalNonePlaceMode.GRIM)
-         && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ak()) {
-         flag = true;
+      boolean isCrystal91;
+      if ((((AutoCrystalNonePlaceMode)this.rotate.getValue()).isCrystal15() || this.rotate.getValue() == AutoCrystalNonePlaceMode.lastCRYSTAL)
+         && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag3()) {
+         isCrystal91 = true;
       } else {
-         flag = false;
+         isCrystal91 = false;
       }
 
-      return flag;
+      return isCrystal91;
    }
 
    private Boolean isRotateVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ak();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag3();
    }
 
    private Boolean isBreakSwingVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isBreakWallRangeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isBreakRangeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isTicksExistedVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isMinTimeoutVisible() {
-      boolean flag;
-      if ((Boolean)this.timeout.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj()) {
-         flag = true;
+      boolean isCrystal92;
+      if ((Boolean)this.timeout.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2()) {
+         isCrystal92 = true;
       } else {
-         flag = false;
+         isCrystal92 = false;
       }
 
-      return flag;
+      return isCrystal92;
    }
 
    private Boolean isBreakTimeoutVisible() {
-      boolean flag;
-      if ((Boolean)this.timeout.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj()) {
-         flag = true;
+      boolean isCrystal93;
+      if ((Boolean)this.timeout.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2()) {
+         isCrystal93 = true;
       } else {
-         flag = false;
+         isCrystal93 = false;
       }
 
-      return flag;
+      return isCrystal93;
    }
 
    private Boolean isTimeoutVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isAttackLimitVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isAttackFactorVisible() {
-      boolean flag;
-      if (((Float)this.attackDelay.atx()).floatValue() > 0.0 && ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj()) {
-         flag = true;
+      boolean isCrystal94;
+      if (((Float)this.attackDelay.getValue()).floatValue() > 0.0 && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2()) {
+         isCrystal94 = true;
       } else {
-         flag = false;
+         isCrystal94 = false;
       }
 
-      return flag;
+      return isCrystal94;
    }
 
    private Boolean isAttackDelayVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isBreakDelayVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isInhibitVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isInstantDelayVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isInstantVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Aj();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isFlag2();
    }
 
    private Boolean isPlaceSwingVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isForceDamageVisible() {
-      boolean flag;
-      if ((Boolean)this.forcePlace.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai()) {
-         flag = true;
+      boolean isCrystal95;
+      if ((Boolean)this.forcePlace.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal()) {
+         isCrystal95 = true;
       } else {
-         flag = false;
+         isCrystal95 = false;
       }
 
-      return flag;
+      return isCrystal95;
    }
 
    private Boolean isMinHealthVisible() {
-      boolean flag;
-      if ((Boolean)this.forcePlace.atx() && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai()) {
-         flag = true;
+      boolean isCrystal96;
+      if ((Boolean)this.forcePlace.getValue() && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal()) {
+         isCrystal96 = true;
       } else {
-         flag = false;
+         isCrystal96 = false;
       }
 
-      return flag;
+      return isCrystal96;
    }
 
    private Boolean isForcePlaceVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isSequentialVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isPlacementsVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isSwapActionVisible() {
-      boolean flag;
-      if (this.swap.atx() != AutoCrystalNormalSilentMode.OFF && ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai()) {
-         flag = true;
+      boolean isCrystal97;
+      if (this.crystal18.getValue() != AutoCrystalNormalSilentMode.firstCRYSTAL && ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal()) {
+         isCrystal97 = true;
       } else {
-         flag = false;
+         isCrystal97 = false;
       }
 
-      return flag;
+      return isCrystal97;
    }
 
    private Boolean isSwapVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isPlaceWallRangeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isPlaceRangeVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isPlaceDelayVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
    private Boolean isPlaceVisible() {
-      return ((AutoCrystalPlaceBreakMode)this.page.atx()).Ai();
+      return ((AutoCrystalPlaceBreakMode)this.crystal17.getValue()).isCrystal();
    }
 
-   private static BlockHitResult a(Vec3d vec2, Direction direction, BlockPos pos2) {
-      return new BlockHitResult(vec2, direction, pos2, false);
+   private static BlockHitResult createCrystal(Vec3d crystal269, Direction direction, BlockPos crystal270) {
+      return new BlockHitResult(crystal269, direction, crystal270, false);
    }
 
-   private static Color c(int n2) {
-      return new Color(255, 255, 255, n2);
+   private static Color createCrystal19(int crystal271) {
+      return new Color(255, 255, 255, crystal271);
    }
 
-   private static UnidentifiedHelper7 a(float f) {
-      return new UnidentifiedHelper7(true, f);
+   private static EasingAnimation createCrystal2(float crystal272) {
+      return new EasingAnimation(true, crystal272);
    }
 
-   private static EndCrystalEntity a(World world2) {
+   private static EndCrystalEntity createCrystal14(World world2) {
       return new EndCrystalEntity(world2, 0.0, 0.0, 0.0);
    }
 }

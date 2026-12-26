@@ -1,27 +1,27 @@
 package me.g255.arc.client.event;
 
 import net.minecraft.block.Block;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetSlipperinessEvent extends Event {
    private final Block block;
-   private float b;
+   private float tempEvent;
 
-   public GetSlipperinessEvent(Block block2, float f) {
+   public GetSlipperinessEvent(Block block2, float event162) {
       this.block = block2;
-      this.b = f;
+      this.tempEvent = event162;
    }
 
    public Block getBlock() {
       return this.block;
    }
 
-   public float lU() {
-      return this.b;
+   public float computeEvent80() {
+      return this.tempEvent;
    }
 
-   public void lV() {
-      this.b = 0.6F;
+   public void computeBlock2() {
+      this.tempEvent = 0.6F;
    }
 }

@@ -1,13 +1,13 @@
 package me.g255.arc.client.model;
 
 public enum LeftRightMode {
-   Left,
+   LEFTRIGHTMODE,
    Right,
-   Auto;
+   otherLEFTRIGHTMODE;
 
-   private static final LeftRightMode[] d = WJ();
+   private static final LeftRightMode[] prevValue = createValue22();
 
-   private static LeftRightMode[] WJ() {
-      return new LeftRightMode[]{Left, Right, Auto};
+   private static LeftRightMode[] createValue22() {
+      return new LeftRightMode[]{LEFTRIGHTMODE, Right, otherLEFTRIGHTMODE};
    }
 }

@@ -1,15 +1,15 @@
 package me.g255.arc.client.model.render;
 
 public enum HUDLegacyOption2 {
-   a_,
-   b,
-   c,
-   d;
+   HUDLEGACYOPTION2,
+   otherHUDLEGACYOPTION2,
+   nextHUDLEGACYOPTION2,
+   targetHUDLEGACYOPTION2;
 
-   private static final HUDLegacyOption2[] e = new HUDLegacyOption2[]{a_, b, c, d};
-   private static final long a = 0L;
+   private static final HUDLegacyOption2[] value36 = new HUDLegacyOption2[]{HUDLEGACYOPTION2, otherHUDLEGACYOPTION2, nextHUDLEGACYOPTION2, targetHUDLEGACYOPTION2};
+   private static final long tempTimestamp = 0L;
 
-   private static HUDLegacyOption2[] Kj() {
-      return new HUDLegacyOption2[]{a_, b, c, d};
+   private static HUDLegacyOption2[] createValue13() {
+      return new HUDLegacyOption2[]{HUDLEGACYOPTION2, otherHUDLEGACYOPTION2, nextHUDLEGACYOPTION2, targetHUDLEGACYOPTION2};
    }
 }

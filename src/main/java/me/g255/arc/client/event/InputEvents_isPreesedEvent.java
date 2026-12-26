@@ -1,8 +1,8 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class InputEvents_isPreesedEvent extends Event {
-   public static boolean cs;
+   public static boolean isEvent40;
 }

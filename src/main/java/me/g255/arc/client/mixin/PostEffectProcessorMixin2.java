@@ -27,7 +27,7 @@ public class PostEffectProcessorMixin2 implements RenderHandler2 {
    private Map targetsByName;
 
    @Override
-   public void ajQ(String str, Framebuffer framebuffer) {
+   public void createFramebuffer(String str, Framebuffer framebuffer) {
       Framebuffer framebuffer2 = (Framebuffer)this.targetsByName.get(str);
       if (framebuffer2 != framebuffer) {
          if (framebuffer2 != null) {

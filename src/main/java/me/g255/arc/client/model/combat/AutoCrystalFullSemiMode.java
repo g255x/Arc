@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum AutoCrystalFullSemiMode {
-   FULL,
-   SEMI,
-   OFF;
+   otherCRYSTAL,
+   nextCRYSTAL,
+   targetCRYSTAL;
 
-   private static final AutoCrystalFullSemiMode[] d = abY();
+   private static final AutoCrystalFullSemiMode[] newCrystal = createCrystal15();
 
-   private static AutoCrystalFullSemiMode[] abY() {
-      return new AutoCrystalFullSemiMode[]{FULL, SEMI, OFF};
+   private static AutoCrystalFullSemiMode[] createCrystal15() {
+      return new AutoCrystalFullSemiMode[]{otherCRYSTAL, nextCRYSTAL, targetCRYSTAL};
    }
 }

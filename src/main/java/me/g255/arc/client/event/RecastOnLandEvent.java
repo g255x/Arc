@@ -1,20 +1,20 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RecastOnLandEvent extends Event {
-   private boolean a;
+   private boolean isEvent49;
 
-   public RecastOnLandEvent(boolean flag) {
-      this.a = flag;
+   public RecastOnLandEvent(boolean isEvent167) {
+      this.isEvent49 = isEvent167;
    }
 
-   public boolean yh() {
-      return this.a;
+   public boolean isEvent36() {
+      return this.isEvent49;
    }
 
-   public void yi() {
-      this.a = true;
+   public void getEvent69() {
+      this.isEvent49 = true;
    }
 }

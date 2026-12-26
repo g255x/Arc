@@ -8,37 +8,37 @@ import me.g255.arc.client.module.ModuleBase;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class NotifyCommand extends ClientCommand {
-   public static boolean s;
+   public static boolean lastIsModule;
 
    public NotifyCommand() {
-      super("Notify", "Notifies in chat when a module is toggled", aep("notify"));
+      super("Notify", "Notifies in chat when a module is toggled", literal("notify"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.then(aer("module", CommandSourceHelper.Sc()).executes(NotifyCommand::auE));
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.then(argument("module", CommandSourceHelper.createModule4()).executes(NotifyCommand::executeModule19));
    }
 
-   private static int auE(CommandContext commandContext) throws CommandSyntaxException {
-      ModuleBase moduleBase = CommandSourceHelper.Sd(commandContext);
+   private static int executeModule19(CommandContext commandContext) throws CommandSyntaxException {
+      ModuleBase moduleBase = CommandSourceHelper.executeModule7(commandContext);
       if (moduleBase instanceof ClientModule) {
-         boolean flag;
-         if (!((ClientModule)moduleBase).awj()) {
-            flag = true;
+         boolean isModule105;
+         if (!((ClientModule)moduleBase).isModule4()) {
+            isModule105 = true;
          } else {
-            flag = false;
+            isModule105 = false;
          }
 
-         ((ClientModule)moduleBase).awk(flag);
-         if (((ClientModule)moduleBase).awj()) {
-            ChatUtils.UB("Added §7" + ((ClientModule)moduleBase).OO() + "§f notifications to chat");
+         ((ClientModule)moduleBase).getModule(isModule105);
+         if (((ClientModule)moduleBase).isModule4()) {
+            ChatUtils.sendMessage("Added §7" + ((ClientModule)moduleBase).getLocalizedModuleName() + "§f notifications to chat");
          } else {
-            ChatUtils.UB("Removed §7" + ((ClientModule)moduleBase).OO() + "§f notifications from chat");
+            ChatUtils.sendMessage("Removed §7" + ((ClientModule)moduleBase).getLocalizedModuleName() + "§f notifications from chat");
          }
 
          return 1;
       } else {
-         ChatUtils.UL("Invalid module!");
+         ChatUtils.sendError("Invalid module!");
          return 0;
       }
    }

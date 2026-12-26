@@ -16,46 +16,46 @@ public class BlockPosBoxHelper implements Position {
    private final BlockPos pos;
    private final ObsidianObsidianBedrockMode obsidianObsidianBedrockMode;
 
-   public BlockPosBoxHelper(BlockPos pos2, ObsidianObsidianBedrockMode obsidianObsidianBedrockMode2, BlockPos... value) {
-      this.pos = pos2;
+   public BlockPosBoxHelper(BlockPos surroundBlock123, ObsidianObsidianBedrockMode obsidianObsidianBedrockMode2, BlockPos... value) {
+      this.pos = surroundBlock123;
       this.obsidianObsidianBedrockMode = obsidianObsidianBedrockMode2;
       this.list = Lists.newArrayList(value);
-      this.list.add(pos2);
+      this.list.add(surroundBlock123);
    }
 
-   public double adZ(Entity entity2) {
-      Vec3d temp = entity2.getEyePos();
-      Vec3d vec = this.aej();
-      return temp.squaredDistanceTo(vec);
+   public double computeSurroundBlock3(Entity surroundBlock124) {
+      Vec3d surroundBlock125 = surroundBlock124.getEyePos();
+      Vec3d vec = this.computePosition18();
+      return surroundBlock125.squaredDistanceTo(vec);
    }
 
-   public boolean aea() {
-      boolean flag;
+   public boolean isDistance13() {
+      boolean isDistance28;
       if (this.list.size() == 5) {
-         flag = true;
+         isDistance28 = true;
       } else {
-         flag = false;
+         isDistance28 = false;
       }
 
-      return flag;
+      return isDistance28;
    }
 
-   public boolean aeb() {
-      boolean flag;
+   public boolean isIndex2() {
+      boolean oldIsIndex;
       if (this.list.size() == 8) {
-         flag = true;
+         oldIsIndex = true;
       } else {
-         flag = false;
+         oldIsIndex = false;
       }
 
-      return flag;
+      return oldIsIndex;
    }
 
-   public boolean aec() {
-      if (this.aeb()) {
-         List temp = this.list;
-         BlockPos pos2 = this.pos.add(2, 0, 0);
-         if (temp.contains(pos2)) {
+   public boolean isPosition40() {
+      if (this.isIndex2()) {
+         List position501 = this.list;
+         BlockPos position502 = this.pos.add(2, 0, 0);
+         if (position501.contains(position502)) {
             return true;
          }
       }
@@ -63,11 +63,11 @@ public class BlockPosBoxHelper implements Position {
       return false;
    }
 
-   public boolean aed() {
-      if (this.aeb()) {
-         List temp = this.list;
-         BlockPos pos2 = this.pos.add(0, 0, 2);
-         if (temp.contains(pos2)) {
+   public boolean isPosition41() {
+      if (this.isIndex2()) {
+         List position503 = this.list;
+         BlockPos position504 = this.pos.add(0, 0, 2);
+         if (position503.contains(position504)) {
             return true;
          }
       }
@@ -75,15 +75,15 @@ public class BlockPosBoxHelper implements Position {
       return false;
    }
 
-   public boolean aee() {
-      boolean flag;
+   public boolean isSurroundBlock3() {
+      boolean isSurroundBlock31;
       if (this.list.size() == 12) {
-         flag = true;
+         isSurroundBlock31 = true;
       } else {
-         flag = false;
+         isSurroundBlock31 = false;
       }
 
-      return flag;
+      return isSurroundBlock31;
    }
 
    public ObsidianObsidianBedrockMode getObsidianObsidianBedrockMode() {
@@ -98,52 +98,52 @@ public class BlockPosBoxHelper implements Position {
       return this.list;
    }
 
-   public boolean aei(BlockPos... value) {
-      List temp = this.list;
-      List list2 = Arrays.asList(value);
-      return temp.addAll(list2);
+   public boolean isPosition42(BlockPos... value) {
+      List position505 = this.list;
+      List position506 = Arrays.asList(value);
+      return position505.addAll(position506);
    }
 
-   public Vec3d aej() {
-      BlockPos pos2;
-      if (this.aec()) {
-         pos2 = this.pos.add(1, 0, 0);
-      } else if (this.aed()) {
-         pos2 = this.pos.add(0, 0, -1);
+   public Vec3d computePosition18() {
+      BlockPos position507;
+      if (this.isPosition40()) {
+         position507 = this.pos.add(1, 0, 0);
+      } else if (this.isPosition41()) {
+         position507 = this.pos.add(0, 0, -1);
       } else {
-         if (!this.aee()) {
+         if (!this.isSurroundBlock3()) {
             return this.pos.toCenterPos();
          }
 
-         pos2 = this.pos.add(1, 0, -1);
+         position507 = this.pos.add(1, 0, -1);
       }
 
-      return Vec3d.of(pos2);
+      return Vec3d.of(position507);
    }
 
-   public Box aek(double d) {
+   public Box createSurroundBlock6(double surroundBlock126) {
       Box box = null;
-      if (this.getObsidianObsidianBedrockMode() == ObsidianObsidianBedrockMode.VOID) {
+      if (this.getObsidianObsidianBedrockMode() == ObsidianObsidianBedrockMode.SURROUNDBLOCK) {
          box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 1.0, this.getY() + 1.0, this.getZ() + 1.0);
-      } else if (this.aec()) {
-         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 2.0, this.getY() + d, this.getZ() + 1.0);
-      } else if (this.aed()) {
-         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 1.0, this.getY() + d, this.getZ() + 2.0);
-      } else if (this.aee()) {
-         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 2.0, this.getY() + d, this.getZ() + 2.0);
-      } else if (this.aea()) {
-         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 1.0, this.getY() + d, this.getZ() + 1.0);
+      } else if (this.isPosition40()) {
+         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 2.0, this.getY() + surroundBlock126, this.getZ() + 1.0);
+      } else if (this.isPosition41()) {
+         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 1.0, this.getY() + surroundBlock126, this.getZ() + 2.0);
+      } else if (this.isSurroundBlock3()) {
+         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 2.0, this.getY() + surroundBlock126, this.getZ() + 2.0);
+      } else if (this.isDistance13()) {
+         box = new Box(this.getX(), this.getY(), this.getZ(), this.getX() + 1.0, this.getY() + surroundBlock126, this.getZ() + 1.0);
       }
 
       return box;
    }
 
    @Override
-   public boolean equals(Object obj) {
-      if (obj instanceof BlockPosBoxHelper) {
-         HashSet temp = new HashSet(((BlockPosBoxHelper)obj).getList());
-         List list2 = this.list;
-         return temp.containsAll(list2);
+   public boolean equals(Object position508) {
+      if (position508 instanceof BlockPosBoxHelper) {
+         HashSet position509 = new HashSet(((BlockPosBoxHelper)position508).getList());
+         List position510 = this.list;
+         return position509.containsAll(position510);
       } else {
          return false;
       }

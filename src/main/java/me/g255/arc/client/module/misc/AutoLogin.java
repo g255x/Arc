@@ -15,27 +15,27 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class AutoLogin extends ClientModule {
    private final StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   private boolean b = false;
+   private boolean isModule39 = false;
    Setting password = this.registerSetting(new StringSetting("Password", "login password", ""));
    Setting command = this.registerSetting(new StringSetting("Command", "login command", "/l"));
    Setting numberSetting1 = this.registerSetting(new NumberSetting("Delay", "login delay", 0.0F, 0.5F, 5.0F));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("Notify", "login success send message", true));
-   public static boolean bh;
+   public static boolean isModule40;
 
    public AutoLogin() {
-      super("AutoLogin", "", ModuleCategory.MISC);
+      super("AutoLogin", "", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      if (this.awg()) {
-         String str = (String)this.password.atx();
+      if (this.isEnabled()) {
+         String str = (String)this.password.getValue();
          if (str != null && !str.isEmpty()) {
-            this.b = true;
-            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+            this.isModule39 = true;
+            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
          } else {
-            if ((Boolean)this.booleanSetting1_1.atx()) {
-               ChatUtils.UB("No password provided");
+            if ((Boolean)this.booleanSetting1_1.getValue()) {
+               ChatUtils.sendMessage("No password provided");
             }
          }
       }
@@ -43,22 +43,22 @@ public class AutoLogin extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (this.b) {
-            float f = (Float)this.numberSetting1.atx();
-            if (this.stopwatchImpl.afq((long)(f * 1000.0F))) {
-               String str = (String)this.command.atx();
-               String str2 = (String)this.password.atx();
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (this.isModule39) {
+            float setting477 = (Float)this.numberSetting1.getValue();
+            if (this.stopwatchImpl.hasElapsed((long)(setting477 * 1000.0F))) {
+               String str = (String)this.command.getValue();
+               String setting478 = (String)this.password.getValue();
                if (str == null || str.isEmpty()) {
                   str = "/l";
                }
 
-               ChatUtils.UH(str + " " + str2);
-               if ((Boolean)this.booleanSetting1_1.atx()) {
-                  ChatUtils.UB("Login command sent");
+               ChatUtils.getChat3(str + " " + setting478);
+               if ((Boolean)this.booleanSetting1_1.getValue()) {
+                  ChatUtils.sendMessage("Login command sent");
                }
 
-               this.b = false;
+               this.isModule39 = false;
             }
          }
       }

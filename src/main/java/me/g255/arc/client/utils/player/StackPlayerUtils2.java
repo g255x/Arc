@@ -7,56 +7,56 @@ import net.minecraft.item.ItemStack;
 import me.g255.arc.client.Mc;
 
 public class StackPlayerUtils2 {
-   public static boolean a;
+   public static boolean targetIsSlot;
 
-   public static boolean abF() {
-      return abG();
+   public static boolean isSlot7() {
+      return isPlayer3();
    }
 
-   public static boolean abG() {
-      boolean flag;
-      if (EnchantmentUtils.VN(Mc.client.player.getMainHandStack(), Enchantments.SHARPNESS) >= 1000) {
-         flag = true;
+   public static boolean isPlayer3() {
+      boolean prevIsPlayer;
+      if (EnchantmentUtils.computeItemStack4(Mc.client.player.getMainHandStack(), Enchantments.SHARPNESS) >= 1000) {
+         prevIsPlayer = true;
       } else {
-         flag = false;
+         prevIsPlayer = false;
       }
 
-      return flag;
+      return prevIsPlayer;
    }
 
-   public static int abH(Item item2) {
-      int n = 0;
+   public static int computeSlot19(Item slot589) {
+      int slot590 = 0;
 
       do {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n2 = n;
-         if (Item.getRawId(temp.getStack(n2).getItem()) == Item.getRawId(item2)) {
-            return n;
+         PlayerInventory slot591 = Mc.client.player.getInventory();
+         int slot592 = slot590;
+         if (Item.getRawId(slot591.getStack(slot592).getItem()) == Item.getRawId(slot589)) {
+            return slot590;
          }
-      } while (++n < 9);
+      } while (++slot590 < 9);
 
       return -1;
    }
 
-   public static boolean abI(Item item2) {
-      int n = 0;
+   public static boolean isSlot8(Item slot593) {
+      int slot594 = 0;
 
       do {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n2 = n;
-         ItemStack stack = temp.getStack(n2);
-         if (!stack.isEmpty() && stack.getItem() == item2) {
+         PlayerInventory slot595 = Mc.client.player.getInventory();
+         int slot596 = slot594;
+         ItemStack stack = slot595.getStack(slot596);
+         if (!stack.isEmpty() && stack.getItem() == slot593) {
             return true;
          }
-      } while (++n < 36);
+      } while (++slot594 < 36);
 
       return false;
    }
 
-   public static boolean abJ(Item item2) {
-      for (int n = 0; n < 9; n++) {
-         ItemStack stack = Mc.client.player.getInventory().getStack(n);
-         if (!stack.isEmpty() && stack.getItem() == item2) {
+   public static boolean isSlot9(Item slot597) {
+      for (int index269 = 0; index269 < 9; index269++) {
+         ItemStack stack = Mc.client.player.getInventory().getStack(index269);
+         if (!stack.isEmpty() && stack.getItem() == slot597) {
             return true;
          }
       }
@@ -64,37 +64,37 @@ public class StackPlayerUtils2 {
       return false;
    }
 
-   public static int abK(Item item2) {
+   public static int computeSlot20(Item slot598) {
       if (Mc.client.player == null) {
          return 0;
       }
 
       ItemStack stack = Mc.client.player.getOffHandStack();
-      int n;
-      int n2;
-      if (stack.getItem() == item2) {
-         n = stack.getCount();
-         n2 = 0;
-         ItemStack stack2 = Mc.client.player.getInventory().getStack(0);
-         if (stack2.getItem() == item2) {
-            n += stack2.getCount();
+      int slot599;
+      int slot600;
+      if (stack.getItem() == slot598) {
+         slot599 = stack.getCount();
+         slot600 = 0;
+         ItemStack slot601 = Mc.client.player.getInventory().getStack(0);
+         if (slot601.getItem() == slot598) {
+            slot599 += slot601.getCount();
          }
 
-         n2++;
+         slot600++;
       } else {
-         n = 0;
-         n2 = 0;
+         slot599 = 0;
+         slot600 = 0;
       }
 
-      for (; n2 < 36; n2++) {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n3 = n2;
-         ItemStack stack3 = temp.getStack(n3);
-         if (stack3.getItem() == item2) {
-            n += stack3.getCount();
+      for (; slot600 < 36; slot600++) {
+         PlayerInventory slot602 = Mc.client.player.getInventory();
+         int slot603 = slot600;
+         ItemStack slot604 = slot602.getStack(slot603);
+         if (slot604.getItem() == slot598) {
+            slot599 += slot604.getCount();
          }
       }
 
-      return n;
+      return slot599;
    }
 }

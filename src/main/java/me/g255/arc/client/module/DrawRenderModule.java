@@ -8,62 +8,62 @@ import me.g255.arc.client.model.render.Easing;
 import me.g255.arc.client.module.hud.RenderModule;
 import me.g255.arc.client.setting.BooleanSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.render.UnidentifiedHelper9;
+import me.g255.arc.client.utils.render.SmoothedValue;
 import java.util.HashMap;
 
 public abstract class DrawRenderModule extends RenderModule {
-   UnidentifiedHelper9 unidentifiedHelper9_1;
-   UnidentifiedHelper9 unidentifiedHelper92_1;
+   SmoothedValue unidentifiedHelper9_1;
+   SmoothedValue unidentifiedHelper92_1;
    Setting setting;
    public String text;
-   float k;
-   private static final long b = 0L;
-   private static final String i = "Animation";
-   private static final Map p = new HashMap();
+   float prevSetting;
+   private static final long nextSetting = 0L;
+   private static final String targetSetting = "Animation";
+   private static final Map currentSetting = new HashMap();
 
-   public DrawRenderModule(String str, String str2) {
+   public DrawRenderModule(String str, String setting384) {
       super(str, "");
-      this.unidentifiedHelper9_1 = new UnidentifiedHelper9();
-      this.unidentifiedHelper92_1 = new UnidentifiedHelper9();
-      this.setting = this.registerSetting(new BooleanSetting(i, "", true));
+      this.unidentifiedHelper9_1 = new SmoothedValue();
+      this.unidentifiedHelper92_1 = new SmoothedValue();
+      this.setting = this.registerSetting(new BooleanSetting(targetSetting, "", true));
    }
 
    @Override
-   public void adb() {
-      if ((Boolean)this.setting.atx()) {
-         this.k = (float)this.unidentifiedHelper9_1.MH((double)this.add(), 300L, Easing.BACK_OUT);
+   public void onPreRender() {
+      if ((Boolean)this.setting.getValue()) {
+         this.prevSetting = (float)this.unidentifiedHelper9_1.createAmount((double)this.add(), 300L, Easing.BACK_OUT);
       } else {
-         this.k = this.add();
+         this.prevSetting = this.add();
       }
    }
 
    @Override
-   public void adc(DrawContext context) {
+   public void render(DrawContext context) {
       if (this.text != null) {
-         this.adq(context, this.text, this.k, this.ade());
+         this.createColor25(context, this.text, this.prevSetting, this.computeSetting21());
       }
    }
 
    @Override
-   public void adn(DrawContext context) {
-      RenderUtils.acH(context.getMatrices(), this.k, this.ade(), this.adl(), this.adm(), (Float)this.numberSetting3.atx(), (Color)this.colorSetting1.atx());
+   public void renderWithRoundedCorners(DrawContext context) {
+      RenderUtils.renderGlyph3(context.getMatrices(), this.prevSetting, this.computeSetting21(), this.getCornerOffsetX(), this.getCornerOffsetY(), (Float)this.numberSetting3.getValue(), (Color)this.colorSetting1.getValue());
    }
 
    @Override
-   public float adl() {
+   public float getCornerOffsetX() {
       if (this.text == null) {
          return 1.0F;
       }
 
-      if ((Boolean)this.setting.atx()) {
-         return (float)this.unidentifiedHelper92_1.MH((double)(RenderUtils.acF(this.text) + super.adl()), 300L, Easing.BACK_OUT);
+      if ((Boolean)this.setting.getValue()) {
+         return (float)this.unidentifiedHelper92_1.createAmount((double)(RenderUtils.getTextWidth(this.text) + super.getCornerOffsetX()), 300L, Easing.BACK_OUT);
       }
 
-      return RenderUtils.acF(this.text) + super.adl();
+      return RenderUtils.getTextWidth(this.text) + super.getCornerOffsetX();
    }
 
    @Override
-   public float adm() {
-      return RenderUtils.acG() + super.adm();
+   public float getCornerOffsetY() {
+      return RenderUtils.getTextHeight() + super.getCornerOffsetY();
    }
 }

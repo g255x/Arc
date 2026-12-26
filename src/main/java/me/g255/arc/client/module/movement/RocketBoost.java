@@ -19,7 +19,7 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper20;
+import me.g255.arc.client.utils.movement.MovementState;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
@@ -34,106 +34,106 @@ public final class RocketBoost extends ClientModule {
    Setting speed = this.registerSetting(new NumberSetting("Speed", "offset * baseSpeed + (offset * speed - velocity) * factor", 0.0F, 1.5F, 5.0F, this::isSpeedVisible));
    Setting factor = this.registerSetting(new NumberSetting("Factor", "offset * baseSpeed + (offset * speed - velocity) * factor", 0.0F, 0.5F, 5.0F, this::isFactorVisible));
    Vec3d vec = Vec3d.ZERO;
-   private static final double j = 0.01;
+   private static final double setting80 = 0.01;
 
    public RocketBoost() {
       super("RocketBoost", "Allows you to change the acceleration of your firework", ModuleCategory.MOVEMENT);
       INSTANCE = this;
    }
 
-   public static RocketBoost aqv() {
+   public static RocketBoost createSetting79() {
       return INSTANCE;
    }
 
    @EventListener
    public void onTravelHead(TravelHeadEvent travelHeadEvent) {
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Grim && this.aqI() && client.player.isFallFlying()) {
-         double d = ((Float)this.numberSetting1.atx()).floatValue();
-         Vec3d vec2 = this.aqD().multiply(d);
-         client.player.setVelocity(vec2);
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.MOVEMENT8 && this.isVector5() && client.player.isFallFlying()) {
+         double setting555 = ((Float)this.numberSetting1.getValue()).floatValue();
+         Vec3d setting556 = this.createEvent48().multiply(setting555);
+         client.player.setVelocity(setting556);
       }
    }
 
    @EventListener(priority = -99999)
-   public void aqx(UnidentifiedHelper20 unidentifiedHelper20) {
-      double temp = unidentifiedHelper20.aqO() - client.player.lastX;
-      double d = unidentifiedHelper20.aqQ() - client.player.lastBaseY;
-      double d2 = temp;
-      this.vec = new Vec3d(d2, d, unidentifiedHelper20.aqS() - client.player.lastZ);
+   public void setSetting7(MovementState unidentifiedHelper20) {
+      double setting557 = unidentifiedHelper20.getAmount26() - client.player.lastX;
+      double setting558 = unidentifiedHelper20.getAmount27() - client.player.lastBaseY;
+      double setting559 = setting557;
+      this.vec = new Vec3d(setting559, setting558, unidentifiedHelper20.getAmount28() - client.player.lastZ);
    }
 
-   public Vec3d aqy(Vec3d vec2, Vec3d vec3) {
-      if (!(vec2.lengthSquared() < 1.0E-6)) {
-         Vec3d vec4 = this.vec;
-         Vec3d vec5 = aqH(client.player, vec4, vec3);
-         Vec3d vec6 = aqE(client.player.lastPitch, client.player.lastYaw);
-         Vec3d vec7 = vec3.normalize();
-         Vec3d vec8 = vec6.normalize();
-         double d = Math.min(-0.05, vec7.getX()) + Math.min(-0.05, vec8.getX());
-         double d2 = Math.min(-0.05, vec7.getY()) + Math.min(-0.05, vec8.getY());
-         double d3 = Math.min(-0.05, vec7.getZ()) + Math.min(-0.05, vec8.getZ());
-         double d4 = Math.max(0.05, vec7.getX()) + Math.max(0.05, vec8.getX());
-         double d5 = Math.max(0.05, vec7.getY()) + Math.max(0.05, vec8.getY());
-         double d6 = Math.max(0.05, vec7.getZ()) + Math.max(0.05, vec8.getZ());
-         double d7 = Math.min(((Float)this.numberSetting2.atx()).floatValue(), vec2.length());
-         d *= d7;
-         d4 *= d7;
-         d2 *= d7;
-         d5 *= d7;
-         d3 *= d7;
-         d6 *= d7;
-         d = Math.max(-d7, d);
-         d4 = Math.min(d7, d4);
-         d2 = Math.max(-d7, d2);
-         d5 = Math.min(d7, d5);
-         d3 = Math.max(-d7, d3);
-         d6 = Math.min(d7, d6);
-         double d8 = Math.min(0.0, d - vec4.x);
-         double d9 = Math.max(0.0, d4 - vec4.x);
-         double d10 = Math.min(0.0, d2 - vec4.y);
-         double d11 = Math.max(0.0, d5 - vec4.y);
-         double d12 = Math.min(0.0, d3 - vec4.z);
-         double d13 = Math.max(0.0, d6 - vec4.z);
-         double d14 = vec5.x + d8 - 0.0;
-         double d15 = vec5.x + d9 + 0.0;
-         double d16 = vec5.y + d10;
-         double d17 = vec5.y + d11;
-         double d18 = vec5.z + d12 - 0.0;
-         double d19 = vec5.z + d13 + 0.0;
-         if (d17 > 1.0E-6) {
-            double d20 = vec2.length();
-            if (vec2.horizontalLength() < 0.04 * vec2.y) {
-               ClientPlayerEntity temp = client.player;
-               double d21 = (d20 + ((Float)this.velocity.atx()).floatValue()) / d20;
-               double d22 = aqH(temp, vec2.multiply(d21), vec3).y;
-               d17 = Math.max(d17, d22);
+   public Vec3d createEvent50(Vec3d setting560, Vec3d event1215) {
+      if (!(setting560.lengthSquared() < 1.0E-6)) {
+         Vec3d setting561 = this.vec;
+         Vec3d setting562 = createVector17(client.player, setting561, event1215);
+         Vec3d setting563 = createEvent49(client.player.lastPitch, client.player.lastYaw);
+         Vec3d setting564 = event1215.normalize();
+         Vec3d setting565 = setting563.normalize();
+         double setting566 = Math.min(-0.05, setting564.getX()) + Math.min(-0.05, setting565.getX());
+         double setting567 = Math.min(-0.05, setting564.getY()) + Math.min(-0.05, setting565.getY());
+         double setting568 = Math.min(-0.05, setting564.getZ()) + Math.min(-0.05, setting565.getZ());
+         double setting569 = Math.max(0.05, setting564.getX()) + Math.max(0.05, setting565.getX());
+         double setting570 = Math.max(0.05, setting564.getY()) + Math.max(0.05, setting565.getY());
+         double setting571 = Math.max(0.05, setting564.getZ()) + Math.max(0.05, setting565.getZ());
+         double setting572 = Math.min(((Float)this.numberSetting2.getValue()).floatValue(), setting560.length());
+         setting566 *= setting572;
+         setting569 *= setting572;
+         setting567 *= setting572;
+         setting570 *= setting572;
+         setting568 *= setting572;
+         setting571 *= setting572;
+         setting566 = Math.max(-setting572, setting566);
+         setting569 = Math.min(setting572, setting569);
+         setting567 = Math.max(-setting572, setting567);
+         setting570 = Math.min(setting572, setting570);
+         setting568 = Math.max(-setting572, setting568);
+         setting571 = Math.min(setting572, setting571);
+         double amount91 = Math.min(0.0, setting566 - setting561.x);
+         double amount92 = Math.max(0.0, setting569 - setting561.x);
+         double index180 = Math.min(0.0, setting567 - setting561.y);
+         double index181 = Math.max(0.0, setting570 - setting561.y);
+         double index182 = Math.min(0.0, setting568 - setting561.z);
+         double velocity44 = Math.max(0.0, setting571 - setting561.z);
+         double velocity45 = setting562.x + amount91 - 0.0;
+         double velocity46 = setting562.x + amount92 + 0.0;
+         double velocity47 = setting562.y + index180;
+         double velocity48 = setting562.y + index181;
+         double velocity49 = setting562.z + index182 - 0.0;
+         double velocity50 = setting562.z + velocity44 + 0.0;
+         if (velocity48 > 1.0E-6) {
+            double velocity51 = setting560.length();
+            if (setting560.horizontalLength() < 0.04 * setting560.y) {
+               ClientPlayerEntity velocity52 = client.player;
+               double velocity53 = (velocity51 + ((Float)this.velocity.getValue()).floatValue()) / velocity51;
+               double velocity54 = createVector17(velocity52, setting560.multiply(velocity53), event1215).y;
+               velocity48 = Math.max(velocity48, velocity54);
             }
          }
 
-         double d23;
-         double d24;
-         double d25;
-         double d26;
-         double d27;
-         double d28;
+         double velocity55;
+         double velocity56;
+         double velocity57;
+         double velocity58;
+         double velocity59;
+         double amount93;
          label66: {
             label65: {
                label64: {
                   label63: {
                      label62: {
                         label61: {
-                           d27 = vec2.x;
-                           d23 = vec2.y;
-                           d28 = vec2.z;
-                           d24 = 0.0;
-                           d25 = 0.0;
-                           d26 = 0.0;
-                           if (!(d27 > 0.0)) {
-                              if (!(d27 < 0.0)) {
-                                 if (!(d23 > 0.0)) {
-                                    if (!(d23 < 0.0)) {
-                                       if (!(d28 > 0.0)) {
-                                          if (!(d28 < 0.0)) {
+                           velocity59 = setting560.x;
+                           velocity55 = setting560.y;
+                           amount93 = setting560.z;
+                           velocity56 = 0.0;
+                           velocity57 = 0.0;
+                           velocity58 = 0.0;
+                           if (!(velocity59 > 0.0)) {
+                              if (!(velocity59 < 0.0)) {
+                                 if (!(velocity55 > 0.0)) {
+                                    if (!(velocity55 < 0.0)) {
+                                       if (!(amount93 > 0.0)) {
+                                          if (!(amount93 < 0.0)) {
                                              Math.max(0.0, Math.max(0.0, 0.0));
                                              return null;
                                           }
@@ -146,51 +146,51 @@ public final class RocketBoost extends ClientModule {
                                  break label61;
                               }
 
-                              d24 = d27 / d14;
+                              velocity56 = velocity59 / velocity45;
                            } else {
-                              d24 = d27 / d15;
+                              velocity56 = velocity59 / velocity46;
                            }
 
-                           if (!(d23 > 0.0)) {
-                              if (!(d23 < 0.0)) {
+                           if (!(velocity55 > 0.0)) {
+                              if (!(velocity55 < 0.0)) {
                                  break label63;
                               }
                               break label62;
                            }
                         }
 
-                        d25 = d23 / d17;
+                        velocity57 = velocity55 / velocity48;
                         break label63;
                      }
 
-                     d25 = d23 / d16;
+                     velocity57 = velocity55 / velocity47;
                   }
 
-                  if (!(d28 > 0.0)) {
-                     if (!(d28 < 0.0)) {
+                  if (!(amount93 > 0.0)) {
+                     if (!(amount93 < 0.0)) {
                         break label66;
                      }
                      break label65;
                   }
                }
 
-               d26 = d28 / d19;
+               velocity58 = amount93 / velocity50;
                break label66;
             }
 
-            d26 = d28 / d18;
+            velocity58 = amount93 / velocity49;
          }
 
-         double d29 = Math.max(d24, Math.max(d25, d26));
-         if (!(d29 < 1.0E-6)) {
-            Vec3d vec9 = aqH(client.player, vec2, vec3);
-            double d30 = vec2.length() / vec9.length();
-            if (!(d29 >= d30)) {
-               double d31 = 1.0 / d29;
-               Vec3d vec10 = vec2.multiply(d31);
-               return (Float)this.compensation.atx() == 0.0F
-                  ? vec10
-                  : aqz(vec10, d27, d23, d28, d14, d15, d16, d17, d18, d19, ((Float)this.compensation.atx()).floatValue());
+         double vector93 = Math.max(velocity56, Math.max(velocity57, velocity58));
+         if (!(vector93 < 1.0E-6)) {
+            Vec3d vector94 = createVector17(client.player, setting560, event1215);
+            double vector95 = setting560.length() / vector94.length();
+            if (!(vector93 >= vector95)) {
+               double vector96 = 1.0 / vector93;
+               Vec3d vector97 = setting560.multiply(vector96);
+               return (Float)this.compensation.getValue() == 0.0F
+                  ? vector97
+                  : getVector6(vector97, velocity59, velocity55, amount93, velocity45, velocity46, velocity47, velocity48, velocity49, velocity50, ((Float)this.compensation.getValue()).floatValue());
             } else {
                return null;
             }
@@ -202,155 +202,155 @@ public final class RocketBoost extends ClientModule {
       }
    }
 
-   public static Vec3d aqz(
-      Vec3d vec2, double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9, double d10
+   public static Vec3d getVector6(
+      Vec3d vector98, double vector99, double vector100, double vector101, double vector102, double vector103, double vector104, double vector105, double vector106, double vector107, double vector108
    ) {
-      double d11;
-      if (d10 > 0.0 && Double.isFinite(d10)) {
-         d11 = d10;
+      double vector109;
+      if (vector108 > 0.0 && Double.isFinite(vector108)) {
+         vector109 = vector108;
       } else {
-         d11 = Double.MAX_VALUE;
+         vector109 = Double.MAX_VALUE;
       }
 
-      double d12 = vec2.x;
-      double temp = aqA(d, d4, d5, d12, Double.MAX_VALUE);
-      d12 = vec2.y;
-      double temp2 = aqA(d2, d6, d7, d12, d11);
-      d12 = vec2.z;
-      return new Vec3d(temp, temp2, aqA(d3, d8, d9, d12, Double.MAX_VALUE));
+      double vector110 = vector98.x;
+      double vector111 = createEvent47(vector99, vector102, vector103, vector110, Double.MAX_VALUE);
+      vector110 = vector98.y;
+      double vector112 = createEvent47(vector100, vector104, vector105, vector110, vector109);
+      vector110 = vector98.z;
+      return new Vec3d(vector111, vector112, createEvent47(vector101, vector106, vector107, vector110, Double.MAX_VALUE));
    }
 
-   private static double aqA(double d, double d2, double d3, double d4, double d5) {
-      if (d > 0.0) {
-         return Math.max(d4, Math.min(d3 - 0.01, d5));
+   private static double createEvent47(double event1216, double event1217, double event1218, double event1219, double event1220) {
+      if (event1216 > 0.0) {
+         return Math.max(event1219, Math.min(event1218 - 0.01, event1220));
       } else {
-         return d < 0.0 ? Math.min(d4, Math.max(d2 + 0.01, -d5)) : d4;
+         return event1216 < 0.0 ? Math.min(event1219, Math.max(event1217 + 0.01, -event1220)) : event1219;
       }
    }
 
    @EventListener
    public void onElytraVelocity(ElytraVelocityEvent elytraVelocityEvent) {
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Grim && this.aqI()) {
-         elytraVelocityEvent.aim();
-         Vec3d vec2 = this.aqD();
-         double d = ((Float)this.numberSetting1.atx()).floatValue();
-         Vec3d vec3 = vec2.multiply(d);
-         Vec3d vec4 = this.aqy(vec3, vec2);
-         if (vec4 != null) {
-            client.player.setVelocity(vec4);
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.MOVEMENT8 && this.isVector5()) {
+         elytraVelocityEvent.cancel();
+         Vec3d setting573 = this.createEvent48();
+         double setting574 = ((Float)this.numberSetting1.getValue()).floatValue();
+         Vec3d setting575 = setting573.multiply(setting574);
+         Vec3d setting576 = this.createEvent50(setting575, setting573);
+         if (setting576 != null) {
+            client.player.setVelocity(setting576);
          }
       }
    }
 
    @EventListener
-   public void aqC(TickEvent tickEvent) {
-      tickEvent.aim();
-      int n;
-      if ((n = ((RocketBoostNormalDirectMode)this.mode.atx()).ordinal()) != 0) {
-         if (n != 1) {
-            if (n == 2) {
-               tickEvent.aqg(0.0, 0.0, 0.0);
+   public void setSetting6(TickEvent tickEvent) {
+      tickEvent.cancel();
+      int setting577;
+      if ((setting577 = ((RocketBoostNormalDirectMode)this.mode.getValue()).ordinal()) != 0) {
+         if (setting577 != 1) {
+            if (setting577 == 2) {
+               tickEvent.getValue64(0.0, 0.0, 0.0);
             }
          } else {
-            Vec3d vec2 = this.aqD();
-            double d = ((Float)this.numberSetting1.atx()).floatValue();
-            Vec3d vec3 = client.player.getVelocity();
-            Vec3d vec4 = vec2.multiply(d);
-            tickEvent.aqg(vec4.x - vec3.x, vec4.y - vec3.y, vec4.z - vec3.z);
+            Vec3d setting578 = this.createEvent48();
+            double setting579 = ((Float)this.numberSetting1.getValue()).floatValue();
+            Vec3d setting580 = client.player.getVelocity();
+            Vec3d setting581 = setting578.multiply(setting579);
+            tickEvent.getValue64(setting581.x - setting580.x, setting581.y - setting580.y, setting581.z - setting580.z);
          }
       } else {
-         Vec3d vec5 = this.aqD();
-         double d2 = ((Float)this.speed.atx()).floatValue();
-         double d3 = ((Float)this.factor.atx()).floatValue();
-         double d4 = ((Float)this.baseSpeed.atx()).floatValue();
-         Vec3d vec6 = client.player.getVelocity();
-         tickEvent.aqg(
-            vec5.x * d4 + (vec5.x * d2 - vec6.x) * d3,
-            vec5.y * d4 + (vec5.y * d2 - vec6.y) * d3,
-            vec5.z * d4 + (vec5.z * d2 - vec6.z) * d3
+         Vec3d setting582 = this.createEvent48();
+         double setting583 = ((Float)this.speed.getValue()).floatValue();
+         double setting584 = ((Float)this.factor.getValue()).floatValue();
+         double setting585 = ((Float)this.baseSpeed.getValue()).floatValue();
+         Vec3d setting586 = client.player.getVelocity();
+         tickEvent.getValue64(
+            setting582.x * setting585 + (setting582.x * setting583 - setting586.x) * setting584,
+            setting582.y * setting585 + (setting582.y * setting583 - setting586.y) * setting584,
+            setting582.z * setting585 + (setting582.z * setting583 - setting586.z) * setting584
          );
       }
    }
 
-   private Vec3d aqD() {
+   private Vec3d createEvent48() {
       GetRotationVectorHookEvent getRotationVectorHookEvent = new GetRotationVectorHookEvent(client.player, client.player.getYaw(), client.player.getPitch());
-      EventBusImpl.INSTANCE.rC(getRotationVectorHookEvent);
-      return getRotationVectorHookEvent.aik() ? getRotationVectorHookEvent.nF() : client.player.getRotationVector();
+      EventBusImpl.INSTANCE.computeEvent2(getRotationVectorHookEvent);
+      return getRotationVectorHookEvent.isCancelled() ? getRotationVectorHookEvent.createEvent73() : client.player.getRotationVector();
    }
 
-   public static Vec3d aqE(float f, float f2) {
-      float f3 = f * (float) (Math.PI / 180.0);
-      float f4 = -f2 * (float) (Math.PI / 180.0);
-      float f5 = MathHelper.cos(f4);
-      float f6 = MathHelper.sin(f4);
-      float f7 = MathHelper.cos(f3);
-      float f8 = MathHelper.sin(f3);
-      return new Vec3d(f6 * f7, -f8, f5 * f7);
+   public static Vec3d createEvent49(float event1221, float event1222) {
+      float event1223 = event1221 * (float) (Math.PI / 180.0);
+      float event1224 = -event1222 * (float) (Math.PI / 180.0);
+      float event1225 = MathHelper.cos(event1224);
+      float event1226 = MathHelper.sin(event1224);
+      float event1227 = MathHelper.cos(event1223);
+      float event1228 = MathHelper.sin(event1223);
+      return new Vec3d(event1226 * event1227, -event1228, event1225 * event1227);
    }
 
-   public static double aqF(ClientPlayerEntity player2) {
-      if (player2.getVelocity().y <= 0.0) {
+   public static double createVelocity3(ClientPlayerEntity velocity60) {
+      if (velocity60.getVelocity().y <= 0.0) {
          RegistryEntry registryEntry = StatusEffects.SLOW_FALLING;
-         if (player2.hasStatusEffect(registryEntry)) {
-            return Math.min(player2.getFinalGravity(), 0.01);
+         if (velocity60.hasStatusEffect(registryEntry)) {
+            return Math.min(velocity60.getFinalGravity(), 0.01);
          }
       }
 
-      return player2.getFinalGravity();
+      return velocity60.getFinalGravity();
    }
 
-   public static float aqG(Vec3d vec2) {
-      return (float)Math.toDegrees(Math.asin(-vec2.y));
+   public static float createVelocity4(Vec3d velocity61) {
+      return (float)Math.toDegrees(Math.asin(-velocity61.y));
    }
 
-   public static Vec3d aqH(ClientPlayerEntity player2, Vec3d vec2, Vec3d vec3) {
-      float f = aqG(vec3) * (float) (Math.PI / 180.0);
-      double d = Math.sqrt(vec3.x * vec3.x + vec3.z * vec3.z);
-      double d2 = vec2.horizontalLength();
-      double d3 = aqF(player2);
-      double d4 = MathHelper.square(Math.cos(f));
-      double d5 = vec2.y + d3 * (d4 * 0.75 - 1.0);
-      Vec3d vec4 = new Vec3d(vec2.x, d5, vec2.z);
-      if (d5 < 0.0 && d > 0.0) {
-         double d6 = d5 * -0.1 * d4;
-         Vec3d temp = vec4;
-         double temp2 = vec3.x * d6 / d;
-         double d7 = vec3.z * d6 / d;
-         double d8 = temp2;
-         vec4 = temp.add(d8, d6, d7);
+   public static Vec3d createVector17(ClientPlayerEntity vector113, Vec3d vector114, Vec3d vector115) {
+      float vector116 = createVelocity4(vector115) * (float) (Math.PI / 180.0);
+      double vector117 = Math.sqrt(vector115.x * vector115.x + vector115.z * vector115.z);
+      double vector118 = vector114.horizontalLength();
+      double vector119 = createVelocity3(vector113);
+      double vector120 = MathHelper.square(Math.cos(vector116));
+      double vector121 = vector114.y + vector119 * (vector120 * 0.75 - 1.0);
+      Vec3d vector122 = new Vec3d(vector114.x, vector121, vector114.z);
+      if (vector121 < 0.0 && vector117 > 0.0) {
+         double vector123 = vector121 * -0.1 * vector120;
+         Vec3d vector124 = vector122;
+         double vector125 = vector115.x * vector123 / vector117;
+         double vector126 = vector115.z * vector123 / vector117;
+         double vector127 = vector125;
+         vector122 = vector124.add(vector127, vector123, vector126);
       }
 
-      if (f < 0.0F && d > 0.0) {
-         double d9 = d2 * -MathHelper.sin(f) * 0.04;
-         Vec3d vec5 = vec4;
-         double d10 = -vec3.x * d9 / d;
-         double temp3 = d9 * 3.2;
-         double d11 = -vec3.z * d9 / d;
-         double d12 = temp3;
-         double d13 = d10;
-         vec4 = vec5.add(d13, d12, d11);
+      if (vector116 < 0.0F && vector117 > 0.0) {
+         double vector128 = vector118 * -MathHelper.sin(vector116) * 0.04;
+         Vec3d vector129 = vector122;
+         double vector130 = -vector115.x * vector128 / vector117;
+         double vector131 = vector128 * 3.2;
+         double vector132 = -vector115.z * vector128 / vector117;
+         double vector133 = vector131;
+         double vector134 = vector130;
+         vector122 = vector129.add(vector134, vector133, vector132);
       }
 
-      if (d > 0.0) {
-         double d14 = d2 / d;
-         Vec3d vec6 = vec4;
-         double d15 = (vec3.x * d14 - vec4.x) * 0.1;
-         double d16 = (vec3.z * d14 - vec4.z) * 0.1;
-         double d17 = d15;
-         vec4 = vec6.add(d17, 0.0, d16);
+      if (vector117 > 0.0) {
+         double vector135 = vector118 / vector117;
+         Vec3d vector136 = vector122;
+         double vector137 = (vector115.x * vector135 - vector122.x) * 0.1;
+         double vector138 = (vector115.z * vector135 - vector122.z) * 0.1;
+         double vector139 = vector137;
+         vector122 = vector136.add(vector139, 0.0, vector138);
       }
 
-      return vec4.multiply(0.99, 0.98, 0.99);
+      return vector122.multiply(0.99, 0.98, 0.99);
    }
 
-   private boolean aqI() {
-      Iterator iterator2 = client.world.getEntities().iterator();
+   private boolean isVector5() {
+      Iterator entity70 = client.world.getEntities().iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2 instanceof FireworkRocketEntity
-            && ((FireworkRocketEntityMixin)entity2).hookWasShotByEntity()
-            && ((FireworkRocketEntityMixin)entity2).hookGetShooter() == client.player) {
+      while (entity70.hasNext()) {
+         Entity entity71 = (Entity)entity70.next();
+         if (entity71 instanceof FireworkRocketEntity
+            && ((FireworkRocketEntityMixin)entity71).hookWasShotByEntity()
+            && ((FireworkRocketEntityMixin)entity71).hookGetShooter() == client.player) {
             return true;
          }
       }
@@ -359,79 +359,79 @@ public final class RocketBoost extends ClientModule {
    }
 
    private Boolean isFactorVisible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Normal) {
-         flag = true;
+      boolean newIsSpeed;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.Normal) {
+         newIsSpeed = true;
       } else {
-         flag = false;
+         newIsSpeed = false;
       }
 
-      return flag;
+      return newIsSpeed;
    }
 
    private Boolean isSpeedVisible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Normal) {
-         flag = true;
+      boolean oldIsSpeed;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.Normal) {
+         oldIsSpeed = true;
       } else {
-         flag = false;
+         oldIsSpeed = false;
       }
 
-      return flag;
+      return oldIsSpeed;
    }
 
    private Boolean isBaseSpeedVisible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Normal) {
-         flag = true;
+      boolean nextIsVelocity;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.Normal) {
+         nextIsVelocity = true;
       } else {
-         flag = false;
+         nextIsVelocity = false;
       }
 
-      return flag;
+      return nextIsVelocity;
    }
 
    private Boolean isVelocityVisible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Grim) {
-         flag = true;
+      boolean targetIsVelocity;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.MOVEMENT8) {
+         targetIsVelocity = true;
       } else {
-         flag = false;
+         targetIsVelocity = false;
       }
 
-      return flag;
+      return targetIsVelocity;
    }
 
    private Boolean isCompensationVisible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Grim) {
-         flag = true;
+      boolean isSetting164;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.MOVEMENT8) {
+         isSetting164 = true;
       } else {
-         flag = false;
+         isSetting164 = false;
       }
 
-      return flag;
+      return isSetting164;
    }
 
    private Boolean isNumberSetting2Visible() {
-      boolean flag;
-      if (this.mode.atx() == RocketBoostNormalDirectMode.Grim) {
-         flag = true;
+      boolean isSetting165;
+      if (this.mode.getValue() == RocketBoostNormalDirectMode.MOVEMENT8) {
+         isSetting165 = true;
       } else {
-         flag = false;
+         isSetting165 = false;
       }
 
-      return flag;
+      return isSetting165;
    }
 
    private Boolean isNumberSetting1Visible() {
-      boolean flag;
-      if (this.mode.atx() != RocketBoostNormalDirectMode.Direct && this.mode.atx() != RocketBoostNormalDirectMode.Grim) {
-         flag = false;
+      boolean isSetting166;
+      if (this.mode.getValue() != RocketBoostNormalDirectMode.Direct && this.mode.getValue() != RocketBoostNormalDirectMode.MOVEMENT8) {
+         isSetting166 = false;
       } else {
-         flag = true;
+         isSetting166 = true;
       }
 
-      return flag;
+      return isSetting166;
    }
 }

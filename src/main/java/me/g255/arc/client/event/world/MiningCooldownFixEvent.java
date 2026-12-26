@@ -1,9 +1,9 @@
 package me.g255.arc.client.event.world;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class MiningCooldownFixEvent extends Event {
-   public static boolean ea;
+   public static boolean otherIsMineTarget;
 }

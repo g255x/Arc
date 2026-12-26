@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum SelfTrapOption {
-   a_,
-   b;
+   SELFTRAPOPTION,
+   otherSELFTRAPOPTION;
 
-   private static final SelfTrapOption[] c = new SelfTrapOption[]{a_, b};
-   private static final long a = 0L;
+   private static final SelfTrapOption[] value20 = new SelfTrapOption[]{SELFTRAPOPTION, otherSELFTRAPOPTION};
+   private static final long prevTimestamp = 0L;
 
-   private static SelfTrapOption[] me() {
-      return new SelfTrapOption[]{a_, b};
+   private static SelfTrapOption[] createValue59() {
+      return new SelfTrapOption[]{SELFTRAPOPTION, otherSELFTRAPOPTION};
    }
 }

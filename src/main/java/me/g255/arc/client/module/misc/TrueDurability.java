@@ -6,20 +6,20 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class TrueDurability extends ClientModule {
-   public static boolean ba;
+   public static boolean isModule46;
 
    public TrueDurability() {
-      super("TrueDurability", "Displays the true durability of unbreakable items", ModuleCategory.MISC);
+      super("TrueDurability", "Displays the true durability of unbreakable items", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onInitItem(InitItemEvent initItemEvent) {
-      int n = initItemEvent.abL();
-      if (initItemEvent.abM() < 0) {
-         n = initItemEvent.abM();
+      int module305 = initItemEvent.getEvent31();
+      if (initItemEvent.getEvent32() < 0) {
+         module305 = initItemEvent.getEvent32();
       }
 
-      initItemEvent.aim();
-      initItemEvent.abN(n);
+      initItemEvent.cancel();
+      initItemEvent.getValue50(module305);
    }
 }

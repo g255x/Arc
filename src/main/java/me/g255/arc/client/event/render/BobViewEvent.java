@@ -1,33 +1,33 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.client.util.math.MatrixStack;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class BobViewEvent extends Event {
    private final MatrixStack matrices;
-   private final float b;
-   private float c;
+   private final float event50;
+   private float event51;
 
-   public BobViewEvent(MatrixStack matrices2, float f) {
+   public BobViewEvent(MatrixStack matrices2, float event223) {
       this.matrices = matrices2;
-      this.b = f;
+      this.event50 = event223;
    }
 
-   public float JY() {
-      return this.c;
+   public float computeEvent20() {
+      return this.event51;
    }
 
-   public void JZ(float f) {
-      this.c = f;
+   public void computeEvent21(float event224) {
+      this.event51 = event224;
    }
 
    public MatrixStack getMatrices() {
       return this.matrices;
    }
 
-   public float Kb() {
-      return this.b;
+   public float computeMatrix6() {
+      return this.event50;
    }
 }

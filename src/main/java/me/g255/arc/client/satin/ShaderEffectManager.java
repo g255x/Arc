@@ -9,13 +9,13 @@ public interface ShaderEffectManager {
       return ReloadableShaderEffectManager.INSTANCE;
    }
 
-   ManagedShaderEffect manage(Identifier var1);
+   ManagedShaderEffect manage(Identifier shader163);
 
-   ManagedShaderEffect manage(Identifier var1, Consumer var2);
+   ManagedShaderEffect manage(Identifier shader164, Consumer shader165);
 
-   ManagedCoreShader manageCoreShader(Identifier var1);
+   ManagedCoreShader manageCoreShader(Identifier shader166);
 
-   ManagedCoreShader manageCoreShader(Identifier var1, VertexFormat var2);
+   ManagedCoreShader manageCoreShader(Identifier shader167, VertexFormat shader168);
 
-   ManagedCoreShader manageCoreShader(Identifier var1, VertexFormat var2, Consumer var3);
+   ManagedCoreShader manageCoreShader(Identifier shader169, VertexFormat shader170, Consumer shader171);
 }

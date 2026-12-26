@@ -1,12 +1,12 @@
 package me.g255.arc.client.model.render;
 
 public enum AntiAliasingOption {
-   a_;
+   ANTIALIASINGOPTION;
 
-   private static final AntiAliasingOption[] b = new AntiAliasingOption[]{a_};
-   private static final long a = 0L;
+   private static final AntiAliasingOption[] value26 = new AntiAliasingOption[]{ANTIALIASINGOPTION};
+   private static final long currentTimestamp = 0L;
 
-   private static AntiAliasingOption[] CX() {
-      return new AntiAliasingOption[]{a_};
+   private static AntiAliasingOption[] createValue4() {
+      return new AntiAliasingOption[]{ANTIALIASINGOPTION};
    }
 }

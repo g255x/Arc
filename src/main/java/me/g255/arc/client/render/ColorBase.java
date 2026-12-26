@@ -1,56 +1,56 @@
 package me.g255.arc.client.render;
 
 import java.awt.Color;
-import me.g255.arc.client.api.UnidentifiedInterface13;
+import me.g255.arc.client.api.RenderInputHandler;
 import me.g255.arc.client.model.render.Easing;
 import me.g255.arc.client.module.client.UI;
 import me.g255.arc.client.utils.render.ColorUtils;
 import me.g255.arc.client.utils.render.ColorHelper2;
 import me.g255.arc.client.utils.render.RenderHelper2;
 
-public abstract class ColorBase extends BufferVertexBase implements UnidentifiedInterface13 {
+public abstract class ColorBase extends BufferVertexBase implements RenderInputHandler {
    public final RenderHelper2 renderHelper2;
    public final ColorHelper2 colorHelper2 = new ColorHelper2();
-   private static final Color o = new Color(255, 255, 255, 40);
-   private static final Color p = new Color(0, 0, 0, 0);
-   private static final long a = 0L;
-   private static final long h = 0L;
+   private static final Color module145 = new Color(255, 255, 255, 40);
+   private static final Color module146 = new Color(0, 0, 0, 0);
+   private static final long module144 = 0L;
+   private static final long color6 = 0L;
 
-   public ColorBase(RenderHelper2 renderHelper22, float f, float f2, float f3) {
+   public ColorBase(RenderHelper2 renderHelper22, float color630, float color631, float color632) {
       this.renderHelper2 = renderHelper22;
-      this.j = f;
-      this.k = f2;
-      this.l = f3;
-      this.m = 13.0F;
+      this.module140 = color630;
+      this.module141 = color631;
+      this.module142 = color632;
+      this.module143 = 13.0F;
    }
 
-   public Color jj(boolean flag, boolean flag2) {
+   public Color createColor49(boolean isColor33, boolean isColor34) {
       Color color;
-      if (flag) {
-         int n = UI.atK().atW(this.k);
-         if (flag2) {
-            color = new Color(ColorUtils.iG(n, 200), true);
+      if (isColor33) {
+         int color633 = UI.createSetting81().getColor20(this.module141);
+         if (isColor34) {
+            color = new Color(ColorUtils.createColor43(color633, 200), true);
          } else {
-            color = new Color(ColorUtils.iG(n, 160), true);
+            color = new Color(ColorUtils.createColor43(color633, 160), true);
          }
-      } else if (flag2) {
-         int n2 = UI.atK().atW(this.k);
-         color = new Color(ColorUtils.iG(n2, 60), true);
+      } else if (isColor34) {
+         int color634 = UI.createSetting81().getColor20(this.module141);
+         color = new Color(ColorUtils.createColor43(color634, 60), true);
       } else {
-         color = p;
+         color = module146;
       }
 
-      return this.colorHelper2.arQ(color, 150L, Easing.QUINT_OUT);
+      return this.colorHelper2.createColor32(color, 150L, Easing.QUINT_OUT);
    }
 
    @Override
-   public abstract void UU(int var1, int var2, int var3);
+   public abstract void drawPanelHeader(int color635, int color636, int color637);
 
    @Override
-   public abstract void UV();
+   public abstract void drawPanelFooter();
 
    @Override
-   public abstract void UW(int var1);
+   public abstract void drawPanelButton(int color638);
 
    public RenderHelper2 getRenderHelper2() {
       return this.renderHelper2;

@@ -4,33 +4,33 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.UnknownEvent2;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderEvent11 extends UnknownEvent2 {
    private final Text text;
    private final DrawContext context;
    private final TextRenderer textRenderer;
-   private final double d;
-   private final double e;
-   private final int f;
-   public static boolean er;
+   private final double event61;
+   private final double event62;
+   private final int event63;
+   public static boolean isEvent117;
 
-   public RenderEvent11(Text text2, DrawContext context2, TextRenderer textRenderer2, double d2, double d3, int n) {
+   public RenderEvent11(Text event237, DrawContext context2, TextRenderer textRenderer2, double event238, double event239, int event240) {
       this.context = context2;
       this.textRenderer = textRenderer2;
-      this.text = text2;
-      this.d = d2;
-      this.e = d3;
-      this.f = n;
+      this.text = event237;
+      this.event61 = event238;
+      this.event62 = event239;
+      this.event63 = event240;
    }
 
    public DrawContext getContext() {
       return this.context;
    }
 
-   public MatrixStack afk() {
+   public MatrixStack renderMatrix32() {
       return this.context.getMatrices();
    }
 
@@ -38,16 +38,16 @@ public class RenderEvent11 extends UnknownEvent2 {
       return this.textRenderer;
    }
 
-   public double afm() {
-      return this.d;
+   public double computeMatrix12() {
+      return this.event61;
    }
 
-   public double afn() {
-      return this.e;
+   public double computeAmount2() {
+      return this.event62;
    }
 
-   public int afo() {
-      return this.f;
+   public int computeValue5() {
+      return this.event63;
    }
 
    public Text getText() {

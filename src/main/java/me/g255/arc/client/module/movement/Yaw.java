@@ -14,8 +14,8 @@ import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Yaw extends ClientModule {
-   Setting lock = this.registerSetting(new BooleanSetting("Lock", "Locks the yaw in cardinal direction", false));
-   public static boolean ep;
+   Setting module94 = this.registerSetting(new BooleanSetting("Lock", "Locks the yaw in cardinal direction", false));
+   public static boolean isModule62;
 
    public Yaw() {
       super("Yaw", "Locks player yaw to a cardinal axis", ModuleCategory.MOVEMENT);
@@ -23,31 +23,31 @@ public class Yaw extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         float f = Math.round(client.player.getYaw() / 45.0F) * 45.0F;
-         Entity entity2 = client.player.getVehicle();
-         if (entity2 != null) {
-            entity2.setYaw(f);
-            if (entity2 instanceof LlamaEntity) {
-               ((LlamaEntity)entity2).setHeadYaw(f);
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         float setting598 = Math.round(client.player.getYaw() / 45.0F) * 45.0F;
+         Entity event1323 = client.player.getVehicle();
+         if (event1323 != null) {
+            event1323.setYaw(setting598);
+            if (event1323 instanceof LlamaEntity) {
+               ((LlamaEntity)event1323).setHeadYaw(setting598);
             }
 
             return;
          }
 
-         client.player.setYaw(f);
-         client.player.setHeadYaw(f);
+         client.player.setYaw(setting598);
+         client.player.setHeadYaw(setting598);
       }
    }
 
    @EventListener
    public void onChangeLookDirection(ChangeLookDirectionEvent changeLookDirectionEvent) {
-      if ((Boolean)this.lock.atx()) {
-         changeLookDirectionEvent.aim();
-         float f = (float)changeLookDirectionEvent.kR() * 0.15F;
-         ClientPlayerEntity temp = client.player;
-         float f2 = MathHelper.clamp(client.player.getPitch() + f, -90.0F, 90.0F);
-         temp.setPitch(f2);
+      if ((Boolean)this.module94.getValue()) {
+         changeLookDirectionEvent.cancel();
+         float event1324 = (float)changeLookDirectionEvent.computeEntity7() * 0.15F;
+         ClientPlayerEntity event1325 = client.player;
+         float event1326 = MathHelper.clamp(client.player.getPitch() + event1324, -90.0F, 90.0F);
+         event1325.setPitch(event1326);
       }
    }
 }

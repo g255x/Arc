@@ -4,91 +4,91 @@ public enum AutoCrystalPlaceBreakMode {
    PLACE,
    BREAK,
    ROTATE,
-   MISC,
-   Calc,
-   BASE,
+   newCRYSTAL,
+   oldCRYSTAL,
+   CRYSTAL2,
    RENDER;
 
-   private static final AutoCrystalPlaceBreakMode[] h = Ap();
+   private static final AutoCrystalPlaceBreakMode[] crystal6 = createCrystal4();
 
-   public boolean Ai() {
-      boolean flag;
+   public boolean isCrystal() {
+      boolean isCrystal48;
       if (this == PLACE) {
-         flag = true;
+         isCrystal48 = true;
       } else {
-         flag = false;
+         isCrystal48 = false;
       }
 
-      return flag;
+      return isCrystal48;
    }
 
-   public boolean Aj() {
-      boolean flag;
+   public boolean isFlag2() {
+      boolean isFlag87;
       if (this == BREAK) {
-         flag = true;
+         isFlag87 = true;
       } else {
-         flag = false;
+         isFlag87 = false;
       }
 
-      return flag;
+      return isFlag87;
    }
 
-   public boolean Ak() {
-      boolean flag;
+   public boolean isFlag3() {
+      boolean isFlag88;
       if (this == ROTATE) {
-         flag = true;
+         isFlag88 = true;
       } else {
-         flag = false;
+         isFlag88 = false;
       }
 
-      return flag;
+      return isFlag88;
    }
 
-   public boolean Al() {
-      boolean flag;
-      if (this == MISC) {
-         flag = true;
+   public boolean isFlag4() {
+      boolean isFlag89;
+      if (this == newCRYSTAL) {
+         isFlag89 = true;
       } else {
-         flag = false;
+         isFlag89 = false;
       }
 
-      return flag;
+      return isFlag89;
    }
 
-   public boolean Am() {
-      boolean flag;
-      if (this == Calc) {
-         flag = true;
+   public boolean isFlag5() {
+      boolean isFlag90;
+      if (this == oldCRYSTAL) {
+         isFlag90 = true;
       } else {
-         flag = false;
+         isFlag90 = false;
       }
 
-      return flag;
+      return isFlag90;
    }
 
-   public boolean An() {
-      boolean flag;
-      if (this == BASE) {
-         flag = true;
+   public boolean isFlag6() {
+      boolean isFlag91;
+      if (this == CRYSTAL2) {
+         isFlag91 = true;
       } else {
-         flag = false;
+         isFlag91 = false;
       }
 
-      return flag;
+      return isFlag91;
    }
 
-   public boolean Ao() {
-      boolean flag;
+   public boolean isCrystal2() {
+      boolean isCrystal49;
       if (this == RENDER) {
-         flag = true;
+         isCrystal49 = true;
       } else {
-         flag = false;
+         isCrystal49 = false;
       }
 
-      return flag;
+      return isCrystal49;
    }
 
-   private static AutoCrystalPlaceBreakMode[] Ap() {
-      return new AutoCrystalPlaceBreakMode[]{PLACE, BREAK, ROTATE, MISC, Calc, BASE, RENDER};
+   private static AutoCrystalPlaceBreakMode[] createCrystal4() {
+      return new AutoCrystalPlaceBreakMode[]{PLACE, BREAK, ROTATE, newCRYSTAL, oldCRYSTAL, CRYSTAL2, RENDER};
    }
 }

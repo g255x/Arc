@@ -4,34 +4,34 @@ public enum DisablerNewDisablerMode {
    Disabler,
    NewDisabler,
    Strict,
-   Time,
-   None;
+   DISABLERNEWDISABLERMODE,
+   otherDISABLERNEWDISABLERMODE;
 
-   private static final DisablerNewDisablerMode[] f = FY();
+   private static final DisablerNewDisablerMode[] value24 = createValue8();
 
-   public boolean FW() {
-      boolean flag;
-      if (this != Strict && this != Time && this != NewDisabler) {
-         flag = false;
+   public boolean isFlag17() {
+      boolean isFlag92;
+      if (this != Strict && this != DISABLERNEWDISABLERMODE && this != NewDisabler) {
+         isFlag92 = false;
       } else {
-         flag = true;
+         isFlag92 = true;
       }
 
-      return flag;
+      return isFlag92;
    }
 
-   public boolean FX() {
-      boolean flag;
-      if (this != Strict && this != Time) {
-         flag = false;
+   public boolean isFlag18() {
+      boolean isFlag93;
+      if (this != Strict && this != DISABLERNEWDISABLERMODE) {
+         isFlag93 = false;
       } else {
-         flag = true;
+         isFlag93 = true;
       }
 
-      return flag;
+      return isFlag93;
    }
 
-   private static DisablerNewDisablerMode[] FY() {
-      return new DisablerNewDisablerMode[]{Disabler, NewDisabler, Strict, Time, None};
+   private static DisablerNewDisablerMode[] createValue8() {
+      return new DisablerNewDisablerMode[]{Disabler, NewDisabler, Strict, DISABLERNEWDISABLERMODE, otherDISABLERNEWDISABLERMODE};
    }
 }

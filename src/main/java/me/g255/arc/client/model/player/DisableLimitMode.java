@@ -5,9 +5,9 @@ public enum DisableLimitMode {
    Limit,
    Force;
 
-   private static final DisableLimitMode[] d = aib();
+   private static final DisableLimitMode[] nextPlayer = createPlayer8();
 
-   private static DisableLimitMode[] aib() {
+   private static DisableLimitMode[] createPlayer8() {
       return new DisableLimitMode[]{Disable, Limit, Force};
    }
 }

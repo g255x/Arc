@@ -13,10 +13,10 @@ public class FoliageColorsMixin {
    @Inject(method = "getDefaultColor()I", at = @At("HEAD"), cancellable = true)
    private static void hookGetDefaultColor(CallbackInfoReturnable callbackInfoReturnable) {
       GetDefaultColorEvent getDefaultColorEvent = new GetDefaultColorEvent();
-      EventBusImpl.INSTANCE.rC(getDefaultColorEvent);
-      if (getDefaultColorEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getDefaultColorEvent);
+      if (getDefaultColorEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getDefaultColorEvent.MQ());
+         callbackInfoReturnable.setReturnValue(getDefaultColorEvent.computeEvent27());
       }
    }
 }

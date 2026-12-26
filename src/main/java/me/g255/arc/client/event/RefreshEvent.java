@@ -7,7 +7,7 @@ public class RefreshEvent extends Event {
    private CommandDispatcher commandDispatcher;
    private CommandSource commandSource;
    private String text;
-   public static boolean aj;
+   public static boolean isEvent50;
 
    public String getText() {
       return this.text;

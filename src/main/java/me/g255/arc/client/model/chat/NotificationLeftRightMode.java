@@ -1,14 +1,14 @@
 package me.g255.arc.client.model.chat;
 
 public enum NotificationLeftRightMode {
-   Left,
+   CHAT,
    Right,
    Middle,
-   Auto;
+   otherCHAT;
 
-   private static final NotificationLeftRightMode[] e = da();
+   private static final NotificationLeftRightMode[] chat = createChat12();
 
-   private static NotificationLeftRightMode[] da() {
-      return new NotificationLeftRightMode[]{Left, Right, Middle, Auto};
+   private static NotificationLeftRightMode[] createChat12() {
+      return new NotificationLeftRightMode[]{CHAT, Right, Middle, otherCHAT};
    }
 }

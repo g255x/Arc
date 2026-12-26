@@ -7,13 +7,13 @@ import me.g255.arc.client.event.Event;
 
 public class RenderEvent9 extends Event {
    private final BlockEntity blockEntity;
-   public static boolean el;
+   public static boolean isEvent123;
 
    public RenderEvent9(BlockEntity blockEntity2) {
       this.blockEntity = blockEntity2;
    }
 
-   public BlockPos TZ() {
+   public BlockPos computeEvent42() {
       return this.blockEntity.getPos();
    }
 
@@ -21,7 +21,7 @@ public class RenderEvent9 extends Event {
       return this.blockEntity;
    }
 
-   public BlockState Ub() {
+   public BlockState computePosition16() {
       return this.blockEntity.getCachedState();
    }
 }

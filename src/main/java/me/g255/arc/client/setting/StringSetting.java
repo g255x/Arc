@@ -5,24 +5,24 @@ import com.google.gson.JsonObject;
 import java.util.function.Supplier;
 
 public class StringSetting extends Setting {
-   public static boolean bc;
+   public static boolean isSetting95;
 
-   public StringSetting(String str, String str2, String str3) {
-      super(str, str2, str3);
+   public StringSetting(String str, String setting912, String setting913) {
+      super(str, setting912, setting913);
    }
 
-   public StringSetting(String str, String str2, String str3, Supplier supplier) {
-      super(str, str2, str3, supplier);
+   public StringSetting(String str, String setting914, String setting915, Supplier supplier) {
+      super(str, setting914, setting915, supplier);
    }
 
    @Override
-   public JsonObject LT(int n, int n2, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '↎');
-      jsonObject.addProperty("value", (String)this.atx());
+   public JsonObject encodeConfigValue(int setting916, int setting917, char setting918) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '↎');
+      jsonObject.addProperty("value", (String)this.getValue());
       return jsonObject;
    }
 
-   public String nC(JsonObject jsonObject) {
+   public String computeConfig22(JsonObject jsonObject) {
       if (!jsonObject.has("value")) {
          return null;
       }
@@ -32,7 +32,7 @@ public class StringSetting extends Setting {
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.nC(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.computeConfig22(jsonObject);
    }
 }

@@ -9,7 +9,7 @@ import me.g255.arc.client.utils.render.GifHudRenderer;
 
 /** HUD 元素：屏幕动图（移植自 Arc_1 AnimatedGif），位置交给 HUD 编辑器拖拽。 */
 public class GifHud extends RenderModule {
-   private final Setting mode = this.registerSetting(new EnumSetting("GIF-Image", "The GIF to display", GifHudMode.Cat, GifHudMode.values()));
+   private final Setting mode = this.registerSetting(new EnumSetting("GIF-Image", "The GIF to display", GifHudMode.FILE, GifHudMode.values()));
    private final Setting width = this.registerSetting(new NumberSetting("Width", "GIF display width", 50, 100, 500));
 
    public GifHud() {
@@ -17,26 +17,26 @@ public class GifHud extends RenderModule {
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
-      GifHudMode gifHudMode = (GifHudMode)this.mode.atx();
-      GifHudRenderer.draw(context, gifHudMode.getFileName(), (int)this.add(), (int)this.ade(), this.gifWidth());
+   public void render(DrawContext context) {
+      GifHudMode gifHudMode = (GifHudMode)this.mode.getValue();
+      GifHudRenderer.draw(context, gifHudMode.getFileName(), (int)this.add(), (int)this.computeSetting21(), this.gifWidth());
    }
 
    @Override
-   public float adl() {
+   public float getCornerOffsetX() {
       return this.gifWidth();
    }
 
    @Override
-   public float adm() {
-      return this.gifWidth() * GifHudRenderer.aspect(((GifHudMode)this.mode.atx()).getFileName());
+   public float getCornerOffsetY() {
+      return this.gifWidth() * GifHudRenderer.aspect(((GifHudMode)this.mode.getValue()).getFileName());
    }
 
    private int gifWidth() {
-      return ((Number)this.width.atx()).intValue();
+      return ((Number)this.width.getValue()).intValue();
    }
 }

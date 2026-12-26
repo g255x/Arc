@@ -1,9 +1,9 @@
 package me.g255.arc.client.event.render;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class DrawTextWithShadowHookEvent extends Event {
-   public static boolean dp;
+   public static boolean isEvent101;
 }

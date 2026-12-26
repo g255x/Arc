@@ -1,29 +1,29 @@
 package me.g255.arc.client.utils.world;
 
 import net.minecraft.util.math.BlockPos;
-import me.g255.arc.client.utils.UnidentifiedHelper12;
+import me.g255.arc.client.utils.MutableVec3d;
 
 public class BlockPosHelper {
-   public double a_;
-   public double b;
-   public double c;
-   public double d;
-   public double e;
-   public double f;
-   public static boolean a;
+   public double currentPosition;
+   public double lastPosition;
+   public double firstPosition;
+   public double tempPosition;
+   public double newPosition;
+   public double oldPosition;
+   public static boolean currentIsPosition;
 
-   public BlockPosHelper(double d2, double d3, double d4, double d5, double d6, int n, double d7) {
-      if (n > 0) {
-         this.a_ = Math.min(d2, d5);
-         this.b = Math.min(d3, d6);
-         if (n > 0 && n >= 0) {
-            this.c = Math.min(d4, d7);
-            if (n >= 0) {
-               this.d = Math.max(d2, d5);
-               this.e = Math.max(d3, d6);
-               if (n >= 0) {
-                  this.f = Math.max(d4, d7);
-                  if (n >= 0) {
+   public BlockPosHelper(double position545, double position546, double position547, double position548, double position549, int position550, double position551) {
+      if (position550 > 0) {
+         this.currentPosition = Math.min(position545, position548);
+         this.lastPosition = Math.min(position546, position549);
+         if (position550 > 0 && position550 >= 0) {
+            this.firstPosition = Math.min(position547, position551);
+            if (position550 >= 0) {
+               this.tempPosition = Math.max(position545, position548);
+               this.newPosition = Math.max(position546, position549);
+               if (position550 >= 0) {
+                  this.oldPosition = Math.max(position547, position551);
+                  if (position550 >= 0) {
                      return;
                   }
                }
@@ -32,53 +32,53 @@ public class BlockPosHelper {
       }
    }
 
-   public BlockPosHelper(BlockPos pos, int n, char c2, char c3) {
+   public BlockPosHelper(BlockPos pos, int position552, char position553, char position554) {
       this((double)pos.getX(), (double)pos.getY(), (double)pos.getZ(), (double)(pos.getX() + 1), (double)(pos.getY() + 1), 585733871, (double)(pos.getZ() + 1));
    }
 
-   public BlockPosHelper(UnidentifiedHelper12 unidentifiedHelper12, UnidentifiedHelper12 unidentifiedHelper122) {
-      this(unidentifiedHelper12.a_, unidentifiedHelper12.b_, unidentifiedHelper12.c, unidentifiedHelper122.a_, unidentifiedHelper122.b_, 585733871, unidentifiedHelper122.c);
+   public BlockPosHelper(MutableVec3d unidentifiedHelper12, MutableVec3d unidentifiedHelper122) {
+      this(unidentifiedHelper12.movement18, unidentifiedHelper12.movement20, unidentifiedHelper12.movement21, unidentifiedHelper122.movement18, unidentifiedHelper122.movement20, 585733871, unidentifiedHelper122.movement21);
    }
 
-   public BlockPosHelper pU() {
-      double d2 = Math.min(this.a_, this.d);
-      double d3 = Math.min(this.b, this.e);
-      double d4 = Math.min(this.c, this.f);
-      double d5 = Math.max(this.a_, this.d);
-      double d6 = Math.max(this.b, this.e);
-      double d7 = Math.max(this.c, this.f);
-      this.a_ = d2;
-      this.b = d3;
-      this.c = d4;
-      this.d = d5;
-      this.e = d6;
-      this.f = d7;
+   public BlockPosHelper computePosition27() {
+      double position555 = Math.min(this.currentPosition, this.tempPosition);
+      double position556 = Math.min(this.lastPosition, this.newPosition);
+      double position557 = Math.min(this.firstPosition, this.oldPosition);
+      double position558 = Math.max(this.currentPosition, this.tempPosition);
+      double position559 = Math.max(this.lastPosition, this.newPosition);
+      double position560 = Math.max(this.firstPosition, this.oldPosition);
+      this.currentPosition = position555;
+      this.lastPosition = position556;
+      this.firstPosition = position557;
+      this.tempPosition = position558;
+      this.newPosition = position559;
+      this.oldPosition = position560;
       return this;
    }
 
-   public BlockPosHelper pV(double d2, double d3, double d4) {
-      this.a_ += d2;
-      this.b += d3;
-      this.c += d4;
+   public BlockPosHelper getPosition14(double position561, double position562, double position563) {
+      this.currentPosition += position561;
+      this.lastPosition += position562;
+      this.firstPosition += position563;
       return this;
    }
 
-   public BlockPosHelper pW(double d2, double d3, double d4) {
-      this.d += d2;
-      this.e += d3;
-      this.f += d4;
+   public BlockPosHelper getPosition15(double position564, double position565, double position566) {
+      this.tempPosition += position564;
+      this.newPosition += position565;
+      this.oldPosition += position566;
       return this;
    }
 
-   public UnidentifiedHelper12 pX() {
-      return a(this.d, this.e, this.f);
+   public MutableVec3d createPosition51() {
+      return createPosition(this.tempPosition, this.newPosition, this.oldPosition);
    }
 
-   public UnidentifiedHelper12 pY() {
-      return a(this.a_, this.b, this.c);
+   public MutableVec3d createValue65() {
+      return createPosition(this.currentPosition, this.lastPosition, this.firstPosition);
    }
 
-   private static UnidentifiedHelper12 a(double d2, double d3, double d4) {
-      return new UnidentifiedHelper12(d2, d3, d4);
+   private static MutableVec3d createPosition(double amount172, double amount173, double amount174) {
+      return new MutableVec3d(amount172, amount173, amount174);
    }
 }

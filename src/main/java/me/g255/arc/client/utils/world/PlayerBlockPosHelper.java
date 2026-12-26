@@ -9,27 +9,27 @@ import me.g255.arc.client.utils.player.StackStateUtils;
 
 public class PlayerBlockPosHelper {
    public final StopwatchImpl stopwatchImpl;
-   private final int b;
+   private final int position12;
    public BlockPos pos;
-   public double d;
-   public boolean e;
-   public boolean f;
-   public static boolean a;
+   public double position13;
+   public boolean isPosition65;
+   public boolean isPosition66;
+   public static boolean oldIsPosition;
 
-   public PlayerBlockPosHelper(BlockPos pos2, int n, boolean flag) {
-      this.pos = pos2;
-      this.b = n;
-      this.d = Math.max(StackStateUtils.ald(pos2, flag), 50.0);
+   public PlayerBlockPosHelper(BlockPos position685, int position686, boolean isPosition120) {
+      this.pos = position685;
+      this.position12 = position686;
+      this.position13 = Math.max(StackStateUtils.getWidget15(position685, isPosition120), 50.0);
       this.stopwatchImpl = new StopwatchImpl();
    }
 
-   public PlayerEntity MT() {
-      int n = this.b;
-      Entity entity2 = Mc.client.world.getEntityById(n);
-      return (Entity)entity2 instanceof PlayerEntity ? (PlayerEntity)entity2 : null;
+   public PlayerEntity createPosition7() {
+      int position687 = this.position12;
+      Entity position688 = Mc.client.world.getEntityById(position687);
+      return (Entity)position688 instanceof PlayerEntity ? (PlayerEntity)position688 : null;
    }
 
-   public double MU() {
-      return Math.min(this.stopwatchImpl.afs() / this.d, 1.0);
+   public double createTimestamp2() {
+      return Math.min(this.stopwatchImpl.getElapsedTime() / this.position13, 1.0);
    }
 }

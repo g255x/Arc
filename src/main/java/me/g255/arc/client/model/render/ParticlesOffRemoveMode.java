@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.render;
 
 public enum ParticlesOffRemoveMode {
-   OFF,
+   prevCOLOR,
    REMOVE,
    COLOR;
 
-   private static final ParticlesOffRemoveMode[] d = yw();
+   private static final ParticlesOffRemoveMode[] lastColor = createColor58();
 
-   private static ParticlesOffRemoveMode[] yw() {
-      return new ParticlesOffRemoveMode[]{OFF, REMOVE, COLOR};
+   private static ParticlesOffRemoveMode[] createColor58() {
+      return new ParticlesOffRemoveMode[]{prevCOLOR, REMOVE, COLOR};
    }
 }

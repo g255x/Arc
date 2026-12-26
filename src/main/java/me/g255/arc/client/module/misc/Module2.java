@@ -6,11 +6,11 @@ import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Module2 extends ClientModule {
-   private static final long a = 0L;
-   private static final String b = null;
+   private static final long module55 = 0L;
+   private static final String module56 = null;
 
    public Module2() {
-      super(b, "", ModuleCategory.MISC);
+      super(module56, "", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
@@ -18,6 +18,6 @@ public class Module2 extends ClientModule {
    }
 
    @Override
-   protected void awd() {
+   protected void onDisable() {
    }
 }

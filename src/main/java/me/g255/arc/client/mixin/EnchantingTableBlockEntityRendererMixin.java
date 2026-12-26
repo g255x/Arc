@@ -30,10 +30,10 @@ public class EnchantingTableBlockEntityRendererMixin {
       ),
       cancellable = true
    )
-   private void hookRender(EnchantingTableBlockEntity enchantingTableBlockEntity, float f, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, int n2, CallbackInfo callbackInfo) {
+   private void hookRender(EnchantingTableBlockEntity enchantingTableBlockEntity, float event507, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event508, int event509, CallbackInfo callbackInfo) {
       RenderEvent10 renderEvent10 = new RenderEvent10();
-      EventBusImpl.INSTANCE.rC(renderEvent10);
-      if (renderEvent10.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderEvent10);
+      if (renderEvent10.isCancelled()) {
          callbackInfo.cancel();
          matrices.pop();
       }

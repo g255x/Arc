@@ -1,12 +1,12 @@
 package me.g255.arc.client.model.render;
 
 public enum RenderTestOption {
-   a_;
+   RENDERTESTOPTION;
 
-   private static final RenderTestOption[] b = new RenderTestOption[]{a_};
-   private static final long a = 0L;
+   private static final RenderTestOption[] value43 = new RenderTestOption[]{RENDERTESTOPTION};
+   private static final long newTimestamp = 0L;
 
-   private static RenderTestOption[] Ws() {
-      return new RenderTestOption[]{a_};
+   private static RenderTestOption[] createValue24() {
+      return new RenderTestOption[]{RENDERTESTOPTION};
    }
 }

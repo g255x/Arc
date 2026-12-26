@@ -39,9 +39,9 @@ public class TextRadar extends RenderModule {
    Setting booleanSetting5 = this.registerSetting(new BooleanSetting("Distance", "", true));
    Setting colorSetting1_1 = this.registerSetting(new ColorSetting("Color", "The color for player", new Color(16777215), false, false));
    Setting ignoreNakeds = this.registerSetting(new BooleanSetting("IgnoreNakeds", "Ignore players with no items", false));
-   Setting xLocation = this.registerSetting(new EnumSetting("X-Location", "", LeftRightMode.Auto, LeftRightMode.values()));
+   Setting xLocation = this.registerSetting(new EnumSetting("X-Location", "", LeftRightMode.otherLEFTRIGHTMODE, LeftRightMode.values()));
    List list = new ArrayList();
-   int j;
+   int setting27;
 
    public TextRadar() {
       super("TextRadar", "");
@@ -49,115 +49,115 @@ public class TextRadar extends RenderModule {
    }
 
    @Override
-   public void adc(DrawContext context) {
-      float f = this.ade();
-      float f2 = this.add();
-      float f3 = RenderUtils.acF(" ");
-      if (this.xLocation.atx() == LeftRightMode.Right
-         || this.xLocation.atx() == LeftRightMode.Auto
+   public void render(DrawContext context) {
+      float offset7 = this.computeSetting21();
+      float offset8 = this.add();
+      float offset9 = RenderUtils.getTextWidth(" ");
+      if (this.xLocation.getValue() == LeftRightMode.Right
+         || this.xLocation.getValue() == LeftRightMode.otherLEFTRIGHTMODE
             && (
-               this.ads() == LeftMiddleMode.RIGHT
-                  || this.ads() == LeftMiddleMode.RIGHT_OFFSET
-                  || this.adi().isEmpty() && f2 > client.getWindow().getScaledWidth() / 2.0
+               this.getValue51() == LeftMiddleMode.RIGHT
+                  || this.getValue51() == LeftMiddleMode.RIGHT_OFFSET
+                  || this.getSetting27().isEmpty() && offset8 > client.getWindow().getScaledWidth() / 2.0
             )) {
-         f2 += this.j;
+         offset8 += this.setting27;
 
-         for (Iterator iterator2 = this.list.iterator(); iterator2.hasNext(); f += RenderUtils.acG()) {
-            List list2 = (List)iterator2.next();
-            float f4 = 0.0F;
-            Iterator iterator3 = list2.iterator();
+         for (Iterator offset10 = this.list.iterator(); offset10.hasNext(); offset7 += RenderUtils.getTextHeight()) {
+            List offset11 = (List)offset10.next();
+            float offset12 = 0.0F;
+            Iterator offset13 = offset11.iterator();
 
-            while (iterator3.hasNext()) {
-               Pair pair = (Pair)iterator3.next();
-               float f5 = RenderUtils.acF(((String)pair.getLeft()).trim());
-               this.adr(context, ((String)pair.getLeft()).trim(), f2 - f5 - f4, f + 1.0F, (Integer)pair.getRight());
-               f4 += f5 + f3;
+            while (offset13.hasNext()) {
+               Pair scale23 = (Pair)offset13.next();
+               float amount107 = RenderUtils.getTextWidth(((String)scale23.getLeft()).trim());
+               this.getColor16(context, ((String)scale23.getLeft()).trim(), offset8 - amount107 - offset12, offset7 + 1.0F, (Integer)scale23.getRight());
+               offset12 += amount107 + offset9;
             }
          }
       } else {
-         for (Iterator iterator4 = this.list.iterator(); iterator4.hasNext(); f += RenderUtils.acG()) {
-            List list3 = (List)iterator4.next();
-            float f6 = 0.0F;
-            Iterator iterator5 = list3.iterator();
+         for (Iterator iterator7 = this.list.iterator(); iterator7.hasNext(); offset7 += RenderUtils.getTextHeight()) {
+            List nextList = (List)iterator7.next();
+            float amount108 = 0.0F;
+            Iterator iterator8 = nextList.iterator();
 
-            while (iterator5.hasNext()) {
-               Pair pair2 = (Pair)iterator5.next();
-               float f7 = RenderUtils.acF(((String)pair2.getLeft()).trim());
-               this.adr(context, ((String)pair2.getLeft()).trim(), f2 + f6, f + 1.0F, (Integer)pair2.getRight());
-               f6 += f7 + f3;
+            while (iterator8.hasNext()) {
+               Pair value134 = (Pair)iterator8.next();
+               float amount109 = RenderUtils.getTextWidth(((String)value134.getLeft()).trim());
+               this.getColor16(context, ((String)value134.getLeft()).trim(), offset8 + amount108, offset7 + 1.0F, (Integer)value134.getRight());
+               amount108 += amount109 + offset9;
             }
          }
       }
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
       this.list.clear();
-      this.j = 0;
+      this.setting27 = 0;
       ArrayList arrayList = new ArrayList(client.world.getPlayers());
       Comparator comparator = Comparator.comparingDouble(new ToDoubleFunction() {
          @Override
-         public double applyAsDouble(Object obj) {
-            return TextRadar.aad((AbstractClientPlayerEntity)obj);
+         public double applyAsDouble(Object setting835) {
+            return TextRadar.getDistance3((AbstractClientPlayerEntity)setting835);
          }
       });
       arrayList.sort(comparator);
-      Iterator iterator2 = arrayList.iterator();
+      Iterator setting836 = arrayList.iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerEntity player2 = (PlayerEntity)iterator2.next();
-         if ((!(Boolean)this.ignoreNakeds.atx() || !WorldUtils.NO(player2)) && (player2 != client.player || (Boolean)this.booleanSetting2_1.atx())) {
-            ArrayList arrayList2 = new ArrayList();
-            this.list.add(arrayList2);
+      while (setting836.hasNext()) {
+         PlayerEntity friend100 = (PlayerEntity)setting836.next();
+         if ((!(Boolean)this.ignoreNakeds.getValue() || !WorldUtils.isEntity2(friend100)) && (friend100 != client.player || (Boolean)this.booleanSetting2_1.getValue())) {
+            ArrayList setting837 = new ArrayList();
+            this.list.add(setting837);
             StringBuilder stringBuilder = new StringBuilder();
-            if ((Boolean)this.booleanSetting3.atx()) {
-               Formatting formatting = aab(player2);
+            if ((Boolean)this.booleanSetting3.getValue()) {
+               Formatting formatting = computeDamage5(friend100);
                stringBuilder.append(formatting);
-               DecimalFormat temp = bo;
-               double d = player2.getHealth() + player2.getAbsorptionAmount();
-               String str = temp.format(d);
+               DecimalFormat setting838 = module12;
+               double setting839 = friend100.getHealth() + friend100.getAbsorptionAmount();
+               String str = setting838.format(setting839);
                stringBuilder.append(str);
                stringBuilder.append(" ");
             }
 
             Formatting formatting2 = Formatting.RESET;
             stringBuilder.append(formatting2);
-            String str2 = player2.getName().getString();
-            stringBuilder.append(str2);
-            if ((Boolean)this.booleanSetting5.atx()) {
+            String setting840 = friend100.getName().getString();
+            stringBuilder.append(setting840);
+            if ((Boolean)this.booleanSetting5.getValue()) {
                stringBuilder.append(" ");
                Formatting formatting3 = Formatting.WHITE;
                stringBuilder.append(formatting3);
-               DecimalFormat decimalFormat = bo;
-               double d2 = client.player.distanceTo((Entity)player2);
-               String str3 = decimalFormat.format(d2);
-               stringBuilder.append(str3);
+               DecimalFormat decimalFormat = module12;
+               double setting841 = client.player.distanceTo((Entity)friend100);
+               String setting842 = decimalFormat.format(setting841);
+               stringBuilder.append(setting842);
                stringBuilder.append("m");
             }
 
-            if ((Boolean)this.booleanSetting4.atx()) {
-               int n = Managers.entityEntityStatusS2CPacketManager.acp(player2);
-               if (n > 0) {
+            if ((Boolean)this.booleanSetting4.getValue()) {
+               int friend101 = Managers.entityEntityStatusS2CPacketManager.createEvent37(friend100);
+               if (friend101 > 0) {
                   stringBuilder.append(" ");
-                  Formatting formatting4 = this.aac(n);
+                  Formatting formatting4 = this.getSetting22(friend101);
                   stringBuilder.append(formatting4);
                   stringBuilder.append("-");
-                  stringBuilder.append(n);
+                  stringBuilder.append(friend101);
                }
             }
 
-            int n2 = Managers.friendManager.awr(player2) ? ColorHelper.wx().wB().getRGB() : ((Color)this.colorSetting1_1.atx()).getRGB();
-            Pair pair = new Pair(stringBuilder.toString(), n2);
-            arrayList2.add(pair);
-            PotionTracker potionTracker = PotionTracker.Ec();
-            if (potionTracker != null && potionTracker.Ef()) {
-               List list2 = (List)potionTracker.getMap2().get(player2);
-               if (list2 != null && !list2.isEmpty()) {
+            int friend102 = Managers.friendManager.isColor21(friend100) ? ColorHelper.createFriend4().computeSetting34().getRGB() : ((Color)this.colorSetting1_1.getValue()).getRGB();
+            Pair friend103 = new Pair(stringBuilder.toString(), friend102);
+            setting837.add(friend103);
+            PotionTracker potionTracker = PotionTracker.createEvent12();
+            if (potionTracker != null && potionTracker.isFlag15()) {
+               List friend104 = (List)potionTracker.getMap2().get(friend100);
+               if (friend104 != null && !friend104.isEmpty()) {
                   HashMap hashMap = new HashMap();
-                  Iterator iterator3 = list2.iterator();
+                  Iterator friend105 = friend104.iterator();
 
-                  while (iterator3.hasNext()) {
-                     StatusEffectInstance statusEffectInstance = (StatusEffectInstance)iterator3.next();
+                  while (friend105.hasNext()) {
+                     StatusEffectInstance statusEffectInstance = (StatusEffectInstance)friend105.next();
                      RegistryEntry registryEntry = statusEffectInstance.getEffectType();
                      StatusEffectInstance statusEffectInstance2 = (StatusEffectInstance)hashMap.get(registryEntry);
                      if (statusEffectInstance2 == null
@@ -168,77 +168,77 @@ public class TextRadar extends RenderModule {
                      }
                   }
 
-                  iterator3 = hashMap.values().iterator();
+                  friend105 = hashMap.values().iterator();
 
-                  while (iterator3.hasNext()) {
-                     StatusEffectInstance statusEffectInstance3 = (StatusEffectInstance)iterator3.next();
-                     StringBuilder stringBuilder2 = new StringBuilder();
+                  while (friend105.hasNext()) {
+                     StatusEffectInstance statusEffectInstance3 = (StatusEffectInstance)friend105.next();
+                     StringBuilder color450 = new StringBuilder();
                      StatusEffect statusEffect = (StatusEffect)statusEffectInstance3.getEffectType().value();
-                     stringBuilder2.append(" ");
-                     String str4 = statusEffect.getName().getString();
-                     stringBuilder2.append(str4);
-                     stringBuilder2.append(" ");
-                     int n3 = statusEffectInstance3.getAmplifier() + 1;
-                     stringBuilder2.append(n3);
-                     stringBuilder2.append(" §7");
-                     DecimalFormat decimalFormat2 = bo;
-                     double d3 = statusEffectInstance3.getDuration() / 20.0;
-                     String str5 = decimalFormat2.format(d3);
-                     stringBuilder2.append(str5);
-                     stringBuilder.append(stringBuilder2);
-                     Pair pair2 = new Pair(stringBuilder2.toString(), ColorUtils.iE(new Color(statusEffect.getColor()), 255).getRGB());
-                     arrayList2.add(pair2);
+                     color450.append(" ");
+                     String color451 = statusEffect.getName().getString();
+                     color450.append(color451);
+                     color450.append(" ");
+                     int color452 = statusEffectInstance3.getAmplifier() + 1;
+                     color450.append(color452);
+                     color450.append(" §7");
+                     DecimalFormat decimalFormat2 = module12;
+                     double color453 = statusEffectInstance3.getDuration() / 20.0;
+                     String color454 = decimalFormat2.format(color453);
+                     color450.append(color454);
+                     stringBuilder.append(color450);
+                     Pair color455 = new Pair(color450.toString(), ColorUtils.withAlpha(new Color(statusEffect.getColor()), 255).getRGB());
+                     setting837.add(color455);
                   }
                }
             }
 
-            this.j = Math.max(this.j, RenderUtils.acF(stringBuilder.toString()));
+            this.setting27 = Math.max(this.setting27, RenderUtils.getTextWidth(stringBuilder.toString()));
          }
       }
    }
 
    @Override
-   public float adl() {
-      return this.j + super.adl();
+   public float getCornerOffsetX() {
+      return this.setting27 + super.getCornerOffsetX();
    }
 
    @Override
-   public float adm() {
-      return this.list.size() * RenderUtils.acG() + super.adm();
+   public float getCornerOffsetY() {
+      return this.list.size() * RenderUtils.getTextHeight() + super.getCornerOffsetY();
    }
 
-   public static Formatting aab(PlayerEntity player2) {
-      double d = player2.getHealth() + player2.getAbsorptionAmount();
-      if (d > 18.0) {
+   public static Formatting computeDamage5(PlayerEntity damage32) {
+      double damage33 = damage32.getHealth() + damage32.getAbsorptionAmount();
+      if (damage33 > 18.0) {
          return Formatting.GREEN;
-      } else if (d > 16.0) {
+      } else if (damage33 > 16.0) {
          return Formatting.DARK_GREEN;
-      } else if (d > 12.0) {
+      } else if (damage33 > 12.0) {
          return Formatting.YELLOW;
-      } else if (d > 8.0) {
+      } else if (damage33 > 8.0) {
          return Formatting.GOLD;
       } else {
-         return d > 4.0 ? Formatting.RED : Formatting.DARK_RED;
+         return damage33 > 4.0 ? Formatting.RED : Formatting.DARK_RED;
       }
    }
 
-   public Formatting aac(int n) {
-      if ((Boolean)INSTANCE.booleanSetting1_1.atx()) {
+   public Formatting getSetting22(int setting843) {
+      if ((Boolean)INSTANCE.booleanSetting1_1.getValue()) {
          return Formatting.RED;
-      } else if (n > 10) {
+      } else if (setting843 > 10) {
          return Formatting.DARK_RED;
-      } else if (n > 8) {
+      } else if (setting843 > 8) {
          return Formatting.RED;
-      } else if (n > 6) {
+      } else if (setting843 > 6) {
          return Formatting.GOLD;
-      } else if (n > 4) {
+      } else if (setting843 > 4) {
          return Formatting.YELLOW;
       } else {
-         return n > 2 ? Formatting.DARK_GREEN : Formatting.GREEN;
+         return setting843 > 2 ? Formatting.DARK_GREEN : Formatting.GREEN;
       }
    }
 
-   static double aad(AbstractClientPlayerEntity player2) {
-      return client.player.distanceTo((Entity)player2);
+   static double getDistance3(AbstractClientPlayerEntity distance163) {
+      return client.player.distanceTo((Entity)distance163);
    }
 }

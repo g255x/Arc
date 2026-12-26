@@ -8,41 +8,41 @@ import net.minecraft.util.Identifier;
 import me.g255.arc.client.Mc;
 
 public class SoundManager {
-   public static final SoundEvent a = jf("gui_click");
-   public static final SoundEvent b = jf("twitter");
-   public static final SoundEvent c = jf("ios");
-   public static final SoundEvent d = jf("discord");
-   public static final SoundEvent e = jf("steam");
-   public static final SoundEvent f = jf("add_entity");
-   public static final SoundEvent g = jf("enable");
-   public static final SoundEvent h = jf("disable");
+   public static final SoundEvent event118 = getEvent59("gui_click");
+   public static final SoundEvent event119 = getEvent59("twitter");
+   public static final SoundEvent event120 = getEvent59("ios");
+   public static final SoundEvent event121 = getEvent59("discord");
+   public static final SoundEvent event122 = getEvent59("steam");
+   public static final SoundEvent event123 = getEvent59("add_entity");
+   public static final SoundEvent event124 = getEvent59("enable");
+   public static final SoundEvent event125 = getEvent59("disable");
 
-   private static SoundEvent jf(String str) {
+   private static SoundEvent getEvent59(String str) {
       Identifier id = Identifier.of("arc", str);
-      Registry temp = Registries.SOUND_EVENT;
+      Registry event388 = Registries.SOUND_EVENT;
       SoundEvent soundEvent = SoundEvent.of(id);
-      return (SoundEvent)Registry.register(temp, id, soundEvent);
+      return (SoundEvent)Registry.register(event388, id, soundEvent);
    }
 
-   public void jg(SoundEvent soundEvent) {
-      this.jh(soundEvent);
+   public void createEvent63(SoundEvent soundEvent) {
+      this.createEvent64(soundEvent);
    }
 
-   public void jh(SoundEvent soundEvent) {
+   public void createEvent64(SoundEvent soundEvent) {
       if (Mc.client.player != null) {
-         MinecraftClient temp = Mc.client;
+         MinecraftClient event389 = Mc.client;
          final SoundEvent soundEvent2 = soundEvent;
          Runnable runnable = new Runnable() {
             @Override
             public void run() {
-               SoundManager.ji(soundEvent2);
+               SoundManager.createEvent65(soundEvent2);
             }
          };
-         temp.executeSync(runnable);
+         event389.executeSync(runnable);
       }
    }
 
-   static void ji(SoundEvent soundEvent) {
+   static void createEvent65(SoundEvent soundEvent) {
       Mc.client.player.playSound(soundEvent, 2.0F, 1.0F);
    }
 }

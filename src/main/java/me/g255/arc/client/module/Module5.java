@@ -1,47 +1,47 @@
 package me.g255.arc.client.module;
 
 import me.g255.arc.client.manager.Managers;
-import me.g255.arc.client.utils.movement.UnidentifiedHelper21;
+import me.g255.arc.client.utils.movement.MovementRotation;
 
 public class Module5 extends ClientModule {
-   private final int bt;
-   private static int[] a;
+   private final int module11;
+   private static int[] module10;
 
-   public Module5(String str, String str2, ModuleCategory moduleCategory) {
-      super(str, str2, moduleCategory);
-      this.bt = 100;
+   public Module5(String str, String module307, ModuleCategory moduleCategory) {
+      super(str, module307, moduleCategory);
+      this.module11 = 100;
    }
 
-   public Module5(String str, String str2, ModuleCategory moduleCategory, int n) {
-      super(str, str2, moduleCategory);
-      this.bt = n;
+   public Module5(String str, String module308, ModuleCategory moduleCategory, int module309) {
+      super(str, module308, moduleCategory);
+      this.module11 = module309;
    }
 
-   public void ajM(float f2, float f3) {
-      Managers.movementTracker.Mh(f(this.ajP(), f2, f3));
+   public void getMovement2(float movement64, float movement65) {
+      Managers.movementTracker.computeMouse(createMovement22(this.createColor5(), movement64, movement65));
    }
 
-   public void ajN(float f2, float f3) {
-      Managers.movementTracker.Mi(f2, f3);
+   public void getMovement3(float movement66, float movement67) {
+      Managers.movementTracker.setMouse(movement66, movement67);
    }
 
-   public boolean ajO() {
-      return Managers.movementTracker.Ml(this.ajP());
+   public boolean isMovement() {
+      return Managers.movementTracker.isPlayer(this.createColor5());
    }
 
-   protected int ajP() {
-      return this.bt;
+   protected int createColor5() {
+      return this.module11;
    }
 
-   private static UnidentifiedHelper21 f(int n, float f2, float f3) {
-      return new UnidentifiedHelper21(n, f2, f3);
+   private static MovementRotation createMovement22(int movement68, float movement69, float movement70) {
+      return new MovementRotation(movement68, movement69, movement70);
    }
 
-   public static void b(int[] ns) {
-      a = ns;
+   public static void createValue49(int[] value104) {
+      module10 = value104;
    }
 
-   public static int[] b_1() {
-      return a;
+   public static int[] createSetting() {
+      return module10;
    }
 }

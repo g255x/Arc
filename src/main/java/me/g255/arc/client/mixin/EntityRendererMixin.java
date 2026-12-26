@@ -15,10 +15,10 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 @Mixin(EntityRenderer.class)
 public abstract class EntityRendererMixin {
    @Inject(method = "renderLabelIfPresent(Lnet/minecraft/entity/Entity;Lnet/minecraft/text/Text;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IF)V", at = @At("HEAD"), cancellable = true)
-   public void hookRenderLabelIfPresent(Entity entity2, Text text2, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, float f, CallbackInfo callbackInfo) {
-      RenderLabelIfPresentEvent renderLabelIfPresentEvent = new RenderLabelIfPresentEvent(entity2);
-      EventBusImpl.INSTANCE.rC(renderLabelIfPresentEvent);
-      if (renderLabelIfPresentEvent.aik()) {
+   public void hookRenderLabelIfPresent(Entity event524, Text event525, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event526, float event527, CallbackInfo callbackInfo) {
+      RenderLabelIfPresentEvent renderLabelIfPresentEvent = new RenderLabelIfPresentEvent(event524);
+      EventBusImpl.INSTANCE.computeEvent2(renderLabelIfPresentEvent);
+      if (renderLabelIfPresentEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

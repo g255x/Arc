@@ -5,7 +5,7 @@ import net.minecraft.util.math.BlockPos;
 import me.g255.arc.client.utils.world.BlockPosBlockItemHelper;
 
 public record AttackTargetPos(Entity attackTarget, BlockPos pos, BlockPosBlockItemHelper anchorPlacement, boolean antiSurround, double damage, double selfDamage) {
-   public static boolean l;
+   public static boolean otherIsAnchor;
 
    public BlockPos getPos() {
       return this.pos;

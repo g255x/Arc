@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.render;
 
 public enum FadeShrinkMode {
-   Fade,
+   FADESHRINKMODE,
    Shrink,
-   Both;
+   otherFADESHRINKMODE;
 
-   private static final FadeShrinkMode[] d = ZX();
+   private static final FadeShrinkMode[] value31 = createValue27();
 
-   private static FadeShrinkMode[] ZX() {
-      return new FadeShrinkMode[]{Fade, Shrink, Both};
+   private static FadeShrinkMode[] createValue27() {
+      return new FadeShrinkMode[]{FADESHRINKMODE, Shrink, otherFADESHRINKMODE};
    }
 }

@@ -11,64 +11,64 @@ import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class ConfigCommand extends ClientCommand {
-   public static boolean ah;
+   public static boolean isCommand;
 
    public ConfigCommand() {
-      super("Config", "Creates a new configuration preset", aep("config"));
+      super("Config", "Creates a new configuration preset", literal("config"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      RequiredArgumentBuilder temp = aer("save/load", StringArgumentType.string()).suggests(aes("save", "load"));
-      RequiredArgumentBuilder requiredArgumentBuilder = aer("config_name", StringArgumentType.string());
-      temp = temp;
-      RequiredArgumentBuilder temp2 = (RequiredArgumentBuilder)requiredArgumentBuilder.then(
-         aer("visual/module/all", StringArgumentType.string()).suggests(aes("visual", "module", "all")).executes(ConfigCommand::aoG)
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      RequiredArgumentBuilder module192 = argument("save/load", StringArgumentType.string()).suggests(createCommand4("save", "load"));
+      RequiredArgumentBuilder requiredArgumentBuilder = argument("config_name", StringArgumentType.string());
+      module192 = module192;
+      RequiredArgumentBuilder module193 = (RequiredArgumentBuilder)requiredArgumentBuilder.then(
+         argument("visual/module/all", StringArgumentType.string()).suggests(createCommand4("visual", "module", "all")).executes(ConfigCommand::executeModule17)
       );
-      Command command2 = ConfigCommand::aoF;
-      requiredArgumentBuilder = temp2;
-      RequiredArgumentBuilder requiredArgumentBuilder2 = temp;
+      Command command2 = ConfigCommand::executeCommand21;
+      requiredArgumentBuilder = module193;
+      RequiredArgumentBuilder requiredArgumentBuilder2 = module192;
       ArgumentBuilder argumentBuilder = requiredArgumentBuilder.executes(command2);
-      temp = (RequiredArgumentBuilder)requiredArgumentBuilder2.then(argumentBuilder);
-      command2 = ConfigCommand::aoE;
-      ArgumentBuilder argumentBuilder2 = temp.executes(command2);
+      module192 = (RequiredArgumentBuilder)requiredArgumentBuilder2.then(argumentBuilder);
+      command2 = ConfigCommand::executeCommand20;
+      ArgumentBuilder argumentBuilder2 = module192.executes(command2);
       LiteralArgumentBuilder literalArgumentBuilder2 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argumentBuilder2);
-      command2 = this::aoD;
+      command2 = this::executeCommand19;
       literalArgumentBuilder2.executes(command2);
    }
 
-   private int aoD(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Invalid usage! Usage: " + this.aex());
+   private int executeCommand19(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Invalid usage! Usage: " + this.createCommand5());
       return 1;
    }
 
-   private static int aoE(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UL("Must provide a config name!");
+   private static int executeCommand20(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendError("Must provide a config name!");
       return 1;
    }
 
-   private static int aoF(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand21(CommandContext commandContext) throws CommandSyntaxException {
       String str = StringArgumentType.getString(commandContext, "save/load");
-      String str2 = StringArgumentType.getString(commandContext, "config_name");
+      String command9 = StringArgumentType.getString(commandContext, "config_name");
       if (str.equalsIgnoreCase("save")) {
-         Bootstrap.clientPaths.aoa(str2, "all");
-         ChatUtils.UB("Saved config: §s" + str2);
-      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.aob(str2, "all")) {
-         ChatUtils.UB("Loaded config: §s" + str2);
+         Bootstrap.clientPaths.createConfig19(command9, "all");
+         ChatUtils.sendMessage("Saved config: §s" + command9);
+      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.isConfig11(command9, "all")) {
+         ChatUtils.sendMessage("Loaded config: §s" + command9);
       }
 
       return 1;
    }
 
-   private static int aoG(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeModule17(CommandContext commandContext) throws CommandSyntaxException {
       String str = StringArgumentType.getString(commandContext, "save/load");
-      String str2 = StringArgumentType.getString(commandContext, "config_name");
-      String str3 = StringArgumentType.getString(commandContext, "visual/module/all");
+      String module194 = StringArgumentType.getString(commandContext, "config_name");
+      String module195 = StringArgumentType.getString(commandContext, "visual/module/all");
       if (str.equalsIgnoreCase("save")) {
-         Bootstrap.clientPaths.aoa(str2, str3);
-         ChatUtils.UB("Saved config: §s" + str2);
-      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.aob(str2, str3)) {
-         ChatUtils.UB("Loaded config: §s" + str2);
+         Bootstrap.clientPaths.createConfig19(module194, module195);
+         ChatUtils.sendMessage("Saved config: §s" + module194);
+      } else if (str.equalsIgnoreCase("load") && Bootstrap.clientPaths.isConfig11(module194, module195)) {
+         ChatUtils.sendMessage("Loaded config: §s" + module194);
       }
 
       return 1;

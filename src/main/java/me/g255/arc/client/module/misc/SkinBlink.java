@@ -22,72 +22,72 @@ public class SkinBlink extends ClientModule {
    private Set set;
 
    public SkinBlink() {
-      super("SkinBlink", "Toggles the skin model rendering", ModuleCategory.MISC);
+      super("SkinBlink", "Toggles the skin model rendering", ModuleCategory.MOVEMENT25);
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.options != null) {
          this.set = ((GameOptionsMixin)client.options).getPlayerModelParts();
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (this.set != null && client.options != null) {
          PlayerModelPart[] playerModelParts = PlayerModelPart.values();
-         int n = playerModelParts.length;
+         int event1041 = playerModelParts.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            PlayerModelPart playerModelPart = playerModelParts[n2];
-            GameOptions temp = client.options;
-            boolean flag = this.set.contains(playerModelPart);
-            temp.togglePlayerModelPart(playerModelPart, flag);
+         for (int index168 = 0; index168 < event1041; index168++) {
+            PlayerModelPart playerModelPart = playerModelParts[index168];
+            GameOptions setting520 = client.options;
+            boolean isSetting161 = this.set.contains(playerModelPart);
+            setting520.togglePlayerModelPart(playerModelPart, isSetting161);
          }
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.POST) {
-         Setting setting2 = this.speed;
-         if (this.stopwatch.afq((Float)setting2.atx() * 1000.0F)) {
-            Set set2 = ((GameOptionsMixin)client.options).getPlayerModelParts();
+      if (tickPreEvent.getEventPhase() == EventPhase.otherEVENT) {
+         Setting setting521 = this.speed;
+         if (this.stopwatch.hasElapsed((Float)setting521.getValue() * 1000.0F)) {
+            Set setting522 = ((GameOptionsMixin)client.options).getPlayerModelParts();
             PlayerModelPart[] playerModelParts = PlayerModelPart.values();
-            int n = playerModelParts.length;
+            int setting523 = playerModelParts.length;
 
-            for (int n2 = 0; n2 < n; n2++) {
-               PlayerModelPart playerModelPart = playerModelParts[n2];
-               GameOptions temp = client.options;
-               boolean flag = (Boolean)this.random.atx();
-               GameOptions gameOptions = temp;
-               if (flag) {
-                  temp = gameOptions;
+            for (int index169 = 0; index169 < setting523; index169++) {
+               PlayerModelPart playerModelPart = playerModelParts[index169];
+               GameOptions setting524 = client.options;
+               boolean isSetting162 = (Boolean)this.random.getValue();
+               GameOptions gameOptions = setting524;
+               if (isSetting162) {
+                  setting524 = gameOptions;
                   Math.random();
-                  temp = temp;
-                  flag = true;
-                  gameOptions = temp;
+                  setting524 = setting524;
+                  isSetting162 = true;
+                  gameOptions = setting524;
                } else {
-                  temp = gameOptions;
-                  flag = set2.contains(playerModelPart);
-                  gameOptions = temp;
-                  if (!flag) {
-                     temp = gameOptions;
-                     flag = true;
-                     gameOptions = temp;
+                  setting524 = gameOptions;
+                  isSetting162 = setting522.contains(playerModelPart);
+                  gameOptions = setting524;
+                  if (!isSetting162) {
+                     setting524 = gameOptions;
+                     isSetting162 = true;
+                     gameOptions = setting524;
                   } else {
-                     temp = gameOptions;
-                     flag = false;
-                     gameOptions = temp;
+                     setting524 = gameOptions;
+                     isSetting162 = false;
+                     gameOptions = setting524;
                   }
                }
 
-               temp = gameOptions;
-               boolean flag2 = flag;
-               temp.togglePlayerModelPart(playerModelPart, flag2);
+               setting524 = gameOptions;
+               boolean currentIsTimestamp = isSetting162;
+               setting524.togglePlayerModelPart(playerModelPart, currentIsTimestamp);
             }
 
-            this.stopwatch.afr(29432, 5265492, (byte)40);
+            this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          }
       }
    }

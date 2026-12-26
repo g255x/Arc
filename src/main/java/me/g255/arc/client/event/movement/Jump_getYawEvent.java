@@ -1,21 +1,21 @@
 package me.g255.arc.client.event.movement;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public final class Jump_getYawEvent extends Event {
-   private float a;
+   private float event21;
 
-   public Jump_getYawEvent(float f) {
-      this.a = f;
+   public Jump_getYawEvent(float event170) {
+      this.event21 = event170;
    }
 
-   public float On() {
-      return this.a;
+   public float computeEvent34() {
+      return this.event21;
    }
 
-   public void Oo(float f) {
-      this.a = f;
+   public void computeEvent35(float event171) {
+      this.event21 = event171;
    }
 }

@@ -4,9 +4,9 @@ public enum ElytraRoamBouncePitch40Mode {
    Bounce,
    Pitch40;
 
-   private static final ElytraRoamBouncePitch40Mode[] c = xI();
+   private static final ElytraRoamBouncePitch40Mode[] targetMovement = createMovement30();
 
-   private static ElytraRoamBouncePitch40Mode[] xI() {
+   private static ElytraRoamBouncePitch40Mode[] createMovement30() {
       return new ElytraRoamBouncePitch40Mode[]{Bounce, Pitch40};
    }
 }

@@ -63,15 +63,15 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class CommandSourceChatScreenHelper {
    private final List list = new ArrayList();
    private final CommandDispatcher commandDispatcher = new CommandDispatcher();
-   private final CommandSource commandSource = a(Mc.client);
+   private final CommandSource commandSource = createChat9(Mc.client);
    String text;
-   private String text2 = ".";
-   private int f = 46;
-   private static final String c = "Registered {} commands!";
+   private String module4 = ".";
+   private int module3 = 46;
+   private static final String event102 = "Registered {} commands!";
 
    public CommandSourceChatScreenHelper() {
-      EventBusImpl.INSTANCE.rD(this);
-      this.adE(
+      EventBusImpl.INSTANCE.computeEvent3(this);
+      this.setEvent6(
          new BindCommand(),
          new BindsCommand(),
          new ConfigCommand(),
@@ -110,25 +110,25 @@ public class CommandSourceChatScreenHelper {
          new WaypointCommand(),
          new YawCommand()
       );
-      Iterator iterator2 = Managers.moduleManager.XM().iterator();
+      Iterator waypoint4 = Managers.moduleManager.createModule11().iterator();
 
-      while (iterator2.hasNext()) {
-         ModuleBase moduleBase = (ModuleBase)iterator2.next();
+      while (waypoint4.hasNext()) {
+         ModuleBase moduleBase = (ModuleBase)waypoint4.next();
          if (!(moduleBase instanceof RenderModule)) {
-            this.adF(new SettingCommand(moduleBase));
+            this.setEvent7(new SettingCommand(moduleBase));
          }
       }
 
-      Bootstrap.Oa("Registered {} commands!", this.list.size());
-      iterator2 = this.list.iterator();
+      Bootstrap.createValue15("Registered {} commands!", this.list.size());
+      waypoint4 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ClientCommand clientCommand = (ClientCommand)iterator2.next();
-         Iterator iterator3 = clientCommand.getList().iterator();
+      while (waypoint4.hasNext()) {
+         ClientCommand clientCommand = (ClientCommand)waypoint4.next();
+         Iterator module267 = clientCommand.getList().iterator();
 
-         while (iterator3.hasNext()) {
-            LiteralArgumentBuilder literalArgumentBuilder = (LiteralArgumentBuilder)iterator3.next();
-            clientCommand.aet(literalArgumentBuilder);
+         while (module267.hasNext()) {
+            LiteralArgumentBuilder literalArgumentBuilder = (LiteralArgumentBuilder)module267.next();
+            clientCommand.buildCommand(literalArgumentBuilder);
             this.commandDispatcher.register(literalArgumentBuilder);
          }
       }
@@ -136,22 +136,22 @@ public class CommandSourceChatScreenHelper {
 
    @EventListener(priority = 999)
    public void onSendMessage(SendMessageEvent sendMessageEvent) {
-      String str = sendMessageEvent.auZ().trim();
-      String temp = str;
-      String str2 = this.text2;
-      if (temp.startsWith(str2)) {
-         String str3 = str.substring(1);
-         sendMessageEvent.aim();
+      String str = sendMessageEvent.getEvent48().trim();
+      String event320 = str;
+      String event321 = this.module4;
+      if (event320.startsWith(event321)) {
+         String event322 = str.substring(1);
+         sendMessageEvent.cancel();
          Mc.client.inGameHud.getChatHud().addToMessageHistory(str);
          if (Mc.client.currentScreen instanceof ChatScreen) {
-            this.text = str3;
+            this.text = event322;
             return;
          }
 
          CommandSourceChatScreenHelper commandSourceChatScreenHelper = this;
 
          try {
-            commandSourceChatScreenHelper.commandDispatcher.execute(this.commandDispatcher.parse(str3, this.commandSource));
+            commandSourceChatScreenHelper.commandDispatcher.execute(this.commandDispatcher.parse(event322, this.commandSource));
          } catch (Exception exception) {
          }
       }
@@ -162,10 +162,10 @@ public class CommandSourceChatScreenHelper {
       if (this.text != null) {
          String str = this.text;
          this.text = null;
-         CommandSourceChatScreenHelper temp = this;
+         CommandSourceChatScreenHelper event323 = this;
 
          try {
-            temp.commandDispatcher.execute(this.commandDispatcher.parse(str, this.commandSource));
+            event323.commandDispatcher.execute(this.commandDispatcher.parse(str, this.commandSource));
          } catch (Exception exception) {
          }
       }
@@ -173,29 +173,29 @@ public class CommandSourceChatScreenHelper {
 
    @EventListener
    public void onOnKey(OnKeyEvent onKeyEvent) {
-      if (onKeyEvent.KD() == 1 && onKeyEvent.KC() == this.f && Mc.client.currentScreen == null) {
-         onKeyEvent.aim();
-         MinecraftClient temp = Mc.client;
-         ChatScreen chatScreen = a();
-         temp.setScreen((Screen)chatScreen);
+      if (onKeyEvent.getEvent19() == 1 && onKeyEvent.getEvent18() == this.module3 && Mc.client.currentScreen == null) {
+         onKeyEvent.cancel();
+         MinecraftClient event324 = Mc.client;
+         ChatScreen chatScreen = createChat();
+         event324.setScreen((Screen)chatScreen);
       }
    }
 
    @EventListener
    public void onRefresh(RefreshEvent refreshEvent) {
-      refreshEvent.setText(this.text2);
+      refreshEvent.setText(this.module4);
       refreshEvent.setCommandDispatcher(this.commandDispatcher);
       refreshEvent.setCommandSource(this.commandSource);
    }
 
-   private void adE(ClientCommand... value) {
+   private void setEvent6(ClientCommand... value) {
       for (ClientCommand clientCommand : value) {
-         this.adF(clientCommand);
+         this.setEvent7(clientCommand);
       }
    }
 
-   private void adF(ClientCommand clientCommand) {
-      if (this.adH(clientCommand.getText()) == null) {
+   private void setEvent7(ClientCommand clientCommand) {
+      if (this.computeValue3(clientCommand.getText()) == null) {
          this.list.add(clientCommand);
       }
    }
@@ -204,11 +204,11 @@ public class CommandSourceChatScreenHelper {
       return this.list;
    }
 
-   public ClientCommand adH(String str) {
-      Iterator iterator2 = this.list.iterator();
+   public ClientCommand computeValue3(String str) {
+      Iterator oldIterator = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         ClientCommand clientCommand = (ClientCommand)iterator2.next();
+      while (oldIterator.hasNext()) {
+         ClientCommand clientCommand = (ClientCommand)oldIterator.next();
          if (clientCommand.getText().equalsIgnoreCase(str)) {
             return clientCommand;
          }
@@ -218,12 +218,12 @@ public class CommandSourceChatScreenHelper {
    }
 
    public String getText2() {
-      return this.text2;
+      return this.module4;
    }
 
-   public void adJ(String str, int n) {
-      this.text2 = str;
-      this.f = n;
+   public void computeValue4(String str, int value77) {
+      this.module4 = str;
+      this.module3 = value77;
    }
 
    public CommandDispatcher getCommandDispatcher() {
@@ -234,11 +234,11 @@ public class CommandSourceChatScreenHelper {
       return this.commandSource;
    }
 
-   private static ChatScreen a() {
+   private static ChatScreen createChat() {
       return new ChatScreen("");
    }
 
-   private static ClientCommandSource a(MinecraftClient client2) {
+   private static ClientCommandSource createChat9(MinecraftClient client2) {
       return new ClientCommandSource(null, client2);
    }
 }

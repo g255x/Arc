@@ -2,59 +2,59 @@ package me.g255.arc.client.event;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
 public class Event {
-   private static final ConcurrentHashMap i = new ConcurrentHashMap();
-   private final boolean j;
-   private boolean k;
+   private static final ConcurrentHashMap prevEvent = new ConcurrentHashMap();
+   private final boolean firstIsEvent;
+   private boolean tempIsEvent;
    private static String[] texts;
-   private static final long B = 0L;
-   private static final String C = null;
+   private static final long nextEvent = 0L;
+   private static final String targetEvent = null;
 
    public Event() {
-      ConcurrentHashMap temp = i;
-      Class temp2 = this.getClass();
+      ConcurrentHashMap event156 = prevEvent;
+      Class event157 = this.getClass();
       Function function2 = new Function() {
          @Override
-         public Object apply(Object obj) {
-            return Event.ain((Class)obj);
+         public Object apply(Object event158) {
+            return Event.createFlag((Class)event158);
          }
       };
-      Class classValue = temp2;
-      this.j = (Boolean)temp.computeIfAbsent(classValue, function2);
+      Class classValue = event157;
+      this.firstIsEvent = (Boolean)event156.computeIfAbsent(classValue, function2);
    }
 
-   public boolean aij() {
-      return this.j;
+   public boolean isCancellable() {
+      return this.firstIsEvent;
    }
 
-   public boolean aik() {
-      return this.k;
+   public boolean isCancelled() {
+      return this.tempIsEvent;
    }
 
-   public void ail(boolean flag) {
-      if (this.aij()) {
-         this.k = flag;
+   public void setCancelled(boolean isFlag80) {
+      if (this.isCancellable()) {
+         this.tempIsEvent = isFlag80;
       } else {
-         throw new IllegalStateException(C);
+         throw new IllegalStateException(targetEvent);
       }
    }
 
-   public void aim() {
-      this.ail(true);
+   public void cancel() {
+      this.setCancelled(true);
    }
 
-   static Boolean ain(Class classValue) {
-      Class<UnidentifiedInterface2> classValue2 = UnidentifiedInterface2.class;
+   static Boolean createFlag(Class classValue) {
+      Class<CancellableEvent> classValue2 = CancellableEvent.class;
       return classValue.isAnnotationPresent(classValue2);
    }
 
-   public static void b(String[] strs) {
-      texts = strs;
+   public static void createValue(String[] nextText) {
+      texts = nextText;
    }
 
-   public static String[] d() {
+   public static String[] getDecimalFormat() {
       return texts;
    }
 }

@@ -3,20 +3,20 @@ package me.g255.arc.client.model.render;
 public enum ShapeMode {
    Lines,
    Sides,
-   Both,
-   None;
+   SIDE,
+   otherSIDE;
 
-   private static final ShapeMode[] e = KM();
+   private static final ShapeMode[] otherSide = createSide();
 
-   public boolean KK() {
-      return this == Lines || this == Both;
+   public boolean isSide() {
+      return this == Lines || this == SIDE;
    }
 
-   public boolean KL() {
-      return this == Sides || this == Both;
+   public boolean isSide2() {
+      return this == Sides || this == SIDE;
    }
 
-   private static ShapeMode[] KM() {
-      return new ShapeMode[]{Lines, Sides, Both, None};
+   private static ShapeMode[] createSide() {
+      return new ShapeMode[]{Lines, Sides, SIDE, otherSIDE};
    }
 }

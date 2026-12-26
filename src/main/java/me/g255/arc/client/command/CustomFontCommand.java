@@ -12,49 +12,49 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 import me.g255.arc.client.utils.render.FontLoader;
 
 public class CustomFontCommand extends ClientCommand {
-   public static boolean ae;
+   public static boolean targetIsCommand;
 
    public CustomFontCommand() {
-      super("CustomFont", "Sets the client font", aep("customfont"));
+      super("CustomFont", "Sets the client font", literal("customfont"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.then(aer("font name", StringArgumentType.string()).executes(CustomFontCommand::MI));
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.then(argument("font name", StringArgumentType.string()).executes(CustomFontCommand::executeCommand8));
    }
 
-   private static int MI(CommandContext commandContext) throws CommandSyntaxException {
+   private static int executeCommand8(CommandContext commandContext) throws CommandSyntaxException {
       String str = StringArgumentType.getString(commandContext, "font name");
       if (str.equalsIgnoreCase("default")) {
          FontLoader.text = "assets/arc/font/default.ttf";
-         FontLoader.aos();
-         Bootstrap.clientPaths.aog();
-         ChatUtils.UB("Set client font to " + str + "!");
+         FontLoader.createGlyph4();
+         Bootstrap.clientPaths.setThread2();
+         ChatUtils.sendMessage("Set client font to " + str + "!");
          return 0;
       }
 
-      String str2;
+      String command17;
       if (!str.endsWith(".ttf") && !str.endsWith(".otf")) {
-         str2 = str + ".ttf";
+         command17 = str + ".ttf";
       } else {
-         str2 = str;
+         command17 = str;
       }
 
-      String str3 = str2;
-      Object[] objs = new Object[]{Bootstrap.clientPaths.getPath().toAbsolutePath() + "/Fonts", str3};
-      String str4 = String.format("%s/%s", objs);
-      String temp = str4;
-      String[] strs = new String[0];
-      Path path = Path.of(temp, strs);
+      String oldChat = command17;
+      Object[] chat2 = new Object[]{Bootstrap.clientPaths.getPath().toAbsolutePath() + "/Fonts", oldChat};
+      String chat3 = String.format("%s/%s", chat2);
+      String chat4 = chat3;
+      String[] chat5 = new String[0];
+      Path path = Path.of(chat4, chat5);
       LinkOption[] linkOptions = new LinkOption[0];
       if (!Files.exists(path, linkOptions)) {
-         ChatUtils.UL("Could not find font file: " + str3);
+         ChatUtils.sendError("Could not find font file: " + oldChat);
          return 0;
       } else {
-         FontLoader.text = str4;
-         FontLoader.aos();
-         Bootstrap.clientPaths.aog();
-         ChatUtils.UB("Set client font to " + str + "!");
+         FontLoader.text = chat3;
+         FontLoader.createGlyph4();
+         Bootstrap.clientPaths.setThread2();
+         ChatUtils.sendMessage("Set client font to " + str + "!");
          return 0;
       }
    }

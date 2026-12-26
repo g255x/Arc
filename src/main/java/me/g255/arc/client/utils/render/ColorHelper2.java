@@ -5,36 +5,36 @@ import me.g255.arc.client.model.render.Easing;
 
 public class ColorHelper2 {
    private Color color;
-   private Color color2;
-   private final UnidentifiedHelper2 unidentifiedHelper2 = new UnidentifiedHelper2();
+   private Color color7;
+   private final AnimationTimer unidentifiedHelper2 = new AnimationTimer();
 
-   public Color arQ(Color color3, long l, Easing easing) {
+   public Color createColor32(Color color690, long color691, Easing easing) {
       if (this.color == null) {
-         this.color = color3;
-         this.color2 = color3;
+         this.color = color690;
+         this.color7 = color690;
       } else {
-         Color color4 = this.color2;
-         if (!color3.equals(color4)) {
-            this.color = this.arR(easing);
-            this.color2 = color3;
-            this.unidentifiedHelper2.hR();
+         Color color692 = this.color7;
+         if (!color690.equals(color692)) {
+            this.color = this.createColor33(easing);
+            this.color7 = color690;
+            this.unidentifiedHelper2.getTimestamp18();
          }
       }
 
-      this.unidentifiedHelper2.hU(l);
-      return this.arR(easing);
+      this.unidentifiedHelper2.getTimestamp20(color691);
+      return this.createColor33(easing);
    }
 
-   private Color arR(Easing easing) {
-      double d = this.unidentifiedHelper2.hW(easing);
-      int n = this.arS(this.color.getRed(), this.color2.getRed(), d);
-      int n2 = this.arS(this.color.getGreen(), this.color2.getGreen(), d);
-      int n3 = this.arS(this.color.getBlue(), this.color2.getBlue(), d);
-      int n4 = this.arS(this.color.getAlpha(), this.color2.getAlpha(), d);
-      return new Color(n, n2, n3, n4);
+   private Color createColor33(Easing easing) {
+      double color693 = this.unidentifiedHelper2.getAmount38(easing);
+      int color694 = this.createColor34(this.color.getRed(), this.color7.getRed(), color693);
+      int color695 = this.createColor34(this.color.getGreen(), this.color7.getGreen(), color693);
+      int color696 = this.createColor34(this.color.getBlue(), this.color7.getBlue(), color693);
+      int color697 = this.createColor34(this.color.getAlpha(), this.color7.getAlpha(), color693);
+      return new Color(color694, color695, color696, color697);
    }
 
-   private int arS(int n, int n2, double d) {
-      return (int)(n + (n2 - n) * d);
+   private int createColor34(int color698, int color699, double color700) {
+      return (int)(color698 + (color699 - color698) * color700);
    }
 }

@@ -4,38 +4,38 @@ import net.minecraft.util.math.Vec2f;
 import me.g255.arc.client.event.Event;
 
 public class UpdateRotationEvent extends Event {
-   private final float a;
-   private float b;
-   private float c;
+   private final float event43;
+   private float event44;
+   private float event45;
 
-   public UpdateRotationEvent(float f, float f2, float f3) {
-      this.b = f;
-      this.c = f2;
-      this.a = f3;
+   public UpdateRotationEvent(float event216, float event217, float event218) {
+      this.event44 = event216;
+      this.event45 = event217;
+      this.event43 = event218;
    }
 
-   public float ET() {
-      return this.b;
+   public float getEvent9() {
+      return this.event44;
    }
 
-   public void EU(float f) {
-      this.b = f;
+   public void getEvent10(float event219) {
+      this.event44 = event219;
    }
 
-   public float EV() {
-      return this.c;
+   public float getAmount4() {
+      return this.event45;
    }
 
-   public void EW(float f) {
-      this.c = f;
+   public void getValue10(float tempAmount) {
+      this.event45 = tempAmount;
    }
 
-   public void EX(Vec2f vec2f) {
-      this.b = vec2f.x;
-      this.c = vec2f.y;
+   public void getValue11(Vec2f vec2f) {
+      this.event44 = vec2f.x;
+      this.event45 = vec2f.y;
    }
 
-   public float EY() {
-      return this.a;
+   public float getAmount5() {
+      return this.event43;
    }
 }

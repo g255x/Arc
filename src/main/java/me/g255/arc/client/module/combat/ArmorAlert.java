@@ -19,76 +19,76 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class ArmorAlert extends ClientModule {
    Setting percent = this.registerSetting(new NumberSetting("Percent", "yes.", 1, 20, 100));
-   Setting hud = this.registerSetting(new BooleanSetting("HUD", "Render warning on your screen", true));
-   Setting offset = this.registerSetting(new NumberSetting("Offset", "Indicator offset", -200, 0, 200, this.hud::atx));
-   Setting color = this.registerSetting(new ColorSetting("Color", "Indicator color", Color.RED, this.hud::atx));
-   boolean[] e = new boolean[]{false, false, false, false};
-   int f;
-   public static boolean dg;
+   Setting module30 = this.registerSetting(new BooleanSetting("HUD", "Render warning on your screen", true));
+   Setting offset = this.registerSetting(new NumberSetting("Offset", "Indicator offset", -200, 0, 200, this.module30::getValue));
+   Setting color = this.registerSetting(new ColorSetting("Color", "Indicator color", Color.RED, this.module30::getValue));
+   boolean[] isModule22 = new boolean[]{false, false, false, false};
+   int module29;
+   public static boolean isModule21;
 
    public ArmorAlert() {
       super("ArmorAlert", "", ModuleCategory.COMBAT);
    }
 
    @Override
-   protected void awd() {
-      this.e = new boolean[]{false, false, false, false};
+   protected void onDisable() {
+      this.isModule22 = new boolean[]{false, false, false, false};
    }
 
    @EventListener
-   public void jl(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      int n = -1;
-      Iterator iterator2 = client.player.getInventory().armor.iterator();
+   public void createEvent66(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      int event754 = -1;
+      Iterator event755 = client.player.getInventory().armor.iterator();
 
-      while (iterator2.hasNext()) {
-         ItemStack stack = (ItemStack)iterator2.next();
-         if (++n >= 4) {
+      while (event755.hasNext()) {
+         ItemStack stack = (ItemStack)event755.next();
+         if (++event754 >= 4) {
             break;
          }
 
          if (!stack.isEmpty()) {
-            Item item2 = stack.getItem();
-            if (item2 instanceof ArmorItem) {
-               int n2 = this.jn(stack);
-               if (n2 >= (Integer)this.percent.atx()) {
-                  this.e[n] = false;
+            Item chat39 = stack.getItem();
+            if (chat39 instanceof ArmorItem) {
+               int chat40 = this.computeColor34(stack);
+               if (chat40 >= (Integer)this.percent.getValue()) {
+                  this.isModule22[event754] = false;
                   continue;
                }
 
                label50:
                while (true) {
-                  this.f = n2;
+                  this.module29 = chat40;
 
                   label48:
                   while (true) {
-                     if (!this.e[n]) {
-                        ChatUtils.UC("§4Your " + ((ArmorItem)item2).getSlotType().getName() + " is at " + n2 + "%!", this.hashCode() + n);
-                        this.e[n] = true;
+                     if (!this.isModule22[event754]) {
+                        ChatUtils.sendMessageWithId("§4Your " + ((ArmorItem)chat39).getSlotType().getName() + " is at " + chat40 + "%!", this.hashCode() + event754);
+                        this.isModule22[event754] = true;
                      }
 
-                     while (iterator2.hasNext()) {
-                        stack = (ItemStack)iterator2.next();
-                        if (++n >= 4) {
+                     while (event755.hasNext()) {
+                        stack = (ItemStack)event755.next();
+                        if (++event754 >= 4) {
                            return;
                         }
 
                         if (!stack.isEmpty()) {
-                           item2 = stack.getItem();
-                           if (item2 instanceof ArmorItem) {
-                              n2 = this.jn(stack);
-                              if (n2 < (Integer)this.percent.atx()) {
-                                 if (n2 < this.f) {
+                           chat39 = stack.getItem();
+                           if (chat39 instanceof ArmorItem) {
+                              chat40 = this.computeColor34(stack);
+                              if (chat40 < (Integer)this.percent.getValue()) {
+                                 if (chat40 < this.module29) {
                                     continue label50;
                                  }
                                  continue label48;
                               }
 
-                              this.e[n] = false;
+                              this.isModule22[event754] = false;
                               continue;
                            }
                         }
 
-                        this.e[n] = false;
+                        this.isModule22[event754] = false;
                      }
 
                      return;
@@ -97,25 +97,25 @@ public class ArmorAlert extends ClientModule {
             }
          }
 
-         this.e[n] = false;
+         this.isModule22[event754] = false;
       }
    }
 
    @EventListener
    public void onRender(RenderEvent renderEvent) {
-      if ((Boolean)this.hud.atx()) {
-         boolean[] flags = this.e;
-         int n = flags.length;
+      if ((Boolean)this.module30.getValue()) {
+         boolean[] flags = this.isModule22;
+         int event756 = flags.length;
 
-         for (int n2 = 0; n2 < n; n2++) {
-            if (flags[n2]) {
-               String str = "Low durability (" + this.f + "%)";
-               RenderUtils.acE(
+         for (int index81 = 0; index81 < event756; index81++) {
+            if (flags[index81]) {
+               String str = "Low durability (" + this.module29 + "%)";
+               RenderUtils.computeGlyph3(
                   renderEvent.getContext(),
                   str,
-                  client.getWindow().getScaledWidth() / 2.0F - RenderUtils.acF(str) / 2.0F,
-                  client.getWindow().getScaledHeight() / 2.0F + RenderUtils.acG() - ((Integer)this.offset.atx()).intValue(),
-                  ((Color)this.color.atx()).getRGB()
+                  client.getWindow().getScaledWidth() / 2.0F - RenderUtils.getTextWidth(str) / 2.0F,
+                  client.getWindow().getScaledHeight() / 2.0F + RenderUtils.getTextHeight() - ((Integer)this.offset.getValue()).intValue(),
+                  ((Color)this.color.getValue()).getRGB()
                );
                break;
             }
@@ -123,7 +123,7 @@ public class ArmorAlert extends ClientModule {
       }
    }
 
-   int jn(ItemStack stack) {
+   int computeColor34(ItemStack stack) {
       return (int)((stack.getMaxDamage() - stack.getDamage()) / Math.max(0.1, stack.getMaxDamage()) * 100.0);
    }
 }

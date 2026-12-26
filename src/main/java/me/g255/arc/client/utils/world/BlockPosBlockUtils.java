@@ -8,10 +8,10 @@ public class BlockPosBlockUtils {
    private static final BlockPosBlockUtils INSTANCE = new BlockPosBlockUtils();
    public BlockPos pos;
    public Block block;
-   private static final long a = 0L;
+   private static final long targetPosition = 0L;
 
-   public static BlockPosBlockUtils hm(BlockPos pos2, Block block2) {
-      INSTANCE.pos = pos2;
+   public static BlockPosBlockUtils createPosition42(BlockPos position500, Block block2) {
+      INSTANCE.pos = position500;
       INSTANCE.block = block2;
       return INSTANCE;
    }

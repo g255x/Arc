@@ -3,11 +3,11 @@ package me.g255.arc.client.model.combat;
 public enum AntiRegearBlockBreakMode {
    Block,
    Break,
-   Both;
+   otherBLOCK;
 
-   private static final AntiRegearBlockBreakMode[] d = akC();
+   private static final AntiRegearBlockBreakMode[] otherBlock = createBlock();
 
-   private static AntiRegearBlockBreakMode[] akC() {
-      return new AntiRegearBlockBreakMode[]{Block, Break, Both};
+   private static AntiRegearBlockBreakMode[] createBlock() {
+      return new AntiRegearBlockBreakMode[]{Block, Break, otherBLOCK};
    }
 }

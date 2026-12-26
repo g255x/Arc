@@ -68,42 +68,42 @@ public class PotionTracker extends ClientModule {
    Setting radar = this.registerSetting(new BooleanSetting("Radar", "Show potion duration on TextRadar", true));
    Setting nametags = this.registerSetting(new BooleanSetting("Nametags", "Show potion duration on Nametags", true));
    Setting versionFix = this.registerSetting(new BooleanSetting("VersionFix", "On 1.21.6+", true, PotionTracker::isVersionFixVisible));
-   Map map2 = new ConcurrentHashMap();
-   private static final long a = 0L;
-   private static final String[] b = null;
-   private static final String[] d = null;
-   private static final Map e = new HashMap();
+   Map module62 = new ConcurrentHashMap();
+   private static final long module58 = 0L;
+   private static final String[] module59 = null;
+   private static final String[] module60 = null;
+   private static final Map module61 = new HashMap();
 
    public PotionTracker() {
-      super("PotionTracker", "Prediction of thrown potion effects", ModuleCategory.MISC);
+      super("PotionTracker", "Prediction of thrown potion effects", ModuleCategory.MOVEMENT25);
       INSTANCE = this;
    }
 
-   public static PotionTracker Ec() {
+   public static PotionTracker createEvent12() {
       return INSTANCE;
    }
 
    @EventListener
-   public void Ed(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      Iterator iterator2 = client.world.getPlayers().iterator();
+   public void computeEvent15(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      Iterator event1027 = client.world.getPlayers().iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj = iterator2.next();
-         if (((PlayerEntity)obj).getMainHandStack().getItem() == Items.GLASS_BOTTLE) {
-            Map temp = map;
-            Integer integer = ((PlayerEntity)obj).getId();
-            Object obj2 = temp.get(integer);
-            if (obj2 != null) {
-               Iterator iterator3 = ((Iterable)obj2).iterator();
+      while (event1027.hasNext()) {
+         Object event1028 = event1027.next();
+         if (((PlayerEntity)event1028).getMainHandStack().getItem() == Items.GLASS_BOTTLE) {
+            Map event1029 = map;
+            Integer integer = ((PlayerEntity)event1028).getId();
+            Object event1030 = event1029.get(integer);
+            if (event1030 != null) {
+               Iterator event1031 = ((Iterable)event1030).iterator();
 
-               while (iterator3.hasNext()) {
-                  Object obj3 = iterator3.next();
-                  if (!((StatusEffect)((StatusEffectInstance)obj3).getEffectType().value()).isInstant()) {
-                     temp = this.map2;
+               while (event1031.hasNext()) {
+                  Object entity47 = event1031.next();
+                  if (!((StatusEffect)((StatusEffectInstance)entity47).getEffectType().value()).isInstant()) {
+                     event1029 = this.module62;
                      ArrayList arrayList = new ArrayList();
-                     Object obj4 = temp.getOrDefault(obj, arrayList);
-                     ((List)obj4).add(obj3);
-                     this.map2.put(obj, obj4);
+                     Object entity48 = event1029.getOrDefault(event1028, arrayList);
+                     ((List)entity48).add(entity47);
+                     this.module62.put(event1028, entity48);
                   }
                }
             }
@@ -111,28 +111,28 @@ public class PotionTracker extends ClientModule {
       }
 
       map.clear();
-      iterator2 = client.world.getPlayers().iterator();
+      event1027 = client.world.getPlayers().iterator();
 
-      while (iterator2.hasNext()) {
-         Object obj5 = iterator2.next();
-         if (((PlayerEntity)obj5).getMainHandStack().getItem() == Items.POTION) {
-            Map map3 = map;
-            Integer temp2 = ((PlayerEntity)obj5).getId();
-            Iterable iterable = this.El(((PlayerEntity)obj5).getMainHandStack());
-            Integer integer2 = temp2;
-            map3.put(integer2, iterable);
+      while (event1027.hasNext()) {
+         Object entity49 = event1027.next();
+         if (((PlayerEntity)entity49).getMainHandStack().getItem() == Items.POTION) {
+            Map event1032 = map;
+            Integer event1033 = ((PlayerEntity)entity49).getId();
+            Iterable iterable = this.computeMovement(((PlayerEntity)entity49).getMainHandStack());
+            Integer integer2 = event1033;
+            event1032.put(integer2, iterable);
          }
       }
 
-      Collection collection = this.map2.values();
+      Collection collection = this.module62.values();
       Consumer consumer = new Consumer() {
          @Override
          public void accept(Object tickEntitiesPreEvent) {
-            PotionTracker.En((List)tickEntitiesPreEvent);
+            PotionTracker.computeItemStack2((List)tickEntitiesPreEvent);
          }
       };
       collection.forEach(consumer);
-      collection = this.map2.values();
+      collection = this.module62.values();
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object tickEntitiesPreEvent) {
@@ -143,68 +143,68 @@ public class PotionTracker extends ClientModule {
    }
 
    @Override
-   public void awe() {
-      this.map2.clear();
+   public void enable() {
+      this.module62.clear();
       map.clear();
    }
 
-   public boolean Ee() {
-      boolean flag;
-      if (this.awg() && (Boolean)this.nametags.atx()) {
-         flag = true;
+   public boolean isFlag14() {
+      boolean isFlag127;
+      if (this.isEnabled() && (Boolean)this.nametags.getValue()) {
+         isFlag127 = true;
       } else {
-         flag = false;
+         isFlag127 = false;
       }
 
-      return flag;
+      return isFlag127;
    }
 
-   public boolean Ef() {
-      boolean flag;
-      if (this.awg() && (Boolean)this.radar.atx()) {
-         flag = true;
+   public boolean isFlag15() {
+      boolean isFlag128;
+      if (this.isEnabled() && (Boolean)this.radar.getValue()) {
+         isFlag128 = true;
       } else {
-         flag = false;
+         isFlag128 = false;
       }
 
-      return flag;
+      return isFlag128;
    }
 
    public Map getMap2() {
-      return this.map2;
+      return this.module62;
    }
 
-   public String Eh(PlayerEntity player2) {
+   public String createEntity(PlayerEntity entity50) {
       StringBuilder stringBuilder = new StringBuilder();
-      List list = (List)this.map2.get(player2);
+      List list = (List)this.module62.get(entity50);
       if (list != null && !list.isEmpty()) {
          HashMap hashMap = new HashMap();
-         Iterator iterator2 = list.iterator();
+         Iterator entity51 = list.iterator();
 
-         while (iterator2.hasNext()) {
-            StatusEffectInstance statusEffectInstance = (StatusEffectInstance)iterator2.next();
-            HashMap temp = hashMap;
+         while (entity51.hasNext()) {
+            StatusEffectInstance statusEffectInstance = (StatusEffectInstance)entity51.next();
+            HashMap entity52 = hashMap;
             RegistryEntry registryEntry = statusEffectInstance.getEffectType();
-            StatusEffectInstance statusEffectInstance2 = (StatusEffectInstance)temp.get(registryEntry);
+            StatusEffectInstance statusEffectInstance2 = (StatusEffectInstance)entity52.get(registryEntry);
             if (statusEffectInstance2 == null
                || statusEffectInstance.getAmplifier() >= statusEffectInstance2.getAmplifier() && (statusEffectInstance.getAmplifier() != statusEffectInstance2.getAmplifier() || statusEffectInstance.getDuration() >= statusEffectInstance2.getDuration())) {
-               temp = hashMap;
+               entity52 = hashMap;
                RegistryEntry registryEntry2 = statusEffectInstance.getEffectType();
-               temp.put(registryEntry2, statusEffectInstance);
+               entity52.put(registryEntry2, statusEffectInstance);
             }
          }
 
-         iterator2 = hashMap.values().iterator();
+         entity51 = hashMap.values().iterator();
 
-         while (iterator2.hasNext()) {
-            StatusEffectInstance statusEffectInstance3 = (StatusEffectInstance)iterator2.next();
+         while (entity51.hasNext()) {
+            StatusEffectInstance statusEffectInstance3 = (StatusEffectInstance)entity51.next();
             if (statusEffectInstance3.getEffectType() == StatusEffects.RESISTANCE) {
                stringBuilder.append("§9");
-               StringBuilder stringBuilder2 = stringBuilder;
-               DecimalFormat temp2 = bo;
-               double d2 = statusEffectInstance3.getDuration() / 20.0;
-               String str = temp2.format(d2);
-               stringBuilder2.append(str);
+               StringBuilder otherBuilder = stringBuilder;
+               DecimalFormat value101 = module12;
+               double event1034 = statusEffectInstance3.getDuration() / 20.0;
+               String str = value101.format(event1034);
+               otherBuilder.append(str);
                stringBuilder.append(" §r");
             }
          }
@@ -216,56 +216,56 @@ public class PotionTracker extends ClientModule {
    @EventListener
    public void onRemoveEntity(RemoveEntityEvent removeEntityEvent) {
       if (client.world != null) {
-         Entity entity2 = removeEntityEvent.getEntity();
-         if (entity2 instanceof PotionEntity) {
-            PotionEntity potionEntity = (PotionEntity)entity2;
+         Entity event1035 = removeEntityEvent.getEntity();
+         if (event1035 instanceof PotionEntity) {
+            PotionEntity potionEntity = (PotionEntity)event1035;
             Vec3d vec = potionEntity.getPos();
             Box box = potionEntity.getBoundingBox().expand(4.0, 2.0, 4.0);
             List list = client.world.getNonSpectatingEntities(LivingEntity.class, box);
-            Iterator iterator2 = list.iterator();
+            Iterator event1036 = list.iterator();
 
-            while (iterator2.hasNext()) {
-               LivingEntity living = (LivingEntity)iterator2.next();
+            while (event1036.hasNext()) {
+               LivingEntity living = (LivingEntity)event1036.next();
                if (living.isAffectedBySplashPotions()) {
-                  double d;
-                  if ((Boolean)this.versionFix.atx()) {
-                     Box box2 = potionEntity.getBoundingBox();
-                     Box box3 = living.getBoundingBox().expand((double)Ej(potionEntity));
-                     Vec3d vec2 = BoxUtils.jy(vec, box3);
-                     d = Math.sqrt(box2.squaredMagnitude(vec2));
+                  double distance107;
+                  if ((Boolean)this.versionFix.getValue()) {
+                     Box distance108 = potionEntity.getBoundingBox();
+                     Box distance109 = living.getBoundingBox().expand((double)computeEvent16(potionEntity));
+                     Vec3d distance110 = BoxUtils.createVector22(vec, distance109);
+                     distance107 = Math.sqrt(distance108.squaredMagnitude(distance110));
                   } else {
-                     d = living.getPos().distanceTo(vec);
+                     distance107 = living.getPos().distanceTo(vec);
                   }
 
-                  if (d < 4.0) {
-                     Predicate predicate = obj -> ((Entity)obj).canHit();
+                  if (distance107 < 4.0) {
+                     Predicate predicate = distance111 -> ((Entity)distance111).canHit();
                      HitResult hitResult = ProjectileUtil.getCollision(potionEntity, predicate);
-                     Entity entity3 = null;
+                     Entity distance112 = null;
                      if (hitResult.getType() == Type.ENTITY) {
-                        entity3 = ((EntityHitResult)hitResult).getEntity();
+                        distance112 = ((EntityHitResult)hitResult).getEntity();
                      }
 
-                     Iterable iterable = this.El(potionEntity.getStack());
+                     Iterable iterable = this.computeMovement(potionEntity.getStack());
                      if (iterable == null) {
                         return;
                      }
 
-                     Iterator iterator3 = iterable.iterator();
+                     Iterator entity53 = iterable.iterator();
 
-                     while (iterator3.hasNext()) {
-                        StatusEffectInstance statusEffectInstance = (StatusEffectInstance)iterator3.next();
+                     while (entity53.hasNext()) {
+                        StatusEffectInstance statusEffectInstance = (StatusEffectInstance)entity53.next();
                         RegistryEntry registryEntry = statusEffectInstance.getEffectType();
                         if (!((StatusEffect)registryEntry.value()).isInstant()) {
-                           double d2 = entity3 != null && living == entity3 ? 1.0 : 1.0 - d / 4.0;
-                           Int2IntFunction int2IntFunction = n -> Em(d2, n);
-                           int n2 = statusEffectInstance.mapDuration(int2IntFunction);
+                           double entity54 = distance112 != null && living == distance112 ? 1.0 : 1.0 - distance107 / 4.0;
+                           Int2IntFunction int2IntFunction = entity55 -> computeItemStack(entity54, entity55);
+                           int entity56 = statusEffectInstance.mapDuration(int2IntFunction);
                            StatusEffectInstance statusEffectInstance2 = new StatusEffectInstance(
-                              registryEntry, n2, statusEffectInstance.getAmplifier(), statusEffectInstance.isAmbient(), statusEffectInstance.shouldShowParticles()
+                              registryEntry, entity56, statusEffectInstance.getAmplifier(), statusEffectInstance.isAmbient(), statusEffectInstance.shouldShowParticles()
                            );
                            if (!statusEffectInstance2.isDurationBelow(1)) {
-                              List list2 = (List)this.map2.getOrDefault(living, new ArrayList());
-                              list2.add(statusEffectInstance2);
-                              this.map2.put(living, list2);
+                              List entity57 = (List)this.module62.getOrDefault(living, new ArrayList());
+                              entity57.add(statusEffectInstance2);
+                              this.module62.put(living, entity57);
                            }
                         }
                      }
@@ -276,55 +276,55 @@ public class PotionTracker extends ClientModule {
       }
    }
 
-   public static float Ej(Entity entity2) {
-      return Math.clamp((entity2.age - 2) / 20.0F, 0.0F, 0.3F);
+   public static float computeEvent16(Entity event1037) {
+      return Math.clamp((event1037.age - 2) / 20.0F, 0.0F, 0.3F);
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)packet2).getStatus() == 35) {
-            EntityStatusS2CPacket temp = (EntityStatusS2CPacket)packet2;
+         Packet event1038 = channelRead0Event.getPacket();
+         if (event1038 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)event1038).getStatus() == 35) {
+            EntityStatusS2CPacket event1039 = (EntityStatusS2CPacket)event1038;
             ClientWorld world2 = client.world;
-            Entity entity2 = temp.getEntity((World)world2);
-            if (!(entity2 instanceof LivingEntity)) {
+            Entity event1040 = event1039.getEntity((World)world2);
+            if (!(event1040 instanceof LivingEntity)) {
                return;
             }
 
-            this.map2.remove(entity2);
+            this.module62.remove(event1040);
          }
       }
    }
 
-   private Iterable El(ItemStack stack) {
+   private Iterable computeMovement(ItemStack stack) {
       PotionContentsComponent potionContentsComponent = PotionContentsComponent.DEFAULT;
       ComponentType componentType = DataComponentTypes.POTION_CONTENTS;
       PotionContentsComponent potionContentsComponent2 = (PotionContentsComponent)stack.getOrDefault(componentType, potionContentsComponent);
       return potionContentsComponent2.hasEffects() ? potionContentsComponent2.getEffects() : null;
    }
 
-   static int Em(double d2, int n) {
-      return (int)(d2 * n + 0.5);
+   static int computeItemStack(double itemStack11, int itemStack12) {
+      return (int)(itemStack11 * itemStack12 + 0.5);
    }
 
-   static void En(List list) {
-      list.forEach(obj -> Ep((StatusEffectInstance)obj));
-      list.removeIf(obj -> Eo((StatusEffectInstance)obj));
+   static void computeItemStack2(List list) {
+      list.forEach(itemStack13 -> setIndex((StatusEffectInstance)itemStack13));
+      list.removeIf(itemStack14 -> isFlag16((StatusEffectInstance)itemStack14));
    }
 
-   static boolean Eo(StatusEffectInstance statusEffectInstance) {
-      boolean flag;
+   static boolean isFlag16(StatusEffectInstance statusEffectInstance) {
+      boolean isFlag129;
       if (statusEffectInstance.getDuration() <= 0) {
-         flag = true;
+         isFlag129 = true;
       } else {
-         flag = false;
+         isFlag129 = false;
       }
 
-      return flag;
+      return isFlag129;
    }
 
-   static void Ep(StatusEffectInstance statusEffectInstance) {
+   static void setIndex(StatusEffectInstance statusEffectInstance) {
       ((StatusEffectInstanceMixin)statusEffectInstance).setDuration(statusEffectInstance.getDuration() - 1);
    }
 
@@ -332,75 +332,75 @@ public class PotionTracker extends ClientModule {
       return true;
    }
 
-   private static String a(byte[] bs) {
-      int n = 0;
-      int n2;
-      char[] cs = new char[n2 = bs.length];
+   private static String bytesToString(byte[] index159) {
+      int index160 = 0;
+      int index161;
+      char[] index162 = new char[index161 = index159.length];
 
-      for (int n3 = 0; n3 < n2; n3++) {
-         int n4;
-         if ((n4 = 255 & bs[n3]) < 192) {
-            cs[n++] = (char)n4;
-         } else if (n4 < 224) {
-            char c = (char)((char)(n4 & 31) << 6);
-            byte b2 = bs[++n3];
-            c = (char)(c | (char)(b2 & 63));
-            cs[n++] = c;
-         } else if (n3 < n2 - 2) {
-            char c2 = (char)((char)(n4 & 15) << '\f');
-            byte b3 = bs[++n3];
-            c2 = (char)(c2 | (char)(b3 & 63) << 6);
-            b3 = bs[++n3];
-            c2 = (char)(c2 | (char)(b3 & 63));
-            cs[n++] = c2;
+      for (int index163 = 0; index163 < index161; index163++) {
+         int index164;
+         if ((index164 = 255 & index159[index163]) < 192) {
+            index162[index160++] = (char)index164;
+         } else if (index164 < 224) {
+            char index165 = (char)((char)(index164 & 31) << 6);
+            byte index166 = index159[++index163];
+            index165 = (char)(index165 | (char)(index166 & 63));
+            index162[index160++] = index165;
+         } else if (index163 < index161 - 2) {
+            char newCharacter = (char)((char)(index164 & 15) << '\f');
+            byte block5 = index159[++index163];
+            newCharacter = (char)(newCharacter | (char)(block5 & 63) << 6);
+            block5 = index159[++index163];
+            newCharacter = (char)(newCharacter | (char)(block5 & 63));
+            index162[index160++] = newCharacter;
          }
       }
 
-      return new String(cs, 0, n);
+      return new String(index162, 0, index160);
    }
 
-   private static String d(int n, long l) throws InvalidKeyException, InvalidKeySpecException, InvalidAlgorithmParameterException, UnsupportedEncodingException, IllegalBlockSizeException, BadPaddingException {
-      int n2 = n ^ (int)(l & 32767L) ^ 20410;
-      if (d[n2] == null) {
-         Object[] objs;
+   private static String createThread(int thread18, long thread19) throws InvalidKeyException, InvalidKeySpecException, InvalidAlgorithmParameterException, UnsupportedEncodingException, IllegalBlockSizeException, BadPaddingException {
+      int thread20 = thread18 ^ (int)(thread19 & 32767L) ^ 20410;
+      if (module60[thread20] == null) {
+         Object[] thread21;
          try {
             Long longValue = Thread.currentThread().threadId();
-            objs = (Object[])e.get(longValue);
-            if (objs == null) {
-               objs = new Object[]{Cipher.getInstance("DES/CBC/PKCS5Padding"), SecretKeyFactory.getInstance("DES"), new IvParameterSpec(new byte[8])};
-               e.put(longValue, objs);
+            thread21 = (Object[])module61.get(longValue);
+            if (thread21 == null) {
+               thread21 = new Object[]{Cipher.getInstance("DES/CBC/PKCS5Padding"), SecretKeyFactory.getInstance("DES"), new IvParameterSpec(new byte[8])};
+               module61.put(longValue, thread21);
             }
          } catch (Exception exception) {
             throw new RuntimeException("me/g255/arc/client/\u0000gS\u200e", exception);
          }
 
-         byte[] bs = new byte[8];
-         bs[0] = (byte)(l >>> 56);
+         byte[] thread22 = new byte[8];
+         thread22[0] = (byte)(thread19 >>> 56);
 
-         for (int n3 = 1; n3 < 8; n3++) {
-            bs[n3] = (byte)(l << n3 * 8 >>> 56);
+         for (int index167 = 1; index167 < 8; index167++) {
+            thread22[index167] = (byte)(thread19 << index167 * 8 >>> 56);
          }
 
-         DESKeySpec desKeySpec = new DESKeySpec(bs);
-         SecretKey secretKey = ((SecretKeyFactory)objs[1]).generateSecret(desKeySpec);
-         ((Cipher)objs[0]).init(2, secretKey, (IvParameterSpec)objs[2]);
-         byte[] bs2 = b[n2].getBytes("ISO-8859-1");
-         d[n2] = a(((Cipher)objs[0]).doFinal(bs2));
+         DESKeySpec desKeySpec = new DESKeySpec(thread22);
+         SecretKey secretKey = ((SecretKeyFactory)thread21[1]).generateSecret(desKeySpec);
+         ((Cipher)thread21[0]).init(2, secretKey, (IvParameterSpec)thread21[2]);
+         byte[] block6 = module59[thread20].getBytes("ISO-8859-1");
+         module60[thread20] = bytesToString(((Cipher)thread21[0]).doFinal(block6));
       }
 
-      return d[n2];
+      return module60[thread20];
    }
 
-   private static Object d(MutableCallSite mutableCallSite, Object[] objs) throws InvalidKeyException, InvalidKeySpecException, InvalidAlgorithmParameterException, UnsupportedEncodingException, IllegalBlockSizeException, BadPaddingException {
-      int n = (Integer)objs[0];
-      long l = (Long)objs[1];
-      String str = d(n, l);
+   private static Object createTarget3(MutableCallSite mutableCallSite, Object[] target27) throws InvalidKeyException, InvalidKeySpecException, InvalidAlgorithmParameterException, UnsupportedEncodingException, IllegalBlockSizeException, BadPaddingException {
+      int target28 = (Integer)target27[0];
+      long target29 = (Long)target27[1];
+      String str = createThread(target28, target29);
       MethodHandle methodHandle = MethodHandles.constant(String.class, str);
       mutableCallSite.setTarget(MethodHandles.dropArguments(methodHandle, 0, int.class, long.class));
       return str;
    }
 
-   private static CallSite d(Lookup lookup, String str, MethodType methodType) {
+   private static CallSite createTarget2(Lookup lookup, String str, MethodType methodType) {
       MutableCallSite mutableCallSite = new MutableCallSite(methodType);
 
       try {

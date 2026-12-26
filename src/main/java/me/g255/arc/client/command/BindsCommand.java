@@ -11,79 +11,79 @@ import me.g255.arc.client.module.ModuleBase;
 import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class BindsCommand extends ClientCommand {
-   public static boolean af;
+   public static boolean nextIsModule;
 
    public BindsCommand() {
-      super("Binds", "show keybinds of modules", aep("binds"));
+      super("Binds", "show keybinds of modules", literal("binds"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(BindsCommand::lg);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(BindsCommand::executeCommand36);
    }
 
-   private static int lg(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UB("§s[Keybinding]");
+   private static int executeCommand36(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.sendMessage("§s[Keybinding]");
       ArrayList arrayList = new ArrayList();
-      Iterator iterator2 = Managers.moduleManager.XM().iterator();
+      Iterator module185 = Managers.moduleManager.createModule11().iterator();
 
       StringBuilder stringBuilder;
-      int n;
+      int module186;
       label59:
       while (true) {
-         if (!iterator2.hasNext()) {
-            iterator2 = arrayList.iterator();
-            n = 0;
+         if (!module185.hasNext()) {
+            module185 = arrayList.iterator();
+            module186 = 0;
             stringBuilder = new StringBuilder();
             break;
          }
 
-         ModuleBase moduleBase = (ModuleBase)iterator2.next();
+         ModuleBase moduleBase = (ModuleBase)module185.next();
          if (moduleBase instanceof ClientModule) {
             label57:
             while (true) {
-               if (((ClientModule)moduleBase).awi().agt() != -1) {
-                  ArrayList temp = arrayList;
-                  String str = "§7" + ((ClientModule)moduleBase).OO() + "§s " + ((ClientModule)moduleBase).awi().agv();
-                  temp.add(str);
+               if (((ClientModule)moduleBase).computeSetting2().createValue35() != -1) {
+                  ArrayList module187 = arrayList;
+                  String str = "§7" + ((ClientModule)moduleBase).getLocalizedModuleName() + "§s " + ((ClientModule)moduleBase).computeSetting2().createConfig6();
+                  module187.add(str);
                }
 
-               while (iterator2.hasNext()) {
-                  moduleBase = (ModuleBase)iterator2.next();
+               while (module185.hasNext()) {
+                  moduleBase = (ModuleBase)module185.next();
                   if (moduleBase instanceof ClientModule) {
                      continue label57;
                   }
                }
 
-               iterator2 = arrayList.iterator();
-               n = 0;
+               module185 = arrayList.iterator();
+               module186 = 0;
                new StringBuilder();
-               if (!iterator2.hasNext()) {
+               if (!module185.hasNext()) {
                   return 1;
                }
 
-               stringBuilder = new StringBuilder((String)iterator2.next());
-               if (++n >= 3 || !iterator2.hasNext()) {
-                  ChatUtils.UE(stringBuilder.toString());
-                  n = 0;
+               stringBuilder = new StringBuilder((String)module185.next());
+               if (++module186 >= 3 || !module185.hasNext()) {
+                  ChatUtils.createChat6(stringBuilder.toString());
+                  module186 = 0;
                }
                break label59;
             }
          }
       }
 
-      while (iterator2.hasNext()) {
-         if (n == 0) {
-            stringBuilder = new StringBuilder((String)iterator2.next());
+      while (module185.hasNext()) {
+         if (module186 == 0) {
+            stringBuilder = new StringBuilder((String)module185.next());
          } else {
-            StringBuilder stringBuilder2 = stringBuilder.append("§f, ");
-            String str2 = (String)iterator2.next();
-            stringBuilder2.append(str2);
+            StringBuilder tempChat = stringBuilder.append("§f, ");
+            String newChat = (String)module185.next();
+            tempChat.append(newChat);
          }
 
-         if (++n >= 3 || !iterator2.hasNext()) {
-            ChatUtils.UE(stringBuilder.toString());
-            n = 0;
+         if (++module186 >= 3 || !module185.hasNext()) {
+            ChatUtils.createChat6(stringBuilder.toString());
+            module186 = 0;
          }
       }
 

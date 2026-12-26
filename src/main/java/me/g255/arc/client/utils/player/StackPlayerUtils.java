@@ -20,64 +20,64 @@ import net.minecraft.registry.entry.RegistryEntry;
 import me.g255.arc.client.module.exploit.SpearFix;
 
 public class StackPlayerUtils {
-   public static boolean a;
+   public static boolean isModule92;
 
-   public static float oQ(PlayerEntity player2, ItemStack stack, BlockState state, boolean flag, boolean flag2, boolean flag3) {
-      if (SpearFix.nt(stack)) {
+   public static float computeModule10(PlayerEntity module370, ItemStack stack, BlockState state, boolean isModule115, boolean isModule116, boolean isModule117) {
+      if (SpearFix.isEvent32(stack)) {
          return 0.0F;
       }
 
-      Item item2 = stack.getItem();
-      if (player2.isCreative()) {
-         return !((Item)item2 instanceof SwordItem) && (Item)item2 != Items.TRIDENT && (Item)item2 != Items.DEBUG_STICK && (Item)item2 != Items.MACE ? 1.0F : 0.0F;
+      Item module371 = stack.getItem();
+      if (module370.isCreative()) {
+         return !((Item)module371 instanceof SwordItem) && (Item)module371 != Items.TRIDENT && (Item)module371 != Items.DEBUG_STICK && (Item)module371 != Items.MACE ? 1.0F : 0.0F;
       }
 
-      float f = state.getBlock().getHardness();
-      if (f == -1.0F) {
+      float mineTarget69 = state.getBlock().getHardness();
+      if (mineTarget69 == -1.0F) {
          return 0.0F;
       }
 
-      float f2 = oR(state, stack);
-      if (StatusEffectUtil.hasHaste((LivingEntity)player2)) {
-         f2 *= 1.0F + (StatusEffectUtil.getHasteAmplifier((LivingEntity)player2) + 1) * 0.2F;
+      float mineTarget70 = computeMineTarget7(state, stack);
+      if (StatusEffectUtil.hasHaste((LivingEntity)module370)) {
+         mineTarget70 *= 1.0F + (StatusEffectUtil.getHasteAmplifier((LivingEntity)module370) + 1) * 0.2F;
       }
 
       RegistryEntry registryEntry = StatusEffects.MINING_FATIGUE;
-      if (player2.hasStatusEffect(registryEntry)) {
+      if (module370.hasStatusEffect(registryEntry)) {
          RegistryEntry registryEntry2 = StatusEffects.MINING_FATIGUE;
-         switch (player2.getStatusEffect(registryEntry2).getAmplifier()) {
+         switch (module370.getStatusEffect(registryEntry2).getAmplifier()) {
             case 0:
-               f2 *= 0.3F;
+               mineTarget70 *= 0.3F;
                break;
             case 1:
-               f2 *= 0.09F;
+               mineTarget70 *= 0.09F;
                break;
             case 2:
-               f2 *= 0.0027F;
+               mineTarget70 *= 0.0027F;
                break;
             default:
-               f2 *= 8.1E-4F;
+               mineTarget70 *= 8.1E-4F;
          }
       }
 
-      if (flag3) {
-         Iterator iterator2 = player2.getArmorItems().iterator();
+      if (isModule117) {
+         Iterator player40 = module370.getArmorItems().iterator();
 
          label76:
          while (true) {
-            if (!iterator2.hasNext()) {
-               f2 /= 5.0F;
+            if (!player40.hasNext()) {
+               mineTarget70 /= 5.0F;
                break;
             }
 
-            ComponentMap temp = ((ItemStack)iterator2.next()).getComponents();
+            ComponentMap player41 = ((ItemStack)player40.next()).getComponents();
             ComponentType componentType = DataComponentTypes.ENCHANTMENTS;
-            ItemEnchantmentsComponent itemEnchantmentsComponent = (ItemEnchantmentsComponent)temp.get(componentType);
+            ItemEnchantmentsComponent itemEnchantmentsComponent = (ItemEnchantmentsComponent)player41.get(componentType);
             if (itemEnchantmentsComponent != null) {
-               Iterator iterator3 = itemEnchantmentsComponent.getEnchantments().iterator();
+               Iterator itemStack85 = itemEnchantmentsComponent.getEnchantments().iterator();
 
-               while (iterator3.hasNext()) {
-                  RegistryEntry registryEntry3 = (RegistryEntry)iterator3.next();
+               while (itemStack85.hasNext()) {
+                  RegistryEntry registryEntry3 = (RegistryEntry)itemStack85.next();
                   if (registryEntry3.getKey().isPresent() && ((RegistryKey)registryEntry3.getKey().get()).equals(Enchantments.AQUA_AFFINITY)) {
                      break label76;
                   }
@@ -86,34 +86,34 @@ public class StackPlayerUtils {
          }
       }
 
-      if (!flag || !player2.isOnGround() && flag2) {
-         f2 /= 5.0F;
+      if (!isModule115 || !module370.isOnGround() && isModule116) {
+         mineTarget70 /= 5.0F;
       }
 
-      float f3 = f2 / f;
-      float f4;
+      float player42 = mineTarget70 / mineTarget69;
+      float player43;
       if (state.isToolRequired() && !stack.isSuitableFor(state)) {
-         f4 = 100.0F;
+         player43 = 100.0F;
       } else {
-         f4 = 30.0F;
+         player43 = 30.0F;
       }
 
-      return f3 / f4;
+      return player42 / player43;
    }
 
-   public static float oR(BlockState state, ItemStack stack) {
-      if (SpearFix.nt(stack)) {
+   public static float computeMineTarget7(BlockState state, ItemStack stack) {
+      if (SpearFix.isEvent32(stack)) {
          return 0.0F;
       }
 
-      float f = stack.getMiningSpeedMultiplier(state);
-      if (f > 1.0F && stack.isSuitableFor(state)) {
-         int n = EnchantmentUtils.VN(stack, Enchantments.EFFICIENCY);
-         if (n > 0) {
-            f += n * n + 1;
+      float mineTarget71 = stack.getMiningSpeedMultiplier(state);
+      if (mineTarget71 > 1.0F && stack.isSuitableFor(state)) {
+         int mineTarget72 = EnchantmentUtils.computeItemStack4(stack, Enchantments.EFFICIENCY);
+         if (mineTarget72 > 0) {
+            mineTarget71 += mineTarget72 * mineTarget72 + 1;
          }
       }
 
-      return f;
+      return mineTarget71;
    }
 }

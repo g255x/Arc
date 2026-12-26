@@ -1,38 +1,38 @@
 package me.g255.arc.client.utils.render;
 
 import net.minecraft.client.gui.DrawContext;
-import me.g255.arc.client.api.UnidentifiedInterface13;
+import me.g255.arc.client.api.RenderInputHandler;
 import me.g255.arc.client.render.BufferVertexBase;
 
-public class RenderHelper2 extends BufferVertexBase implements UnidentifiedInterface13 {
-   public float n;
-   public float o;
-   public float p;
+public class RenderHelper2 extends BufferVertexBase implements RenderInputHandler {
+   public float widget6;
+   public float widget7;
+   public float widget8;
 
-   public RenderHelper2(float f) {
-      this.j = f;
-      this.k = 15.0F;
-      this.l = 105.0F;
-      this.m = 15.0F;
+   public RenderHelper2(float widget427) {
+      this.module140 = widget427;
+      this.module141 = 15.0F;
+      this.module142 = 105.0F;
+      this.module143 = 15.0F;
    }
 
    @Override
-   public void aeU(DrawContext context, int n2, int n3) {
+   public void renderAt(DrawContext context, int value174, int value175) {
    }
 
    @Override
-   public void UU(int n2, int n3, int n4) {
+   public void drawPanelHeader(int value176, int value177, int value178) {
    }
 
    @Override
-   public void UV() {
+   public void drawPanelFooter() {
    }
 
    @Override
-   public void UW(int n2) {
+   public void drawPanelButton(int value179) {
    }
 
    @Override
-   public void UX(char c) {
+   public void drawPanelKey(char character6) {
    }
 }

@@ -15,41 +15,41 @@ public class Direction extends DrawRenderModule {
    Setting postEffect = this.registerSetting(new BooleanSetting("Rotation", "Displays player yaw and pitch", false));
 
    @Override
-   public void adb() {
+   public void onPreRender() {
       net.minecraft.util.math.Direction direction = client.player.getHorizontalFacing();
-      String str = DirectionUtils.apY(direction);
-      String str2 = DirectionUtils.apZ(direction.getAxis());
-      String str3;
-      Direction temp;
-      String temp2;
-      Object[] temp3;
-      Object[] temp4;
-      byte temp5;
-      String temp6;
+      String str = DirectionUtils.createIndex11(direction);
+      String setting379 = DirectionUtils.createIndex12(direction.getAxis());
+      String setting380;
+      Direction setting381;
+      String setting382;
+      Object[] setting383;
+      Object[] movement50;
+      byte movement51;
+      String movement52;
       if (direction.getDirection() == AxisDirection.POSITIVE) {
-         Object[] objs = new Object[]{(int)MathHelper.wrapDegrees(Managers.movementTracker.Mm())};
-         str3 = String.format(", %s", objs);
-         temp = this;
-         temp2 = "%s §7[§f%s%s%s§7]";
-         temp3 = new Object[]{str, str2, null, null};
-         temp4 = temp3;
-         temp5 = 2;
-         temp6 = "+";
+         Object[] movement53 = new Object[]{(int)MathHelper.wrapDegrees(Managers.movementTracker.getAmount9())};
+         setting380 = String.format(", %s", movement53);
+         setting381 = this;
+         setting382 = "%s §7[§f%s%s%s§7]";
+         setting383 = new Object[]{str, setting379, null, null};
+         movement50 = setting383;
+         movement51 = 2;
+         movement52 = "+";
       } else {
-         Object[] objs2 = new Object[]{(int)MathHelper.wrapDegrees(Managers.movementTracker.Mm())};
-         str3 = String.format(", %s", objs2);
-         temp = this;
-         temp2 = "%s §7[§f%s%s%s§7]";
-         temp3 = new Object[]{str, str2, null, null};
-         temp4 = temp3;
-         temp5 = 2;
-         temp6 = "-";
+         Object[] movement54 = new Object[]{(int)MathHelper.wrapDegrees(Managers.movementTracker.getAmount9())};
+         setting380 = String.format(", %s", movement54);
+         setting381 = this;
+         setting382 = "%s §7[§f%s%s%s§7]";
+         setting383 = new Object[]{str, setting379, null, null};
+         movement50 = setting383;
+         movement51 = 2;
+         movement52 = "-";
       }
 
-      temp4[temp5] = temp6;
-      temp3[3] = (Boolean)this.postEffect.atx() ? str3 : "";
-      Object[] objs3 = temp3;
-      temp.text = String.format(temp2, objs3);
-      super.adb();
+      movement50[movement51] = movement52;
+      setting383[3] = (Boolean)this.postEffect.getValue() ? setting380 : "";
+      Object[] value92 = setting383;
+      setting381.text = String.format(setting382, value92);
+      super.onPreRender();
    }
 }

@@ -1,16 +1,16 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.entity.Entity;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderLabelIfPresentEvent extends Event {
    private final Entity entity;
-   public static boolean bh;
+   public static boolean isEvent125;
 
-   public RenderLabelIfPresentEvent(Entity entity2) {
-      this.entity = entity2;
+   public RenderLabelIfPresentEvent(Entity event256) {
+      this.entity = event256;
    }
 
    public Entity getEntity() {

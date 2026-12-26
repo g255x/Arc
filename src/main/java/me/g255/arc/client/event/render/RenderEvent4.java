@@ -2,13 +2,13 @@ package me.g255.arc.client.event.render;
 
 import net.minecraft.client.gui.DrawContext;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class RenderEvent4 extends DrawContextEvent {
    public RenderEvent4(DrawContext context) {
       super(context);
    }
 
-   public static boolean i;
+   public static boolean isEvent119;
 }

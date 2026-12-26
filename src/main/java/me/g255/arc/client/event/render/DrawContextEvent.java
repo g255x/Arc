@@ -5,7 +5,7 @@ import me.g255.arc.client.event.Event;
 
 public class DrawContextEvent extends Event {
    private final DrawContext context;
-   public static boolean ej;
+   public static boolean isEvent99;
 
    public DrawContextEvent(DrawContext context2) {
       this.context = context2;

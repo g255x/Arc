@@ -20,14 +20,14 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class BreakManager {
-   public static double a_ = 1.0;
+   public static double module2 = 1.0;
    public final ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
    public final ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap();
-   public static boolean a;
-   private static final long b = 0L;
+   public static boolean isEvent152;
+   private static final long event101 = 0L;
 
    public BreakManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
@@ -38,43 +38,43 @@ public class BreakManager {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() != EventPhase.PRE) {
-         a_ = HitResultWorldHelper.Sq().SH();
+      if (tickPreEvent.getEventPhase() != EventPhase.EVENT) {
+         module2 = HitResultWorldHelper.getInstance().getSetting13();
          if (Mc.client.player != null && Mc.client.world != null) {
-            Iterator iterator2 = this.concurrentHashMap2.keySet().iterator();
+            Iterator event316 = this.concurrentHashMap2.keySet().iterator();
 
-            while (iterator2.hasNext()) {
-               int n = (Integer)iterator2.next();
-               ConcurrentHashMap temp = this.concurrentHashMap2;
-               Integer integer = n;
-               PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)temp.get(integer);
-               if (playerBlockPosHelper != null && playerBlockPosHelper.MT() != null) {
-                  BlockPos pos2 = playerBlockPosHelper.pos;
-                  if (!Mc.client.world.isAir(pos2) && !playerBlockPosHelper.stopwatchImpl.afq(playerBlockPosHelper.d + 400.0)) {
+            while (event316.hasNext()) {
+               int event317 = (Integer)event316.next();
+               ConcurrentHashMap event318 = this.concurrentHashMap2;
+               Integer integer = event317;
+               PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)event318.get(integer);
+               if (playerBlockPosHelper != null && playerBlockPosHelper.createPosition7() != null) {
+                  BlockPos movement34 = playerBlockPosHelper.pos;
+                  if (!Mc.client.world.isAir(movement34) && !playerBlockPosHelper.stopwatchImpl.hasElapsed(playerBlockPosHelper.position13 + 400.0)) {
                      continue;
                   }
                }
 
-               temp = this.concurrentHashMap2;
-               Integer integer2 = n;
-               temp.remove(integer2);
+               event318 = this.concurrentHashMap2;
+               Integer integer2 = event317;
+               event318.remove(integer2);
             }
 
-            iterator2 = this.concurrentHashMap.values().iterator();
+            event316 = this.concurrentHashMap.values().iterator();
 
-            while (iterator2.hasNext()) {
-               PlayerBlockPosHelper playerBlockPosHelper2 = (PlayerBlockPosHelper)iterator2.next();
-               playerBlockPosHelper2.d = Math.max(StackStateUtils.ald(playerBlockPosHelper2.pos, false), 50.0);
-               if (BlockUtils.TP(playerBlockPosHelper2.pos)) {
-                  playerBlockPosHelper2.f = false;
-                  playerBlockPosHelper2.e = true;
+            while (event316.hasNext()) {
+               PlayerBlockPosHelper playerBlockPosHelper2 = (PlayerBlockPosHelper)event316.next();
+               playerBlockPosHelper2.position13 = Math.max(StackStateUtils.getWidget15(playerBlockPosHelper2.pos, false), 50.0);
+               if (BlockUtils.isPosition24(playerBlockPosHelper2.pos)) {
+                  playerBlockPosHelper2.isPosition66 = false;
+                  playerBlockPosHelper2.isPosition65 = true;
                } else {
-                  BlockPos pos3 = playerBlockPosHelper2.pos;
-                  if (Mc.client.world.isAir(pos3)) {
-                     playerBlockPosHelper2.f = true;
-                     playerBlockPosHelper2.e = false;
-                  } else if (!playerBlockPosHelper2.f && playerBlockPosHelper2.stopwatchImpl.afq(playerBlockPosHelper2.d + 400.0)) {
-                     playerBlockPosHelper2.e = true;
+                  BlockPos position34 = playerBlockPosHelper2.pos;
+                  if (Mc.client.world.isAir(position34)) {
+                     playerBlockPosHelper2.isPosition66 = true;
+                     playerBlockPosHelper2.isPosition65 = false;
+                  } else if (!playerBlockPosHelper2.isPosition66 && playerBlockPosHelper2.stopwatchImpl.hasElapsed(playerBlockPosHelper2.position13 + 400.0)) {
+                     playerBlockPosHelper2.isPosition65 = true;
                   }
                }
             }
@@ -85,23 +85,23 @@ public class BreakManager {
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (Mc.client.player != null && Mc.client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof BlockBreakingProgressS2CPacket) {
-            BlockBreakingProgressS2CPacket blockBreakingProgressS2CPacket = (BlockBreakingProgressS2CPacket)packet2;
-            if (((BlockBreakingProgressS2CPacket)packet2).getPos() == null) {
+         Packet event319 = channelRead0Event.getPacket();
+         if (event319 instanceof BlockBreakingProgressS2CPacket) {
+            BlockBreakingProgressS2CPacket blockBreakingProgressS2CPacket = (BlockBreakingProgressS2CPacket)event319;
+            if (((BlockBreakingProgressS2CPacket)event319).getPos() == null) {
                return;
             }
 
             PlayerBlockPosHelper playerBlockPosHelper = new PlayerBlockPosHelper(
-               ((BlockBreakingProgressS2CPacket)packet2).getPos(), ((BlockBreakingProgressS2CPacket)packet2).getEntityId(), false
+               ((BlockBreakingProgressS2CPacket)event319).getPos(), ((BlockBreakingProgressS2CPacket)event319).getEntityId(), false
             );
-            if (playerBlockPosHelper.MT() == null) {
+            if (playerBlockPosHelper.createPosition7() == null) {
                return;
             }
 
-            Vec3d temp = playerBlockPosHelper.MT().getEyePos();
+            Vec3d packet6 = playerBlockPosHelper.createPosition7().getEyePos();
             Vec3d vec = blockBreakingProgressS2CPacket.getPos().toCenterPos();
-            if (temp.squaredDistanceTo(vec) > 49.0) {
+            if (packet6.squaredDistanceTo(vec) > 49.0) {
                return;
             }
 
@@ -112,7 +112,7 @@ public class BreakManager {
                   PlayerBlockPosHelper playerBlockPosHelper2 = (PlayerBlockPosHelper)concurrentHashMap3.get(integer);
                   if (playerBlockPosHelper2 != null) {
                      playerBlockPosHelper2.pos = blockBreakingProgressS2CPacket.getPos();
-                  } else if (!BlockUtils.TP(blockBreakingProgressS2CPacket.getPos())) {
+                  } else if (!BlockUtils.isPosition24(blockBreakingProgressS2CPacket.getPos())) {
                      ConcurrentHashMap concurrentHashMap4 = this.concurrentHashMap2;
                      Integer integer2 = blockBreakingProgressS2CPacket.getEntityId();
                      PlayerBlockPosHelper playerBlockPosHelper3 = new PlayerBlockPosHelper(blockBreakingProgressS2CPacket.getPos(), blockBreakingProgressS2CPacket.getEntityId(), true);
@@ -127,9 +127,9 @@ public class BreakManager {
                Integer integer4 = blockBreakingProgressS2CPacket.getEntityId();
                PlayerBlockPosHelper playerBlockPosHelper4 = (PlayerBlockPosHelper)concurrentHashMap5.get(integer4);
                if (playerBlockPosHelper4 != null) {
-                  BlockPos pos2 = playerBlockPosHelper4.pos;
-                  BlockPos pos3 = blockBreakingProgressS2CPacket.getPos();
-                  if (pos2.equals(pos3)) {
+                  BlockPos packet7 = playerBlockPosHelper4.pos;
+                  BlockPos packet8 = blockBreakingProgressS2CPacket.getPos();
+                  if (packet7.equals(packet8)) {
                      return;
                   }
                }
@@ -138,10 +138,10 @@ public class BreakManager {
             ConcurrentHashMap concurrentHashMap6 = this.concurrentHashMap;
             Integer integer5 = blockBreakingProgressS2CPacket.getEntityId();
             PlayerBlockPosHelper playerBlockPosHelper5 = (PlayerBlockPosHelper)concurrentHashMap6.get(integer5);
-            if (playerBlockPosHelper5 != null && !playerBlockPosHelper5.e) {
-               BlockPos pos4 = playerBlockPosHelper5.pos;
-               BlockPos pos5 = blockBreakingProgressS2CPacket.getPos();
-               if (pos4.equals(pos5)) {
+            if (playerBlockPosHelper5 != null && !playerBlockPosHelper5.isPosition65) {
+               BlockPos packet9 = playerBlockPosHelper5.pos;
+               BlockPos packet10 = blockBreakingProgressS2CPacket.getPos();
+               if (packet9.equals(packet10)) {
                   return;
                }
             }
@@ -151,26 +151,26 @@ public class BreakManager {
             concurrentHashMap7.put(integer6, playerBlockPosHelper);
             ConcurrentHashMap concurrentHashMap8 = this.concurrentHashMap2;
             Integer integer7 = blockBreakingProgressS2CPacket.getEntityId();
-            if (!concurrentHashMap8.containsKey(integer7) && !BlockUtils.TP(blockBreakingProgressS2CPacket.getPos())) {
+            if (!concurrentHashMap8.containsKey(integer7) && !BlockUtils.isPosition24(blockBreakingProgressS2CPacket.getPos())) {
                ConcurrentHashMap concurrentHashMap9 = this.concurrentHashMap2;
-               Integer temp2 = blockBreakingProgressS2CPacket.getEntityId();
+               Integer packet11 = blockBreakingProgressS2CPacket.getEntityId();
                PlayerBlockPosHelper playerBlockPosHelper6 = new PlayerBlockPosHelper(blockBreakingProgressS2CPacket.getPos(), blockBreakingProgressS2CPacket.getEntityId(), true);
-               Integer integer8 = temp2;
+               Integer integer8 = packet11;
                concurrentHashMap9.put(integer8, playerBlockPosHelper6);
             }
          }
       }
    }
 
-   public boolean Rs(BlockPos pos2) {
-      Iterator iterator2 = this.concurrentHashMap.values().iterator();
+   public boolean isPacket11(BlockPos packet12) {
+      Iterator packet13 = this.concurrentHashMap.values().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)iterator2.next();
-         if (playerBlockPosHelper.MT() != null) {
-            Vec3d temp = playerBlockPosHelper.MT().getEyePos();
-            Vec3d vec = pos2.toCenterPos();
-            if (!(temp.distanceTo(vec) > 7.0) && !playerBlockPosHelper.e && playerBlockPosHelper.pos.equals(pos2) && playerBlockPosHelper.stopwatchImpl.afs() / playerBlockPosHelper.d > 0.6F) {
+      while (packet13.hasNext()) {
+         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)packet13.next();
+         if (playerBlockPosHelper.createPosition7() != null) {
+            Vec3d firstDistance = playerBlockPosHelper.createPosition7().getEyePos();
+            Vec3d vec = packet12.toCenterPos();
+            if (!(firstDistance.distanceTo(vec) > 7.0) && !playerBlockPosHelper.isPosition65 && playerBlockPosHelper.pos.equals(packet12) && playerBlockPosHelper.stopwatchImpl.getElapsedTime() / playerBlockPosHelper.position13 > 0.6F) {
                return true;
             }
          }
@@ -179,15 +179,15 @@ public class BreakManager {
       return false;
    }
 
-   public PlayerBlockPosHelper Rt(BlockPos pos2) {
-      Iterator iterator2 = this.concurrentHashMap.values().iterator();
+   public PlayerBlockPosHelper computeDistance6(BlockPos tempDistance) {
+      Iterator newDistance = this.concurrentHashMap.values().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)iterator2.next();
-         if (playerBlockPosHelper.MT() != null) {
-            Vec3d temp = playerBlockPosHelper.MT().getEyePos();
-            Vec3d vec = pos2.toCenterPos();
-            if (!(temp.distanceTo(vec) > 7.0) && !playerBlockPosHelper.e && playerBlockPosHelper.pos.equals(pos2)) {
+      while (newDistance.hasNext()) {
+         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)newDistance.next();
+         if (playerBlockPosHelper.createPosition7() != null) {
+            Vec3d oldDistance = playerBlockPosHelper.createPosition7().getEyePos();
+            Vec3d vec = tempDistance.toCenterPos();
+            if (!(oldDistance.distanceTo(vec) > 7.0) && !playerBlockPosHelper.isPosition65 && playerBlockPosHelper.pos.equals(tempDistance)) {
                return playerBlockPosHelper;
             }
          }
@@ -196,26 +196,26 @@ public class BreakManager {
       return null;
    }
 
-   public boolean Ru(BlockPos pos2) {
-      boolean flag;
-      if (!this.Rv(pos2) && !this.Rx(pos2)) {
-         flag = false;
+   public boolean isDistance9(BlockPos distance2) {
+      boolean prevIsDistance;
+      if (!this.isDistance10(distance2) && !this.isPosition22(distance2)) {
+         prevIsDistance = false;
       } else {
-         flag = true;
+         prevIsDistance = true;
       }
 
-      return flag;
+      return prevIsDistance;
    }
 
-   public boolean Rv(BlockPos pos2) {
-      Iterator iterator2 = this.concurrentHashMap.values().iterator();
+   public boolean isDistance10(BlockPos distance3) {
+      Iterator distance4 = this.concurrentHashMap.values().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)iterator2.next();
-         if (playerBlockPosHelper.MT() != null) {
-            Vec3d temp = playerBlockPosHelper.MT().getEyePos();
-            Vec3d vec = pos2.toCenterPos();
-            if (!(temp.distanceTo(vec) > 7.0) && !playerBlockPosHelper.e && playerBlockPosHelper.pos.equals(pos2)) {
+      while (distance4.hasNext()) {
+         PlayerBlockPosHelper playerBlockPosHelper = (PlayerBlockPosHelper)distance4.next();
+         if (playerBlockPosHelper.createPosition7() != null) {
+            Vec3d distance5 = playerBlockPosHelper.createPosition7().getEyePos();
+            Vec3d vec = distance3.toCenterPos();
+            if (!(distance5.distanceTo(vec) > 7.0) && !playerBlockPosHelper.isPosition65 && playerBlockPosHelper.pos.equals(distance3)) {
                return true;
             }
          }
@@ -224,27 +224,27 @@ public class BreakManager {
       return false;
    }
 
-   public boolean Rw(BlockPos pos2, double d2) {
-      boolean flag;
-      if (this.Rx(pos2) && BlockPosBoxMultitask.alv().blockPosPlayerHelper2.d > d2) {
-         flag = true;
+   public boolean isDistance11(BlockPos distance6, double distance7) {
+      boolean currentIsDistance;
+      if (this.isPosition22(distance6) && BlockPosBoxMultitask.createSetting74().blockPosPlayerHelper2.module177 > distance7) {
+         currentIsDistance = true;
       } else {
-         flag = false;
+         currentIsDistance = false;
       }
 
-      return flag;
+      return currentIsDistance;
    }
 
-   public boolean Rx(BlockPos pos2) {
-      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.alv();
-      BlockPos pos3;
-      boolean flag;
-      if (blockPosBoxMultitask.awg() && (pos3 = blockPosBoxMultitask.alG()) != null && pos3.equals(pos2)) {
-         flag = true;
+   public boolean isPosition22(BlockPos position35) {
+      BlockPosBoxMultitask blockPosBoxMultitask = BlockPosBoxMultitask.createSetting74();
+      BlockPos position36;
+      boolean isPosition72;
+      if (blockPosBoxMultitask.isEnabled() && (position36 = blockPosBoxMultitask.computeSetting25()) != null && position36.equals(position35)) {
+         isPosition72 = true;
       } else {
-         flag = false;
+         isPosition72 = false;
       }
 
-      return flag;
+      return isPosition72;
    }
 }

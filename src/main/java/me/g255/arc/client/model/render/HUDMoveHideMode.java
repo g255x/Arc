@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.render;
 
 public enum HUDMoveHideMode {
-   MOVE,
-   HIDE,
-   KEEP;
+   MOVEMENT22,
+   MOVEMENT23,
+   MOVEMENT24;
 
-   private static final HUDMoveHideMode[] d = aJ();
+   private static final HUDMoveHideMode[] movement15 = createMovement8();
 
-   private static HUDMoveHideMode[] aJ() {
-      return new HUDMoveHideMode[]{MOVE, HIDE, KEEP};
+   private static HUDMoveHideMode[] createMovement8() {
+      return new HUDMoveHideMode[]{MOVEMENT22, MOVEMENT23, MOVEMENT24};
    }
 }

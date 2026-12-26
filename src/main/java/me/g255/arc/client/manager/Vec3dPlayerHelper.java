@@ -11,84 +11,84 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import me.g255.arc.client.Mc;
 import me.g255.arc.client.event.network.SendImmediatelyEvent;
-import me.g255.arc.client.utils.UnidentifiedHelper5;
+import me.g255.arc.client.utils.SprintPacketModeSwitchMap;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Vec3dPlayerHelper {
-   private double a_;
-   private double b;
-   private double c;
+   private double event130;
+   private double event131;
+   private double event132;
    private BlockPos pos;
-   private boolean e;
-   private boolean f;
-   private boolean g;
-   public static boolean a;
+   private boolean isEvent161;
+   private boolean isEvent162;
+   private boolean isEvent163;
+   public static boolean isEvent160;
 
    public Vec3dPlayerHelper() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
-   public void BF(Vec3d vec) {
-      this.BH(vec.getX(), vec.getY(), vec.getZ());
+   public void createEvent6(Vec3d vec) {
+      this.setPosition2(vec.getX(), vec.getY(), vec.getZ());
    }
 
-   public void BG(double d, double d2, double d3, float f2, float f3) {
-      this.BI(d, d2, d3);
-      Managers.serverManager.iO('\uf560', new Full(d, d2, d3, f2, f3, this.BX()));
+   public void createEvent7(double event390, double event391, double event392, float event393, float event394) {
+      this.setPosition3(event390, event391, event392);
+      Managers.serverManager.sendPacket('\uf560', new Full(event390, event391, event392, event393, event394, this.isFlag8()));
    }
 
-   public void BH(double d, double d2, double d3) {
-      this.BI(d, d2, d3);
-      Managers.serverManager.iO('\uf560', new PositionAndOnGround(d, d2, d3, this.BX()));
+   public void setPosition2(double position37, double position38, double position39) {
+      this.setPosition3(position37, position38, position39);
+      Managers.serverManager.sendPacket('\uf560', new PositionAndOnGround(position37, position38, position39, this.isFlag8()));
    }
 
-   public void BI(double d, double d2, double d3) {
+   public void setPosition3(double position40, double position41, double position42) {
       if (Mc.client.player.isRiding()) {
-         Mc.client.player.getVehicle().setPosition(d, d2, d3);
+         Mc.client.player.getVehicle().setPosition(position40, position41, position42);
       } else {
-         Mc.client.player.setPosition(d, d2, d3);
+         Mc.client.player.setPosition(position40, position41, position42);
       }
    }
 
-   public void BJ(double d, double d2) {
-      this.BH(d, this.b, d2);
+   public void setPosition4(double position43, double position44) {
+      this.setPosition2(position43, this.event131, position44);
    }
 
-   public void BK(double d) {
-      this.BH(this.a_, d, this.c);
+   public void setPosition5(double position45) {
+      this.setPosition2(this.event130, position45, this.event132);
    }
 
-   public Vec3d BL() {
-      return new Vec3d(this.BR(), this.BS(), this.BT());
+   public Vec3d createVector4() {
+      return new Vec3d(this.getAmount(), this.computePosition(), this.computePosition2());
    }
 
-   public Vec3d BM() {
-      Vec3d temp = this.BL();
-      double d = Mc.client.player.getStandingEyeHeight();
-      return temp.add(0.0, d, 0.0);
+   public Vec3d createVector5() {
+      Vec3d vector13 = this.createVector4();
+      double vector14 = Mc.client.player.getStandingEyeHeight();
+      return vector13.add(0.0, vector14, 0.0);
    }
 
-   public final Vec3d BN() {
-      double d = MathHelper.lerp(1.0, Mc.client.player.prevX, this.BR());
-      double d2 = MathHelper.lerp(1.0, Mc.client.player.prevY, this.BS()) + Mc.client.player.getStandingEyeHeight();
-      double d3 = MathHelper.lerp(1.0, Mc.client.player.prevZ, this.BT());
-      return new Vec3d(d, d2, d3);
+   public final Vec3d createVector6() {
+      double vector15 = MathHelper.lerp(1.0, Mc.client.player.prevX, this.getAmount());
+      double vector16 = MathHelper.lerp(1.0, Mc.client.player.prevY, this.computePosition()) + Mc.client.player.getStandingEyeHeight();
+      double vector17 = MathHelper.lerp(1.0, Mc.client.player.prevZ, this.computePosition2());
+      return new Vec3d(vector15, vector16, vector17);
    }
 
-   public double BO(Entity entity2) {
-      float f2 = (float)(this.BR() - entity2.getX());
-      float f3 = (float)(this.BS() - entity2.getY());
-      float f4 = (float)(this.BT() - entity2.getZ());
-      return MathHelper.squaredMagnitude(f2, f3, f4);
+   public double createVector7(Entity vector18) {
+      float vector19 = (float)(this.getAmount() - vector18.getX());
+      float vector20 = (float)(this.computePosition() - vector18.getY());
+      float vector21 = (float)(this.computePosition2() - vector18.getZ());
+      return MathHelper.squaredMagnitude(vector19, vector20, vector21);
    }
 
-   public double BP(Entity entity2) {
-      Vec3d vec = this.BN();
-      float f2 = (float)(vec.getX() - entity2.getX());
-      float f3 = (float)(vec.getY() - entity2.getY());
-      float f4 = (float)(vec.getZ() - entity2.getZ());
-      return MathHelper.squaredMagnitude(f2, f3, f4);
+   public double createEvent8(Entity event395) {
+      Vec3d vec = this.createVector6();
+      float event396 = (float)(vec.getX() - event395.getX());
+      float event397 = (float)(vec.getY() - event395.getY());
+      float event398 = (float)(vec.getZ() - event395.getZ());
+      return MathHelper.squaredMagnitude(event396, event397, event398);
    }
 
    // $VF: Unable to simplify switch on enum
@@ -96,67 +96,67 @@ public class Vec3dPlayerHelper {
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (Mc.client.player != null && Mc.client.world != null) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerMoveC2SPacket) {
-            this.g = ((PlayerMoveC2SPacket)packet2).isOnGround();
-            if (((PlayerMoveC2SPacket)packet2).changesPosition()) {
-               PlayerMoveC2SPacket temp = (PlayerMoveC2SPacket)packet2;
-               double d = this.a_;
-               this.a_ = temp.getX(d);
-               temp = (PlayerMoveC2SPacket)packet2;
-               double d2 = this.b;
-               this.b = temp.getY(d2);
-               temp = (PlayerMoveC2SPacket)packet2;
-               double d3 = this.c;
-               this.c = temp.getZ(d3);
-               this.pos = BlockPos.ofFloored(this.a_, this.b, this.c);
+         Packet event399 = sendImmediatelyEvent.getPacket();
+         if (event399 instanceof PlayerMoveC2SPacket) {
+            this.isEvent163 = ((PlayerMoveC2SPacket)event399).isOnGround();
+            if (((PlayerMoveC2SPacket)event399).changesPosition()) {
+               PlayerMoveC2SPacket event400 = (PlayerMoveC2SPacket)event399;
+               double event401 = this.event130;
+               this.event130 = event400.getX(event401);
+               event400 = (PlayerMoveC2SPacket)event399;
+               double event402 = this.event131;
+               this.event131 = event400.getY(event402);
+               event400 = (PlayerMoveC2SPacket)event399;
+               double event403 = this.event132;
+               this.event132 = event400.getZ(event403);
+               this.pos = BlockPos.ofFloored(this.event130, this.event131, this.event132);
             }
          } else {
-            packet2 = sendImmediatelyEvent.getPacket();
-            if (packet2 instanceof ClientCommandC2SPacket) {
-               switch (UnidentifiedHelper5.a[((ClientCommandC2SPacket)packet2).getMode().ordinal()]) {
+            event399 = sendImmediatelyEvent.getPacket();
+            if (event399 instanceof ClientCommandC2SPacket) {
+               switch (SprintPacketModeSwitchMap.packet4[((ClientCommandC2SPacket)event399).getMode().ordinal()]) {
                   case 1:
-                     this.f = true;
+                     this.isEvent162 = true;
                      break;
                   case 2:
-                     this.f = false;
+                     this.isEvent162 = false;
                      break;
                   case 3:
-                     this.e = true;
+                     this.isEvent161 = true;
                      break;
                   case 4:
-                     this.e = false;
+                     this.isEvent161 = false;
                }
             }
          }
       }
    }
 
-   public double BR() {
-      return this.a_;
+   public double getAmount() {
+      return this.event130;
    }
 
-   public double BS() {
-      return this.b;
+   public double computePosition() {
+      return this.event131;
    }
 
-   public double BT() {
-      return this.c;
+   public double computePosition2() {
+      return this.event132;
    }
 
    public BlockPos getPos() {
       return this.pos;
    }
 
-   public boolean BV() {
-      return this.e;
+   public boolean isPosition5() {
+      return this.isEvent161;
    }
 
-   public boolean BW() {
-      return this.f;
+   public boolean isPosition6() {
+      return this.isEvent162;
    }
 
-   public boolean BX() {
-      return this.g;
+   public boolean isFlag8() {
+      return this.isEvent163;
    }
 }

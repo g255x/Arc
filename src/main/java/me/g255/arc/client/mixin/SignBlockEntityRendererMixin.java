@@ -16,11 +16,11 @@ import me.g255.arc.client.eventbus.EventBusImpl;
 public class SignBlockEntityRendererMixin {
    @Inject(method = "renderText(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/entity/SignText;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IIIZ)V", at = @At("HEAD"), cancellable = true)
    private void hookRenderText(
-      BlockPos pos, SignText signText, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int n, int n2, int n3, boolean flag, CallbackInfo callbackInfo
+      BlockPos pos, SignText signText, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int event690, int event691, int event692, boolean isEvent203, CallbackInfo callbackInfo
    ) {
       RenderTextEvent renderTextEvent = new RenderTextEvent();
-      EventBusImpl.INSTANCE.rC(renderTextEvent);
-      if (renderTextEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(renderTextEvent);
+      if (renderTextEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }

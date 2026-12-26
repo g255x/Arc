@@ -5,9 +5,9 @@ public enum SurroundNeverOnActivateMode {
    OnActivate,
    Always;
 
-   private static final SurroundNeverOnActivateMode[] d = arU();
+   private static final SurroundNeverOnActivateMode[] nextSurroundBlock = createSurroundBlock8();
 
-   private static SurroundNeverOnActivateMode[] arU() {
+   private static SurroundNeverOnActivateMode[] createSurroundBlock8() {
       return new SurroundNeverOnActivateMode[]{Never, OnActivate, Always};
    }
 }

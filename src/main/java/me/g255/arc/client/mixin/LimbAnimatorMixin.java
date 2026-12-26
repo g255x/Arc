@@ -13,20 +13,20 @@ public final class LimbAnimatorMixin {
    @Inject(method = "getSpeed()F", at = @At("HEAD"), cancellable = true)
    private void hookGetSpeed(CallbackInfoReturnable callbackInfoReturnable) {
       GetSpeedEvent getSpeedEvent = new GetSpeedEvent();
-      EventBusImpl.INSTANCE.rC(getSpeedEvent);
-      if (getSpeedEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getSpeedEvent);
+      if (getSpeedEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getSpeedEvent.ar());
+         callbackInfoReturnable.setReturnValue(getSpeedEvent.getEvent43());
       }
    }
 
    @Inject(method = "getSpeed(F)F", at = @At("HEAD"), cancellable = true)
-   private void hookGetSpeed(float f, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookGetSpeed(float event629, CallbackInfoReturnable callbackInfoReturnable) {
       GetSpeedEvent getSpeedEvent = new GetSpeedEvent();
-      EventBusImpl.INSTANCE.rC(getSpeedEvent);
-      if (getSpeedEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getSpeedEvent);
+      if (getSpeedEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getSpeedEvent.ar());
+         callbackInfoReturnable.setReturnValue(getSpeedEvent.getEvent43());
       }
    }
 }

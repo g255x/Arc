@@ -2,15 +2,15 @@ package me.g255.arc.client.model.combat;
 
 public enum AuraSwordAxeMode {
    Sword,
-   Axe,
-   Mace,
+   AURASWORDAXEMODE,
+   otherAURASWORDAXEMODE,
    Trident,
-   All,
-   Any;
+   nextAURASWORDAXEMODE,
+   targetAURASWORDAXEMODE;
 
-   private static final AuraSwordAxeMode[] g = cP();
+   private static final AuraSwordAxeMode[] value10 = createValue53();
 
-   private static AuraSwordAxeMode[] cP() {
-      return new AuraSwordAxeMode[]{Sword, Axe, Mace, Trident, All, Any};
+   private static AuraSwordAxeMode[] createValue53() {
+      return new AuraSwordAxeMode[]{Sword, AURASWORDAXEMODE, otherAURASWORDAXEMODE, Trident, nextAURASWORDAXEMODE, targetAURASWORDAXEMODE};
    }
 }

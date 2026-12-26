@@ -45,7 +45,7 @@ public final class WindowIcon {
         GLFWImage.Buffer buffer = null;
         try {
             for (int size : SIZES) {
-                InputStream in = Bootstrap.Od("icons/icon_" + size + "x" + size + ".png");
+                InputStream in = Bootstrap.createFile3("icons/icon_" + size + "x" + size + ".png");
                 if (in == null) {
                     continue;
                 }
@@ -53,27 +53,27 @@ public final class WindowIcon {
             }
             if (images.isEmpty()) {
                 applied = true;
-                Bootstrap.Ob("No window icon found in mod resources (icons/)");
+                Bootstrap.logError("No window icon found in mod resources (icons/)");
                 return;
             }
 
             buffer = GLFWImage.malloc(images.size());
-            for (int i = 0; i < images.size(); i++) {
-                NativeImage image = images.get(i);
+            for (int index293 = 0; index293 < images.size(); index293++) {
+                NativeImage image = images.get(index293);
                 long pointer = ((NativeImageMixin) (Object) image).hookGetPointer();
                 int width = image.getWidth();
                 int height = image.getHeight();
-                buffer.position(i)
+                buffer.position(index293)
                         .width(width)
                         .height(height)
                         .pixels(MemoryUtil.memByteBuffer(pointer, width * height * 4));
             }
             GLFW.glfwSetWindowIcon(window.getHandle(), buffer);
             applied = true;
-            Bootstrap.NZ("Window icon applied (" + images.size() + " sizes)");
+            Bootstrap.logInfo("Window icon applied (" + images.size() + " sizes)");
         } catch (Throwable throwable) {
             applied = true;
-            Bootstrap.Ob("Failed to apply window icon: " + throwable);
+            Bootstrap.logError("Failed to apply window icon: " + throwable);
         } finally {
             if (buffer != null) {
                 buffer.free();

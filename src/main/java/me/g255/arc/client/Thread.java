@@ -7,11 +7,11 @@ public class Thread extends java.lang.Thread {
 
    @Override
    public void run() {
-      Bootstrap.NZ("Saving configurations and shutting down!");
-      Bootstrap.clientPaths.aoe();
-      Bootstrap.clientPaths.aog();
-      if (Bootstrap.g) {
-         Bootstrap.clientPaths.anX();
+      Bootstrap.logInfo("Saving configurations and shutting down!");
+      Bootstrap.clientPaths.findConfig();
+      Bootstrap.clientPaths.setThread2();
+      if (Bootstrap.isThread) {
+         Bootstrap.clientPaths.setModule2();
       }
    }
 }

@@ -17,48 +17,48 @@ public class BackpackHud extends RenderModule {
    }
 
    @Override
-   public void adb() {
+   public void onPreRender() {
    }
 
    @Override
-   public void adc(DrawContext context) {
+   public void render(DrawContext context) {
       if (client.player == null) {
          return;
       }
 
-      float f = ((Number)this.scale.atx()).floatValue();
-      if (f <= 0.001F) {
-         f = 0.1F;
+      float scale3 = ((Number)this.scale.getValue()).floatValue();
+      if (scale3 <= 0.001F) {
+         scale3 = 0.1F;
       }
 
-      boolean flag = (Boolean)this.border.atx();
-      int n = flag ? 2 : 0;
+      boolean prevIsScale = (Boolean)this.border.getValue();
+      int scale4 = prevIsScale ? 2 : 0;
       context.getMatrices().push();
-      context.getMatrices().translate((double)this.add(), (double)this.ade(), 0.0);
-      context.getMatrices().scale(f, f, 1.0F);
-      if (flag) {
-         int n2 = -n;
-         int n3 = 170 + 2 * n;
-         int n4 = 56 + 2 * n;
-         int n5 = -2013265920;
-         context.fill(n2, n2, n2 + n3, n2 + 1, n5);
-         context.fill(n2, n2 + n4 - 1, n2 + n3, n2 + n4, n5);
-         context.fill(n2, n2, n2 + 1, n2 + n4, n5);
-         context.fill(n2 + n3 - 1, n2, n2 + n3, n2 + n4, n5);
+      context.getMatrices().translate((double)this.add(), (double)this.computeSetting21(), 0.0);
+      context.getMatrices().scale(scale3, scale3, 1.0F);
+      if (prevIsScale) {
+         int scale5 = -scale4;
+         int slot331 = 170 + 2 * scale4;
+         int slot332 = 56 + 2 * scale4;
+         int slot333 = -2013265920;
+         context.fill(scale5, scale5, scale5 + slot331, scale5 + 1, slot333);
+         context.fill(scale5, scale5 + slot332 - 1, scale5 + slot331, scale5 + slot332, slot333);
+         context.fill(scale5, scale5, scale5 + 1, scale5 + slot332, slot333);
+         context.fill(scale5 + slot331 - 1, scale5, scale5 + slot331, scale5 + slot332, slot333);
       }
 
-      for (int i = 0; i < 3; i++) {
-         for (int j = 0; j < 9; j++) {
-            ItemStack itemStack = client.player.getInventory().getStack(9 + i * 9 + j);
+      for (int index149 = 0; index149 < 3; index149++) {
+         for (int index150 = 0; index150 < 9; index150++) {
+            ItemStack itemStack = client.player.getInventory().getStack(9 + index149 * 9 + index150);
             if (itemStack.isEmpty()) {
                continue;
             }
 
-            int n6 = j * 19;
-            int n7 = i * 19;
-            context.drawItem(itemStack, n6, n7);
-            if ((Boolean)this.showCount.atx()) {
-               context.drawItemInSlot(client.textRenderer, itemStack, n6, n7);
+            int slot334 = index150 * 19;
+            int slot335 = index149 * 19;
+            context.drawItem(itemStack, slot334, slot335);
+            if ((Boolean)this.showCount.getValue()) {
+               context.drawItemInSlot(client.textRenderer, itemStack, slot334, slot335);
             }
          }
       }
@@ -67,24 +67,24 @@ public class BackpackHud extends RenderModule {
    }
 
    @Override
-   public float adl() {
-      float f = ((Number)this.scale.atx()).floatValue();
-      if (f <= 0.001F) {
-         f = 0.1F;
+   public float getCornerOffsetX() {
+      float slot336 = ((Number)this.scale.getValue()).floatValue();
+      if (slot336 <= 0.001F) {
+         slot336 = 0.1F;
       }
 
-      int n = (Boolean)this.border.atx() ? 2 : 0;
-      return Math.max(1.0F, (170.0F + 2 * n) * f);
+      int scale6 = (Boolean)this.border.getValue() ? 2 : 0;
+      return Math.max(1.0F, (170.0F + 2 * scale6) * slot336);
    }
 
    @Override
-   public float adm() {
-      float f = ((Number)this.scale.atx()).floatValue();
-      if (f <= 0.001F) {
-         f = 0.1F;
+   public float getCornerOffsetY() {
+      float scale7 = ((Number)this.scale.getValue()).floatValue();
+      if (scale7 <= 0.001F) {
+         scale7 = 0.1F;
       }
 
-      int n = (Boolean)this.border.atx() ? 2 : 0;
-      return Math.max(1.0F, (56.0F + 2 * n) * f);
+      int scale8 = (Boolean)this.border.getValue() ? 2 : 0;
+      return Math.max(1.0F, (56.0F + 2 * scale8) * scale7);
    }
 }

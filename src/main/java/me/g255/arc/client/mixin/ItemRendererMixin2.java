@@ -31,18 +31,18 @@ public abstract class ItemRendererMixin2 {
 
    @Shadow
    public abstract void renderItem(
-      ItemStack var1, ModelTransformationMode var2, boolean var3, MatrixStack var4, VertexConsumerProvider var5, int var6, int var7, BakedModel var8
+      ItemStack matrix174, ModelTransformationMode matrix175, boolean newIsMatrix, MatrixStack matrix176, VertexConsumerProvider matrix177, int matrix178, int matrix179, BakedModel matrix180
    );
 
    @Inject(method = "renderItem*", at = @At("HEAD"))
    private void getRenderType(
       ItemStack stack,
       ModelTransformationMode modelTransformationMode,
-      boolean flag,
+      boolean isConfig18,
       MatrixStack matrices,
       VertexConsumerProvider vertexConsumerProvider,
-      int n,
-      int n2,
+      int config72,
+      int config73,
       BakedModel bakedModel,
       CallbackInfo callbackInfo
    ) {
@@ -50,10 +50,10 @@ public abstract class ItemRendererMixin2 {
    }
 
    @ModifyVariable(method = "renderBakedItemModel(Lnet/minecraft/client/render/model/BakedModel;Lnet/minecraft/item/ItemStack;IILnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;)V", at = @At("HEAD"), index = 1, argsOnly = true, require = 0)
-   private BakedModel replaceItemModelClass(BakedModel bakedModel, BakedModel bakedModel2, ItemStack stack, int n, int n2, MatrixStack matrices, VertexConsumer vertexConsumer) {
-      if (NoRender.ff().awg()
-         && NoRender.ff().items.atx() == FastHideMode.FAST
-         && !(Boolean)NoRender.ff().sidesOfItems.atx()
+   private BakedModel replaceItemModelClass(BakedModel bakedModel, BakedModel bakedModel2, ItemStack stack, int config74, int config75, MatrixStack matrices, VertexConsumer vertexConsumer) {
+      if (NoRender.createSetting109().isEnabled()
+         && NoRender.createSetting109().items.getValue() == FastHideMode.nextMOVEMENT
+         && !(Boolean)NoRender.createSetting109().sidesOfItems.getValue()
          && !stack.isEmpty()
          && !bakedModel.hasDepth()
          && this.a == ModelTransformationMode.GROUND) {
@@ -69,30 +69,30 @@ public abstract class ItemRendererMixin2 {
       LivingEntity living,
       ItemStack stack,
       ModelTransformationMode modelTransformationMode,
-      boolean flag,
+      boolean oldIsMatrix,
       MatrixStack matrices,
       VertexConsumerProvider vertexConsumerProvider,
       World world2,
-      int n,
-      int n2,
-      int n3,
+      int matrix181,
+      int matrix182,
+      int matrix183,
       CallbackInfo callbackInfo
    ) {
       if (modelTransformationMode != ModelTransformationMode.GUI) {
-         SpearFix spearFix = SpearFix.nl();
-         if (spearFix.awg() && spearFix.nm() && SpearFix.nt(stack)) {
+         SpearFix spearFix = SpearFix.createTexture3();
+         if (spearFix.isEnabled() && spearFix.isTexture() && SpearFix.isEvent32(stack)) {
             callbackInfo.cancel();
-            BakedModel bakedModel = spearFix.nn(stack, true);
-            this.renderItem(stack, modelTransformationMode, flag, matrices, vertexConsumerProvider, n, n2, bakedModel);
+            BakedModel bakedModel = spearFix.computeTexture7(stack, true);
+            this.renderItem(stack, modelTransformationMode, oldIsMatrix, matrices, vertexConsumerProvider, matrix181, matrix182, bakedModel);
          }
       }
    }
 
    @Inject(method = "getModel(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/LivingEntity;I)Lnet/minecraft/client/render/model/BakedModel;", at = @At("HEAD"), cancellable = true)
-   private void getModel$HEAD(ItemStack stack, World world2, LivingEntity living, int n, CallbackInfoReturnable callbackInfoReturnable) {
-      SpearFix spearFix = SpearFix.nl();
-      if (spearFix.awg() && spearFix.nm() && SpearFix.nt(stack)) {
-         callbackInfoReturnable.setReturnValue(spearFix.nn(stack, false));
+   private void getModel$HEAD(ItemStack stack, World world2, LivingEntity living, int entity13, CallbackInfoReturnable callbackInfoReturnable) {
+      SpearFix spearFix = SpearFix.createTexture3();
+      if (spearFix.isEnabled() && spearFix.isTexture() && SpearFix.isEvent32(stack)) {
+         callbackInfoReturnable.setReturnValue(spearFix.computeTexture7(stack, false));
       }
    }
 }

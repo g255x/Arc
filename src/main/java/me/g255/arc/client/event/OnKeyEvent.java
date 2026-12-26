@@ -1,23 +1,23 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class OnKeyEvent extends Event {
-   private final int a;
-   private final int b;
-   public static boolean bg;
+   private final int event4;
+   private final int event5;
+   public static boolean isEvent47;
 
-   public OnKeyEvent(int n, int n2) {
-      this.a = n;
-      this.b = n2;
+   public OnKeyEvent(int event190, int event191) {
+      this.event4 = event190;
+      this.event5 = event191;
    }
 
-   public int KC() {
-      return this.a;
+   public int getEvent18() {
+      return this.event4;
    }
 
-   public int KD() {
-      return this.b;
+   public int getEvent19() {
+      return this.event5;
    }
 }

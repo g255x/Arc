@@ -16,49 +16,49 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class Swing extends ClientModule {
    private static Swing INSTANCE;
    Setting hand = this.registerSetting(new EnumSetting("Hand", "The player swinging hand", SwingMainhandOffhandMode.MAINHAND, SwingMainhandOffhandMode.values()));
-   private Hand hand2;
-   private Hand hand3;
+   private Hand module107;
+   private Hand module108;
 
    public Swing() {
       super("Swing", "Modifies the swinging hand", ModuleCategory.PLAYER);
       INSTANCE = this;
    }
 
-   public static Swing bP() {
+   public static Swing createSetting99() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
+   public void onDisable() {
       if (client.player != null) {
-         this.hand2 = client.player.preferredHand;
-         if (this.hand.atx() != SwingMainhandOffhandMode.PACKET) {
-            this.bR((SwingMainhandOffhandMode)this.hand.atx());
+         this.module107 = client.player.preferredHand;
+         if (this.hand.getValue() != SwingMainhandOffhandMode.PACKET) {
+            this.getEvent51((SwingMainhandOffhandMode)this.hand.getValue());
          }
       }
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (client.player != null) {
-         Hand hand4 = this.hand2;
-         client.player.preferredHand = hand4;
+         Hand event1393 = this.module107;
+         client.player.preferredHand = event1393;
       }
    }
 
    @EventListener
    public void onSwingHand(SwingHandEvent swingHandEvent) {
-      this.bR((SwingMainhandOffhandMode)this.hand.atx());
+      this.getEvent51((SwingMainhandOffhandMode)this.hand.getValue());
    }
 
-   private void bR(SwingMainhandOffhandMode swingMainhandOffhandMode) {
-      this.hand3 = switch ((SwingMainhandOffhandMode)swingMainhandOffhandMode) {
+   private void getEvent51(SwingMainhandOffhandMode swingMainhandOffhandMode) {
+      this.module108 = switch ((SwingMainhandOffhandMode)swingMainhandOffhandMode) {
          case MAINHAND -> Hand.MAIN_HAND;
          case OFFHAND -> Hand.OFF_HAND;
-         case SWAP -> {
-            if (client.player.handSwinging && client.player.handSwingTicks < this.bS() / 2 && client.player.handSwingTicks >= 0) {
-               yield this.hand3;
-            } else if (this.hand3 != Hand.MAIN_HAND) {
+         case PACKET4 -> {
+            if (client.player.handSwinging && client.player.handSwingTicks < this.computeMineTarget6() / 2 && client.player.handSwingTicks >= 0) {
+               yield this.module108;
+            } else if (this.module108 != Hand.MAIN_HAND) {
                yield Hand.MAIN_HAND;
             } else {
                yield Hand.OFF_HAND;
@@ -70,38 +70,38 @@ public class Swing extends ClientModule {
             yield null;
          }
       };
-      if (this.hand3 != null) {
-         Hand hand4 = this.hand3;
-         client.player.preferredHand = hand4;
+      if (this.module108 != null) {
+         Hand mineTarget64 = this.module108;
+         client.player.preferredHand = mineTarget64;
       }
    }
 
-   public int bS() {
+   public int computeMineTarget6() {
       if (StatusEffectUtil.hasHaste((LivingEntity)client.player)) {
          return 6 - (1 + StatusEffectUtil.getHasteAmplifier((LivingEntity)client.player));
       }
 
       RegistryEntry registryEntry = StatusEffects.MINING_FATIGUE;
-      int n;
+      int mineTarget65;
       if (client.player.hasStatusEffect(registryEntry)) {
          RegistryEntry registryEntry2 = StatusEffects.MINING_FATIGUE;
-         n = 6 + (1 + client.player.getStatusEffect(registryEntry2).getAmplifier()) * 2;
+         mineTarget65 = 6 + (1 + client.player.getStatusEffect(registryEntry2).getAmplifier()) * 2;
       } else {
-         n = 6;
+         mineTarget65 = 6;
       }
 
-      return n;
+      return mineTarget65;
    }
 
    public Hand getHand3() {
-      return this.hand3;
+      return this.module108;
    }
 
    public Hand getHand2() {
-      return this.hand2;
+      return this.module107;
    }
 
-   private static MatchException l() {
+   private static MatchException createSetting4() {
       return new MatchException(null, null);
    }
 }

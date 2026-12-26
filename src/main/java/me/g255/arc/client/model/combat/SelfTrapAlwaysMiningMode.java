@@ -5,9 +5,9 @@ public enum SelfTrapAlwaysMiningMode {
    Mining,
    Disable;
 
-   private static final SelfTrapAlwaysMiningMode[] d = agg();
+   private static final SelfTrapAlwaysMiningMode[] otherMineTarget = createMineTarget2();
 
-   private static SelfTrapAlwaysMiningMode[] agg() {
+   private static SelfTrapAlwaysMiningMode[] createMineTarget2() {
       return new SelfTrapAlwaysMiningMode[]{Always, Mining, Disable};
    }
 }

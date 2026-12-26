@@ -1,13 +1,13 @@
 package me.g255.arc.client.event.render;
 
 import net.minecraft.world.biome.BiomeParticleConfig;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetParticleConfigEvent extends Event {
    private BiomeParticleConfig biomeParticleConfig;
-   public static boolean fa;
+   public static boolean isEvent109;
 
    public BiomeParticleConfig getBiomeParticleConfig() {
       return this.biomeParticleConfig;

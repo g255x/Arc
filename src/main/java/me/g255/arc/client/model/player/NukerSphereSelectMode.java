@@ -4,9 +4,9 @@ public enum NukerSphereSelectMode {
    SPHERE,
    SELECT;
 
-   private static final NukerSphereSelectMode[] c = MG();
+   private static final NukerSphereSelectMode[] lastPlayer = createPlayer3();
 
-   private static NukerSphereSelectMode[] MG() {
+   private static NukerSphereSelectMode[] createPlayer3() {
       return new NukerSphereSelectMode[]{SPHERE, SELECT};
    }
 }

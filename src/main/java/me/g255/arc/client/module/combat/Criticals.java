@@ -50,9 +50,9 @@ import me.g255.arc.client.module.combat.AutoXP;
 import me.g255.arc.client.utils.movement.MovementUtils;
 
 public class Criticals extends ClientModule {
-   private static final double[] a = new double[]{0.3, -0.3};
-   private static final int[] b = new int[]{1, 0, -1};
-   private static final double c = 2.0E-4;
+   private static final double[] crystal26 = new double[]{0.3, -0.3};
+   private static final int[] crystal27 = new int[]{1, 0, -1};
+   private static final double crystal28 = 2.0E-4;
    private static Criticals INSTANCE;
    private final Stopwatch stopwatch = new StopwatchImpl();
    Setting multitask = this.registerSetting(new BooleanSetting("Multitask", "Allows crits when other combat modules are enabled", true));
@@ -73,69 +73,69 @@ public class Criticals extends ClientModule {
    Setting booleanSetting14 = this.registerSetting(new BooleanSetting("WallsOnly", "Only attempts criticals in walls", false, this::isBooleanSetting14Visible));
    Setting booleanSetting15 = this.registerSetting(new BooleanSetting("MoveFix", "Pauses crits when moving", false, this::isBooleanSetting15Visible));
    Setting booleanSetting16 = this.registerSetting(new BooleanSetting("CrawlPause", "Only attempts criticals when standing", false, this::isBooleanSetting16Visible));
-   private boolean w;
+   private boolean newIsSetting;
    private boolean x;
    private boolean y;
-   public static boolean q;
+   public static boolean tempIsSetting;
 
    public Criticals() {
       super("Criticals", "Modifies attacks to always land critical hits", ModuleCategory.COMBAT);
       INSTANCE = this;
    }
 
-   public static Criticals bZ() {
+   public static Criticals getPacket8() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return DirectionUtils.apW((Enum)this.packetPacketStrictMode.atx());
+   public String getModuleInfo() {
+      return DirectionUtils.getWorld2((Enum)this.packetPacketStrictMode.getValue());
    }
 
    @Override
-   public void awe() {
-      this.w = false;
+   public void enable() {
+      this.newIsSetting = false;
       this.x = false;
    }
 
    @Override
-   protected void awd() {
+   protected void onDisable() {
       this.y = true;
    }
 
    @EventListener
-   public void ca(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         if ((Boolean)this.booleanSetting2_1.atx() && client.player.isCrawling()) {
-            this.awc();
-         } else if (!(Boolean)this.booleanSetting1_1.atx() || client.player.input.movementForward == 0.0F && client.player.input.movementSideways == 0.0F) {
-            if ((Boolean)this.booleanSetting3.atx() && Blink.bl().awg()) {
-               this.awc();
-            } else if (!WorldUtils.Ng(0.0)) {
-               if ((Boolean)this.booleanSetting9.atx() && client.player.fallDistance > 0.0F) {
+   public void setSetting8(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         if ((Boolean)this.booleanSetting2_1.getValue() && client.player.isCrawling()) {
+            this.disable();
+         } else if (!(Boolean)this.booleanSetting1_1.getValue() || client.player.input.movementForward == 0.0F && client.player.input.movementSideways == 0.0F) {
+            if ((Boolean)this.booleanSetting3.getValue() && Blink.createSetting100().isEnabled()) {
+               this.disable();
+            } else if (!WorldUtils.isKey(0.0)) {
+               if ((Boolean)this.booleanSetting9.getValue() && client.player.fallDistance > 0.0F) {
                   client.player.setVelocity(0.0, 0.0, 0.0);
                   this.y = false;
-               } else if ((Boolean)this.booleanSetting5.atx()) {
-                  if (!(Boolean)this.booleanSetting7.atx() || (Boolean)this.booleanSetting8.atx() && this.ch() == null) {
-                     if (!(Boolean)this.booleanSetting6.atx() || this.ci()) {
+               } else if ((Boolean)this.booleanSetting5.getValue()) {
+                  if (!(Boolean)this.booleanSetting7.getValue() || (Boolean)this.booleanSetting8.getValue() && this.createMovement19() == null) {
+                     if (!(Boolean)this.booleanSetting6.getValue() || this.isSetting42()) {
                         client.player.jump();
                         this.y = false;
                      }
-                  } else if (client.player.isOnGround() && (Boolean)this.booleanSetting5.atx() && ((Boolean)this.booleanSetting9.atx() || this.y)) {
+                  } else if (client.player.isOnGround() && (Boolean)this.booleanSetting5.getValue() && ((Boolean)this.booleanSetting9.getValue() || this.y)) {
                      Vec3d vec = client.player.getVelocity();
                      if (vec.y < 0.05) {
-                        double d5 = vec.z;
-                        double d6 = vec.x;
-                        client.player.setVelocity(d6, 0.05, d5);
+                        double setting323 = vec.z;
+                        double setting324 = vec.x;
+                        client.player.setVelocity(setting324, 0.05, setting323);
                         this.y = false;
                      }
                   }
                }
-            } else if ((Boolean)this.booleanSetting4.atx()) {
-               this.awc();
+            } else if ((Boolean)this.booleanSetting4.getValue()) {
+               this.disable();
             }
          } else {
-            this.awc();
+            this.disable();
          }
       }
    }
@@ -144,16 +144,16 @@ public class Criticals extends ClientModule {
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null
          && client.world != null
-         && !AutoCrystal.sc().sn()
-         && !AutoCrystal.sc().so()
-         && ((Boolean)this.multitask.atx() || !AutoTrap.of().ot() && !AutoXP.Ra().awg())) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (!(packet2 instanceof EntityHandler) || ((EntityHandler)packet2).Qd() != EntityInteractType.ATTACK) {
-            packet2 = sendImmediatelyEvent.getPacket();
-            if (packet2 instanceof PlayerMoveC2SPacket
-               && this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID
-               && (Boolean)this.booleanSetting10.atx()) {
-               ((PlayerMoveC2SPacketMixin)packet2).hookSetOnGround(false);
+         && !AutoCrystal.createCrystal23().isEvent35()
+         && !AutoCrystal.createCrystal23().isCrystal33()
+         && ((Boolean)this.multitask.getValue() || !AutoTrap.of().isFlag57() && !AutoXP.createModule3().isEnabled())) {
+         Packet crystal281 = sendImmediatelyEvent.getPacket();
+         if (!(crystal281 instanceof EntityHandler) || ((EntityHandler)crystal281).createPacket() != EntityInteractType.ATTACK) {
+            crystal281 = sendImmediatelyEvent.getPacket();
+            if (crystal281 instanceof PlayerMoveC2SPacket
+               && this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID
+               && (Boolean)this.booleanSetting10.getValue()) {
+               ((PlayerMoveC2SPacketMixin)crystal281).hookSetOnGround(false);
             }
          } else if (!client.player.isRiding()
             && !client.player.isFallFlying()
@@ -161,29 +161,29 @@ public class Criticals extends ClientModule {
             && !client.player.isInLava()
             && !client.player.isHoldingOntoLadder()) {
             RegistryEntry registryEntry = StatusEffects.BLINDNESS;
-            if (!client.player.hasStatusEffect(registryEntry) && !StackPlayerUtils2.abF()) {
-               Entity entity2 = ((EntityHandler)packet2).Qc();
-               if (entity2 != null && entity2.isAlive() && entity2 instanceof LivingEntity) {
-                  if (!BoxEntityUtils.kJ(entity2)) {
-                     this.x = (Boolean)this.booleanSetting12.atx() && client.player.isSprinting();
+            if (!client.player.hasStatusEffect(registryEntry) && !StackPlayerUtils2.isSlot7()) {
+               Entity setting325 = ((EntityHandler)crystal281).computePacket();
+               if (setting325 != null && setting325.isAlive() && setting325 instanceof LivingEntity) {
+                  if (!BoxEntityUtils.isEntity19(setting325)) {
+                     this.x = (Boolean)this.booleanSetting12.getValue() && client.player.isSprinting();
                      if (this.x) {
-                        ServerManager temp = Managers.serverManager;
+                        ServerManager setting326 = Managers.serverManager;
                         ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket(client.player, Mode.STOP_SPRINTING);
-                        temp.iO('\uf560', clientCommandC2SPacket);
+                        setting326.sendPacket('\uf560', clientCommandC2SPacket);
                      }
 
-                     this.cc(entity2);
-                  } else if ((Boolean)this.booleanSetting11.atx()) {
-                     int n3 = 0;
+                     this.getPacket9(setting325);
+                  } else if ((Boolean)this.booleanSetting11.getValue()) {
+                     int setting327 = 0;
 
                      do {
                         ServerManager serverManager2 = Managers.serverManager;
-                        boolean flag = Managers.vec3dPlayerHelper.BV();
-                        serverManager2.iP(PlayerInteractEntityC2SPacket.attack(entity2, flag));
+                        boolean isSetting120 = Managers.vec3dPlayerHelper.isPosition5();
+                        serverManager2.computePacket7(PlayerInteractEntityC2SPacket.attack(setting325, isSetting120));
                         serverManager2 = Managers.serverManager;
                         HandSwingC2SPacket handSwingC2SPacket = new HandSwingC2SPacket(Hand.MAIN_HAND);
-                        serverManager2.iO('\uf560', handSwingC2SPacket);
-                     } while (++n3 < 5);
+                        serverManager2.sendPacket('\uf560', handSwingC2SPacket);
+                     } while (++setting327 < 5);
                   }
                }
             }
@@ -192,71 +192,71 @@ public class Criticals extends ClientModule {
    }
 
    // restored with CFR (compiles, call/field/constant fingerprint equals the deobf jar)
-   public void cc(Entity entity) {
-       double d = Managers.vec3dPlayerHelper.BR();
-       double d2 = Managers.vec3dPlayerHelper.BS();
-       double d3 = Managers.vec3dPlayerHelper.BT();
-       int n = ((CriticalsPacketPacketStrictMode)((Object)this.packetPacketStrictMode.atx())).ordinal();
-       if (n != 0) {
-           if (n != 1) {
-               if (n == 2) return;
-               if (n != 3) {
-                   if (n != 4) {
-                       if (n != 5) {
-                           if (n != 6) {
+   public void getPacket9(Entity entity) {
+       double packet120 = Managers.vec3dPlayerHelper.getAmount();
+       double packet121 = Managers.vec3dPlayerHelper.computePosition();
+       double packet122 = Managers.vec3dPlayerHelper.computePosition2();
+       int packet123 = ((CriticalsPacketPacketStrictMode)((Object)this.packetPacketStrictMode.getValue())).ordinal();
+       if (packet123 != 0) {
+           if (packet123 != 1) {
+               if (packet123 == 2) return;
+               if (packet123 != 3) {
+                   if (packet123 != 4) {
+                       if (packet123 != 5) {
+                           if (packet123 != 6) {
                                return;
                            }
-                           Managers.playerStateManager.rJ(0.3425);
+                           Managers.playerStateManager.setEvent22(0.3425);
                            return;
                        }
-                       if (((Boolean)this.booleanSetting13.atx()).booleanValue()) {
-                           if (!((Boolean)this.booleanSetting14.atx()).booleanValue()) {
-                               if (!this.cg()) return;
-                           } else if (!this.cf()) return;
+                       if (((Boolean)this.booleanSetting13.getValue()).booleanValue()) {
+                           if (!((Boolean)this.booleanSetting14.getValue()).booleanValue()) {
+                               if (!this.isMovement6()) return;
+                           } else if (!this.isMovement5()) return;
                        }
-                       if (((Boolean)this.booleanSetting15.atx()).booleanValue()) {
-                           if (MovementUtils.awI()) return;
+                       if (((Boolean)this.booleanSetting15.getValue()).booleanValue()) {
+                           if (MovementUtils.isMovement3()) return;
                        }
-                       if (((Boolean)this.booleanSetting16.atx()).booleanValue()) {
+                       if (((Boolean)this.booleanSetting16.getValue()).booleanValue()) {
                            if (Criticals.client.player.isCrawling()) return;
                        }
                        if (!Criticals.client.player.isOnGround()) {
                            return;
                        }
-                       PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2, d3, true);
-                       Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-                       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + 0.0625, d3, false);
-                       Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-                       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + (double)0.04535f, d3, false);
-                       Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
+                       PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121, packet122, true);
+                       Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+                       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + 0.0625, packet122, false);
+                       Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+                       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + (double)0.04535f, packet122, false);
+                       Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
                        return;
                    }
-                   if (((Boolean)this.booleanSetting13.atx()).booleanValue()) {
-                       if (!((Boolean)this.booleanSetting14.atx()).booleanValue()) {
-                           if (!this.cg()) return;
-                       } else if (!this.cf()) return;
+                   if (((Boolean)this.booleanSetting13.getValue()).booleanValue()) {
+                       if (!((Boolean)this.booleanSetting14.getValue()).booleanValue()) {
+                           if (!this.isMovement6()) return;
+                       } else if (!this.isMovement5()) return;
                    }
-                   if (((Boolean)this.booleanSetting15.atx()).booleanValue()) {
-                       if (MovementUtils.awI()) return;
+                   if (((Boolean)this.booleanSetting15.getValue()).booleanValue()) {
+                       if (MovementUtils.isMovement3()) return;
                    }
-                   if (((Boolean)this.booleanSetting16.atx()).booleanValue()) {
+                   if (((Boolean)this.booleanSetting16.getValue()).booleanValue()) {
                        if (Criticals.client.player.isCrawling()) return;
                    }
-                   if (!this.stopwatch.afq(250)) {
+                   if (!this.stopwatch.hasElapsed(250)) {
                        return;
                    }
                    if (!Criticals.client.player.isOnGround()) {
                        return;
                    }
-                   float f = Managers.movementTracker.Mo();
-                   float f2 = Managers.movementTracker.Mt();
-                   PlayerMoveC2SPacket.Full full = new PlayerMoveC2SPacket.Full(d, d2 + 0.0625, d3, f, f2, false);
-                   Managers.serverManager.iO('\uf560', (Packet)full);
-                   full = new PlayerMoveC2SPacket.Full(d, d2 + 0.0625013579, d3, f, f2, false);
-                   Managers.serverManager.iO('\uf560', (Packet)full);
-                   full = new PlayerMoveC2SPacket.Full(d, d2 + 1.3579E-6, d3, f, f2, false);
-                   Managers.serverManager.iO('\uf560', (Packet)full);
-                   this.stopwatch.afr(29432, 5265492, (byte)40);
+                   float setting328 = Managers.movementTracker.computePlayer2();
+                   float setting329 = Managers.movementTracker.computeEvent33();
+                   PlayerMoveC2SPacket.Full packet124 = new PlayerMoveC2SPacket.Full(packet120, packet121 + 0.0625, packet122, setting328, setting329, false);
+                   Managers.serverManager.sendPacket('\uf560', (Packet)packet124);
+                   packet124 = new PlayerMoveC2SPacket.Full(packet120, packet121 + 0.0625013579, packet122, setting328, setting329, false);
+                   Managers.serverManager.sendPacket('\uf560', (Packet)packet124);
+                   packet124 = new PlayerMoveC2SPacket.Full(packet120, packet121 + 1.3579E-6, packet122, setting328, setting329, false);
+                   Managers.serverManager.sendPacket('\uf560', (Packet)packet124);
+                   this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
                    return;
                }
                if (!Criticals.client.player.isOnGround()) {
@@ -265,18 +265,18 @@ public class Criticals extends ClientModule {
                if (Criticals.client.player.input.jumping) {
                    return;
                }
-               int n2 = !random2.nextBoolean() ? 43 : 34;
-               double d4 = 1.0E-7 + 1.0E-7 * (1.0 + (double)random2.nextInt(n2));
-               PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + (double)0.1016f + d4 * 3.0, d3, false);
-               Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-               positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + (double)0.0202f + d4 * 2.0, d3, false);
-               Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-               positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + 3.239E-4 + d4, d3, false);
-               Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
+               int packet125 = !random2.nextBoolean() ? 43 : 34;
+               double packet126 = 1.0E-7 + 1.0E-7 * (1.0 + (double)random2.nextInt(packet125));
+               PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + (double)0.1016f + packet126 * 3.0, packet122, false);
+               Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+               positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + (double)0.0202f + packet126 * 2.0, packet122, false);
+               Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+               positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + 3.239E-4 + packet126, packet122, false);
+               Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
                Criticals.client.player.addCritParticles(entity);
                return;
            }
-           if (!this.stopwatch.afq(500)) {
+           if (!this.stopwatch.hasElapsed(500)) {
                return;
            }
            if (!Criticals.client.player.isOnGround()) {
@@ -285,12 +285,12 @@ public class Criticals extends ClientModule {
            if (Criticals.client.player.input.jumping) {
                return;
            }
-           PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + (double)1.1E-7f, d3, false);
-           Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-           positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + (double)1.0E-8f, d3, false);
-           Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-           this.w = true;
-           this.stopwatch.afr(29432, 5265492, (byte)40);
+           PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + (double)1.1E-7f, packet122, false);
+           Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+           positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + (double)1.0E-8f, packet122, false);
+           Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+           this.newIsSetting = true;
+           this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
            return;
        }
        if (!Criticals.client.player.isOnGround()) {
@@ -299,10 +299,10 @@ public class Criticals extends ClientModule {
        if (Criticals.client.player.input.jumping) {
            return;
        }
-       PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2 + 0.0625, d3, false);
-       Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
-       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(d, d2, d3, false);
-       Managers.serverManager.iO('\uf560', (Packet)positionAndOnGround);
+       PlayerMoveC2SPacket.PositionAndOnGround positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121 + 0.0625, packet122, false);
+       Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
+       positionAndOnGround = new PlayerMoveC2SPacket.PositionAndOnGround(packet120, packet121, packet122, false);
+       Managers.serverManager.sendPacket('\uf560', (Packet)positionAndOnGround);
        Criticals.client.player.addCritParticles(entity);
    }
 
@@ -310,62 +310,62 @@ public class Criticals extends ClientModule {
    public void onSendImmediately_2(SendImmediately_2Event sendImmediately2Event) {
       if (client.player != null) {
          if (sendImmediately2Event.getPacket() instanceof PlayerInteractEntityC2SPacket) {
-            if (this.w) {
-               Managers.serverManager.iO('\uf560', b(client.player.getX(), client.player.getY(), client.player.getZ()));
-               this.w = false;
+            if (this.newIsSetting) {
+               Managers.serverManager.sendPacket('\uf560', createPacket47(client.player.getX(), client.player.getY(), client.player.getZ()));
+               this.newIsSetting = false;
             }
 
             if (this.x) {
-               Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_SPRINTING));
+               Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_SPRINTING));
                this.x = false;
             }
          }
       }
    }
 
-   public boolean ce(int n3, short s, int n4) {
-      if (n3 > 0) {
-         if (s >= 0 && n3 >= 0) {
-            if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.GRIM) {
-               if (n3 > 0) {
-                  if (n3 > 0) {
-                     boolean flag = true;
-                     if (n4 >= 0 && n3 > 0) {
-                        return flag;
+   public boolean isPacket20(int packet127, short packet128, int packet129) {
+      if (packet127 > 0) {
+         if (packet128 >= 0 && packet127 >= 0) {
+            if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.otherPACKET) {
+               if (packet127 > 0) {
+                  if (packet127 > 0) {
+                     boolean isPacket42 = true;
+                     if (packet129 >= 0 && packet127 > 0) {
+                        return isPacket42;
                      }
 
                      return false;
                   }
 
-                  if (n4 >= 0) {
+                  if (packet129 >= 0) {
                      return false;
                   }
                }
 
-               if (s >= 0) {
+               if (packet128 >= 0) {
                }
-            } else if ((n4 >= 0 || s >= 0) && s >= 0) {
-               boolean flag2 = false;
-               if (n3 >= 0 && n3 >= 0) {
-                  return flag2;
+            } else if ((packet129 >= 0 || packet128 >= 0) && packet128 >= 0) {
+               boolean isFlag113 = false;
+               if (packet127 >= 0 && packet127 >= 0) {
+                  return isFlag113;
                }
             }
          }
-      } else if (n3 >= 0) {
+      } else if (packet127 >= 0) {
       }
 
       return false;
    }
 
-   public boolean cf() {
-      Iterator iterator2 = BoxUtils.jD(client.player.getBoundingBox(), client.player.getBlockPos()).iterator();
+   public boolean isMovement5() {
+      Iterator movement45 = BoxUtils.createPosition44(client.player.getBoundingBox(), client.player.getBlockPos()).iterator();
 
-      while (iterator2.hasNext()) {
-         BlockPos pos = (BlockPos)iterator2.next();
+      while (movement45.hasNext()) {
+         BlockPos pos = (BlockPos)movement45.next();
          BlockState state = client.world.getBlockState(pos);
-         ClientWorld temp = client.world;
-         BlockPos pos2 = pos.up();
-         BlockState state2 = temp.getBlockState(pos2);
+         ClientWorld movement46 = client.world;
+         BlockPos movement47 = pos.up();
+         BlockState state2 = movement46.getBlockState(movement47);
          if (state.blocksMovement() && state2.blocksMovement()) {
             return true;
          }
@@ -374,11 +374,11 @@ public class Criticals extends ClientModule {
       return false;
    }
 
-   public boolean cg() {
-      Iterator iterator2 = BoxUtils.jE(client.player.getBoundingBox()).iterator();
+   public boolean isMovement6() {
+      Iterator movement48 = BoxUtils.createPosition45(client.player.getBoundingBox()).iterator();
 
-      while (iterator2.hasNext()) {
-         BlockPos pos = (BlockPos)iterator2.next();
+      while (movement48.hasNext()) {
+         BlockPos pos = (BlockPos)movement48.next();
          if (client.world.getBlockState(pos).blocksMovement()) {
             return true;
          }
@@ -387,32 +387,32 @@ public class Criticals extends ClientModule {
       return false;
    }
 
-   public BlockPos ch() {
+   public BlockPos createMovement19() {
       Box box = client.player.getBoundingBox().expand(2.0E-4);
-      double[] ds = a;
-      int temp = ds.length;
-      int n3 = 0;
-      double d5 = ds[0];
-      double[] ds2 = a;
-      temp = ds2.length;
-      int n4 = 0;
-      double d6 = ds2[0];
-      Mutable mutable = new Mutable(client.player.getX() + d5, client.player.getY(), client.player.getZ() + d6);
-      int n5 = 1;
-      int[] ns;
-      int n6;
+      double[] movement49 = crystal26;
+      int position155 = movement49.length;
+      int position156 = 0;
+      double position157 = movement49[0];
+      double[] position158 = crystal26;
+      position155 = position158.length;
+      int position159 = 0;
+      double position160 = position158[0];
+      Mutable mutable = new Mutable(client.player.getX() + position157, client.player.getY(), client.player.getZ() + position160);
+      int box18 = 1;
+      int[] index110;
+      int index111;
       if (1 <= 2) {
-         ns = b;
-         temp = ns.length;
-         n6 = 0;
-         int n7 = ns[0];
-         int[] ns2 = b;
-         temp = ns2.length;
-         int n8 = 0;
+         index110 = crystal27;
+         position155 = index110.length;
+         index111 = 0;
+         int position161 = index110[0];
+         int[] position162 = crystal27;
+         position155 = position162.length;
+         int position163 = 0;
 
          do {
-            int n9 = ns2[n8];
-            BlockPos pos = mutable.add(n7, 0, n9).up(1);
+            int position164 = position162[position163];
+            BlockPos pos = mutable.add(position161, 0, position164).up(1);
             if (!client.world.isAir(pos) && (new Box(pos)).intersects(box)) {
                BlockState state = client.world.getBlockState(pos);
                ClientWorld world2 = client.world;
@@ -420,259 +420,259 @@ public class Criticals extends ClientModule {
                   return pos;
                }
             }
-         } while (++n8 < 3);
+         } while (++position163 < 3);
 
-         n6++;
+         index111++;
       } else {
          do {
-            n4++;
+            position159++;
 
-            while (n4 >= 2) {
-               if (++n3 >= 2) {
+            while (position159 >= 2) {
+               if (++position156 >= 2) {
                   return null;
                }
 
-               d5 = ds[n3];
-               ds2 = a;
-               temp = ds2.length;
-               n4 = 0;
+               position157 = movement49[position156];
+               position158 = crystal26;
+               position155 = position158.length;
+               position159 = 0;
             }
 
-            d6 = ds2[n4];
-            mutable = new Mutable(client.player.getX() + d5, client.player.getY(), client.player.getZ() + d6);
-            n5 = 1;
+            position160 = position158[position159];
+            mutable = new Mutable(client.player.getX() + position157, client.player.getY(), client.player.getZ() + position160);
+            box18 = 1;
          } while (1 > 2);
 
-         ns = b;
-         temp = ns.length;
-         n6 = 0;
+         index110 = crystal27;
+         position155 = index110.length;
+         index111 = 0;
       }
 
       while (true) {
-         while (n6 >= 3) {
-            if (++n5 <= 2) {
-               ns = b;
-               temp = ns.length;
-               n6 = 0;
+         while (index111 >= 3) {
+            if (++box18 <= 2) {
+               index110 = crystal27;
+               position155 = index110.length;
+               index111 = 0;
             } else {
                do {
-                  n4++;
+                  position159++;
 
-                  while (n4 >= 2) {
-                     if (++n3 >= 2) {
+                  while (position159 >= 2) {
+                     if (++position156 >= 2) {
                         return null;
                      }
 
-                     d5 = ds[n3];
-                     ds2 = a;
-                     temp = ds2.length;
-                     n4 = 0;
+                     position157 = movement49[position156];
+                     position158 = crystal26;
+                     position155 = position158.length;
+                     position159 = 0;
                   }
 
-                  d6 = ds2[n4];
-                  mutable = new Mutable(client.player.getX() + d5, client.player.getY(), client.player.getZ() + d6);
-                  n5 = 1;
+                  position160 = position158[position159];
+                  mutable = new Mutable(client.player.getX() + position157, client.player.getY(), client.player.getZ() + position160);
+                  box18 = 1;
                } while (1 > 2);
 
-               ns = b;
-               temp = ns.length;
-               n6 = 0;
+               index110 = crystal27;
+               position155 = index110.length;
+               index111 = 0;
             }
          }
 
-         int n10 = ns[n6];
-         int[] ns3 = b;
-         temp = ns3.length;
-         int n11 = 0;
+         int position165 = index110[index111];
+         int[] position166 = crystal27;
+         position155 = position166.length;
+         int position167 = 0;
          if (0 < 3) {
             do {
-               int n12 = ns3[n11];
-               BlockPos pos2 = mutable.add(n10, 0, n12);
-               int n13 = n5;
-               BlockPos pos3 = pos2.up(n13);
-               if (!client.world.isAir(pos3) && (new Box(pos3)).intersects(box)) {
-                  BlockState state2 = client.world.getBlockState(pos3);
+               int position168 = position166[position167];
+               BlockPos position169 = mutable.add(position165, 0, position168);
+               int position170 = box18;
+               BlockPos position171 = position169.up(position170);
+               if (!client.world.isAir(position171) && (new Box(position171)).intersects(box)) {
+                  BlockState state2 = client.world.getBlockState(position171);
                   ClientWorld world3 = client.world;
-                  if (state2.isFullCube((BlockView)world3, pos3)) {
-                     return pos3;
+                  if (state2.isFullCube((BlockView)world3, position171)) {
+                     return position171;
                   }
                }
-            } while (++n11 < 3);
+            } while (++position167 < 3);
 
-            n6++;
+            index111++;
          } else {
-            n6++;
+            index111++;
          }
       }
    }
 
-   private boolean ci() {
+   private boolean isSetting42() {
       Vec3d vec = client.player.getEyePos();
-      return Velocity.amZ(client.player, new Box(vec.x - 0.3, vec.y + 0.5, vec.z - 0.3, vec.x + 0.3, vec.y + 1.0, vec.z + 0.3));
+      return Velocity.isVelocity3(client.player, new Box(vec.x - 0.3, vec.y + 0.5, vec.z - 0.3, vec.x + 0.3, vec.y + 1.0, vec.z + 0.3));
    }
 
    private Boolean isBooleanSetting16Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM_V3
-         && this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM) {
-         flag = false;
+      boolean isSetting121;
+      if (this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.GRIM_V3
+         && this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.otherPACKET) {
+         isSetting121 = false;
       } else {
-         flag = true;
+         isSetting121 = true;
       }
 
-      return flag;
+      return isSetting121;
    }
 
    private Boolean isBooleanSetting15Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM_V3
-         && this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM) {
-         flag = false;
+      boolean isSetting122;
+      if (this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.GRIM_V3
+         && this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.otherPACKET) {
+         isSetting122 = false;
       } else {
-         flag = true;
+         isSetting122 = true;
       }
 
-      return flag;
+      return isSetting122;
    }
 
    private Boolean isBooleanSetting14Visible() {
-      boolean flag;
+      boolean isSetting123;
       if ((
-            this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.GRIM_V3
-               || this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.GRIM
+            this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.GRIM_V3
+               || this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.otherPACKET
          )
-         && (Boolean)this.booleanSetting13.atx()) {
-         flag = true;
+         && (Boolean)this.booleanSetting13.getValue()) {
+         isSetting123 = true;
       } else {
-         flag = false;
+         isSetting123 = false;
       }
 
-      return flag;
+      return isSetting123;
    }
 
    private Boolean isBooleanSetting13Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM_V3
-         && this.packetPacketStrictMode.atx() != CriticalsPacketPacketStrictMode.GRIM) {
-         flag = false;
+      boolean isSetting124;
+      if (this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.GRIM_V3
+         && this.packetPacketStrictMode.getValue() != CriticalsPacketPacketStrictMode.otherPACKET) {
+         isSetting124 = false;
       } else {
-         flag = true;
+         isSetting124 = true;
       }
 
-      return flag;
+      return isSetting124;
    }
 
    private Boolean isBooleanSetting10Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting125;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting125 = true;
       } else {
-         flag = false;
+         isSetting125 = false;
       }
 
-      return flag;
+      return isSetting125;
    }
 
    private Boolean isBooleanSetting9Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting126;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting126 = true;
       } else {
-         flag = false;
+         isSetting126 = false;
       }
 
-      return flag;
+      return isSetting126;
    }
 
    private Boolean isBooleanSetting8Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID && (Boolean)this.booleanSetting7.atx()) {
-         flag = true;
+      boolean isSetting127;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID && (Boolean)this.booleanSetting7.getValue()) {
+         isSetting127 = true;
       } else {
-         flag = false;
+         isSetting127 = false;
       }
 
-      return flag;
+      return isSetting127;
    }
 
    private Boolean isBooleanSetting7Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting128;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting128 = true;
       } else {
-         flag = false;
+         isSetting128 = false;
       }
 
-      return flag;
+      return isSetting128;
    }
 
    private Boolean isBooleanSetting6Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting129;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting129 = true;
       } else {
-         flag = false;
+         isSetting129 = false;
       }
 
-      return flag;
+      return isSetting129;
    }
 
    private Boolean isBooleanSetting5Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting130;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting130 = true;
       } else {
-         flag = false;
+         isSetting130 = false;
       }
 
-      return flag;
+      return isSetting130;
    }
 
    private Boolean isBooleanSetting4Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting131;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting131 = true;
       } else {
-         flag = false;
+         isSetting131 = false;
       }
 
-      return flag;
+      return isSetting131;
    }
 
    private Boolean isBooleanSetting3Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting132;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting132 = true;
       } else {
-         flag = false;
+         isSetting132 = false;
       }
 
-      return flag;
+      return isSetting132;
    }
 
    private Boolean isBooleanSetting2Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting133;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting133 = true;
       } else {
-         flag = false;
+         isSetting133 = false;
       }
 
-      return flag;
+      return isSetting133;
    }
 
    private Boolean isBooleanSetting1Visible() {
-      boolean flag;
-      if (this.packetPacketStrictMode.atx() == CriticalsPacketPacketStrictMode.RIGID) {
-         flag = true;
+      boolean isSetting134;
+      if (this.packetPacketStrictMode.getValue() == CriticalsPacketPacketStrictMode.RIGID) {
+         isSetting134 = true;
       } else {
-         flag = false;
+         isSetting134 = false;
       }
 
-      return flag;
+      return isSetting134;
    }
 
-   private static PositionAndOnGround b(double d5, double d6, double d7) {
-      return new PositionAndOnGround(d5, d6, d7, false);
+   private static PositionAndOnGround createPacket47(double packet130, double packet131, double packet132) {
+      return new PositionAndOnGround(packet130, packet131, packet132, false);
    }
 }

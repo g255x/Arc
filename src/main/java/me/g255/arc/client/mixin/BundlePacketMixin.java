@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface BundlePacketMixin {
    @Accessor("packets")
    @Mutable
-   void setIterable(Iterable var1);
+   void setIterable(Iterable packet47);
 }

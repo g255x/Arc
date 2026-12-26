@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlayerActionC2SPacketMixin {
    @Accessor("pos")
    @Mutable
-   void hookSetPos(BlockPos var1);
+   void hookSetPos(BlockPos packet62);
 }

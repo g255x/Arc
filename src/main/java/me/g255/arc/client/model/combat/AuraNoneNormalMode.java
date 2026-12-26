@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum AuraNoneNormalMode {
-   None,
+   AURANONENORMALMODE,
    Normal,
    Silent;
 
-   private static final AuraNoneNormalMode[] d = yR();
+   private static final AuraNoneNormalMode[] value8 = createValue78();
 
-   private static AuraNoneNormalMode[] yR() {
-      return new AuraNoneNormalMode[]{None, Normal, Silent};
+   private static AuraNoneNormalMode[] createValue78() {
+      return new AuraNoneNormalMode[]{AURANONENORMALMODE, Normal, Silent};
    }
 }

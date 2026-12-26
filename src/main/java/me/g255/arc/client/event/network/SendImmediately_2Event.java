@@ -1,11 +1,11 @@
 package me.g255.arc.client.event.network;
 
 import net.minecraft.network.packet.Packet;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class SendImmediately_2Event extends SendImmediatelyEvent {
-   public SendImmediately_2Event(Packet packet2) {
-      super(packet2);
+   public SendImmediately_2Event(Packet event187) {
+      super(event187);
    }
 }

@@ -2,14 +2,14 @@ package me.g255.arc.client.model.movement;
 
 public enum PhaseNormalSandMode {
    NORMAL,
-   SAND,
+   MOVEMENT6,
    CLIMB,
    PEARL,
-   CLIP;
+   MOVEMENT7;
 
-   private static final PhaseNormalSandMode[] f = WF();
+   private static final PhaseNormalSandMode[] movement5 = createValue21();
 
-   private static PhaseNormalSandMode[] WF() {
-      return new PhaseNormalSandMode[]{NORMAL, SAND, CLIMB, PEARL, CLIP};
+   private static PhaseNormalSandMode[] createValue21() {
+      return new PhaseNormalSandMode[]{NORMAL, MOVEMENT6, CLIMB, PEARL, MOVEMENT7};
    }
 }

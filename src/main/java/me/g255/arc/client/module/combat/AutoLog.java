@@ -38,7 +38,7 @@ public class AutoLog extends ClientModule {
    Setting invincibilityTime = this.registerSetting(new NumberSetting("InvincibilityTime", "The spawn invincibility time ", 0.1F, 2.9F, 5.0F, this::isInvincibilityTimeVisible));
    Setting illegalDisconnect = this.registerSetting(new BooleanSetting("IllegalDisconnect", "Disconnects from the server using invalid packets", false));
    Setting yCheck = this.registerSetting(new BooleanSetting("YCheck", "Disconnects when player current altitude is lower than the set value", false));
-   Setting minY = this.registerSetting(new NumberSetting("MinY", "The number of height before disconnecting", -100, 0, 500));
+   Setting targetTotem = this.registerSetting(new NumberSetting("MinY", "The number of height before disconnecting", -100, 0, 500));
    Setting autoDisable = this.registerSetting(new BooleanSetting("AutoDisable", "Automatically disables", true));
 
    public AutoLog() {
@@ -47,55 +47,55 @@ public class AutoLog extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
-         if (!(Boolean)this.spawnInvincibility.atx() || this.stopwatch.afq((Float)this.invincibilityTime.atx() * 1000.0F)) {
-            if ((Boolean)this.yCheck.atx() && client.player.getY() < ((Integer)this.minY.atx()).intValue()) {
-               this.aa("[AutoLog] Your current altitude is" + client.player.getY());
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
+         if (!(Boolean)this.spawnInvincibility.getValue() || this.stopwatch.hasElapsed((Float)this.invincibilityTime.getValue() * 1000.0F)) {
+            if ((Boolean)this.yCheck.getValue() && client.player.getY() < ((Integer)this.targetTotem.getValue()).intValue()) {
+               this.computeEvent50("[AutoLog] Your current altitude is" + client.player.getY());
             } else {
-               if ((Boolean)this.onRender.atx()) {
-                  Stream temp = client.world.getPlayers().stream();
+               if ((Boolean)this.onRender.getValue()) {
+                  Stream event764 = client.world.getPlayers().stream();
                   final AutoLog autoLog = this;
                   Predicate predicate = new Predicate() {
                      @Override
                      public boolean test(Object tickPreEvent) {
-                        return autoLog.ab((AbstractClientPlayerEntity)tickPreEvent);
+                        return autoLog.isFriend7((AbstractClientPlayerEntity)tickPreEvent);
                      }
                   };
-                  AbstractClientPlayerEntity player2 = (AbstractClientPlayerEntity)temp.filter(predicate).findFirst().orElse(null);
-                  if (player2 != null) {
-                     Object[] objs = new Object[]{player2.getName().getString()};
-                     this.aa("[AutoLog] %s came into render distance.", objs);
+                  AbstractClientPlayerEntity totem18 = (AbstractClientPlayerEntity)event764.filter(predicate).findFirst().orElse(null);
+                  if (totem18 != null) {
+                     Object[] totem19 = new Object[]{totem18.getName().getString()};
+                     this.computeEvent50("[AutoLog] %s came into render distance.", totem19);
                      return;
                   }
                }
 
-               float f;
+               float totem20;
                label39: {
-                  f = client.player.getHealth() + client.player.getAbsorptionAmount();
-                  int n = StackPlayerUtils2.abK(Items.TOTEM_OF_UNDYING);
-                  if (n <= (Integer)this.totems.atx()) {
-                     if (f <= (Float)this.health.atx()) {
-                        if ((Boolean)this.healthTotems.atx()) {
-                           Object[] objs2 = new Object[]{n, (int)f};
-                           this.aa("[AutoLog] logged out with %d totems and %d hearts remaining.", objs2);
+                  totem20 = client.player.getHealth() + client.player.getAbsorptionAmount();
+                  int totem21 = StackPlayerUtils2.computeSlot20(Items.TOTEM_OF_UNDYING);
+                  if (totem21 <= (Integer)this.totems.getValue()) {
+                     if (totem20 <= (Float)this.health.getValue()) {
+                        if ((Boolean)this.healthTotems.getValue()) {
+                           Object[] totem22 = new Object[]{totem21, (int)totem20};
+                           this.computeEvent50("[AutoLog] logged out with %d totems and %d hearts remaining.", totem22);
                            return;
                         }
                         break label39;
                      }
 
-                     if ((Boolean)this.noTotems.atx()) {
-                        Object[] objs3 = new Object[]{n};
-                        this.aa("[AutoLog] logged out with %d totems remaining.", objs3);
+                     if ((Boolean)this.noTotems.getValue()) {
+                        Object[] totem23 = new Object[]{totem21};
+                        this.computeEvent50("[AutoLog] logged out with %d totems remaining.", totem23);
                      }
-                  } else if (f <= (Float)this.health.atx() && !(Boolean)this.healthTotems.atx()) {
+                  } else if (totem20 <= (Float)this.health.getValue() && !(Boolean)this.healthTotems.getValue()) {
                      break label39;
                   }
 
                   return;
                }
 
-               Object[] objs4 = new Object[]{(int)f};
-               this.aa("[AutoLog] logged out with %d hearts remaining.", objs4);
+               Object[] totem24 = new Object[]{(int)totem20};
+               this.computeEvent50("[AutoLog] logged out with %d hearts remaining.", totem24);
             }
          }
       }
@@ -103,56 +103,56 @@ public class AutoLog extends ClientModule {
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      this.stopwatch.afr(29432, 5265492, (byte)40);
+      this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
    }
 
-   private void aa(String str, Object... value) {
-      if ((Boolean)this.illegalDisconnect.atx()) {
-         ChatMessageC2SPacket chatMessageC2SPacket = a(Instant.now(), SecureRandomUtil.nextLong(), a(c()));
-         Managers.serverManager.iO('\uf560', chatMessageC2SPacket);
-         if ((Boolean)this.autoDisable.atx()) {
-            this.awc();
+   private void computeEvent50(String str, Object... value) {
+      if ((Boolean)this.illegalDisconnect.getValue()) {
+         ChatMessageC2SPacket chatMessageC2SPacket = createPacket33(Instant.now(), SecureRandomUtil.nextLong(), createPacket34(getColor()));
+         Managers.serverManager.sendPacket('\uf560', chatMessageC2SPacket);
+         if ((Boolean)this.autoDisable.getValue()) {
+            this.disable();
          }
       } else if (client.getNetworkHandler() == null) {
          client.world.disconnect();
-         if ((Boolean)this.autoDisable.atx()) {
-            this.awc();
+         if ((Boolean)this.autoDisable.getValue()) {
+            this.disable();
          }
       } else {
          str = String.format(str, value);
-         ClientConnection temp = client.getNetworkHandler().getConnection();
-         Text text2 = Text.of(str);
-         temp.disconnect(text2);
-         if ((Boolean)this.autoDisable.atx()) {
-            this.awc();
+         ClientConnection friend13 = client.getNetworkHandler().getConnection();
+         Text friend14 = Text.of(str);
+         friend13.disconnect(friend14);
+         if ((Boolean)this.autoDisable.getValue()) {
+            this.disable();
          }
       }
    }
 
-   boolean ab(AbstractClientPlayerEntity player2) {
-      boolean flag;
-      if (player2 != client.player && !Managers.friendManager.awt(player2.getName()) && !(player2 instanceof PlayerWorldOtherClientPlayerEntity)) {
-         flag = true;
+   boolean isFriend7(AbstractClientPlayerEntity friend15) {
+      boolean targetIsFriend;
+      if (friend15 != client.player && !Managers.friendManager.isColor23(friend15.getName()) && !(friend15 instanceof PlayerWorldOtherClientPlayerEntity)) {
+         targetIsFriend = true;
       } else {
-         flag = false;
+         targetIsFriend = false;
       }
 
-      return flag;
+      return targetIsFriend;
    }
 
    private Boolean isInvincibilityTimeVisible() {
-      return (Boolean)this.spawnInvincibility.atx();
+      return (Boolean)this.spawnInvincibility.getValue();
    }
 
-   private static BitSet c() {
+   private static BitSet getColor() {
       return new BitSet(2);
    }
 
-   private static ChatMessageC2SPacket a(Instant instant, long l, Acknowledgment acknowledgment) {
-      return new ChatMessageC2SPacket("§", instant, l, null, acknowledgment);
+   private static ChatMessageC2SPacket createPacket33(Instant instant, long packet100, Acknowledgment acknowledgment) {
+      return new ChatMessageC2SPacket("§", instant, packet100, null, acknowledgment);
    }
 
-   private static Acknowledgment a(BitSet bitSet) {
+   private static Acknowledgment createPacket34(BitSet bitSet) {
       return new Acknowledgment(1, bitSet);
    }
 }

@@ -4,9 +4,9 @@ public enum DamagePacketMode {
    Damage,
    Packet;
 
-   private static final DamagePacketMode[] c = ajL();
+   private static final DamagePacketMode[] nextPacket = createPacket37();
 
-   private static DamagePacketMode[] ajL() {
+   private static DamagePacketMode[] createPacket37() {
       return new DamagePacketMode[]{Damage, Packet};
    }
 }

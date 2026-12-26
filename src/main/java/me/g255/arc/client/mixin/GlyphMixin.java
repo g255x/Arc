@@ -12,6 +12,6 @@ public interface GlyphMixin {
    @Inject(method = "getShadowOffset()F", at = @At("HEAD"), cancellable = true)
    private void hookGetShadowOffset(CallbackInfoReturnable callbackInfoReturnable) {
       callbackInfoReturnable.cancel();
-      callbackInfoReturnable.setReturnValue(Font.kT().kY());
+      callbackInfoReturnable.setReturnValue(Font.createSetting116().getOffset());
    }
 }

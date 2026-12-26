@@ -5,47 +5,47 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import me.g255.arc.client.model.render.Easing;
 import me.g255.arc.client.model.render.ShapeMode;
-import me.g255.arc.client.utils.UnidentifiedHelper7;
+import me.g255.arc.client.utils.EasingAnimation;
 
 public class KillEffectsVec3dBoxHelper {
    public final Vec3d vec;
-   public static final Color b = new Color(0, 0, 0, 0);
+   public static final Color color9 = new Color(0, 0, 0, 0);
    public final Color color;
-   public boolean d = true;
-   public final UnidentifiedHelper7 unidentifiedHelper7;
-   private static final long a = 0L;
+   public boolean prevIsColor = true;
+   public final EasingAnimation unidentifiedHelper7;
+   private static final long color8 = 0L;
 
-   public KillEffectsVec3dBoxHelper(Vec3d vec2, Color color2, long l) {
-      this.unidentifiedHelper7 = a((float)l, Easing.QUINT_OUT);
-      this.vec = vec2;
-      this.color = color2;
+   public KillEffectsVec3dBoxHelper(Vec3d color842, Color color843, long color844) {
+      this.unidentifiedHelper7 = createColor22((float)color844, Easing.QUINT_OUT);
+      this.vec = color842;
+      this.color = color843;
    }
 
-   public boolean lI_() {
-      return this.d;
+   public boolean isColor25() {
+      return this.prevIsColor;
    }
 
-   public void lJ(Render3DContext render3DContext) {
-      boolean flag;
-      if (this.unidentifiedHelper7.qW() >= 0.97) {
-         flag = true;
+   public void createColor51(Render3DContext render3DContext) {
+      boolean isColor39;
+      if (this.unidentifiedHelper7.getEasedProgress() >= 0.97) {
+         isColor39 = true;
       } else {
-         flag = false;
+         isColor39 = false;
       }
 
-      this.d = flag;
-      double d2 = this.unidentifiedHelper7.qW() * 8.0;
-      double d3 = (1.0 - this.unidentifiedHelper7.qW()) * 1.2F;
-      Box box = new Box(this.vec.x - d3, this.vec.y, this.vec.z - d3, this.vec.x + d3, this.vec.y + d2, this.vec.z + d3);
-      render3DContext.boxRenderer.Ze(box, ShapeMode.Sides, b, this.color);
+      this.prevIsColor = isColor39;
+      double color845 = this.unidentifiedHelper7.getEasedProgress() * 8.0;
+      double color846 = (1.0 - this.unidentifiedHelper7.getEasedProgress()) * 1.2F;
+      Box box = new Box(this.vec.x - color846, this.vec.y, this.vec.z - color846, this.vec.x + color846, this.vec.y + color845, this.vec.z + color846);
+      render3DContext.boxRenderer.getColor15(box, ShapeMode.Sides, color9, this.color);
    }
 
-   public KillEffectsVec3dBoxHelper lK() {
-      this.unidentifiedHelper7.rc();
+   public KillEffectsVec3dBoxHelper createColor52() {
+      this.unidentifiedHelper7.setTimestamp3();
       return this;
    }
 
-   private static UnidentifiedHelper7 a(float f, Easing easing) {
-      return new UnidentifiedHelper7(true, '\u0000', f, 496665058, '楚', easing);
+   private static EasingAnimation createColor22(float color847, Easing easing) {
+      return new EasingAnimation(true, '\u0000', color847, 496665058, '楚', easing);
    }
 }

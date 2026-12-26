@@ -5,13 +5,13 @@ public enum CriticalsPacketPacketStrictMode {
    PACKET_STRICT,
    RIGID,
    VANILLA,
-   GRIM,
+   otherPACKET,
    GRIM_V3,
    LOW_HOP;
 
-   private static final CriticalsPacketPacketStrictMode[] h = Uj();
+   private static final CriticalsPacketPacketStrictMode[] otherPacket = createPacket26();
 
-   private static CriticalsPacketPacketStrictMode[] Uj() {
-      return new CriticalsPacketPacketStrictMode[]{PACKET, PACKET_STRICT, RIGID, VANILLA, GRIM, GRIM_V3, LOW_HOP};
+   private static CriticalsPacketPacketStrictMode[] createPacket26() {
+      return new CriticalsPacketPacketStrictMode[]{PACKET, PACKET_STRICT, RIGID, VANILLA, otherPACKET, GRIM_V3, LOW_HOP};
    }
 }

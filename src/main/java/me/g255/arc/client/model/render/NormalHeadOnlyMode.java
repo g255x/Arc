@@ -4,11 +4,11 @@ public enum NormalHeadOnlyMode {
    Normal,
    HeadOnly,
    BodyFixed,
-   None;
+   NORMALHEADONLYMODE;
 
-   private static final NormalHeadOnlyMode[] e = acQ();
+   private static final NormalHeadOnlyMode[] value41 = createValue33();
 
-   private static NormalHeadOnlyMode[] acQ() {
-      return new NormalHeadOnlyMode[]{Normal, HeadOnly, BodyFixed, None};
+   private static NormalHeadOnlyMode[] createValue33() {
+      return new NormalHeadOnlyMode[]{Normal, HeadOnly, BodyFixed, NORMALHEADONLYMODE};
    }
 }

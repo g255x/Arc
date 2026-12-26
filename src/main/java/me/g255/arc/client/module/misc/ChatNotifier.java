@@ -20,7 +20,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.s2c.play.PlayerListS2CPacket.Entry;
-import me.g255.arc.client.api.UnidentifiedInterface11;
+import me.g255.arc.client.api.EquipmentCheckState;
 import me.g255.arc.client.event.OnGameJoinEvent;
 import me.g255.arc.client.event.network.ChannelRead0Event;
 import me.g255.arc.client.event.player.OnEntityEquipmentUpdateEvent;
@@ -43,40 +43,40 @@ public final class ChatNotifier extends ClientModule {
    Setting visualRange = this.registerSetting(new BooleanSetting("VisualRange", "Notifies in chat when player enters visual range", false));
    Setting sounds = this.registerSetting(new BooleanSetting("Sounds", "Plays sound when player enters visual range", true));
    Setting ignoreNakeds = this.registerSetting(new BooleanSetting("IgnoreNakeds", "Ignore players with no items", false));
-   Setting join = this.registerSetting(new BooleanSetting("Join", "Notifies in chat when a player joins", false));
+   Setting totem3 = this.registerSetting(new BooleanSetting("Join", "Notifies in chat when a player joins", false));
    Setting leave = this.registerSetting(new BooleanSetting("Leave", "Notifies in chat when a player leaves", false));
    Setting friends = this.registerSetting(new BooleanSetting("Friends", "Notifies for friends", false));
-   Setting grim = this.registerSetting(new BooleanSetting("Grim", "Notifies you if the server you join is running Grim", false));
+   Setting totem2 = this.registerSetting(new BooleanSetting("Grim", "Notifies you if the server you join is running Grim", false));
    public static boolean at;
 
    public ChatNotifier() {
-      super("ChatNotifier", "Notifies in chat", ModuleCategory.MISC);
+      super("ChatNotifier", "Notifies in chat", ModuleCategory.MOVEMENT25);
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)packet2).getStatus() == 35 && (Boolean)this.totemPop.atx()) {
-            Entity entity2 = ((EntityStatusS2CPacket)packet2).getEntity((World)client.world);
-            if (!(entity2 instanceof LivingEntity)) {
+         Packet totem60 = channelRead0Event.getPacket();
+         if (totem60 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)totem60).getStatus() == 35 && (Boolean)this.totemPop.getValue()) {
+            Entity totem61 = ((EntityStatusS2CPacket)totem60).getEntity((World)client.world);
+            if (!(totem61 instanceof LivingEntity)) {
                return;
             }
 
-            int n = Managers.entityEntityStatusS2CPacketManager.acp(entity2);
-            String str = entity2.getName().getString();
-            boolean flag = Managers.friendManager.awq(str);
-            if (flag && !(Boolean)this.friends.atx()) {
+            int totem62 = Managers.entityEntityStatusS2CPacketManager.createEvent37(totem61);
+            String str = totem61.getName().getString();
+            boolean isTotem7 = Managers.friendManager.isColor20(str);
+            if (isTotem7 && !(Boolean)this.friends.getValue()) {
                return;
             }
 
-            String str2 = entity2 == client.player ? "§fYou" : "§f" + str;
-            ChatUtils.UC(str2 + "§s popped §f" + n + "§s totems", entity2.hashCode() + this.hashCode() + 1);
+            String totem63 = totem61 == client.player ? "§fYou" : "§f" + str;
+            ChatUtils.sendMessageWithId(totem63 + "§s popped §f" + totem62 + "§s totems", totem61.hashCode() + this.hashCode() + 1);
          }
 
-         packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof PlayerListS2CPacket && (Boolean)this.join.atx()) {
-            if (!((PlayerListS2CPacket)packet2).getActions().contains(Action.ADD_PLAYER)) {
+         totem60 = channelRead0Event.getPacket();
+         if (totem60 instanceof PlayerListS2CPacket && (Boolean)this.totem3.getValue()) {
+            if (!((PlayerListS2CPacket)totem60).getActions().contains(Action.ADD_PLAYER)) {
                return;
             }
 
@@ -84,16 +84,16 @@ public final class ChatNotifier extends ClientModule {
                return;
             }
 
-            Predicate predicate = obj -> this.akl((Entry)obj);
-            Predicate predicate2 = obj -> this.akk((Entry)obj);
-            Consumer consumer = obj -> this.akj((Entry)obj);
-            ((PlayerListS2CPacket)packet2).getEntries().stream().filter(predicate).filter(predicate2).forEach(consumer);
+            Predicate predicate = event970 -> this.isFile8((Entry)event970);
+            Predicate predicate2 = event971 -> this.isChat2((Entry)event971);
+            Consumer consumer = event972 -> this.computeFriend5((Entry)event972);
+            ((PlayerListS2CPacket)totem60).getEntries().stream().filter(predicate).filter(predicate2).forEach(consumer);
          }
 
-         packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof PlayerRemoveS2CPacket) {
-            List list = ((PlayerRemoveS2CPacket)packet2).profileIds();
-            if (!(Boolean)this.leave.atx()) {
+         totem60 = channelRead0Event.getPacket();
+         if (totem60 instanceof PlayerRemoveS2CPacket) {
+            List list = ((PlayerRemoveS2CPacket)totem60).profileIds();
+            if (!(Boolean)this.leave.getValue()) {
                return;
             }
 
@@ -101,32 +101,32 @@ public final class ChatNotifier extends ClientModule {
                return;
             }
 
-            Iterator iterator2 = list.iterator();
+            Iterator packet199 = list.iterator();
 
-            while (iterator2.hasNext()) {
-               UUID uuid = (UUID)iterator2.next();
-               String str3 = null;
-               Iterator iterator3 = new ArrayList(client.getNetworkHandler().getPlayerList()).iterator();
+            while (packet199.hasNext()) {
+               UUID file14 = (UUID)packet199.next();
+               String friend39 = null;
+               Iterator file15 = new ArrayList(client.getNetworkHandler().getPlayerList()).iterator();
 
-               while (iterator3.hasNext()) {
-                  PlayerListEntry playerListEntry = (PlayerListEntry)iterator3.next();
+               while (file15.hasNext()) {
+                  PlayerListEntry playerListEntry = (PlayerListEntry)file15.next();
                   if (playerListEntry != null) {
                      GameProfile gameProfile = playerListEntry.getProfile();
-                     if (gameProfile.getId().equals(uuid)) {
-                        str3 = gameProfile.getName();
+                     if (gameProfile.getId().equals(file14)) {
+                        friend39 = gameProfile.getName();
                         break;
                      }
                   }
                }
 
-               if (str3 != null) {
-                  boolean flag2 = Managers.friendManager.awq(str3);
-                  if (flag2 && !(Boolean)this.friends.atx()) {
+               if (friend39 != null) {
+                  boolean oldIsFriend = Managers.friendManager.isColor20(friend39);
+                  if (oldIsFriend && !(Boolean)this.friends.getValue()) {
                      return;
                   }
 
-                  String str4 = flag2 ? "§g" : "§7";
-                  ChatUtils.UC(str4 + str3 + "§f has left the server", str3.hashCode() + this.hashCode() + 2);
+                  String friend40 = oldIsFriend ? "§g" : "§7";
+                  ChatUtils.sendMessageWithId(friend40 + friend39 + "§f has left the server", friend39.hashCode() + this.hashCode() + 2);
                }
             }
          }
@@ -135,32 +135,32 @@ public final class ChatNotifier extends ClientModule {
 
    @EventListener
    public void onAddEntity(AddEntityEvent addEntityEvent) {
-      if ((Boolean)this.visualRange.atx()) {
-         Entity entity2 = addEntityEvent.getEntity();
-         if (entity2 instanceof PlayerEntity) {
-            PlayerEntity player2 = (PlayerEntity)entity2;
+      if ((Boolean)this.visualRange.getValue()) {
+         Entity friend41 = addEntityEvent.getEntity();
+         if (friend41 instanceof PlayerEntity) {
+            PlayerEntity friend42 = (PlayerEntity)friend41;
             if (!(addEntityEvent.getEntity() instanceof PlayerWorldOtherClientPlayerEntity)) {
                String str = addEntityEvent.getEntity().getName().getString();
-               boolean flag = Managers.friendManager.awq(str);
-               if ((!flag || (Boolean)this.friends.atx()) && addEntityEvent.getEntity() != client.player) {
-                  if ((Boolean)this.ignoreNakeds.atx()) {
-                     ((UnidentifiedInterface11)addEntityEvent.getEntity()).Lm(true);
+               boolean isFriend10 = Managers.friendManager.isColor20(str);
+               if ((!isFriend10 || (Boolean)this.friends.getValue()) && addEntityEvent.getEntity() != client.player) {
+                  if ((Boolean)this.ignoreNakeds.getValue()) {
+                     ((EquipmentCheckState)addEntityEvent.getEntity()).computeVelocity(true);
                   } else {
-                     MinecraftClient temp = client;
-                     String temp2 = str;
-                     final PlayerEntity player3 = player2;
-                     final String str2 = temp2;
-                     final boolean flag2 = flag;
+                     MinecraftClient friend43 = client;
+                     String friend44 = str;
+                     final PlayerEntity friend45 = friend42;
+                     final String friend46 = friend44;
+                     final boolean isFriend11 = isFriend10;
                      final ChatNotifier chatNotifier = this;
                      Runnable runnable = new Runnable() {
                         @Override
                         public void run() {
-                           chatNotifier.aki(flag2, str2, player3);
+                           chatNotifier.getChat5(isFriend11, friend46, friend45);
                         }
                      };
-                     temp.executeSync(runnable);
-                     if ((Boolean)this.sounds.atx()) {
-                        Managers.soundManager.jg(SoundManager.f);
+                     friend43.executeSync(runnable);
+                     if ((Boolean)this.sounds.getValue()) {
+                        Managers.soundManager.createEvent63(SoundManager.event123);
                      }
                   }
 
@@ -175,58 +175,58 @@ public final class ChatNotifier extends ClientModule {
 
    @EventListener
    public void onOnEntityEquipmentUpdate(OnEntityEquipmentUpdateEvent onEntityEquipmentUpdateEvent) {
-      if ((Boolean)this.ignoreNakeds.atx() && (Boolean)this.visualRange.atx()) {
-         ClientWorld temp = client.world;
-         int n = onEntityEquipmentUpdateEvent.getEntityEquipmentUpdateS2CPacket().getEntityId();
-         Entity entity2 = temp.getEntityById(n);
-         if (entity2 instanceof PlayerEntity && ((UnidentifiedInterface11)((PlayerEntity)entity2)).Ll() && !WorldUtils.NO((PlayerEntity)entity2)) {
-            String str = ((PlayerEntity)entity2).getName().getString();
-            boolean flag = Managers.friendManager.awq(str);
+      if ((Boolean)this.ignoreNakeds.getValue() && (Boolean)this.visualRange.getValue()) {
+         ClientWorld friend47 = client.world;
+         int friend48 = onEntityEquipmentUpdateEvent.getEntityEquipmentUpdateS2CPacket().getEntityId();
+         Entity friend49 = friend47.getEntityById(friend48);
+         if (friend49 instanceof PlayerEntity && ((EquipmentCheckState)((PlayerEntity)friend49)).isVelocity() && !WorldUtils.isEntity2((PlayerEntity)friend49)) {
+            String str = ((PlayerEntity)friend49).getName().getString();
+            boolean isFriend12 = Managers.friendManager.isColor20(str);
             MinecraftClient client2 = client;
-            String temp2 = str;
-            final PlayerEntity player2 = (PlayerEntity)entity2;
-            final String str2 = temp2;
-            final boolean flag2 = flag;
+            String friend50 = str;
+            final PlayerEntity friend51 = (PlayerEntity)friend49;
+            final String friend52 = friend50;
+            final boolean isFriend13 = isFriend12;
             final ChatNotifier chatNotifier = this;
             Runnable runnable = new Runnable() {
                @Override
                public void run() {
-                  chatNotifier.akh(flag2, str2, player2);
+                  chatNotifier.getChat4(isFriend13, friend52, friend51);
                }
             };
             client2.executeSync(runnable);
-            if ((Boolean)this.sounds.atx()) {
-               Managers.soundManager.jg(SoundManager.f);
+            if ((Boolean)this.sounds.getValue()) {
+               Managers.soundManager.createEvent63(SoundManager.event123);
             }
 
-            ((UnidentifiedInterface11)((PlayerEntity)entity2)).Lm(false);
+            ((EquipmentCheckState)((PlayerEntity)friend49)).computeVelocity(false);
          }
       }
    }
 
    @EventListener
    public void onRemoveEntity(RemoveEntityEvent removeEntityEvent) {
-      if ((Boolean)this.visualRange.atx()) {
-         Entity entity2 = removeEntityEvent.getEntity();
-         if (entity2 instanceof PlayerEntity) {
-            PlayerEntity player2 = (PlayerEntity)entity2;
+      if ((Boolean)this.visualRange.getValue()) {
+         Entity friend53 = removeEntityEvent.getEntity();
+         if (friend53 instanceof PlayerEntity) {
+            PlayerEntity friend54 = (PlayerEntity)friend53;
             if (!(removeEntityEvent.getEntity() instanceof PlayerWorldOtherClientPlayerEntity)) {
                String str = removeEntityEvent.getEntity().getName().getString();
-               boolean flag = Managers.friendManager.awq(str);
-               if ((!flag || (Boolean)this.friends.atx()) && removeEntityEvent.getEntity() != client.player) {
-                  MinecraftClient temp = client;
-                  String temp2 = str;
-                  final PlayerEntity player3 = player2;
-                  final String str2 = temp2;
-                  final boolean flag2 = flag;
+               boolean isFriend14 = Managers.friendManager.isColor20(str);
+               if ((!isFriend14 || (Boolean)this.friends.getValue()) && removeEntityEvent.getEntity() != client.player) {
+                  MinecraftClient friend55 = client;
+                  String friend56 = str;
+                  final PlayerEntity friend57 = friend54;
+                  final String friend58 = friend56;
+                  final boolean isFriend15 = isFriend14;
                   final ChatNotifier chatNotifier = this;
                   Runnable runnable = new Runnable() {
                      @Override
                      public void run() {
-                        chatNotifier.akg(flag2, str2, player3);
+                        chatNotifier.getEvent39(isFriend15, friend58, friend57);
                      }
                   };
-                  temp.executeSync(runnable);
+                  friend55.executeSync(runnable);
                   return;
                }
 
@@ -237,21 +237,21 @@ public final class ChatNotifier extends ClientModule {
    }
 
    @EventListener
-   public void ake(UpdateDeathEvent updateDeathEvent) {
-      if ((Boolean)this.totemPop.atx()) {
-         int n = Managers.entityEntityStatusS2CPacketManager.acp(updateDeathEvent.getLiving());
-         if (n != 0) {
+   public void computeTotem(UpdateDeathEvent updateDeathEvent) {
+      if ((Boolean)this.totemPop.getValue()) {
+         int totem64 = Managers.entityEntityStatusS2CPacketManager.createEvent37(updateDeathEvent.getLiving());
+         if (totem64 != 0) {
             String str = updateDeathEvent.getLiving().getName().getString();
-            boolean flag = Managers.friendManager.awq(str);
-            if ((!flag || (Boolean)this.friends.atx()) && updateDeathEvent.getLiving() != client.player) {
-               String str2;
-               if (flag) {
-                  str2 = "§g";
+            boolean isTotem8 = Managers.friendManager.isColor20(str);
+            if ((!isTotem8 || (Boolean)this.friends.getValue()) && updateDeathEvent.getLiving() != client.player) {
+               String totem65;
+               if (isTotem8) {
+                  totem65 = "§g";
                } else {
-                  str2 = "§7";
+                  totem65 = "§7";
                }
 
-               ChatUtils.UC(str2 + str + "§f died after popping §s" + n + "§f totems", updateDeathEvent.getLiving().hashCode() + this.hashCode() + 1);
+               ChatUtils.sendMessageWithId(totem65 + str + "§f died after popping §s" + totem64 + "§f totems", updateDeathEvent.getLiving().hashCode() + this.hashCode() + 1);
             }
          }
       }
@@ -259,85 +259,85 @@ public final class ChatNotifier extends ClientModule {
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      if ((Boolean)this.grim.atx() && !client.isInSingleplayer() && Managers.antiCheatManager.Ug()) {
-         ChatUtils.UC("This server is running GrimAC", 102);
+      if ((Boolean)this.totem2.getValue() && !client.isInSingleplayer() && Managers.antiCheatManager.isPosition29()) {
+         ChatUtils.sendMessageWithId("This server is running GrimAC", 102);
       }
    }
 
-   void akg(boolean flag, String str, PlayerEntity player2) {
-      String str2;
-      if (flag) {
-         str2 = "§g";
+   void getEvent39(boolean isEvent211, String str, PlayerEntity event973) {
+      String event974;
+      if (isEvent211) {
+         event974 = "§g";
       } else {
-         str2 = "§c";
+         event974 = "§c";
       }
 
-      String str3 = str2;
-      ChatUtils.UF("§s[VisualRange] " + str3 + str + "§f left your visual range", player2.hashCode() + this.hashCode() + 3);
+      String chat63 = event974;
+      ChatUtils.createChat7("§s[VisualRange] " + chat63 + str + "§f left your visual range", event973.hashCode() + this.hashCode() + 3);
    }
 
-   void akh(boolean flag, String str, PlayerEntity player2) {
-      String str2;
-      if (flag) {
-         str2 = "§g";
+   void getChat4(boolean targetIsChat, String str, PlayerEntity chat64) {
+      String chat65;
+      if (targetIsChat) {
+         chat65 = "§g";
       } else {
-         str2 = "§7";
+         chat65 = "§7";
       }
 
-      String str3 = str2;
-      ChatUtils.UF("§s[VisualRange] " + str3 + str + "§f entered your visual range", player2.hashCode() + this.hashCode() + 3);
+      String chat66 = chat65;
+      ChatUtils.createChat7("§s[VisualRange] " + chat66 + str + "§f entered your visual range", chat64.hashCode() + this.hashCode() + 3);
    }
 
-   void aki(boolean flag, String str, PlayerEntity player2) {
-      String str2;
-      if (flag) {
-         str2 = "§g";
+   void getChat5(boolean prevIsChat, String str, PlayerEntity chat67) {
+      String chat68;
+      if (prevIsChat) {
+         chat68 = "§g";
       } else {
-         str2 = "§7";
+         chat68 = "§7";
       }
 
-      String str3 = str2;
-      ChatUtils.UF("§s[VisualRange] " + str3 + str + "§f entered your visual range", player2.hashCode() + this.hashCode() + 3);
+      String friend59 = chat68;
+      ChatUtils.createChat7("§s[VisualRange] " + friend59 + str + "§f entered your visual range", chat67.hashCode() + this.hashCode() + 3);
    }
 
-   void akj(Entry entry) {
+   void computeFriend5(Entry entry) {
       String str = entry.profile().getName();
       if (str != null) {
-         boolean flag = Managers.friendManager.awq(str);
-         if (!(Boolean)this.friends.atx() && flag) {
+         boolean isFriend16 = Managers.friendManager.isColor20(str);
+         if (!(Boolean)this.friends.getValue() && isFriend16) {
             return;
          }
 
-         String str2;
-         if (flag) {
-            str2 = "§g";
+         String friend60;
+         if (isFriend16) {
+            friend60 = "§g";
          } else {
-            str2 = "§7";
+            friend60 = "§7";
          }
 
-         ChatUtils.UC(str2 + str + "§f has joined the server", str.hashCode() + this.hashCode() + 2);
+         ChatUtils.sendMessageWithId(friend60 + str + "§f has joined the server", str.hashCode() + this.hashCode() + 2);
       }
    }
 
-   static boolean akk(Entry entry) {
-      boolean flag;
+   static boolean isChat2(Entry entry) {
+      boolean currentIsChat;
       if ((entry.profile().getName() == null || entry.profile().getName().isEmpty()) && entry.profile().getId() == null) {
-         flag = false;
+         currentIsChat = false;
       } else {
-         flag = true;
+         currentIsChat = true;
       }
 
-      return flag;
+      return currentIsChat;
    }
 
-   static boolean akl(Entry entry) {
-      boolean flag;
+   static boolean isFile8(Entry entry) {
+      boolean prevIsFile;
       if (entry != null && entry.profile() != null) {
-         flag = true;
+         prevIsFile = true;
       } else {
-         flag = false;
+         prevIsFile = false;
       }
 
-      return flag;
+      return prevIsFile;
    }
 }

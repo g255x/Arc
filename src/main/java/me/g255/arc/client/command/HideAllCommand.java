@@ -11,25 +11,25 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 
 public class HideAllCommand extends ClientCommand {
    public HideAllCommand() {
-      super("HideAll", "Hides all modules from the arraylist", aep("hideall"));
+      super("HideAll", "Hides all modules from the arraylist", literal("hideall"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.executes(HideAllCommand::EN);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.executes(HideAllCommand::executeModule);
    }
 
-   private static int EN(CommandContext commandContext) throws CommandSyntaxException {
-      Iterator iterator2 = Managers.moduleManager.XM().iterator();
+   private static int executeModule(CommandContext commandContext) throws CommandSyntaxException {
+      Iterator module220 = Managers.moduleManager.createModule11().iterator();
 
-      while (iterator2.hasNext()) {
-         ModuleBase moduleBase = (ModuleBase)iterator2.next();
-         if (moduleBase instanceof ClientModule && !((ClientModule)moduleBase).WS()) {
-            ((ClientModule)moduleBase).WT(true);
+      while (module220.hasNext()) {
+         ModuleBase moduleBase = (ModuleBase)module220.next();
+         if (moduleBase instanceof ClientModule && !((ClientModule)moduleBase).isHidden()) {
+            ((ClientModule)moduleBase).setHidden(true);
          }
       }
 
-      ChatUtils.UB("All modules are hidden");
+      ChatUtils.sendMessage("All modules are hidden");
       return 1;
    }
 }

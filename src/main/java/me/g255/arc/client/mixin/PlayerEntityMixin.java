@@ -42,9 +42,9 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    public Vec3d onTravelRotation(Vec3d vec) {
       if ((Object)this == Mc.client.player) {
          TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.KW();
+         EventBusImpl.INSTANCE.computeEvent2(travelRotationEvent);
+         if (travelRotationEvent.isCancelled()) {
+            return travelRotationEvent.createEvent24();
          }
       }
 
@@ -54,8 +54,8 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    @Inject(method = "travel(Lnet/minecraft/util/math/Vec3d;)V", at = @At("HEAD"), cancellable = true)
    private void hookTravelHead(Vec3d vec, CallbackInfo callbackInfo) {
       TravelHeadEvent travelHeadEvent = new TravelHeadEvent(vec);
-      EventBusImpl.INSTANCE.rC(travelHeadEvent);
-      if (travelHeadEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(travelHeadEvent);
+      if (travelHeadEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -64,8 +64,8 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    private void hookIsPushedByFluids(CallbackInfoReturnable callbackInfoReturnable) {
       if ((Object)this == Mc.client.player) {
          IsPushedByFluidsEvent isPushedByFluidsEvent = new IsPushedByFluidsEvent();
-         EventBusImpl.INSTANCE.rC(isPushedByFluidsEvent);
-         if (isPushedByFluidsEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(isPushedByFluidsEvent);
+         if (isPushedByFluidsEvent.isCancelled()) {
             callbackInfoReturnable.setReturnValue(false);
             callbackInfoReturnable.cancel();
          }
@@ -76,9 +76,9 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    private void hookJumpPre(CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          JumpPreEvent jumpPreEvent = new JumpPreEvent();
-         jumpPreEvent.aqo(EventPhase.PRE);
-         EventBusImpl.INSTANCE.rC(jumpPreEvent);
-         if (jumpPreEvent.aik()) {
+         jumpPreEvent.computeEvent63(EventPhase.EVENT);
+         EventBusImpl.INSTANCE.computeEvent2(jumpPreEvent);
+         if (jumpPreEvent.isCancelled()) {
             callbackInfo.cancel();
          }
       }
@@ -88,28 +88,28 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    private void hookJumpPost(CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          JumpPreEvent jumpPreEvent = new JumpPreEvent();
-         jumpPreEvent.aqo(EventPhase.POST);
-         EventBusImpl.INSTANCE.rC(jumpPreEvent);
+         jumpPreEvent.computeEvent63(EventPhase.otherEVENT);
+         EventBusImpl.INSTANCE.computeEvent2(jumpPreEvent);
       }
    }
 
    @Redirect(method = "attack(Lnet/minecraft/entity/Entity;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;setVelocity(Lnet/minecraft/util/math/Vec3d;)V"))
-   private void hookAttack(PlayerEntity player2, Vec3d vec) {
-      if (player2 instanceof ClientPlayerEntity) {
+   private void hookAttack(PlayerEntity event672, Vec3d vec) {
+      if (event672 instanceof ClientPlayerEntity) {
          AttackEvent2 attackEvent2 = new AttackEvent2();
-         EventBusImpl.INSTANCE.rC(attackEvent2);
-         if (!attackEvent2.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(attackEvent2);
+         if (!attackEvent2.isCancelled()) {
             Mc.client.player.setVelocity(Mc.client.player.getVelocity().multiply(0.6, 1.0, 0.6));
          }
       }
    }
 
    @Redirect(method = "attack(Lnet/minecraft/entity/Entity;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;setSprinting(Z)V"))
-   private void hookAttack$1(PlayerEntity player2, boolean flag) {
-      if (player2 instanceof ClientPlayerEntity) {
+   private void hookAttack$1(PlayerEntity event673, boolean isEvent202) {
+      if (event673 instanceof ClientPlayerEntity) {
          AttackEvent2 attackEvent2 = new AttackEvent2();
-         EventBusImpl.INSTANCE.rC(attackEvent2);
-         if (!attackEvent2.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(attackEvent2);
+         if (!attackEvent2.isCancelled()) {
             Mc.client.player.setSprinting(false);
          }
       }
@@ -118,42 +118,42 @@ public abstract class PlayerEntityMixin extends LivingEntity {
    @Inject(method = "clipAtLedge()Z", at = @At("HEAD"), cancellable = true)
    private void hookClipAtLedge(CallbackInfoReturnable callbackInfoReturnable) {
       ClipAtLedgeEvent clipAtLedgeEvent = new ClipAtLedgeEvent();
-      EventBusImpl.INSTANCE.rC(clipAtLedgeEvent);
-      if (clipAtLedgeEvent.aik()) {
-         callbackInfoReturnable.setReturnValue(clipAtLedgeEvent.pZ());
+      EventBusImpl.INSTANCE.computeEvent2(clipAtLedgeEvent);
+      if (clipAtLedgeEvent.isCancelled()) {
+         callbackInfoReturnable.setReturnValue(clipAtLedgeEvent.isEvent33());
       }
    }
 
    @WrapOperation(method = "updatePose()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;isFallFlying()Z"))
-   private boolean hookUpdatePose(PlayerEntity player2, Operation operation) {
-      if (player2 == Mc.client.player) {
+   private boolean hookUpdatePose(PlayerEntity event674, Operation operation) {
+      if (event674 == Mc.client.player) {
          TickEvent4 tickEvent4 = new TickEvent4();
-         EventBusImpl.INSTANCE.rC(tickEvent4);
-         if (tickEvent4.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(tickEvent4);
+         if (tickEvent4.isCancelled()) {
             return false;
          }
       }
 
-      return (Boolean)operation.call(new Object[]{player2});
+      return (Boolean)operation.call(new Object[]{event674});
    }
 
    @Inject(method = "getBlockInteractionRange()D", at = @At("HEAD"), cancellable = true)
    private void hookGetBlockInteractionRange(CallbackInfoReturnable callbackInfoReturnable) {
       GetBlockInteractionRangeEvent getBlockInteractionRangeEvent = new GetBlockInteractionRangeEvent();
-      EventBusImpl.INSTANCE.rC(getBlockInteractionRangeEvent);
-      if (getBlockInteractionRangeEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getBlockInteractionRangeEvent);
+      if (getBlockInteractionRangeEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getBlockInteractionRangeEvent.MD());
+         callbackInfoReturnable.setReturnValue(getBlockInteractionRangeEvent.getEvent20());
       }
    }
 
    @Inject(method = "getEntityInteractionRange()D", at = @At("HEAD"), cancellable = true)
    private void hookGetEntityInteractionRange(CallbackInfoReturnable callbackInfoReturnable) {
       GetEntityInteractionRangeEvent getEntityInteractionRangeEvent = new GetEntityInteractionRangeEvent();
-      EventBusImpl.INSTANCE.rC(getEntityInteractionRangeEvent);
-      if (getEntityInteractionRangeEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(getEntityInteractionRangeEvent);
+      if (getEntityInteractionRangeEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
-         callbackInfoReturnable.setReturnValue(getEntityInteractionRangeEvent.MD());
+         callbackInfoReturnable.setReturnValue(getEntityInteractionRangeEvent.getEvent20());
       }
    }
 }

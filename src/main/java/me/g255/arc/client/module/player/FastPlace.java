@@ -35,7 +35,7 @@ public class FastPlace extends ClientModule {
    Setting ghostFix = this.registerSetting(new BooleanSetting("GhostFix", "Fixes item ghosting issue on some servers", false));
    Setting whitelist = this.registerSetting(new ItemListSetting("Whitelist", "Valid item whitelist", Items.EXPERIENCE_BOTTLE, Items.SNOWBALL, Items.EGG));
    Setting blacklist = this.registerSetting(new ItemListSetting("Blacklist", "Valid item blacklist", Items.ENDER_PEARL, Items.ENDER_EYE));
-   public static boolean dx;
+   public static boolean isModule70;
 
    public FastPlace() {
       super("FastPlace", "Place items and blocks faster", ModuleCategory.PLAYER);
@@ -43,18 +43,18 @@ public class FastPlace extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE) {
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT) {
          if (!client.options.useKey.isPressed()) {
-            this.stopwatchImpl.afr(29432, 5265492, (byte)40);
-         } else if (this.stopwatchImpl.afO((Number)this.startDelay.atx(), TimeUnit.SECONDS)
-            && ((MinecraftClientMixin2)client).hookGetItemUseCooldown() > (Integer)this.delay.atx()) {
-            ClientPlayerEntity player2 = client.player;
-            if (this.abw(player2.getMainHandStack())) {
-               if ((Boolean)this.ghostFix.atx()) {
-                  Managers.serverManager.iQ(FastPlace::abx);
+            this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
+         } else if (this.stopwatchImpl.isTimestamp4((Number)this.startDelay.getValue(), TimeUnit.SECONDS)
+            && ((MinecraftClientMixin2)client).hookGetItemUseCooldown() > (Integer)this.delay.getValue()) {
+            ClientPlayerEntity event1353 = client.player;
+            if (this.isSetting21(event1353.getMainHandStack())) {
+               if ((Boolean)this.ghostFix.getValue()) {
+                  Managers.serverManager.sendSequencedPacket(FastPlace::createSetting61);
                }
 
-               ((MinecraftClientMixin2)client).hookSetItemUseCooldown((Integer)this.delay.atx());
+               ((MinecraftClientMixin2)client).hookSetItemUseCooldown((Integer)this.delay.getValue());
             }
          }
       }
@@ -63,41 +63,41 @@ public class FastPlace extends ClientModule {
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null && client.world != null) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerInteractBlockC2SPacket && (Boolean)this.ghostFix.atx() && !sendImmediatelyEvent.apr()) {
-            ClientPlayerEntity player2 = client.player;
-            ClientPlayerEntity temp = player2;
-            Hand hand = ((PlayerInteractBlockC2SPacket)packet2).getHand();
-            if (this.abw(temp.getStackInHand(hand))) {
-               ClientWorld temp2 = client.world;
-               BlockPos pos = ((PlayerInteractBlockC2SPacket)packet2).getBlockHitResult().getBlockPos();
-               if (!BlockStateUtils.Ww(temp2.getBlockState(pos))) {
-                  sendImmediatelyEvent.aim();
+         Packet event1354 = sendImmediatelyEvent.getPacket();
+         if (event1354 instanceof PlayerInteractBlockC2SPacket && (Boolean)this.ghostFix.getValue() && !sendImmediatelyEvent.isEvent21()) {
+            ClientPlayerEntity event1355 = client.player;
+            ClientPlayerEntity event1356 = event1355;
+            Hand hand = ((PlayerInteractBlockC2SPacket)event1354).getHand();
+            if (this.isSetting21(event1356.getStackInHand(hand))) {
+               ClientWorld event1357 = client.world;
+               BlockPos pos = ((PlayerInteractBlockC2SPacket)event1354).getBlockHitResult().getBlockPos();
+               if (!BlockStateUtils.isPosition32(event1357.getBlockState(pos))) {
+                  sendImmediatelyEvent.cancel();
                }
             }
          }
       }
    }
 
-   private boolean abw(ItemStack stack) {
-      return switch ((FastPlaceWhitelistBlacklistMode)this.selection.atx()) {
-         case WHITELIST -> ((ItemListSetting)this.whitelist).al(stack.getItem());
+   private boolean isSetting21(ItemStack stack) {
+      return switch ((FastPlaceWhitelistBlacklistMode)this.selection.getValue()) {
+         case WHITELIST -> ((ItemListSetting)this.whitelist).isEvent17(stack.getItem());
          case BLACKLIST -> {
-            if (!((ItemListSetting)this.blacklist).al(stack.getItem())) {
+            if (!((ItemListSetting)this.blacklist).isEvent17(stack.getItem())) {
                yield true;
             } else {
                yield false;
             }
          }
-         case ALL -> true;
+         case targetPLAYER -> true;
       };
    }
 
-   private static Packet abx(int n) {
-      return new PlayerInteractItemC2SPacket(client.player.getActiveHand(), n, client.player.getYaw(), client.player.getPitch());
+   private static Packet createSetting61(int setting657) {
+      return new PlayerInteractItemC2SPacket(client.player.getActiveHand(), setting657, client.player.getYaw(), client.player.getPitch());
    }
 
-   private static MatchException k() {
+   private static MatchException createPacket61() {
       return new MatchException(null, null);
    }
 }

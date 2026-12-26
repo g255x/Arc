@@ -17,12 +17,12 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Avoid extends ClientModule {
    Setting voidSetting = this.registerSetting(new BooleanSetting("Void", "Prevents player from falling into the void", true));
-   Setting fire = this.registerSetting(new BooleanSetting("Fire", "Prevents player from walking into fire", false));
+   Setting module70 = this.registerSetting(new BooleanSetting("Fire", "Prevents player from walking into fire", false));
    Setting berryBush = this.registerSetting(new BooleanSetting("BerryBush", "Prevents player from walking into sweet berry bushes", false));
    Setting cactus = this.registerSetting(new BooleanSetting("Cactus", "Prevents player from walking into cacti", false));
    Setting unloaded = this.registerSetting(new BooleanSetting("Unloaded", "Prevents player from entering chunks that haven't been loaded", false));
    Setting climb = this.registerSetting(new BooleanSetting("Climb", "Prevents player from climbing up blocks", false));
-   public static boolean bd;
+   public static boolean isModule48;
 
    public Avoid() {
       super("Avoid", "Prevents player from entering harmful areas", ModuleCategory.MOVEMENT);
@@ -30,30 +30,30 @@ public class Avoid extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() == EventPhase.PRE
-         && (Boolean)this.voidSetting.atx()
+      if (tickPreEvent.getEventPhase() == EventPhase.EVENT
+         && (Boolean)this.voidSetting.getValue()
          && !client.player.isSpectator()
          && client.player.getY() < client.world.getBottomY()) {
-         Managers.playerStateManager.rJ(0.0);
+         Managers.playerStateManager.setEvent22(0.0);
       }
    }
 
    @EventListener
    public void onGetCollisionShape(GetCollisionShapeEvent getCollisionShapeEvent) {
       BlockPos pos = getCollisionShapeEvent.getPos();
-      if ((Boolean)this.fire.atx() && getCollisionShapeEvent.asa() == Blocks.FIRE && client.player.getY() < pos.getY() + 1.0
-         || (Boolean)this.cactus.atx() && getCollisionShapeEvent.asa() == Blocks.CACTUS
-         || (Boolean)this.berryBush.atx() && getCollisionShapeEvent.asa() == Blocks.SWEET_BERRY_BUSH
-         || (Boolean)this.unloaded.atx() && !CollisionUtils.aix(pos.getX(), pos.getZ())) {
-         getCollisionShapeEvent.aim();
+      if ((Boolean)this.module70.getValue() && getCollisionShapeEvent.computePosition22() == Blocks.FIRE && client.player.getY() < pos.getY() + 1.0
+         || (Boolean)this.cactus.getValue() && getCollisionShapeEvent.computePosition22() == Blocks.CACTUS
+         || (Boolean)this.berryBush.getValue() && getCollisionShapeEvent.computePosition22() == Blocks.SWEET_BERRY_BUSH
+         || (Boolean)this.unloaded.getValue() && !CollisionUtils.isWorld(pos.getX(), pos.getZ())) {
+         getCollisionShapeEvent.cancel();
          getCollisionShapeEvent.setVoxelShape(VoxelShapes.fullCube());
       }
    }
 
    @EventListener
-   public void pP(ClimbingHookEvent climbingHookEvent) {
-      if ((Boolean)this.climb.atx()) {
-         climbingHookEvent.aim();
+   public void setEvent21(ClimbingHookEvent climbingHookEvent) {
+      if ((Boolean)this.climb.getValue()) {
+         climbingHookEvent.cancel();
       }
    }
 }

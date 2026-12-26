@@ -5,68 +5,68 @@ public enum ModuleCategory {
       public static boolean y;
 
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "b";
       }
    },
-   MISC {
-      public static boolean bh;
+   MOVEMENT25 {
+      public static boolean oldIsFlag;
 
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "[";
       }
    },
    RENDER {
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "a";
       }
    },
    MOVEMENT {
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "8";
       }
    },
    PLAYER {
-      public static boolean f;
+      public static boolean otherIsMovement;
 
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "5";
       }
    },
    EXPLOIT {
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "6";
       }
    },
    CLIENT {
-      public static boolean bd;
+      public static boolean firstIsFlag;
 
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "7";
       }
    },
-   HUD {
+   otherMOVEMENT {
       @Override
-      public String Wk() {
+      public String getDisplayName() {
          return "d";
       }
    };
 
-   private static final ModuleCategory[] i = Wl();
+   private static final ModuleCategory[] movement16 = createMovement6();
 
-   public static ModuleCategory Wj(String str) {
+   public static ModuleCategory createMovement5(String str) {
       return Enum.valueOf(ModuleCategory.class, str);
    }
 
-   public abstract String Wk();
+   public abstract String getDisplayName();
 
-   private static ModuleCategory[] Wl() {
-      return new ModuleCategory[]{COMBAT, MISC, RENDER, MOVEMENT, PLAYER, EXPLOIT, CLIENT, HUD};
+   private static ModuleCategory[] createMovement6() {
+      return new ModuleCategory[]{COMBAT, MOVEMENT25, RENDER, MOVEMENT, PLAYER, EXPLOIT, CLIENT, otherMOVEMENT};
    }
 }

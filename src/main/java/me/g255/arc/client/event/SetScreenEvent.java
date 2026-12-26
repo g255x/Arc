@@ -4,7 +4,7 @@ import net.minecraft.client.gui.screen.Screen;
 
 public class SetScreenEvent extends Event {
    private final Screen screen;
-   public static boolean fe;
+   public static boolean isEvent53;
 
    public SetScreenEvent(Screen screen2) {
       this.screen = screen2;

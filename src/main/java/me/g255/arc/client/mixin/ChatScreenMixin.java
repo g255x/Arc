@@ -20,24 +20,24 @@ public class ChatScreenMixin extends ScreenMixin {
    protected TextFieldWidget chatField;
 
    @Inject(method = "sendMessage(Ljava/lang/String;Z)V", at = @At("HEAD"), cancellable = true)
-   private void hookSendMessage(String str, boolean flag, CallbackInfo callbackInfo) {
+   private void hookSendMessage(String str, boolean isEvent180, CallbackInfo callbackInfo) {
       SendMessageEvent sendMessageEvent = new SendMessageEvent(str);
-      EventBusImpl.INSTANCE.rC(sendMessageEvent);
-      if (sendMessageEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(sendMessageEvent);
+      if (sendMessageEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
 
    @Redirect(method = "render(Lnet/minecraft/client/gui/DrawContext;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;fill(IIIII)V"))
-   private void hookFill(DrawContext context, int n, int n2, int n3, int n4, int n5) {
+   private void hookFill(DrawContext context, int event444, int event445, int event446, int event447, int event448) {
       FillEvent fillEvent = new FillEvent();
-      EventBusImpl.INSTANCE.rC(fillEvent);
-      float f = fillEvent.aik() ? 12.0F * fillEvent.x() : 12.0F;
+      EventBusImpl.INSTANCE.computeEvent2(fillEvent);
+      float event449 = fillEvent.isCancelled() ? 12.0F * fillEvent.x() : 12.0F;
       context.fill(
          2,
          (int)(this.height - 2.0F),
          this.width - 2,
-         (int)(this.height - 2.0F - f),
+         (int)(this.height - 2.0F - event449),
          this.client.options.getTextBackgroundColor(Integer.MIN_VALUE)
       );
    }

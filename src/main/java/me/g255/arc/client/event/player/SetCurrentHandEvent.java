@@ -7,18 +7,18 @@ import me.g255.arc.client.event.Event;
 
 public class SetCurrentHandEvent extends Event {
    private final Hand hand;
-   public static boolean cp;
+   public static boolean isEvent90;
 
-   public SetCurrentHandEvent(Hand hand2) {
-      this.hand = hand2;
+   public SetCurrentHandEvent(Hand event212) {
+      this.hand = event212;
    }
 
    public Hand getHand() {
       return this.hand;
    }
 
-   public ItemStack VX() {
-      Hand hand2 = this.hand;
-      return Mc.client.player.getStackInHand(hand2);
+   public ItemStack computeEvent44() {
+      Hand event213 = this.hand;
+      return Mc.client.player.getStackInHand(event213);
    }
 }

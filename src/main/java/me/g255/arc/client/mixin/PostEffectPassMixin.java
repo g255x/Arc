@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PostEffectPassMixin {
    @Mutable
    @Accessor("input")
-   void hookSetInput(Framebuffer var1);
+   void hookSetInput(Framebuffer framebuffer33);
 
    @Mutable
    @Accessor("output")
-   void hookSetOutput(Framebuffer var1);
+   void hookSetOutput(Framebuffer framebuffer34);
 }

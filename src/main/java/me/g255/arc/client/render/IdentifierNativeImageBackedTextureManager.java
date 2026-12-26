@@ -28,140 +28,140 @@ import me.g255.arc.client.mixin.NativeImageMixin;
 import me.g255.arc.client.model.render.TextureWidthTextureHeight;
 
 public class IdentifierNativeImageBackedTextureManager {
-   private final char a;
-   private final char b_;
-   private final Font font;
+   private final char currentGlyph;
+   private final char lastGlyph;
+   private final Font tempGlyph;
    private final Identifier id;
-   private final int e;
+   private final int firstGlyph;
    private final Char2ObjectArrayMap char2ObjectArrayMap = new Char2ObjectArrayMap();
-   private final boolean g;
-   private final boolean h;
-   private int i;
-   private int j;
-   private boolean k;
-   private static final String b = "Unknown data buffer type: ";
+   private final boolean targetIsGlyph;
+   private final boolean prevIsGlyph;
+   private int firstTexture;
+   private int tempTexture;
+   private boolean firstIsTexture;
+   private static final String lastTexture = "Unknown data buffer type: ";
 
-   public IdentifierNativeImageBackedTextureManager(char c, char c2, Font font2, Identifier id2, boolean flag, boolean flag2) {
-      this.a = c;
-      this.b_ = c2;
-      this.font = font2;
-      this.id = id2;
-      this.e = 5;
-      this.g = flag;
-      this.h = flag2;
+   public IdentifierNativeImageBackedTextureManager(char glyph123, char glyph124, Font glyph125, Identifier glyph126, boolean oldIsGlyph, boolean isGlyph2) {
+      this.currentGlyph = glyph123;
+      this.lastGlyph = glyph124;
+      this.tempGlyph = glyph125;
+      this.id = glyph126;
+      this.firstGlyph = 5;
+      this.targetIsGlyph = oldIsGlyph;
+      this.prevIsGlyph = isGlyph2;
    }
 
-   public TextureWidthTextureHeight qi(char c) {
-      if (!this.k) {
-         this.ql();
+   public TextureWidthTextureHeight computeGlyph4(char glyph127) {
+      if (!this.firstIsTexture) {
+         this.createTexture4();
       }
 
-      return (TextureWidthTextureHeight)this.char2ObjectArrayMap.get(c);
+      return (TextureWidthTextureHeight)this.char2ObjectArrayMap.get(glyph127);
    }
 
-   public void qj() {
-      TextureManager temp = Mc.client.getTextureManager();
-      Identifier id2 = this.id;
-      temp.destroyTexture(id2);
+   public void computeGlyph5() {
+      TextureManager glyph128 = Mc.client.getTextureManager();
+      Identifier glyph129 = this.id;
+      glyph128.destroyTexture(glyph129);
       this.char2ObjectArrayMap.clear();
-      this.k = false;
+      this.firstIsTexture = false;
    }
 
-   public boolean qk(char c) {
-      return c >= this.a && c < this.b_;
+   public boolean isTexture2(char texture32) {
+      return texture32 >= this.currentGlyph && texture32 < this.lastGlyph;
    }
 
-   public void ql() {
-      if (!this.k) {
+   public void createTexture4() {
+      if (!this.firstIsTexture) {
          ArrayList arrayList = new ArrayList();
-         int n = this.b_ - this.a - 1;
-         int n2 = (int)(Math.ceil(Math.sqrt(n)) * 1.5);
-         int n3 = 0;
-         int n4 = 0;
-         int n5 = 0;
-         int n6 = 0;
-         int n7 = 0;
-         int n8 = 0;
-         int n9 = 0;
-         FontRenderContext fontRenderContext = new FontRenderContext(new AffineTransform(), this.g, this.h);
+         int value144 = this.lastGlyph - this.currentGlyph - 1;
+         int value145 = (int)(Math.ceil(Math.sqrt(value144)) * 1.5);
+         int value146 = 0;
+         int value147 = 0;
+         int value148 = 0;
+         int value149 = 0;
+         int glyph130 = 0;
+         int glyph131 = 0;
+         int value150 = 0;
+         FontRenderContext fontRenderContext = new FontRenderContext(new AffineTransform(), this.targetIsGlyph, this.prevIsGlyph);
 
-         while (n3 <= n) {
-            char c = (char)(this.a + n3);
-            Font temp = this.font;
-            String str = String.valueOf(c);
-            Rectangle2D rectangle2D = temp.getStringBounds(str, fontRenderContext);
-            int n10 = (int)Math.ceil(rectangle2D.getWidth());
-            int n11 = (int)Math.ceil(rectangle2D.getHeight());
-            n3++;
-            n5 = Math.max(n5, n7 + n10);
-            n6 = Math.max(n6, n8 + n11);
-            if (n4 >= n2) {
-               n7 = 0;
-               n8 += n9 + this.e;
-               n4 = 0;
-               n9 = 0;
+         while (value146 <= value144) {
+            char glyph132 = (char)(this.currentGlyph + value146);
+            Font value151 = this.tempGlyph;
+            String str = String.valueOf(glyph132);
+            Rectangle2D rectangle2D = value151.getStringBounds(str, fontRenderContext);
+            int glyph133 = (int)Math.ceil(rectangle2D.getWidth());
+            int glyph134 = (int)Math.ceil(rectangle2D.getHeight());
+            value146++;
+            value148 = Math.max(value148, glyph130 + glyph133);
+            value149 = Math.max(value149, glyph131 + glyph134);
+            if (value147 >= value145) {
+               glyph130 = 0;
+               glyph131 += value150 + this.firstGlyph;
+               value147 = 0;
+               value150 = 0;
             }
 
-            n9 = Math.max(n9, n11);
-            TextureWidthTextureHeight textureWidthTextureHeight = new TextureWidthTextureHeight(n7, n8, n10, n11, c, this);
+            value150 = Math.max(value150, glyph134);
+            TextureWidthTextureHeight textureWidthTextureHeight = new TextureWidthTextureHeight(glyph130, glyph131, glyph133, glyph134, glyph132, this);
             arrayList.add(textureWidthTextureHeight);
-            n7 += n10 + this.e;
-            n4++;
+            glyph130 += glyph133 + this.firstGlyph;
+            value147++;
          }
 
-         BufferedImage bufferedImage = new BufferedImage(Math.max(n5 + this.e, 1), Math.max(n6 + this.e, 1), 2);
-         this.i = bufferedImage.getWidth();
-         this.j = bufferedImage.getHeight();
+         BufferedImage bufferedImage = new BufferedImage(Math.max(value148 + this.firstGlyph, 1), Math.max(value149 + this.firstGlyph, 1), 2);
+         this.firstTexture = bufferedImage.getWidth();
+         this.tempTexture = bufferedImage.getHeight();
          Graphics2D graphics2D = bufferedImage.createGraphics();
          Color color = new Color(255, 255, 255, 0);
          graphics2D.setColor(color);
-         int n12 = this.j;
-         int n13 = this.i;
-         graphics2D.fillRect(0, 0, n13, n12);
-         Color color2 = Color.WHITE;
-         graphics2D.setColor(color2);
-         Object obj = this.h ? RenderingHints.VALUE_FRACTIONALMETRICS_ON : RenderingHints.VALUE_FRACTIONALMETRICS_OFF;
+         int color642 = this.tempTexture;
+         int color643 = this.firstTexture;
+         graphics2D.fillRect(0, 0, color643, color642);
+         Color color644 = Color.WHITE;
+         graphics2D.setColor(color644);
+         Object color645 = this.prevIsGlyph ? RenderingHints.VALUE_FRACTIONALMETRICS_ON : RenderingHints.VALUE_FRACTIONALMETRICS_OFF;
          Key key = RenderingHints.KEY_FRACTIONALMETRICS;
-         graphics2D.setRenderingHint(key, obj);
-         Object obj2 = this.g ? RenderingHints.VALUE_ANTIALIAS_ON : RenderingHints.VALUE_ANTIALIAS_OFF;
-         Key key2 = RenderingHints.KEY_ANTIALIASING;
-         graphics2D.setRenderingHint(key2, obj2);
-         Object obj3 = this.g ? RenderingHints.VALUE_TEXT_ANTIALIAS_ON : RenderingHints.VALUE_TEXT_ANTIALIAS_OFF;
-         Key key3 = RenderingHints.KEY_TEXT_ANTIALIASING;
-         graphics2D.setRenderingHint(key3, obj3);
-         Iterator iterator2 = arrayList.iterator();
+         graphics2D.setRenderingHint(key, color645);
+         Object glyph135 = this.targetIsGlyph ? RenderingHints.VALUE_ANTIALIAS_ON : RenderingHints.VALUE_ANTIALIAS_OFF;
+         Key glyph136 = RenderingHints.KEY_ANTIALIASING;
+         graphics2D.setRenderingHint(glyph136, glyph135);
+         Object glyph137 = this.targetIsGlyph ? RenderingHints.VALUE_TEXT_ANTIALIAS_ON : RenderingHints.VALUE_TEXT_ANTIALIAS_OFF;
+         Key glyph138 = RenderingHints.KEY_TEXT_ANTIALIASING;
+         graphics2D.setRenderingHint(glyph138, glyph137);
+         Iterator glyph139 = arrayList.iterator();
 
-         while (iterator2.hasNext()) {
-            TextureWidthTextureHeight textureWidthTextureHeight2 = (TextureWidthTextureHeight)iterator2.next();
-            Font font2 = this.font;
-            graphics2D.setFont(font2);
+         while (glyph139.hasNext()) {
+            TextureWidthTextureHeight textureWidthTextureHeight2 = (TextureWidthTextureHeight)glyph139.next();
+            Font glyph140 = this.tempGlyph;
+            graphics2D.setFont(glyph140);
             FontMetrics fontMetrics = graphics2D.getFontMetrics();
-            String temp2 = String.valueOf(textureWidthTextureHeight2.value());
-            int n14 = textureWidthTextureHeight2.textureHeight() + fontMetrics.getAscent();
-            int n15 = textureWidthTextureHeight2.textureWidth();
-            String str2 = temp2;
-            graphics2D.drawString(str2, n15, n14);
+            String glyph141 = String.valueOf(textureWidthTextureHeight2.value());
+            int glyph142 = textureWidthTextureHeight2.textureHeight() + fontMetrics.getAscent();
+            int glyph143 = textureWidthTextureHeight2.textureWidth();
+            String glyph144 = glyph141;
+            graphics2D.drawString(glyph144, glyph143, glyph142);
             this.char2ObjectArrayMap.put(textureWidthTextureHeight2.value(), textureWidthTextureHeight2);
          }
 
-         this.qp(this.id, bufferedImage);
-         this.k = true;
+         this.createColor55(this.id, bufferedImage);
+         this.firstIsTexture = true;
       }
    }
 
-   public Identifier qm() {
+   public Identifier getGlyph3() {
       return this.id;
    }
 
-   public int qn() {
-      return this.i;
+   public int computeValue12() {
+      return this.firstTexture;
    }
 
-   public int qo() {
-      return this.j;
+   public int createValue72() {
+      return this.tempTexture;
    }
 
-   public void qp(Identifier id2, BufferedImage bufferedImage) {
+   public void createColor55(Identifier texture33, BufferedImage bufferedImage) {
       try {
          int width = bufferedImage.getWidth();
          int height = bufferedImage.getHeight();
@@ -196,16 +196,16 @@ public class IdentifierNativeImageBackedTextureManager {
          texture.upload();
          texture.setFilter(true, true);
          if (RenderSystem.isOnRenderThread()) {
-            Mc.client.getTextureManager().registerTexture(id2, (AbstractTexture)texture);
+            Mc.client.getTextureManager().registerTexture(texture33, (AbstractTexture)texture);
          } else {
-            RenderSystem.recordRenderCall(() -> qq(id2, texture));
+            RenderSystem.recordRenderCall(() -> computeTexture8(texture33, texture));
          }
-      } catch (Throwable t) {
-         t.printStackTrace();
+      } catch (Throwable currentException) {
+         currentException.printStackTrace();
       }
    }
 
-   static void qq(Identifier id2, NativeImageBackedTexture nativeImageBackedTexture) {
-      Mc.client.getTextureManager().registerTexture(id2, (AbstractTexture)nativeImageBackedTexture);
+   static void computeTexture8(Identifier texture34, NativeImageBackedTexture nativeImageBackedTexture) {
+      Mc.client.getTextureManager().registerTexture(texture34, (AbstractTexture)nativeImageBackedTexture);
    }
 }

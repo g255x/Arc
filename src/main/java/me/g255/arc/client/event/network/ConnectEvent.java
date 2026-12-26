@@ -7,7 +7,7 @@ import me.g255.arc.client.event.Event;
 public class ConnectEvent extends Event {
    private final ServerAddress serverAddress;
    private final ServerInfo serverInfo;
-   public static boolean bq;
+   public static boolean isEvent74;
 
    public ConnectEvent(ServerAddress serverAddress2, ServerInfo serverInfo2) {
       this.serverAddress = serverAddress2;

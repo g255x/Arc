@@ -52,35 +52,35 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class Chams extends ClientModule {
    public static Chams INSTANCE;
    Setting renderDistance = this.registerSetting(new NumberSetting("RenderDistance", "The shader render range", 0.0F, 256.0F, 512.0F));
-   Setting shape = this.registerSetting(new EnumSetting("Shape", "How the shapes are rendered.", ShapeMode.Both, ShapeMode.values()));
-   Setting side = this.registerSetting(new ColorSetting("Side", "The side color.", h(25)));
-   Setting line = this.registerSetting(new ColorSetting("Line", "The line color.", h(127)));
+   Setting shape = this.registerSetting(new EnumSetting("Shape", "How the shapes are rendered.", ShapeMode.SIDE, ShapeMode.values()));
+   Setting side = this.registerSetting(new ColorSetting("Side", "The side color.", createTexture(25)));
+   Setting line = this.registerSetting(new ColorSetting("Line", "The line color.", createTexture(127)));
    Setting shine = this.registerSetting(new BooleanSetting("Shine", "Enables model shine", false));
    Setting texture = this.registerSetting(new BooleanSetting("Texture", "Enables entity model textures", true));
    Setting throughWalls = this.registerSetting(new BooleanSetting("ThroughWalls", "Renders chams through walls", true, this::isThroughWallsVisible));
    Setting players = this.registerSetting(new BooleanSetting("Players", "Render chams on other players", true));
-   Setting self = this.registerSetting(new BooleanSetting("Self", "Render chams on the player", true));
+   Setting crystal71 = this.registerSetting(new BooleanSetting("Self", "Render chams on the player", true));
    Setting monsters = this.registerSetting(new BooleanSetting("Monsters", "Render chams on monsters", true));
    Setting animals = this.registerSetting(new BooleanSetting("Animals", "Render chams on animals", true));
    Setting crystals = this.registerSetting(new BooleanSetting("Crystals", "Render chams on crystals", true));
    Setting bloom = this.registerSetting(new BooleanSetting("Bloom", "Adds a bloom glow effect to wireframe mode", false));
-   Setting bloomShape = this.registerSetting(new EnumSetting("BloomShape", "How the shapes are rendered.", ShapeMode.Both, ShapeMode.values(), this::isBloomShapeVisible));
+   Setting bloomShape = this.registerSetting(new EnumSetting("BloomShape", "How the shapes are rendered.", ShapeMode.SIDE, ShapeMode.values(), this::isBloomShapeVisible));
    Setting intensity = this.registerSetting(new NumberSetting("Intensity", "The brightness multiplier of the bloom glow.", 0.1, 1.5, 20.0, this::isIntensityVisible));
    Setting blurLevel = this.registerSetting(new NumberSetting("BlurLevel", "How many blur iterations to apply. Higher = wider glow.", 1, 3, 5, this::isBlurLevelVisible));
    Setting blurOffset = this.registerSetting(new NumberSetting("BlurOffset", "The spread offset of the bloom blur.", 1.0, 4.25, 10.0, this::isBlurOffsetVisible));
    Set set = new HashSet();
-   public static boolean s;
-   private static final int t = 6;
+   public static boolean isCrystal41;
+   private static final int crystal72 = 6;
    private final ChamsFramebufferHelper[] chamsFramebufferHelpers = new ChamsFramebufferHelper[6];
    private ColorManager colorManager;
    private ColorManager colorManager2;
    private ColorManager colorManager3;
    public BoxRenderer boxRenderer;
    private MatrixStack matrices;
-   private boolean A = false;
-   private boolean B = false;
-   private boolean C = false;
-   public static boolean bj;
+   private boolean isSetting85 = false;
+   private boolean otherIsMatrix = false;
+   private boolean nextIsMatrix = false;
+   public static boolean targetIsMatrix;
 
    public Chams() {
       super("Chams", "Renders entity models through walls", ModuleCategory.RENDER);
@@ -88,19 +88,19 @@ public class Chams extends ClientModule {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.set.clear();
    }
 
    @EventListener(priority = 1)
    public void onRenderWorld(RenderWorldEvent renderWorldEvent) {
-      if ((Boolean)this.throughWalls.atx() && (Boolean)this.texture.atx()) {
+      if ((Boolean)this.throughWalls.getValue() && (Boolean)this.texture.getValue()) {
          final RenderWorldEvent renderWorldEvent2 = renderWorldEvent;
          final Chams chams = this;
-         FramebufferFramebuffer2.afe(new Runnable() {
+         FramebufferFramebuffer2.setFramebuffer4(new Runnable() {
             @Override
             public void run() {
-               chams.CO(renderWorldEvent2);
+               chams.setEvent2(renderWorldEvent2);
             }
          });
       }
@@ -108,9 +108,9 @@ public class Chams extends ClientModule {
 
    @EventListener
    public void onRenderEvent3(RenderEvent3 renderEvent3) {
-      if (!s && !Shaders.ab && (Boolean)this.crystals.atx()) {
-         if (!(Boolean)this.texture.atx() || (Boolean)this.throughWalls.atx()) {
-            renderEvent3.aim();
+      if (!isCrystal41 && !Shaders.isCrystal43 && (Boolean)this.crystals.getValue()) {
+         if (!(Boolean)this.texture.getValue() || (Boolean)this.throughWalls.getValue()) {
+            renderEvent3.cancel();
          }
 
          EndCrystalEntity endCrystalEntity2 = renderEvent3.endCrystalEntity;
@@ -120,9 +120,9 @@ public class Chams extends ClientModule {
 
    @EventListener
    public void onRenderPre(RenderPreEvent renderPreEvent) {
-      if (!s && !Shaders.ab && this.CG(renderPreEvent.living)) {
-         if (!(Boolean)this.texture.atx() || (Boolean)this.throughWalls.atx()) {
-            renderPreEvent.aim();
+      if (!isCrystal41 && !Shaders.isCrystal43 && this.isDistance2(renderPreEvent.living)) {
+         if (!(Boolean)this.texture.getValue() || (Boolean)this.throughWalls.getValue()) {
+            renderPreEvent.cancel();
          }
 
          LivingEntity living2 = renderPreEvent.living;
@@ -131,282 +131,282 @@ public class Chams extends ClientModule {
    }
 
    @EventListener
-   public void CD(Render3DContext render3DContext) {
-      if (this.shape.atx() != ShapeMode.None) {
+   public void setEvent(Render3DContext render3DContext) {
+      if (this.shape.getValue() != ShapeMode.otherSIDE) {
          BoxRenderer boxRenderer2 = render3DContext.boxRenderer;
-         if ((Boolean)this.bloom.atx() && !this.CI()) {
-            this.CH(render3DContext.matrices);
+         if ((Boolean)this.bloom.getValue() && !this.isFramebuffer()) {
+            this.renderMatrix3(render3DContext.matrices);
          }
 
-         if ((Boolean)this.shine.atx()) {
-            boxRenderer2.YH(render3DContext.matrices);
-            boxRenderer2.YF();
-            Vec3dGameRendererHelper.b = true;
+         if ((Boolean)this.shine.getValue()) {
+            boxRenderer2.renderMatrix13(render3DContext.matrices);
+            boxRenderer2.createMatrix4();
+            Vec3dGameRendererHelper.currentIsMatrix = true;
          }
 
-         Iterator iterator2 = this.set.iterator();
+         Iterator color173 = this.set.iterator();
 
-         while (iterator2.hasNext()) {
-            Entity entity2 = (Entity)iterator2.next();
-            MatrixModelPartUtils.hX(render3DContext, entity2, (Color)this.side.atx(), (Color)this.line.atx(), (ShapeMode)this.shape.atx());
-            if (this.CI()) {
-               MatrixModelPartUtils.hX(
-                  Render3DContext.afa(render3DContext.matrices, this.boxRenderer, render3DContext.f, render3DContext.g, render3DContext.h, render3DContext.i),
-                  entity2,
-                  (Color)this.side.atx(),
-                  (Color)this.line.atx(),
-                  (ShapeMode)this.bloomShape.atx()
+         while (color173.hasNext()) {
+            Entity color174 = (Entity)color173.next();
+            MatrixModelPartUtils.getColor22(render3DContext, color174, (Color)this.side.getValue(), (Color)this.line.getValue(), (ShapeMode)this.shape.getValue());
+            if (this.isFramebuffer()) {
+               MatrixModelPartUtils.getColor22(
+                  Render3DContext.renderMatrix31(render3DContext.matrices, this.boxRenderer, render3DContext.newMatrix, render3DContext.oldMatrix, render3DContext.matrix2, render3DContext.matrix3),
+                  color174,
+                  (Color)this.side.getValue(),
+                  (Color)this.line.getValue(),
+                  (ShapeMode)this.bloomShape.getValue()
                );
-               Render3DContext.afa(render3DContext.matrices, boxRenderer2, render3DContext.f, render3DContext.g, render3DContext.h, render3DContext.i);
+               Render3DContext.renderMatrix31(render3DContext.matrices, boxRenderer2, render3DContext.newMatrix, render3DContext.oldMatrix, render3DContext.matrix2, render3DContext.matrix3);
             }
          }
 
-         if ((Boolean)this.shine.atx()) {
-            boxRenderer2.YH(render3DContext.matrices);
-            Vec3dGameRendererHelper.b = false;
-            boxRenderer2.YF();
+         if ((Boolean)this.shine.getValue()) {
+            boxRenderer2.renderMatrix13(render3DContext.matrices);
+            Vec3dGameRendererHelper.currentIsMatrix = false;
+            boxRenderer2.createMatrix4();
          }
 
-         if (this.CI()) {
-            this.CJ();
+         if (this.isFramebuffer()) {
+            this.computeFramebuffer();
          }
       }
 
       this.set.clear();
    }
 
-   private void CE(float f2, MatrixStack matrices2) {
+   private void renderMatrix(float matrix230, MatrixStack matrices2) {
       matrices2.push();
-      s = true;
+      isCrystal41 = true;
       Camera camera = client.gameRenderer.getCamera();
       Vec3d vec = camera.getPos();
-      double d2 = vec.getX();
-      double d3 = vec.getY();
-      double d4 = vec.getZ();
+      double matrix231 = vec.getX();
+      double matrix232 = vec.getY();
+      double matrix233 = vec.getZ();
       Immediate immediate = client.getBufferBuilders().getEntityVertexConsumers();
-      Iterator iterator2 = this.set.iterator();
+      Iterator matrix234 = this.set.iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (!RenderUtils.acy(entity2.getBoundingBox())) {
-            Entity temp = entity2;
-            ClientPlayerEntity player2 = client.player;
-            if (!temp.hasPassengerDeep((Entity)player2)) {
+      while (matrix234.hasNext()) {
+         Entity position400 = (Entity)matrix234.next();
+         if (!RenderUtils.isBoxVisible(position400.getBoundingBox())) {
+            Entity position401 = position400;
+            ClientPlayerEntity position402 = client.player;
+            if (!position401.hasPassengerDeep((Entity)position402)) {
                continue;
             }
          }
 
-         BlockPos pos = entity2.getBlockPos();
+         BlockPos pos = position400.getBlockPos();
          ClientWorld world2 = client.world;
-         int n = pos.getY();
-         if ((world2.isOutOfHeightLimit(n) || client.worldRenderer.isRenderingReady(pos))
+         int position403 = pos.getY();
+         if ((world2.isOutOfHeightLimit(position403) || client.worldRenderer.isRenderingReady(pos))
             && (
-               entity2 != camera.getFocusedEntity()
+               position400 != camera.getFocusedEntity()
                   || camera.isThirdPerson()
                   || camera.getFocusedEntity() instanceof LivingEntity && ((LivingEntity)camera.getFocusedEntity()).isSleeping()
             )
-            && (!(entity2 instanceof ClientPlayerEntity) || camera.getFocusedEntity() == entity2)) {
-            if (entity2.age == 0) {
-               double d5 = entity2.getX();
-               entity2.lastRenderX = d5;
-               double d6 = entity2.getY();
-               entity2.lastRenderY = d6;
-               double d7 = entity2.getZ();
-               entity2.lastRenderZ = d7;
+            && (!(position400 instanceof ClientPlayerEntity) || camera.getFocusedEntity() == position400)) {
+            if (position400.age == 0) {
+               double position404 = position400.getX();
+               position400.lastRenderX = position404;
+               double position405 = position400.getY();
+               position400.lastRenderY = position405;
+               double entity90 = position400.getZ();
+               position400.lastRenderZ = entity90;
             }
 
-            this.CF(entity2, d2, d3, d4, f2, matrices2, immediate);
+            this.renderMatrix2(position400, matrix231, matrix232, matrix233, matrix230, matrices2, immediate);
          }
       }
 
-      if (Bootstrap.NX()) {
+      if (Bootstrap.isMouse3()) {
          immediate.draw();
       }
 
-      s = false;
+      isCrystal41 = false;
       matrices2.pop();
    }
 
-   private void CF(Entity entity2, double d2, double d3, double d4, float f2, MatrixStack matrices2, VertexConsumerProvider vertexConsumerProvider) {
-      double d5 = MathHelper.lerp(f2, entity2.lastRenderX, entity2.getX());
-      double d6 = MathHelper.lerp(f2, entity2.lastRenderY, entity2.getY());
-      double d7 = MathHelper.lerp(f2, entity2.lastRenderZ, entity2.getZ());
-      float f3 = MathHelper.lerp(f2, entity2.prevYaw, entity2.getYaw());
-      EntityRenderDispatcher temp = client.getEntityRenderDispatcher();
-      double temp2 = d5 - d2;
-      double temp3 = d6 - d3;
-      double temp4 = d7 - d4;
-      int n = client.getEntityRenderDispatcher().getLight(entity2, f2);
-      double d8 = temp4;
-      double d9 = temp3;
-      double d10 = temp2;
-      temp.render(entity2, d10, d9, d8, f3, f2, matrices2, vertexConsumerProvider, n);
+   private void renderMatrix2(Entity matrix235, double matrix236, double matrix237, double matrix238, float matrix239, MatrixStack matrices2, VertexConsumerProvider vertexConsumerProvider) {
+      double matrix240 = MathHelper.lerp(matrix239, matrix235.lastRenderX, matrix235.getX());
+      double matrix241 = MathHelper.lerp(matrix239, matrix235.lastRenderY, matrix235.getY());
+      double matrix242 = MathHelper.lerp(matrix239, matrix235.lastRenderZ, matrix235.getZ());
+      float matrix243 = MathHelper.lerp(matrix239, matrix235.prevYaw, matrix235.getYaw());
+      EntityRenderDispatcher matrix244 = client.getEntityRenderDispatcher();
+      double matrix245 = matrix240 - matrix236;
+      double matrix246 = matrix241 - matrix237;
+      double matrix247 = matrix242 - matrix238;
+      int matrix248 = client.getEntityRenderDispatcher().getLight(matrix235, matrix239);
+      double matrix249 = matrix247;
+      double distance137 = matrix246;
+      double distance138 = matrix245;
+      matrix244.render(matrix235, distance138, distance137, matrix249, matrix243, matrix239, matrices2, vertexConsumerProvider, matrix248);
    }
 
-   public boolean CG(Entity entity2) {
-      if (client.player.distanceTo(entity2) > (Float)this.renderDistance.atx()) {
+   public boolean isDistance2(Entity distance139) {
+      if (client.player.distanceTo(distance139) > (Float)this.renderDistance.getValue()) {
          return false;
       }
 
-      if (entity2 instanceof PlayerEntity) {
-         if (entity2 != client.player) {
-            return (Boolean)this.players.atx();
+      if (distance139 instanceof PlayerEntity) {
+         if (distance139 != client.player) {
+            return (Boolean)this.players.getValue();
          }
 
-         boolean flag;
-         if (!(Boolean)this.self.atx() || client.options.getPerspective().isFirstPerson() && !Freecam.gP().awg()) {
-            flag = false;
+         boolean isDistance24;
+         if (!(Boolean)this.crystal71.getValue() || client.options.getPerspective().isFirstPerson() && !Freecam.createSetting110().isEnabled()) {
+            isDistance24 = false;
          } else {
-            flag = true;
+            isDistance24 = true;
          }
 
-         return flag;
+         return isDistance24;
       } else {
-         boolean flag2;
-         if ((!BoxEntityUtils.kF(entity2) || !(Boolean)this.monsters.atx())
-            && (!BoxEntityUtils.kH(entity2) && !BoxEntityUtils.kI(entity2) || !(Boolean)this.animals.atx())) {
-            flag2 = false;
+         boolean firstIsEntity;
+         if ((!BoxEntityUtils.isDamage8(distance139) || !(Boolean)this.monsters.getValue())
+            && (!BoxEntityUtils.isTarget7(distance139) && !BoxEntityUtils.isEntity18(distance139) || !(Boolean)this.animals.getValue())) {
+            firstIsEntity = false;
          } else {
-            flag2 = true;
+            firstIsEntity = true;
          }
 
-         return flag2;
+         return firstIsEntity;
       }
    }
 
-   public void CH(MatrixStack matrices2) {
-      if (this.awg() && (Boolean)this.bloom.atx()) {
+   public void renderMatrix3(MatrixStack matrices2) {
+      if (this.isEnabled() && (Boolean)this.bloom.getValue()) {
          this.matrices = matrices2;
          if (this.boxRenderer == null) {
             this.boxRenderer = new BoxRenderer();
          }
 
-         this.boxRenderer.YF();
-         this.B = true;
+         this.boxRenderer.createMatrix4();
+         this.otherIsMatrix = true;
       }
    }
 
-   public boolean CI() {
-      return this.B;
+   public boolean isFramebuffer() {
+      return this.otherIsMatrix;
    }
 
-   public void CJ() {
-      if (this.B) {
-         this.B = false;
-         this.boxRenderer.YG();
-         this.CM();
-         int n = client.getFramebuffer().fbo;
-         if (AntiAliasing.Dj().awg()) {
-            n = FramebufferFramebuffer.e;
+   public void computeFramebuffer() {
+      if (this.otherIsMatrix) {
+         this.otherIsMatrix = false;
+         this.boxRenderer.createMatrix5();
+         this.createFramebuffer2();
+         int framebuffer37 = client.getFramebuffer().fbo;
+         if (AntiAliasing.createSetting21().isEnabled()) {
+            framebuffer37 = FramebufferFramebuffer.tempFramebuffer;
          }
 
-         this.chamsFramebufferHelpers[0].Lq();
+         this.chamsFramebufferHelpers[0].computeFramebuffer3();
          GL32C.glClearColor(0.0F, 0.0F, 0.0F, 0.0F);
          GL32C.glClear(16384);
-         this.chamsFramebufferHelpers[0].Lr();
-         this.boxRenderer.YH(this.matrices);
-         RenderUtils2.ID(n);
-         int temp = MinecraftClient.getInstance().getFramebuffer().textureWidth;
-         int n2 = MinecraftClient.getInstance().getFramebuffer().textureHeight;
-         int n3 = temp;
-         GL32C.glViewport(0, 0, n3, n2);
-         this.C = true;
+         this.chamsFramebufferHelpers[0].computeFramebuffer4();
+         this.boxRenderer.renderMatrix13(this.matrices);
+         RenderUtils2.getFramebuffer2(framebuffer37);
+         int event1427 = MinecraftClient.getInstance().getFramebuffer().textureWidth;
+         int event1428 = MinecraftClient.getInstance().getFramebuffer().textureHeight;
+         int event1429 = event1427;
+         GL32C.glViewport(0, 0, event1429, event1428);
+         this.nextIsMatrix = true;
          this.matrices = null;
       }
    }
 
    @EventListener
    private void onOnResolutionChanged(OnResolutionChangedEvent onResolutionChangedEvent) {
-      int n = 0;
+      int event1430 = 0;
 
       do {
-         if (this.chamsFramebufferHelpers[n] != null) {
-            this.chamsFramebufferHelpers[n].Lt();
+         if (this.chamsFramebufferHelpers[event1430] != null) {
+            this.chamsFramebufferHelpers[event1430].computeFramebuffer6();
          }
-      } while (++n < 6);
+      } while (++event1430 < 6);
    }
 
    @EventListener
    public void onRenderWorld_2(RenderWorld_2Event renderWorld2Event) {
-      if (this.C) {
-         this.C = false;
-         int n = Math.min(5, (Integer)this.blurLevel.atx());
-         double d2 = (Double)this.blurOffset.atx();
-         MatrixUtils.To();
-         this.CN(this.chamsFramebufferHelpers[1], this.chamsFramebufferHelpers[0].b, this.colorManager, d2);
+      if (this.nextIsMatrix) {
+         this.nextIsMatrix = false;
+         int event1431 = Math.min(5, (Integer)this.blurLevel.getValue());
+         double event1432 = (Double)this.blurOffset.getValue();
+         MatrixUtils.getVector2();
+         this.createEvent9(this.chamsFramebufferHelpers[1], this.chamsFramebufferHelpers[0].framebuffer6, this.colorManager, event1432);
 
-         for (int n2 = 1; n2 < n; n2++) {
-            this.CN(this.chamsFramebufferHelpers[n2 + 1], this.chamsFramebufferHelpers[n2].b, this.colorManager, d2);
+         for (int event1433 = 1; event1433 < event1431; event1433++) {
+            this.createEvent9(this.chamsFramebufferHelpers[event1433 + 1], this.chamsFramebufferHelpers[event1433].framebuffer6, this.colorManager, event1432);
          }
 
-         for (int n3 = n; n3 >= 2; n3--) {
-            this.CN(this.chamsFramebufferHelpers[n3 - 1], this.chamsFramebufferHelpers[n3].b, this.colorManager2, d2);
+         for (int framebuffer38 = event1431; framebuffer38 >= 2; framebuffer38--) {
+            this.createEvent9(this.chamsFramebufferHelpers[framebuffer38 - 1], this.chamsFramebufferHelpers[framebuffer38].framebuffer6, this.colorManager2, event1432);
          }
 
-         this.CN(this.chamsFramebufferHelpers[0], this.chamsFramebufferHelpers[1].b, this.colorManager2, d2);
+         this.createEvent9(this.chamsFramebufferHelpers[0], this.chamsFramebufferHelpers[1].framebuffer6, this.colorManager2, event1432);
          MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
-         this.colorManager3.ajB();
-         RenderUtils2.Jt(this.chamsFramebufferHelpers[0].b);
-         this.colorManager3.ajE("uTexture");
-         this.colorManager3.ajF("uIntensity", (Double)this.intensity.atx());
+         this.colorManager3.createShader21();
+         RenderUtils2.setTexture(this.chamsFramebufferHelpers[0].framebuffer6);
+         this.colorManager3.getValue53("uTexture");
+         this.colorManager3.computeColor21("uIntensity", (Double)this.intensity.getValue());
          GL32C.glEnable(3042);
          GL32C.glBlendFunc(770, 1);
-         MatrixUtils.Tp();
+         MatrixUtils.getVector3();
          GL32C.glBlendFunc(770, 771);
-         MatrixUtils.Tq();
+         MatrixUtils.getVector4();
       }
    }
 
-   private void CM() {
-      if (!this.A) {
-         this.A = true;
+   private void createFramebuffer2() {
+      if (!this.isSetting85) {
+         this.isSetting85 = true;
          this.colorManager = new ColorManager("blur.vert", "blur_down.frag");
          this.colorManager2 = new ColorManager("blur.vert", "blur_up.frag");
          this.colorManager3 = new ColorManager("passthrough.vert", "bloom_composite.frag");
-         int n = 0;
+         int framebuffer39 = 0;
 
          do {
-            this.chamsFramebufferHelpers[n] = new ChamsFramebufferHelper(1.0 / Math.pow(2.0, n));
-         } while (++n < 6);
+            this.chamsFramebufferHelpers[framebuffer39] = new ChamsFramebufferHelper(1.0 / Math.pow(2.0, framebuffer39));
+         } while (++framebuffer39 < 6);
       }
    }
 
-   private void CN(ChamsFramebufferHelper chamsFramebufferHelper, int n, ColorManager colorManager4, double d2) {
-      chamsFramebufferHelper.Lq();
-      chamsFramebufferHelper.Lr();
-      colorManager4.ajB();
-      RenderUtils2.Jt(n);
-      colorManager4.ajE("uTexture");
-      colorManager4.ajG("uHalfTexelSize", 0.5 / chamsFramebufferHelper.d, 0.5 / chamsFramebufferHelper.e);
-      colorManager4.ajF("uOffset", d2);
-      MatrixUtils.Tp();
+   private void createEvent9(ChamsFramebufferHelper chamsFramebufferHelper, int event1434, ColorManager colorManager4, double event1435) {
+      chamsFramebufferHelper.computeFramebuffer3();
+      chamsFramebufferHelper.computeFramebuffer4();
+      colorManager4.createShader21();
+      RenderUtils2.setTexture(event1434);
+      colorManager4.getValue53("uTexture");
+      colorManager4.computeMatrix13("uHalfTexelSize", 0.5 / chamsFramebufferHelper.framebuffer8, 0.5 / chamsFramebufferHelper.framebuffer9);
+      colorManager4.computeColor21("uOffset", event1435);
+      MatrixUtils.getVector3();
    }
 
-   void CO(RenderWorldEvent renderWorldEvent) {
-      this.CE(renderWorldEvent.ll(), renderWorldEvent.getMatrices());
+   void setEvent2(RenderWorldEvent renderWorldEvent) {
+      this.renderMatrix(renderWorldEvent.computeEvent81(), renderWorldEvent.getMatrices());
    }
 
    private Boolean isBlurOffsetVisible() {
-      return (Boolean)this.bloom.atx();
+      return (Boolean)this.bloom.getValue();
    }
 
    private Boolean isBlurLevelVisible() {
-      return (Boolean)this.bloom.atx();
+      return (Boolean)this.bloom.getValue();
    }
 
    private Boolean isIntensityVisible() {
-      return (Boolean)this.bloom.atx();
+      return (Boolean)this.bloom.getValue();
    }
 
    private Boolean isBloomShapeVisible() {
-      return (Boolean)this.bloom.atx();
+      return (Boolean)this.bloom.getValue();
    }
 
    private Boolean isThroughWallsVisible() {
-      return (Boolean)this.texture.atx();
+      return (Boolean)this.texture.getValue();
    }
 
-   private static Color h(int n) {
-      return new Color(255, 255, 255, n);
+   private static Color createTexture(int texture26) {
+      return new Color(255, 255, 255, texture26);
    }
 }

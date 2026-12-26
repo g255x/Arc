@@ -4,9 +4,9 @@ public enum ElytraFlyControlVanillaMode {
    CONTROL,
    VANILLA;
 
-   private static final ElytraFlyControlVanillaMode[] c = mO();
+   private static final ElytraFlyControlVanillaMode[] otherMovement = createMovement25();
 
-   private static ElytraFlyControlVanillaMode[] mO() {
+   private static ElytraFlyControlVanillaMode[] createMovement25() {
       return new ElytraFlyControlVanillaMode[]{CONTROL, VANILLA};
    }
 }

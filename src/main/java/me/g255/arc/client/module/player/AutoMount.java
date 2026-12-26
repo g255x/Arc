@@ -28,27 +28,27 @@ public class AutoMount extends ClientModule {
    Setting forceMount = this.registerSetting(new BooleanSetting("ForceMount", "Forces the mounting without packets", false));
    Setting horse = this.registerSetting(new BooleanSetting("Horse", "Mounts horses", true));
    Setting donkey = this.registerSetting(new BooleanSetting("Donkey", "Mounts donkeys", true));
-   Setting mule = this.registerSetting(new BooleanSetting("Mule", "Mounts mules", true));
+   Setting module98 = this.registerSetting(new BooleanSetting("Mule", "Mounts mules", true));
    Setting llama = this.registerSetting(new BooleanSetting("Llama", "Mounts llamas", false));
-   public static boolean ec;
+   public static boolean isModule66;
 
    public AutoMount() {
       super("AutoMount", "Mounts nearby entities", ModuleCategory.PLAYER);
    }
 
    @EventListener
-   public void Ck(TickEntitiesPreEvent tickEntitiesPreEvent) {
+   public void createSetting20(TickEntitiesPreEvent tickEntitiesPreEvent) {
       if (!client.player.isRiding()) {
-         Iterator iterator2 = client.world.getEntities().iterator();
+         Iterator setting620 = client.world.getEntities().iterator();
 
-         while (iterator2.hasNext()) {
-            Entity entity2 = (Entity)iterator2.next();
-            Vec3d temp = client.player.getEyePos();
-            Vec3d vec = entity2.getPos();
-            if (!(temp.distanceTo(vec) > ((Float)this.range.atx()).floatValue()) && this.Cm(entity2)) {
+         while (setting620.hasNext()) {
+            Entity event1342 = (Entity)setting620.next();
+            Vec3d event1343 = client.player.getEyePos();
+            Vec3d vec = event1342.getPos();
+            if (!(event1343.distanceTo(vec) > ((Float)this.range.getValue()).floatValue()) && this.isEvent5(event1342)) {
                Hand hand = Hand.MAIN_HAND;
-               ClientPlayerEntity player2 = client.player;
-               client.interactionManager.interactEntity((PlayerEntity)player2, entity2, hand);
+               ClientPlayerEntity event1344 = client.player;
+               client.interactionManager.interactEntity((PlayerEntity)event1344, event1342, hand);
                return;
             }
          }
@@ -57,26 +57,26 @@ public class AutoMount extends ClientModule {
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      Packet packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof EntityHandler
-         && (Boolean)this.forceMount.atx()
-         && ((EntityHandler)packet2).Qd() == EntityInteractType.INTERACT_AT
-         && this.Cm(((EntityHandler)packet2).Qc())) {
-         sendImmediatelyEvent.aim();
+      Packet event1345 = sendImmediatelyEvent.getPacket();
+      if (event1345 instanceof EntityHandler
+         && (Boolean)this.forceMount.getValue()
+         && ((EntityHandler)event1345).createPacket() == EntityInteractType.INTERACT_AT
+         && this.isEvent5(((EntityHandler)event1345).computePacket())) {
+         sendImmediatelyEvent.cancel();
       }
    }
 
-   private boolean Cm(Entity entity2) {
-      boolean flag;
-      if ((!(Boolean)this.horse.atx() || (!(entity2 instanceof HorseEntity) || ((HorseEntity)entity2).isBaby()) && !(entity2 instanceof SkeletonHorseEntity))
-         && (!(Boolean)this.donkey.atx() || !(entity2 instanceof DonkeyEntity))
-         && (!(Boolean)this.mule.atx() || !(entity2 instanceof MuleEntity))
-         && (!(Boolean)this.llama.atx() || !(entity2 instanceof LlamaEntity) || ((LlamaEntity)entity2).isBaby())) {
-         flag = false;
+   private boolean isEvent5(Entity event1346) {
+      boolean isEvent231;
+      if ((!(Boolean)this.horse.getValue() || (!(event1346 instanceof HorseEntity) || ((HorseEntity)event1346).isBaby()) && !(event1346 instanceof SkeletonHorseEntity))
+         && (!(Boolean)this.donkey.getValue() || !(event1346 instanceof DonkeyEntity))
+         && (!(Boolean)this.module98.getValue() || !(event1346 instanceof MuleEntity))
+         && (!(Boolean)this.llama.getValue() || !(event1346 instanceof LlamaEntity) || ((LlamaEntity)event1346).isBaby())) {
+         isEvent231 = false;
       } else {
-         flag = true;
+         isEvent231 = true;
       }
 
-      return flag;
+      return isEvent231;
    }
 }

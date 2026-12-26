@@ -22,22 +22,22 @@ public class ItemMixin {
    @Inject(method = "finishUsing(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/entity/LivingEntity;)Lnet/minecraft/item/ItemStack;", at = @At("HEAD"))
    private void hookFinishUsing(ItemStack stack, World world2, LivingEntity living, CallbackInfoReturnable callbackInfoReturnable) {
       FinishUsingEvent finishUsingEvent = new FinishUsingEvent(stack);
-      EventBusImpl.INSTANCE.rC(finishUsingEvent);
+      EventBusImpl.INSTANCE.computeEvent2(finishUsingEvent);
    }
 
    @WrapOperation(
       method = "use(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Hand;)Lnet/minecraft/util/TypedActionResult;",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;getStackInHand(Lnet/minecraft/util/Hand;)Lnet/minecraft/item/ItemStack;", ordinal = 0)
    )
-   public ItemStack hookUse(PlayerEntity player2, Hand hand, Operation operation) {
+   public ItemStack hookUse(PlayerEntity event615, Hand hand, Operation operation) {
       if (hand == Hand.MAIN_HAND) {
          UseEvent useEvent = new UseEvent();
-         EventBusImpl.INSTANCE.rC(useEvent);
-         if (Mc.client.player != null && useEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(useEvent);
+         if (Mc.client.player != null && useEvent.isCancelled()) {
             return useEvent.getStack();
          }
       }
 
-      return (ItemStack)operation.call(new Object[]{player2, hand});
+      return (ItemStack)operation.call(new Object[]{event615, hand});
    }
 }

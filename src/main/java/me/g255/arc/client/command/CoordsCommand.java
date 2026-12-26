@@ -13,41 +13,41 @@ import me.g255.arc.client.utils.chat.ChatUtils;
 import me.g255.arc.client.utils.player.PlayerListEntryPlayerHelper;
 
 public class CoordsCommand extends ClientCommand {
-   public static boolean ai;
+   public static boolean nextIsCommand;
 
    public CoordsCommand() {
-      super("Coords", "Sends player coordinates", aep("coords"));
+      super("Coords", "Sends player coordinates", literal("coords"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      LiteralArgumentBuilder temp = (LiteralArgumentBuilder)literalArgumentBuilder.then(aer("player", PlayerListEntryPlayerHelper.aic()).executes(this::agj));
-      Command command2 = this::agi;
-      temp.executes(command2);
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      LiteralArgumentBuilder command13 = (LiteralArgumentBuilder)literalArgumentBuilder.then(argument("player", PlayerListEntryPlayerHelper.createCommand7()).executes(this::executeCommand17));
+      Command command2 = this::executeCommand16;
+      command13.executes(command2);
    }
 
-   public String agh() {
-      DecimalFormat decimalFormat = d();
-      double d2 = client.player.getX();
-      double d3 = client.player.getY();
-      double d4 = client.player.getZ();
-      return decimalFormat.format(d2) + ", " + decimalFormat.format(d3) + ", " + decimalFormat.format(d4);
+   public String createCommand6() {
+      DecimalFormat decimalFormat = getDecimalFormat();
+      double command14 = client.player.getX();
+      double command15 = client.player.getY();
+      double command16 = client.player.getZ();
+      return decimalFormat.format(command14) + ", " + decimalFormat.format(command15) + ", " + decimalFormat.format(command16);
    }
 
-   private int agi(CommandContext commandContext) throws CommandSyntaxException {
+   private int executeCommand16(CommandContext commandContext) throws CommandSyntaxException {
       Clipboard clipboard2 = Toolkit.getDefaultToolkit().getSystemClipboard();
-      StringSelection stringSelection = new StringSelection(this.agh());
+      StringSelection stringSelection = new StringSelection(this.createCommand6());
       clipboard2.setContents(stringSelection, (ClipboardOwner)null);
-      ChatUtils.UB("Copied player coordinates to clipboard!");
+      ChatUtils.sendMessage("Copied player coordinates to clipboard!");
       return 1;
    }
 
-   private int agj(CommandContext commandContext) throws CommandSyntaxException {
-      ChatUtils.UI("w " + PlayerListEntryPlayerHelper.aid(commandContext, "player") + " " + this.agh());
+   private int executeCommand17(CommandContext commandContext) throws CommandSyntaxException {
+      ChatUtils.computeChat("w " + PlayerListEntryPlayerHelper.executeCommand18(commandContext, "player") + " " + this.createCommand6());
       return 1;
    }
 
-   private static DecimalFormat d() {
+   private static DecimalFormat getDecimalFormat() {
       return new DecimalFormat("0.0");
    }
 }

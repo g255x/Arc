@@ -7,9 +7,9 @@ import net.minecraft.client.gui.ScreenRect;
 
 public class ScreenRectManager {
    private final Deque deque = new ArrayDeque();
-   private static final String b = "Scissor stack underflow";
+   private static final String widget2 = "Scissor stack underflow";
 
-   public ScreenRect KN(ScreenRect screenRect) {
+   public ScreenRect createWidget5(ScreenRect screenRect) {
       ScreenRect screenRect2 = (ScreenRect)this.deque.peekLast();
       if (screenRect2 != null) {
          ScreenRect screenRect3 = Objects.requireNonNullElse(screenRect.intersection(screenRect2), ScreenRect.empty());
@@ -21,7 +21,7 @@ public class ScreenRectManager {
       }
    }
 
-   public ScreenRect KO() {
+   public ScreenRect createWidget6() {
       if (this.deque.isEmpty()) {
          throw new IllegalStateException("Scissor stack underflow");
       }

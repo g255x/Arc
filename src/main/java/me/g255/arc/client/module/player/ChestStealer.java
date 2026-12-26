@@ -31,19 +31,19 @@ import me.g255.arc.client.setting.NumberSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.Stopwatch;
 import me.g255.arc.client.utils.StopwatchImpl;
-import me.g255.arc.client.utils.player.UnidentifiedUtils6;
+import me.g255.arc.client.utils.player.NamedCounter;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class ChestStealer extends ClientModule {
    private final Stopwatch stopwatch = new StopwatchImpl();
-   Setting kit = this.registerSetting(new BooleanSetting("Kit", "Stealing items according to the kit", false));
-   Setting sort = this.registerSetting(new EnumSetting("Sort", "Sort your inventory", ChestStealerEarlyLateMode.None, ChestStealerEarlyLateMode.values(), this::isSortVisible));
+   Setting module100 = this.registerSetting(new BooleanSetting("Kit", "Stealing items according to the kit", false));
+   Setting sort = this.registerSetting(new EnumSetting("Sort", "Sort your inventory", ChestStealerEarlyLateMode.nextPLAYER, ChestStealerEarlyLateMode.values(), this::isSortVisible));
    Setting putIn = this.registerSetting(new BooleanSetting("PutIn", "Put items in chests according to the kit", true, this::isPutInVisible));
    Setting items = this.registerSetting(new ItemListSetting("Items", "Items to steal", Items.SHULKER_BOX));
    Setting delay = this.registerSetting(new NumberSetting("Delay", "The item steal delay", 0.0F, 0.15F, 2.0F));
    Setting shift = this.registerSetting(new NumberSetting("Shift", "The item steal shift", 1, 5, 27));
-   private static final int[] h = new int[]{8, 0, 35, 9};
-   public static boolean i;
+   private static final int[] module99 = new int[]{8, 0, 35, 9};
+   public static boolean isModule69;
 
    public ChestStealer() {
       super("ChestStealer", "Steals items from chests", ModuleCategory.PLAYER);
@@ -51,24 +51,24 @@ public class ChestStealer extends ClientModule {
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() != EventPhase.PRE || !this.stopwatch.afq(((Float)this.delay.atx()).floatValue() * 1000.0F)) {
+      if (tickPreEvent.getEventPhase() != EventPhase.EVENT || !this.stopwatch.hasElapsed(((Float)this.delay.getValue()).floatValue() * 1000.0F)) {
          return;
       }
 
-      int n = this.Ks(client.player.currentScreenHandler);
-      if (n == 0) {
+      int event1351 = this.computeWidget4(client.player.currentScreenHandler);
+      if (event1351 == 0) {
          return;
       }
 
-      if (!(Boolean)this.kit.atx()) {
-         int n2 = 0;
+      if (!(Boolean)this.module100.getValue()) {
+         int event1352 = 0;
 
-         for (int n3 = 0; n3 < n && n2 < ((Integer)this.shift.atx()).intValue(); n3++) {
-            Slot slot2 = client.player.currentScreenHandler.getSlot(n3);
-            if (slot2.hasStack() && this.Kx(slot2.getStack().getItem())) {
-               this.Kt(client.player.currentScreenHandler.syncId, slot2);
-               this.stopwatch.afr(29432, 5265492, (byte)40);
-               n2++;
+         for (int index195 = 0; index195 < event1351 && event1352 < ((Integer)this.shift.getValue()).intValue(); index195++) {
+            Slot widget312 = client.player.currentScreenHandler.getSlot(index195);
+            if (widget312.hasStack() && this.isSetting5(widget312.getStack().getItem())) {
+               this.computeWidget5(client.player.currentScreenHandler.syncId, widget312);
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+               event1352++;
             }
          }
 
@@ -76,100 +76,100 @@ public class ChestStealer extends ClientModule {
       }
 
       HashMap hashMap = new HashMap();
-      Kr(n, hashMap);
+      createSlot2(event1351, hashMap);
       ScreenHandler screenHandler = client.player.currentScreenHandler;
-      int n4 = screenHandler.getStacks().size();
+      int widget313 = screenHandler.getStacks().size();
       List list = screenHandler.slots;
-      int n5 = ((Integer)this.shift.atx()).intValue();
-      boolean flag = (Boolean)this.putIn.atx();
+      int widget314 = ((Integer)this.shift.getValue()).intValue();
+      boolean isWidget12 = (Boolean)this.putIn.getValue();
       ItemStack[] stacks = new ItemStack[36];
-      UnidentifiedUtils6[] unidentifiedUtils6s = new UnidentifiedUtils6[36];
-      for (int n6 = 0; n6 < 36; n6++) {
-         ItemStack stack = client.player.getInventory().getStack(n6);
-         stacks[n6] = stack;
-         unidentifiedUtils6s[n6] = stack.isEmpty() ? null : StackPotionContentsComponentManager.Pb(stack);
+      NamedCounter[] unidentifiedUtils6s = new NamedCounter[36];
+      for (int index196 = 0; index196 < 36; index196++) {
+         ItemStack stack = client.player.getInventory().getStack(index196);
+         stacks[index196] = stack;
+         unidentifiedUtils6s[index196] = stack.isEmpty() ? null : StackPotionContentsComponentManager.computeIndex2(stack);
       }
 
-      int n7 = 0;
-      if (this.sort.atx() == ChestStealerEarlyLateMode.Early) {
-         n7 = this.Ky(n7, n5, n, stacks, unidentifiedUtils6s);
-         if (n7 >= n5) {
+      int slot409 = 0;
+      if (this.sort.getValue() == ChestStealerEarlyLateMode.Early) {
+         slot409 = this.computeItemStack3(slot409, widget314, event1351, stacks, unidentifiedUtils6s);
+         if (slot409 >= widget314) {
             return;
          }
       }
 
-      boolean flag2;
+      boolean isSlot33;
       do {
-         flag2 = false;
-         boolean flag3 = false;
-         for (int n8 = 0; n8 < n; n8++) {
-            if (n7 >= n5) {
+         isSlot33 = false;
+         boolean isSlot34 = false;
+         for (int index197 = 0; index197 < event1351; index197++) {
+            if (slot409 >= widget314) {
                return;
             }
 
-            Slot slot3 = (Slot)list.get(n8);
-            if (!slot3.hasStack()) {
+            Slot widget315 = (Slot)list.get(index197);
+            if (!widget315.hasStack()) {
                continue;
             }
 
-            ItemStack stack2 = slot3.getStack();
-            UnidentifiedUtils6 unidentifiedUtils62 = StackPotionContentsComponentManager.Pb(stack2);
+            ItemStack widget316 = widget315.getStack();
+            NamedCounter unidentifiedUtils62 = StackPotionContentsComponentManager.computeIndex2(widget316);
             if (unidentifiedUtils62 == null) {
                continue;
             }
 
-            int n9 = ((Integer)hashMap.getOrDefault(unidentifiedUtils62, Integer.valueOf(0))).intValue();
-            if (n9 <= 0) {
+            int widget317 = ((Integer)hashMap.getOrDefault(unidentifiedUtils62, Integer.valueOf(0))).intValue();
+            if (widget317 <= 0) {
                continue;
             }
 
-            int n10 = this.Ku(screenHandler.syncId, slot3, n9, n4, stack2);
-            if (n10 > 0) {
-               n7++;
-               hashMap.put(unidentifiedUtils62, Integer.valueOf(n9 - n10));
+            int widget318 = this.getSlot3(screenHandler.syncId, widget315, widget317, widget313, widget316);
+            if (widget318 > 0) {
+               slot409++;
+               hashMap.put(unidentifiedUtils62, Integer.valueOf(widget317 - widget318));
             } else {
-               flag3 = true;
+               isSlot34 = true;
             }
          }
 
-         if (flag3 && flag) {
-            for (int n11 = n; n11 < list.size(); n11++) {
-               if (n7 >= n5) {
+         if (isSlot34 && isWidget12) {
+            for (int widget319 = event1351; widget319 < list.size(); widget319++) {
+               if (slot409 >= widget314) {
                   return;
                }
 
-               Slot slot4 = (Slot)list.get(n11);
-               if (!slot4.hasStack()) {
+               Slot slot410 = (Slot)list.get(widget319);
+               if (!slot410.hasStack()) {
                   continue;
                }
 
-               ItemStack stack3 = slot4.getStack();
-               if (stack3.getItem() instanceof BlockItem && ((BlockItem)stack3.getItem()).getBlock() instanceof ShulkerBoxBlock) {
+               ItemStack slot411 = slot410.getStack();
+               if (slot411.getItem() instanceof BlockItem && ((BlockItem)slot411.getItem()).getBlock() instanceof ShulkerBoxBlock) {
                   continue;
                }
 
-               if (Kp(slot4, StackPotionContentsComponentManager.Pd(stack3), n)) {
-                  n7++;
-                  flag2 = true;
+               if (isWidget2(slot410, StackPotionContentsComponentManager.computeEvent39(slot411), event1351)) {
+                  slot409++;
+                  isSlot33 = true;
                   break;
                }
             }
          }
-      } while (flag2);
+      } while (isSlot33);
 
-      if (this.sort.atx() == ChestStealerEarlyLateMode.Late) {
-         this.Ky(n7, n5, n, stacks, unidentifiedUtils6s);
+      if (this.sort.getValue() == ChestStealerEarlyLateMode.otherPLAYER) {
+         this.computeItemStack3(slot409, widget314, event1351, stacks, unidentifiedUtils6s);
       }
    }
 
-   private int Ky(int n, int n2, int n3, ItemStack[] stacks, UnidentifiedUtils6[] unidentifiedUtils6s) {
-      for (int n4 = 0; n4 < 36; n4++) {
-         if (n >= n2) {
-            return n;
+   private int computeItemStack3(int itemStack22, int itemStack23, int itemStack24, ItemStack[] stacks, NamedCounter[] unidentifiedUtils6s) {
+      for (int index198 = 0; index198 < 36; index198++) {
+         if (itemStack22 >= itemStack23) {
+            return itemStack22;
          }
 
-         UnidentifiedUtils6 unidentifiedUtils6 = (UnidentifiedUtils6)StackPotionContentsComponentManager.a_.get(Integer.valueOf(n4));
-         UnidentifiedUtils6 unidentifiedUtils62 = unidentifiedUtils6s[n4];
+         NamedCounter unidentifiedUtils6 = (NamedCounter)StackPotionContentsComponentManager.setting20.get(Integer.valueOf(index198));
+         NamedCounter unidentifiedUtils62 = unidentifiedUtils6s[index198];
          if (unidentifiedUtils6 == null) {
             continue;
          }
@@ -178,56 +178,56 @@ public class ChestStealer extends ClientModule {
             continue;
          }
 
-         for (int n5 = 0; n5 < 36; n5++) {
-            if (stacks[n5].isEmpty()) {
+         for (int index199 = 0; index199 < 36; index199++) {
+            if (stacks[index199].isEmpty()) {
                continue;
             }
 
-            UnidentifiedUtils6 unidentifiedUtils63 = unidentifiedUtils6s[n5];
+            NamedCounter unidentifiedUtils63 = unidentifiedUtils6s[index199];
             if (unidentifiedUtils63 == null) {
                continue;
             }
 
-            UnidentifiedUtils6 unidentifiedUtils64 = (UnidentifiedUtils6)StackPotionContentsComponentManager.a_.get(Integer.valueOf(n5));
+            NamedCounter unidentifiedUtils64 = (NamedCounter)StackPotionContentsComponentManager.setting20.get(Integer.valueOf(index199));
             if (unidentifiedUtils64 != null && unidentifiedUtils64.text.equals(unidentifiedUtils63.text)) {
                continue;
             }
 
             if (unidentifiedUtils6.text.equals(unidentifiedUtils63.text)) {
-               Kv(n3, n4, n5);
-               this.stopwatch.afr(29432, 5265492, (byte)40);
-               n++;
+               getWidget2(itemStack24, index198, index199);
+               this.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
+               itemStack22++;
                break;
             }
          }
       }
 
-      return n;
+      return itemStack22;
    }
 
-   private static boolean Kp(Slot slot2, int n, int n2) {
-      if (Kq(slot2) > n) {
-         for (int n3 = 0; n3 < n2; n3++) {
-            int n4 = n3;
-            Slot slot3 = client.player.currentScreenHandler.getSlot(n4);
-            if (!slot3.hasStack()) {
-               ClientPlayerEntity player2 = client.player;
+   private static boolean isWidget2(Slot widget320, int widget321, int widget322) {
+      if (computeWidget3(widget320) > widget321) {
+         for (int index200 = 0; index200 < widget322; index200++) {
+            int widget323 = index200;
+            Slot widget324 = client.player.currentScreenHandler.getSlot(widget323);
+            if (!widget324.hasStack()) {
+               ClientPlayerEntity widget325 = client.player;
                SlotActionType slotActionType = SlotActionType.QUICK_MOVE;
-               int n5 = slot2.id;
-               int n6 = client.player.currentScreenHandler.syncId;
-               client.interactionManager.clickSlot(n6, n5, 0, slotActionType, (PlayerEntity)player2);
+               int widget326 = widget320.id;
+               int widget327 = client.player.currentScreenHandler.syncId;
+               client.interactionManager.clickSlot(widget327, widget326, 0, slotActionType, (PlayerEntity)widget325);
                return true;
             }
 
-            ItemStack stack = slot3.getStack();
-            ItemStack temp = stack;
-            ItemStack stack2 = slot2.getStack();
-            if (ItemStack.areItemsAndComponentsEqual(temp, stack2) && stack.getCount() < stack.getMaxCount()) {
-               ClientPlayerEntity player3 = client.player;
+            ItemStack stack = widget324.getStack();
+            ItemStack widget328 = stack;
+            ItemStack widget329 = widget320.getStack();
+            if (ItemStack.areItemsAndComponentsEqual(widget328, widget329) && stack.getCount() < stack.getMaxCount()) {
+               ClientPlayerEntity widget330 = client.player;
                SlotActionType slotActionType2 = SlotActionType.QUICK_MOVE;
-               int n7 = slot2.id;
-               int n8 = client.player.currentScreenHandler.syncId;
-               client.interactionManager.clickSlot(n8, n7, 0, slotActionType2, (PlayerEntity)player3);
+               int widget331 = widget320.id;
+               int widget332 = client.player.currentScreenHandler.syncId;
+               client.interactionManager.clickSlot(widget332, widget331, 0, slotActionType2, (PlayerEntity)widget330);
                return true;
             }
          }
@@ -236,119 +236,119 @@ public class ChestStealer extends ClientModule {
       return false;
    }
 
-   private static int Kq(Slot slot2) {
-      int n = 0;
+   private static int computeWidget3(Slot widget333) {
+      int widget334 = 0;
 
-      for (int n2 = 0; n2 < client.player.playerScreenHandler.slots.size(); n2++) {
-         int n3 = n2;
-         Slot slot3 = client.player.playerScreenHandler.getSlot(n3);
-         if (slot3.hasStack()) {
-            ItemStack temp = slot2.getStack();
-            ItemStack stack = slot3.getStack();
-            if (ItemStack.areItemsAndComponentsEqual(temp, stack)) {
-               n++;
+      for (int index201 = 0; index201 < client.player.playerScreenHandler.slots.size(); index201++) {
+         int widget335 = index201;
+         Slot widget336 = client.player.playerScreenHandler.getSlot(widget335);
+         if (widget336.hasStack()) {
+            ItemStack widget337 = widget333.getStack();
+            ItemStack stack = widget336.getStack();
+            if (ItemStack.areItemsAndComponentsEqual(widget337, stack)) {
+               widget334++;
             }
          }
       }
 
-      return n;
+      return widget334;
    }
 
-   private static void Kr(int n, Map map) {
+   private static void createSlot2(int slot412, Map map) {
       HashMap hashMap = new HashMap();
-      Iterator iterator2 = StackPotionContentsComponentManager.a_.values().iterator();
-      int n2;
-      HashMap hashMap2;
-      if (iterator2.hasNext()) {
+      Iterator itemStack25 = StackPotionContentsComponentManager.setting20.values().iterator();
+      int itemStack26;
+      HashMap itemStack27;
+      if (itemStack25.hasNext()) {
          while (true) {
-            UnidentifiedUtils6 unidentifiedUtils6 = (UnidentifiedUtils6)iterator2.next();
-            HashMap temp = hashMap;
-            String temp2 = unidentifiedUtils6.text;
-            Integer temp3 = unidentifiedUtils6.b;
+            NamedCounter unidentifiedUtils6 = (NamedCounter)itemStack25.next();
+            HashMap itemStack28 = hashMap;
+            String itemStack29 = unidentifiedUtils6.text;
+            Integer itemStack30 = unidentifiedUtils6.player5;
             BiFunction biFunction = new BiFunction() {
                @Override
-               public Object apply(Object map, Object obj) {
-                  return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)obj).intValue()));
+               public Object apply(Object map, Object slot413) {
+                  return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)slot413).intValue()));
                }
             };
-            Integer integer = temp3;
-            String str = temp2;
-            temp.merge(str, integer, biFunction);
-            if (!iterator2.hasNext()) {
-               hashMap2 = new HashMap();
-               n2 = 0;
+            Integer integer = itemStack30;
+            String str = itemStack29;
+            itemStack28.merge(str, integer, biFunction);
+            if (!itemStack25.hasNext()) {
+               itemStack27 = new HashMap();
+               itemStack26 = 0;
                ItemStack stack = client.player.getInventory().getStack(0);
-               UnidentifiedUtils6 unidentifiedUtils62 = StackPotionContentsComponentManager.Pb(stack);
+               NamedCounter unidentifiedUtils62 = StackPotionContentsComponentManager.computeIndex2(stack);
                if (unidentifiedUtils62 != null) {
-                  temp = hashMap2;
-                  temp2 = unidentifiedUtils62.text;
-                  temp3 = stack.getCount();
+                  itemStack28 = itemStack27;
+                  itemStack29 = unidentifiedUtils62.text;
+                  itemStack30 = stack.getCount();
                   BiFunction biFunction2 = new BiFunction() {
                      @Override
-                     public Object apply(Object map, Object obj) {
-                        return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)obj).intValue()));
+                     public Object apply(Object map, Object slot414) {
+                        return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)slot414).intValue()));
                      }
                   };
-                  Integer integer2 = temp3;
-                  String str2 = temp2;
-                  temp.merge(str2, integer2, biFunction2);
+                  Integer integer2 = itemStack30;
+                  String itemStack31 = itemStack29;
+                  itemStack28.merge(itemStack31, integer2, biFunction2);
                }
 
-               n2++;
+               itemStack26++;
                break;
             }
          }
       } else {
-         hashMap2 = new HashMap();
-         n2 = 0;
+         itemStack27 = new HashMap();
+         itemStack26 = 0;
       }
 
-      for (; n2 < 41; n2++) {
+      for (; itemStack26 < 41; itemStack26++) {
          PlayerInventory playerInventory = client.player.getInventory();
-         int n3 = n2;
-         ItemStack stack2 = playerInventory.getStack(n3);
-         UnidentifiedUtils6 unidentifiedUtils63 = StackPotionContentsComponentManager.Pb(stack2);
+         int slot415 = itemStack26;
+         ItemStack slot416 = playerInventory.getStack(slot415);
+         NamedCounter unidentifiedUtils63 = StackPotionContentsComponentManager.computeIndex2(slot416);
          if (unidentifiedUtils63 != null) {
-            HashMap hashMap3 = hashMap2;
-            String str3 = unidentifiedUtils63.text;
-            Integer integer3 = stack2.getCount();
+            HashMap slot417 = itemStack27;
+            String slot418 = unidentifiedUtils63.text;
+            Integer integer3 = slot416.getCount();
             BiFunction biFunction3 = new BiFunction() {
                @Override
-               public Object apply(Object map, Object obj) {
-                  return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)obj).intValue()));
+               public Object apply(Object map, Object slot419) {
+                  return new Integer(Integer.sum(((Integer)map).intValue(), ((Integer)slot419).intValue()));
                }
             };
             Integer integer4 = integer3;
-            String str4 = str3;
-            hashMap3.merge(str4, integer4, biFunction3);
+            String widget338 = slot418;
+            slot417.merge(widget338, integer4, biFunction3);
          }
       }
 
-      for (int n4 = 0; n4 < n; n4++) {
-         int n5 = n4;
-         Slot slot2 = client.player.currentScreenHandler.getSlot(n5);
-         if (slot2.hasStack()) {
-            UnidentifiedUtils6 unidentifiedUtils64 = StackPotionContentsComponentManager.Pb(slot2.getStack());
+      for (int index202 = 0; index202 < slot412; index202++) {
+         int widget339 = index202;
+         Slot widget340 = client.player.currentScreenHandler.getSlot(widget339);
+         if (widget340.hasStack()) {
+            NamedCounter unidentifiedUtils64 = StackPotionContentsComponentManager.computeIndex2(widget340.getStack());
             if (unidentifiedUtils64 != null && !map.containsKey(unidentifiedUtils64)) {
-               HashMap hashMap4 = hashMap;
-               String str5 = unidentifiedUtils64.text;
+               HashMap widget341 = hashMap;
+               String widget342 = unidentifiedUtils64.text;
                Integer integer5 = 0;
-               String str6 = str5;
-               int n6 = (Integer)hashMap4.getOrDefault(str6, integer5);
-               hashMap4 = hashMap2;
-               str5 = unidentifiedUtils64.text;
+               String widget343 = widget342;
+               int widget344 = (Integer)widget341.getOrDefault(widget343, integer5);
+               widget341 = itemStack27;
+               widget342 = unidentifiedUtils64.text;
                Integer integer6 = 0;
-               String str7 = str5;
-               int n7 = (Integer)hashMap4.getOrDefault(str7, integer6);
-               int n8 = n6 - n7;
-               Integer integer7 = n8;
+               String widget345 = widget342;
+               int widget346 = (Integer)widget341.getOrDefault(widget345, integer6);
+               int widget347 = widget344 - widget346;
+               Integer integer7 = widget347;
                map.put(unidentifiedUtils64, integer7);
             }
          }
       }
    }
 
-   private int Ks(ScreenHandler screenHandler) {
+   private int computeWidget4(ScreenHandler screenHandler) {
       if (screenHandler instanceof GenericContainerScreenHandler) {
          return ((GenericContainerScreenHandler)screenHandler).getInventory().size();
       } else {
@@ -356,33 +356,33 @@ public class ChestStealer extends ClientModule {
       }
    }
 
-   private void Kt(int n, Slot slot2) {
-      ClientPlayerEntity player2 = client.player;
+   private void computeWidget5(int widget348, Slot widget349) {
+      ClientPlayerEntity widget350 = client.player;
       SlotActionType slotActionType = SlotActionType.QUICK_MOVE;
-      int n2 = slot2.id;
-      client.interactionManager.clickSlot(n, n2, 0, slotActionType, (PlayerEntity)player2);
+      int widget351 = widget349.id;
+      client.interactionManager.clickSlot(widget348, widget351, 0, slotActionType, (PlayerEntity)widget350);
    }
 
-   private int Ku(int n, Slot slot2, int n2, int n3, ItemStack stack) {
-      int n4;
-      int n5;
-      int n6;
-      int n7;
-      boolean flag;
+   private int getSlot3(int slot420, Slot slot421, int slot422, int slot423, ItemStack stack) {
+      int slot424;
+      int slot425;
+      int slot426;
+      int slot427;
+      boolean isSlot35;
       PlayerInventory playerInventory;
-      int n8;
-      int n9;
-      int n10;
-      byte b2;
-      int n11;
-      ItemStack stack2;
-      int n12;
-      int n13;
-      int n14;
-      byte b3;
-      int n15;
-      int n16;
-      int n17;
+      int slot428;
+      int slot429;
+      int slot430;
+      byte slot431;
+      int slot432;
+      ItemStack slot433;
+      int slot434;
+      int slot435;
+      int slot436;
+      byte slot437;
+      int itemStack32;
+      int itemStack33;
+      int itemStack34;
       label273: {
          label272: {
             label271: {
@@ -390,113 +390,113 @@ public class ChestStealer extends ClientModule {
                   label288: {
                      label276: {
                         label277: {
-                           n12 = 0;
-                           n13 = 0;
-                           n14 = 0;
-                           n4 = stack.getMaxCount();
-                           n5 = stack.getCount();
-                           n6 = n5;
-                           n7 = -1;
-                           flag = false;
+                           slot434 = 0;
+                           slot435 = 0;
+                           slot436 = 0;
+                           slot424 = stack.getMaxCount();
+                           slot425 = stack.getCount();
+                           slot426 = slot425;
+                           slot427 = -1;
+                           isSlot35 = false;
                            playerInventory = client.player.getInventory();
-                           n8 = 0;
-                           int temp = h.length;
-                           n9 = h[0];
-                           n10 = h[0 + 1];
-                           b3 = -1;
-                           b2 = -1;
-                           n11 = n9;
-                           stack2 = playerInventory.getStack(n9);
-                           if (stack2.isEmpty()) {
-                              n7 = n9;
-                              n11 = n9 + -1;
-                              stack2 = playerInventory.getStack(n11);
-                              if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                                 n12 = stack2.getMaxCount();
-                                 n13 = stack2.getCount();
-                                 if (n13 < n12) {
-                                    n14 = n12 - n13;
-                                    n6 = n5 - n14;
-                                    if (n6 <= 0) {
+                           slot428 = 0;
+                           int slot438 = module99.length;
+                           slot429 = module99[0];
+                           slot430 = module99[0 + 1];
+                           slot437 = -1;
+                           slot431 = -1;
+                           slot432 = slot429;
+                           slot433 = playerInventory.getStack(slot429);
+                           if (slot433.isEmpty()) {
+                              slot427 = slot429;
+                              slot432 = slot429 + -1;
+                              slot433 = playerInventory.getStack(slot432);
+                              if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                                 slot434 = slot433.getMaxCount();
+                                 slot435 = slot433.getCount();
+                                 if (slot435 < slot434) {
+                                    slot436 = slot434 - slot435;
+                                    slot426 = slot425 - slot436;
+                                    if (slot426 <= 0) {
                                        break label276;
                                     }
                                  }
                               }
                            } else {
-                              if (!ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
+                              if (!ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
                                  break label287;
                               }
 
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 >= n12) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 >= slot434) {
                                  break label272;
                               }
 
-                              n14 = n12 - n13;
-                              n6 = n5 - n14;
-                              flag = true;
-                              if (n6 <= 0) {
+                              slot436 = slot434 - slot435;
+                              slot426 = slot425 - slot436;
+                              isSlot35 = true;
+                              if (slot426 <= 0) {
                                  break label288;
                               }
 
-                              n11 = n9 + -1;
-                              stack2 = playerInventory.getStack(n11);
-                              if (!stack2.isEmpty()) {
-                                 if (!ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
+                              slot432 = slot429 + -1;
+                              slot433 = playerInventory.getStack(slot432);
+                              if (!slot433.isEmpty()) {
+                                 if (!ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
                                     break label287;
                                  }
 
-                                 n12 = stack2.getMaxCount();
-                                 n13 = stack2.getCount();
-                                 if (n13 >= n12) {
+                                 slot434 = slot433.getMaxCount();
+                                 slot435 = slot433.getCount();
+                                 if (slot435 >= slot434) {
                                     break label272;
                                  }
 
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 flag = true;
-                                 if (n6 <= 0) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 isSlot35 = true;
+                                 if (slot426 <= 0) {
                                     break label288;
                                  }
 
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
                                     break label271;
                                  }
 
-                                 n7 = n11;
-                                 flag = true;
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
+                                 slot427 = slot432;
+                                 isSlot35 = true;
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
                                     break label271;
                                  }
 
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
                                     break label271;
                                  }
 
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
                                     break label271;
                                  }
 
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
                                     break label271;
                                  }
 
-                                 n11 += -1;
-                                 stack2 = playerInventory.getStack(n11);
-                                 if (!stack2.isEmpty()) {
-                                    n16 = 1832350603;
-                                    int n18 = -1957139793
+                                 slot432 += -1;
+                                 slot433 = playerInventory.getStack(slot432);
+                                 if (!slot433.isEmpty()) {
+                                    itemStack33 = 1832350603;
+                                    int slot439 = -1957139793
                                        + -1798245698 * ~(~-880499413 ^ -880499413 & -880499413)
                                        + 2092486458 * ~(~(-880499413 & -880499413))
                                        + -2143270901 * (-880499413 | (-880499413 | -880499413) ^ ~-880499413)
@@ -509,122 +509,122 @@ public class ChestStealer extends ClientModule {
                                        + -1705558982 * (-880499413 | ~-880499413 & -880499413)
                                        + 1147695981 * ((-880499413 | -880499413) & (-880499413 ^ -880499413) & -880499413)
                                        + 1378864074 * (~-880499413 & (-880499413 ^ -880499413) ^ ~(-880499413 | -880499413));
-                                    n15 = 1770607374
-                                       + -1693832214 * ~(~-880499413 | ~n18)
-                                       + 1248624586 * ~(-880499413 | n18)
-                                       + 941527888 * ((n18 | n18 | n18 | n18) ^ (~-880499413 | n18))
-                                       + -143784462 * ~((-880499413 ^ n18) & (-880499413 ^ n18))
-                                       + -1132568126 * ((-880499413 | -880499413) & n18 & -880499413 | ~(n18 & n18))
-                                       + 1347268562 * (~n18 | -880499413 & -880499413 ^ -880499413 ^ n18)
-                                       + 1188334447 * n18
-                                       + -844114154 * ~(-880499413 & n18 | n18 | -880499413)
-                                       + 699807440 * (n18 & n18 | ~n18 | ~(~n18))
-                                       + -1118648714 * (n18 | n18 & ~-880499413)
-                                       + 1767930942 * (n18 & -880499413 & n18 & n18 | -880499413 & n18 & n18)
+                                    itemStack32 = 1770607374
+                                       + -1693832214 * ~(~-880499413 | ~slot439)
+                                       + 1248624586 * ~(-880499413 | slot439)
+                                       + 941527888 * ((slot439 | slot439 | slot439 | slot439) ^ (~-880499413 | slot439))
+                                       + -143784462 * ~((-880499413 ^ slot439) & (-880499413 ^ slot439))
+                                       + -1132568126 * ((-880499413 | -880499413) & slot439 & -880499413 | ~(slot439 & slot439))
+                                       + 1347268562 * (~slot439 | -880499413 & -880499413 ^ -880499413 ^ slot439)
+                                       + 1188334447 * slot439
+                                       + -844114154 * ~(-880499413 & slot439 | slot439 | -880499413)
+                                       + 699807440 * (slot439 & slot439 | ~slot439 | ~(~slot439))
+                                       + -1118648714 * (slot439 | slot439 & ~-880499413)
+                                       + 1767930942 * (slot439 & -880499413 & slot439 & slot439 | -880499413 & slot439 & slot439)
                                        + 1202253859 * -880499413;
-                                    n17 = 0;
+                                    itemStack34 = 0;
                                     break label273;
                                  }
                                  break label277;
                               }
 
-                              n7 = n11;
+                              slot427 = slot432;
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
 
-                           n11 += -1;
-                           stack2 = playerInventory.getStack(n11);
-                           if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                              n12 = stack2.getMaxCount();
-                              n13 = stack2.getCount();
-                              if (n13 < n12) {
-                                 n14 = n12 - n13;
-                                 n6 -= n14;
-                                 if (n6 <= 0) {
+                           slot432 += -1;
+                           slot433 = playerInventory.getStack(slot432);
+                           if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                              slot434 = slot433.getMaxCount();
+                              slot435 = slot433.getCount();
+                              if (slot435 < slot434) {
+                                 slot436 = slot434 - slot435;
+                                 slot426 -= slot436;
+                                 if (slot426 <= 0) {
                                     break label276;
                                  }
                               }
                            }
                         }
 
-                        n11 += -1;
-                        stack2 = playerInventory.getStack(n11);
-                        if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                           n12 = stack2.getMaxCount();
-                           n13 = stack2.getCount();
-                           if (n13 < n12) {
-                              n14 = n12 - n13;
-                              n6 -= n14;
-                              if (n6 <= 0) {
+                        slot432 += -1;
+                        slot433 = playerInventory.getStack(slot432);
+                        if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                           slot434 = slot433.getMaxCount();
+                           slot435 = slot433.getCount();
+                           if (slot435 < slot434) {
+                              slot436 = slot434 - slot435;
+                              slot426 -= slot436;
+                              if (slot426 <= 0) {
                                  break label276;
                               }
                            }
@@ -632,32 +632,32 @@ public class ChestStealer extends ClientModule {
 
                         label201:
                         while (true) {
-                           n8 += 2;
-                           if (n8 >= h.length) {
+                           slot428 += 2;
+                           if (slot428 >= module99.length) {
                               break;
                            }
 
-                           n9 = h[n8];
-                           n10 = h[n8 + 1];
-                           if (n9 > n10) {
-                              b3 = -1;
+                           slot429 = module99[slot428];
+                           slot430 = module99[slot428 + 1];
+                           if (slot429 > slot430) {
+                              slot437 = -1;
                            } else {
-                              b3 = 1;
+                              slot437 = 1;
                            }
 
-                           b2 = b3;
+                           slot431 = slot437;
 
-                           for (int n19 = n9; n19 != n10 + b2; n19 += b2) {
+                           for (int slot440 = slot429; slot440 != slot430 + slot431; slot440 += slot431) {
                               PlayerInventory playerInventory2 = playerInventory;
-                              int n20 = n19;
-                              stack2 = playerInventory2.getStack(n20);
-                              if (!stack2.isEmpty() && ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                                 n12 = stack2.getMaxCount();
-                                 n13 = stack2.getCount();
-                                 if (n13 < n12) {
-                                    n14 = n12 - n13;
-                                    n6 -= n14;
-                                    if (n6 <= 0) {
+                              int slot441 = slot440;
+                              slot433 = playerInventory2.getStack(slot441);
+                              if (!slot433.isEmpty() && ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                                 slot434 = slot433.getMaxCount();
+                                 slot435 = slot433.getCount();
+                                 if (slot435 < slot434) {
+                                    slot436 = slot434 - slot435;
+                                    slot426 -= slot436;
+                                    if (slot426 <= 0) {
                                        break label201;
                                     }
                                  }
@@ -666,467 +666,467 @@ public class ChestStealer extends ClientModule {
                         }
                      }
 
-                     ClientPlayerEntity player2 = client.player;
+                     ClientPlayerEntity slot442 = client.player;
                      SlotActionType slotActionType = SlotActionType.QUICK_MOVE;
-                     int n21 = slot2.id;
-                     client.interactionManager.clickSlot(n, n21, 0, slotActionType, (PlayerEntity)player2);
-                     if (n2 < n4 && n6 > 0 && n5 > n2) {
-                        n8 = Kw(n3, n7) - 36;
-                        ClientPlayerEntity player3 = client.player;
+                     int slot443 = slot421.id;
+                     client.interactionManager.clickSlot(slot420, slot443, 0, slotActionType, (PlayerEntity)slot442);
+                     if (slot422 < slot424 && slot426 > 0 && slot425 > slot422) {
+                        slot428 = getSlot4(slot423, slot427) - 36;
+                        ClientPlayerEntity slot444 = client.player;
                         SlotActionType slotActionType2 = SlotActionType.QUICK_MOVE;
-                        client.interactionManager.clickSlot(n, n8, 0, slotActionType2, (PlayerEntity)player3);
+                        client.interactionManager.clickSlot(slot420, slot428, 0, slotActionType2, (PlayerEntity)slot444);
                      }
 
-                     return n5;
+                     return slot425;
                   }
 
-                  ClientPlayerEntity player4 = client.player;
+                  ClientPlayerEntity slot445 = client.player;
                   SlotActionType slotActionType3 = SlotActionType.QUICK_MOVE;
-                  int n22 = slot2.id;
-                  client.interactionManager.clickSlot(n, n22, 0, slotActionType3, (PlayerEntity)player4);
-                  if (n2 < n4 && n6 > 0 && n5 > n2) {
+                  int slot446 = slot421.id;
+                  client.interactionManager.clickSlot(slot420, slot446, 0, slotActionType3, (PlayerEntity)slot445);
+                  if (slot422 < slot424 && slot426 > 0 && slot425 > slot422) {
                   }
 
-                  return n5;
+                  return slot425;
                }
 
-               n15 = 1872346888;
-               n17 = -1909193605;
-               n16 = 1758443437;
+               itemStack32 = 1872346888;
+               itemStack34 = -1909193605;
+               itemStack33 = 1758443437;
                break label273;
             }
 
-            n15 = 1784773422;
-            n17 = -880499413;
-            n16 = 1832350603;
+            itemStack32 = 1784773422;
+            itemStack34 = -880499413;
+            itemStack33 = 1832350603;
             break label273;
          }
 
-         n15 = -1797846654;
-         n17 = -730123719;
-         n16 = 1758443437;
+         itemStack32 = -1797846654;
+         itemStack34 = -730123719;
+         itemStack33 = 1758443437;
       }
 
       while (true) {
-         int temp2 = n16;
-         if (n17 == 0) {
-            n16 *= 1184802991;
+         int value106 = itemStack33;
+         if (itemStack34 == 0) {
+            itemStack33 *= 1184802991;
          }
 
-         switch (n15 ^ temp2) {
+         switch (itemStack32 ^ value106) {
             case -1891627375:
-               flag = true;
-               n15 = -1797846654;
-               n17 = -730123719;
-               n16 = 1758443437;
+               isSlot35 = true;
+               itemStack32 = -1797846654;
+               itemStack34 = -730123719;
+               itemStack33 = 1758443437;
                break;
             case -1681669833:
-               if (n2 < n4) {
-                  if (n6 > 0) {
-                     if (n5 > n2) {
-                        if (n7 != -1) {
-                           int n23 = n16 * -1265029889;
-                           n15 = -2139122384;
-                           n17 = -716693103;
-                           n16 = n23;
+               if (slot422 < slot424) {
+                  if (slot426 > 0) {
+                     if (slot425 > slot422) {
+                        if (slot427 != -1) {
+                           int value107 = itemStack33 * -1265029889;
+                           itemStack32 = -2139122384;
+                           itemStack34 = -716693103;
+                           itemStack33 = value107;
                         } else {
-                           n15 = -1890053286;
-                           n17 = 1619510463;
-                           n16 = 1933618549;
+                           itemStack32 = -1890053286;
+                           itemStack34 = 1619510463;
+                           itemStack33 = 1933618549;
                         }
                      } else {
-                        n15 = 1947641296;
-                        n17 = 842656509;
-                        n16 = 1933618549;
+                        itemStack32 = 1947641296;
+                        itemStack34 = 842656509;
+                        itemStack33 = 1933618549;
                      }
                   } else {
-                     n15 = -1890053286;
-                     n17 = 1619510463;
-                     n16 = 1933618549;
+                     itemStack32 = -1890053286;
+                     itemStack34 = 1619510463;
+                     itemStack33 = 1933618549;
                   }
                } else {
-                  n15 = -1890053286;
-                  n17 = 1619510463;
-                  n16 = 1933618549;
+                  itemStack32 = -1890053286;
+                  itemStack34 = 1619510463;
+                  itemStack33 = 1933618549;
                }
                break;
             case -1435283205:
-               n8 = Kw(n3, n7) - 36;
-               int n24 = n16 * 585003145;
-               n15 = -1737534954;
-               n17 = -1962847539;
-               n16 = n24;
+               slot428 = getSlot4(slot423, slot427) - 36;
+               int value108 = itemStack33 * 585003145;
+               itemStack32 = -1737534954;
+               itemStack34 = -1962847539;
+               itemStack33 = value108;
                break;
             case -1330370399:
-               n10 = h[n8 + 1];
-               int n25 = n16 * 1390412519;
-               n15 = -1515763792;
-               n17 = -2004722769;
-               n16 = n25;
+               slot430 = module99[slot428 + 1];
+               int slot447 = itemStack33 * 1390412519;
+               itemStack32 = -1515763792;
+               itemStack34 = -2004722769;
+               itemStack33 = slot447;
                break;
             case -1088704837:
                playerInventory = client.player.getInventory();
-               int n26 = n16 * 1060458069;
-               n15 = 524900592;
-               n17 = -231452835;
-               n16 = n26;
+               int slot448 = itemStack33 * 1060458069;
+               itemStack32 = 524900592;
+               itemStack34 = -231452835;
+               itemStack33 = slot448;
                break;
             case -1081418463:
-               n11 += b2;
-               n15 = -1386647874;
-               n17 = 110390631;
-               n16 = 1363267729;
+               slot432 += slot431;
+               itemStack32 = -1386647874;
+               itemStack34 = 110390631;
+               itemStack33 = 1363267729;
                break;
             case -867527713:
-               if (flag) {
-                  int n27 = n16 * -332547795;
-                  n15 = 1984776780;
-                  n17 = 893420519;
-                  n16 = n27;
+               if (isSlot35) {
+                  int value109 = itemStack33 * -332547795;
+                  itemStack32 = 1984776780;
+                  itemStack34 = 893420519;
+                  itemStack33 = value109;
                } else {
-                  n15 = -1665069668;
-                  n17 = 1074625963;
-                  n16 = 1624880051;
+                  itemStack32 = -1665069668;
+                  itemStack34 = 1074625963;
+                  itemStack33 = 1624880051;
                }
                break;
             case -815422139:
-               n8 += 2;
-               n15 = 1952254558;
-               n17 = 234141669;
-               n16 = 1930101499;
+               slot428 += 2;
+               itemStack32 = 1952254558;
+               itemStack34 = 234141669;
+               itemStack33 = 1930101499;
                break;
             case -794832413:
-               flag = true;
-               int n28 = n16 * -491905479;
-               n15 = 1809295994;
-               n17 = -514805119;
-               n16 = n28;
+               isSlot35 = true;
+               int itemStack35 = itemStack33 * -491905479;
+               itemStack32 = 1809295994;
+               itemStack34 = -514805119;
+               itemStack33 = itemStack35;
                break;
             case -734992683:
-               n12 = stack2.getMaxCount();
-               int n29 = n16 * -52533899;
-               n15 = 490347974;
-               n17 = 1549297197;
-               n16 = n29;
+               slot434 = slot433.getMaxCount();
+               int itemStack36 = itemStack33 * -52533899;
+               itemStack32 = 490347974;
+               itemStack34 = 1549297197;
+               itemStack33 = itemStack36;
                break;
             case -578123683:
-               n15 = 114594094;
-               n17 = 204128671;
-               n16 = 1147516387;
+               itemStack32 = 114594094;
+               itemStack34 = 204128671;
+               itemStack33 = 1147516387;
                break;
             case -454139965:
-               n7 = n11;
-               int n30 = n16 * 1895981243;
-               n15 = 37416080;
-               n17 = 1145528623;
-               n16 = n30;
+               slot427 = slot432;
+               int itemStack37 = itemStack33 * 1895981243;
+               itemStack32 = 37416080;
+               itemStack34 = 1145528623;
+               itemStack33 = itemStack37;
                break;
             case -395578683:
-               n13 = stack2.getCount();
-               int n31 = n16 * -1083101741;
-               n15 = -1448153424;
-               n17 = 1762948955;
-               n16 = n31;
+               slot435 = slot433.getCount();
+               int itemStack38 = itemStack33 * -1083101741;
+               itemStack32 = -1448153424;
+               itemStack34 = 1762948955;
+               itemStack33 = itemStack38;
                break;
             case -344636447:
-               flag = false;
-               int n32 = n16 * -1933551547;
-               n15 = 530424394;
-               n17 = 1781711775;
-               n16 = n32;
+               isSlot35 = false;
+               int itemStack39 = itemStack33 * -1933551547;
+               itemStack32 = 530424394;
+               itemStack34 = 1781711775;
+               itemStack33 = itemStack39;
                break;
             case -231112957:
-               b2 = b3;
-               int n33 = n16 * 1423248087;
-               n15 = 1882123398;
-               n17 = 153693081;
-               n16 = n33;
+               slot431 = slot437;
+               int itemStack40 = itemStack33 * 1423248087;
+               itemStack32 = 1882123398;
+               itemStack34 = 153693081;
+               itemStack33 = itemStack40;
                break;
             case -192841641:
-               if (ItemStack.areItemsAndComponentsEqual(stack2, stack)) {
-                  int n34 = n16 * 1053130813;
-                  n15 = 522830332;
-                  n17 = 44248631;
-                  n16 = n34;
+               if (ItemStack.areItemsAndComponentsEqual(slot433, stack)) {
+                  int itemStack41 = itemStack33 * 1053130813;
+                  itemStack32 = 522830332;
+                  itemStack34 = 44248631;
+                  itemStack33 = itemStack41;
                } else {
-                  n15 = 1872346888;
-                  n17 = -1909193605;
-                  n16 = 1758443437;
+                  itemStack32 = 1872346888;
+                  itemStack34 = -1909193605;
+                  itemStack33 = 1758443437;
                }
                break;
             case -167995291:
-               n5 = stack.getCount();
-               int n35 = n16 * 102806285;
-               n15 = -1077965908;
-               n17 = 1113052027;
-               n16 = n35;
+               slot425 = stack.getCount();
+               int itemStack42 = itemStack33 * 102806285;
+               itemStack32 = -1077965908;
+               itemStack34 = 1113052027;
+               itemStack33 = itemStack42;
                break;
             case -132513853:
-               if (n11 != n10 + b2) {
-                  int n36 = n16 * 1534093679;
-                  n15 = -1732352162;
-                  n17 = -1990437219;
-                  n16 = n36;
+               if (slot432 != slot430 + slot431) {
+                  int itemStack43 = itemStack33 * 1534093679;
+                  itemStack32 = -1732352162;
+                  itemStack34 = -1990437219;
+                  itemStack33 = itemStack43;
                } else {
-                  n15 = 788080756;
-                  n17 = 723863007;
-                  n16 = 1816661177;
+                  itemStack32 = 788080756;
+                  itemStack34 = 723863007;
+                  itemStack33 = 1816661177;
                }
                break;
             case -65487313:
-               int n37 = -179440742
-                  + 1540184047 * (n17 & n17 ^ (n17 | n17) | n17)
-                  + -196784744 * n17
-                  + 1950433210 * (n17 & ~n17)
-                  + 1499530277 * (~n17 & (n17 ^ n17 | n17 | n17))
-                  + -2075659194 * ~n17
-                  + 1867944477 * (n17 ^ n17)
-                  + -829968173 * n17
-                  + -544303838 * (n17 | n17 & (n17 ^ n17))
-                  + 1594960966 * ~(~n17 ^ (n17 | n17))
-                  + 267198083 * (n17 & (n17 | n17) & ~n17 & (n17 ^ n17))
-                  + -2098498806 * n17
-                  + 53712320 * (~(~n17) ^ n17 & n17 & ~n17);
-               n15 = -730037511
-                  + -1566493769 * n37
-                  + -337586211 * ~(n17 & n37 | n17)
-                  + 1027294877 * ((n17 | n37) & (n37 | n37) & n37)
-                  + -523714664 * (n17 ^ (n17 | ~n37))
-                  + 257465978 * (n37 ^ (n37 ^ n17 | n17 | n17))
-                  + 1561077575 * n37
-                  + -985837008 * n17
-                  + -1243792109 * ~(n37 & n37 ^ n17 ^ n17)
-                  + 539955538 * (~(n17 & n37) & ~n37)
-                  + 2045537379 * ((n37 | n17) ^ (n17 | n17) ^ ~n17 & n17)
-                  + -1601179121 * ~(~n17)
-                  + 1468249277 * (n17 & ~n37);
-               n17 = 0;
+               int value110 = -179440742
+                  + 1540184047 * (itemStack34 & itemStack34 ^ (itemStack34 | itemStack34) | itemStack34)
+                  + -196784744 * itemStack34
+                  + 1950433210 * (itemStack34 & ~itemStack34)
+                  + 1499530277 * (~itemStack34 & (itemStack34 ^ itemStack34 | itemStack34 | itemStack34))
+                  + -2075659194 * ~itemStack34
+                  + 1867944477 * (itemStack34 ^ itemStack34)
+                  + -829968173 * itemStack34
+                  + -544303838 * (itemStack34 | itemStack34 & (itemStack34 ^ itemStack34))
+                  + 1594960966 * ~(~itemStack34 ^ (itemStack34 | itemStack34))
+                  + 267198083 * (itemStack34 & (itemStack34 | itemStack34) & ~itemStack34 & (itemStack34 ^ itemStack34))
+                  + -2098498806 * itemStack34
+                  + 53712320 * (~(~itemStack34) ^ itemStack34 & itemStack34 & ~itemStack34);
+               itemStack32 = -730037511
+                  + -1566493769 * value110
+                  + -337586211 * ~(itemStack34 & value110 | itemStack34)
+                  + 1027294877 * ((itemStack34 | value110) & (value110 | value110) & value110)
+                  + -523714664 * (itemStack34 ^ (itemStack34 | ~value110))
+                  + 257465978 * (value110 ^ (value110 ^ itemStack34 | itemStack34 | itemStack34))
+                  + 1561077575 * value110
+                  + -985837008 * itemStack34
+                  + -1243792109 * ~(value110 & value110 ^ itemStack34 ^ itemStack34)
+                  + 539955538 * (~(itemStack34 & value110) & ~value110)
+                  + 2045537379 * ((value110 | itemStack34) ^ (itemStack34 | itemStack34) ^ ~itemStack34 & itemStack34)
+                  + -1601179121 * ~(~itemStack34)
+                  + 1468249277 * (itemStack34 & ~value110);
+               itemStack34 = 0;
                break;
             case 35034029:
                return 0;
             case 56861529:
-               if (n6 <= 0) {
-                  int n38 = n16 * -516710979;
-                  n15 = 1951342280;
-                  n17 = -1494820905;
-                  n16 = n38;
+               if (slot426 <= 0) {
+                  int value111 = itemStack33 * -516710979;
+                  itemStack32 = 1951342280;
+                  itemStack34 = -1494820905;
+                  itemStack33 = value111;
                } else {
-                  n15 = 1872346888;
-                  n17 = -1909193605;
-                  n16 = 1758443437;
+                  itemStack32 = 1872346888;
+                  itemStack34 = -1909193605;
+                  itemStack33 = 1758443437;
                }
                break;
             case 59842199:
-               n9 = h[n8];
-               int n39 = n16 * 1859980173;
-               n15 = 832893066;
-               n17 = 1217992501;
-               n16 = n39;
+               slot429 = module99[slot428];
+               int value112 = itemStack33 * 1859980173;
+               itemStack32 = 832893066;
+               itemStack34 = 1217992501;
+               itemStack33 = value112;
                break;
             case 123078821:
-               int n40 = -1957139793
-                  + -1798245698 * ~(~n17 ^ n17 & n17)
-                  + 2092486458 * ~(~(n17 & n17))
-                  + -2143270901 * (n17 | (n17 | n17) ^ ~n17)
-                  + -783736601 * ((~n17 | ~n17) & (n17 | n17))
-                  + -625293869 * ((n17 | n17 ^ n17) ^ ~(n17 & n17))
-                  + -1476686720 * n17
-                  + 192835678 * ~(~(n17 & n17))
-                  + 1949835949 * ((~n17 | n17 & n17) ^ n17)
-                  + 69343707 * ~n17
-                  + -1705558982 * (n17 | ~n17 & n17)
-                  + 1147695981 * ((n17 | n17) & (n17 ^ n17) & n17)
-                  + 1378864074 * (~n17 & (n17 ^ n17) ^ ~(n17 | n17));
-               n15 = 1770607374
-                  + -1693832214 * ~(~n17 | ~n40)
-                  + 1248624586 * ~(n17 | n40)
-                  + 941527888 * ((n40 | n40 | n40 | n40) ^ (~n17 | n40))
-                  + -143784462 * ~((n17 ^ n40) & (n17 ^ n40))
-                  + -1132568126 * ((n17 | n17) & n40 & n17 | ~(n40 & n40))
-                  + 1347268562 * (~n40 | n17 & n17 ^ n17 ^ n40)
-                  + 1188334447 * n40
-                  + -844114154 * ~(n17 & n40 | n40 | n17)
-                  + 699807440 * (n40 & n40 | ~n40 | ~(~n40))
-                  + -1118648714 * (n40 | n40 & ~n17)
-                  + 1767930942 * (n40 & n17 & n40 & n40 | n17 & n40 & n40)
-                  + 1202253859 * n17;
-               n17 = 0;
+               int value113 = -1957139793
+                  + -1798245698 * ~(~itemStack34 ^ itemStack34 & itemStack34)
+                  + 2092486458 * ~(~(itemStack34 & itemStack34))
+                  + -2143270901 * (itemStack34 | (itemStack34 | itemStack34) ^ ~itemStack34)
+                  + -783736601 * ((~itemStack34 | ~itemStack34) & (itemStack34 | itemStack34))
+                  + -625293869 * ((itemStack34 | itemStack34 ^ itemStack34) ^ ~(itemStack34 & itemStack34))
+                  + -1476686720 * itemStack34
+                  + 192835678 * ~(~(itemStack34 & itemStack34))
+                  + 1949835949 * ((~itemStack34 | itemStack34 & itemStack34) ^ itemStack34)
+                  + 69343707 * ~itemStack34
+                  + -1705558982 * (itemStack34 | ~itemStack34 & itemStack34)
+                  + 1147695981 * ((itemStack34 | itemStack34) & (itemStack34 ^ itemStack34) & itemStack34)
+                  + 1378864074 * (~itemStack34 & (itemStack34 ^ itemStack34) ^ ~(itemStack34 | itemStack34));
+               itemStack32 = 1770607374
+                  + -1693832214 * ~(~itemStack34 | ~value113)
+                  + 1248624586 * ~(itemStack34 | value113)
+                  + 941527888 * ((value113 | value113 | value113 | value113) ^ (~itemStack34 | value113))
+                  + -143784462 * ~((itemStack34 ^ value113) & (itemStack34 ^ value113))
+                  + -1132568126 * ((itemStack34 | itemStack34) & value113 & itemStack34 | ~(value113 & value113))
+                  + 1347268562 * (~value113 | itemStack34 & itemStack34 ^ itemStack34 ^ value113)
+                  + 1188334447 * value113
+                  + -844114154 * ~(itemStack34 & value113 | value113 | itemStack34)
+                  + 699807440 * (value113 & value113 | ~value113 | ~(~value113))
+                  + -1118648714 * (value113 | value113 & ~itemStack34)
+                  + 1767930942 * (value113 & itemStack34 & value113 & value113 | itemStack34 & value113 & value113)
+                  + 1202253859 * itemStack34;
+               itemStack34 = 0;
                break;
             case 130340931:
-               n8 = 0;
-               int n41 = n16 * -1056331367;
-               n15 = 1952254558;
-               n17 = 234141669;
-               n16 = n41;
+               slot428 = 0;
+               int itemStack44 = itemStack33 * -1056331367;
+               itemStack32 = 1952254558;
+               itemStack34 = 234141669;
+               itemStack33 = itemStack44;
                break;
             case 364016959:
-               if (stack2.isEmpty()) {
-                  int n42 = n16 * -1454961733;
-                  n15 = 175562838;
-                  n17 = -368988601;
-                  n16 = n42;
+               if (slot433.isEmpty()) {
+                  int itemStack45 = itemStack33 * -1454961733;
+                  itemStack32 = 175562838;
+                  itemStack34 = -368988601;
+                  itemStack33 = itemStack45;
                } else {
-                  n15 = 1784773422;
-                  n17 = -880499413;
-                  n16 = 1832350603;
+                  itemStack32 = 1784773422;
+                  itemStack34 = -880499413;
+                  itemStack33 = 1832350603;
                }
                break;
             case 477001137:
-               if (n13 < n12) {
-                  int n43 = n16 * 789206345;
-                  n15 = 641478580;
-                  n17 = -940204315;
-                  n16 = n43;
+               if (slot435 < slot434) {
+                  int value114 = itemStack33 * 789206345;
+                  itemStack32 = 641478580;
+                  itemStack34 = -940204315;
+                  itemStack33 = value114;
                } else {
-                  n15 = -1797846654;
-                  n17 = -730123719;
-                  n16 = 1758443437;
+                  itemStack32 = -1797846654;
+                  itemStack34 = -730123719;
+                  itemStack33 = 1758443437;
                }
                break;
             case 529558563:
-               b3 = 1;
-               int n44 = n16 * 419585413;
-               n15 = -1745989932;
-               n17 = 420285837;
-               n16 = n44;
+               slot437 = 1;
+               int index203 = itemStack33 * 419585413;
+               itemStack32 = -1745989932;
+               itemStack34 = 420285837;
+               itemStack33 = index203;
                break;
             case 546241753:
-               if (n8 < h.length) {
-                  int n45 = n16 * -1777522599;
-                  n15 = 696365056;
-                  n17 = -308763207;
-                  n16 = n45;
+               if (slot428 < module99.length) {
+                  int index204 = itemStack33 * -1777522599;
+                  itemStack32 = 696365056;
+                  itemStack34 = -308763207;
+                  itemStack33 = index204;
                } else {
-                  n15 = 114594094;
-                  n17 = 204128671;
-                  n16 = 1147516387;
+                  itemStack32 = 114594094;
+                  itemStack34 = 204128671;
+                  itemStack33 = 1147516387;
                }
                break;
             case 650116301:
-               n6 = n5;
-               int n46 = n16 * -1044935981;
-               n15 = 1656214162;
-               n17 = 378517797;
-               n16 = n46;
+               slot426 = slot425;
+               int value115 = itemStack33 * -1044935981;
+               itemStack32 = 1656214162;
+               itemStack34 = 378517797;
+               itemStack33 = value115;
                break;
             case 718096367:
-               if (n7 == -1) {
-                  int n47 = n16 * -534213083;
-                  n15 = 1582510796;
-                  n17 = -1218568355;
-                  n16 = n47;
+               if (slot427 == -1) {
+                  int value116 = itemStack33 * -534213083;
+                  itemStack32 = 1582510796;
+                  itemStack34 = -1218568355;
+                  itemStack33 = value116;
                } else {
-                  n15 = 712938336;
-                  n17 = 2134672751;
-                  n16 = 1758443437;
+                  itemStack32 = 712938336;
+                  itemStack34 = 2134672751;
+                  itemStack33 = 1758443437;
                }
                break;
             case 720599151:
-               n14 = n12 - n13;
-               int n48 = n16 * 495495737;
-               n15 = -1808987248;
-               n17 = -2018086173;
-               n16 = n48;
+               slot436 = slot434 - slot435;
+               int value117 = itemStack33 * 495495737;
+               itemStack32 = -1808987248;
+               itemStack34 = -2018086173;
+               itemStack33 = value117;
                break;
             case 790658637:
-               n11 = n9;
-               int n49 = n16 * 1474742965;
-               n15 = 334558300;
-               n17 = 584309409;
-               n16 = n49;
+               slot432 = slot429;
+               int value118 = itemStack33 * 1474742965;
+               itemStack32 = 334558300;
+               itemStack34 = 584309409;
+               itemStack33 = value118;
                break;
             case 805860479:
-               return n5;
+               return slot425;
             case 995810773:
-               n7 = -1;
-               int n50 = n16 * -2064280099;
-               n15 = -1237723590;
-               n17 = 512258433;
-               n16 = n50;
+               slot427 = -1;
+               int value119 = itemStack33 * -2064280099;
+               itemStack32 = -1237723590;
+               itemStack34 = 512258433;
+               itemStack33 = value119;
                break;
             case 1078959977:
-               n6 -= n14;
-               int n51 = n16 * -1407814327;
-               n15 = -1789831818;
-               n17 = -116759857;
-               n16 = n51;
+               slot426 -= slot436;
+               int value120 = itemStack33 * -1407814327;
+               itemStack32 = -1789831818;
+               itemStack34 = -116759857;
+               itemStack33 = value120;
                break;
             case 1118905549:
-               int n52 = -923903913
-                  + 930302606 * (~(n17 & n17) & (n17 & n17 ^ ~n17))
-                  + 4186653 * ((n17 ^ n17) & n17 | n17 ^ n17 & n17)
-                  + -535732442 * (~n17 ^ n17 ^ ~n17)
-                  + -2141560813 * (n17 ^ (n17 ^ n17) & n17)
-                  + 245776421 * ((n17 & n17 | n17 ^ n17) & ~n17 & (n17 | n17))
-                  + 1105761665 * ((n17 ^ n17) & n17 | ~(n17 ^ n17))
-                  + -274775339 * (n17 | n17 | n17 | n17 ^ n17 | n17)
-                  + 427904778 * (n17 & n17 | n17 | n17 ^ n17 ^ n17)
-                  + -642935898 * (n17 & n17 & (n17 ^ n17) | n17 & n17 | n17 | n17)
-                  + -1261424770 * (~n17 | (n17 | n17) ^ (n17 | n17))
-                  + -754980768 * n17
-                  + -704008978 * n17;
-               n15 = -292351992
-                  + 357318966 * ((n52 ^ n52 | n17 ^ n52) ^ n17 & n52 ^ (n52 | n52))
-                  + 977759063 * ~(n17 ^ n17 | n52 ^ n17)
-                  + -214630599 * (n52 | n17 ^ n17 | n17 | n17)
-                  + 803123218 * (~n52 ^ ~n52 | n52)
-                  + 453515667 * n17
-                  + 19871995 * ~(~n17)
-                  + -633814057 * (n52 ^ (n17 | n17) ^ (n17 | n17))
-                  + -911869489 * ((~n17 ^ n52 ^ n17) & (n52 ^ n52 ^ n17))
-                  + -332170333 * ((n52 & n17 | n17 ^ n17) & n52 & n52 & n17)
-                  + 1369448415 * ~(~(~n52))
-                  + 1902438379 * (~n17 ^ (n17 | n52) ^ ~n52 & n52)
-                  + 1273552524 * n17;
-               n17 = 0;
+               int value121 = -923903913
+                  + 930302606 * (~(itemStack34 & itemStack34) & (itemStack34 & itemStack34 ^ ~itemStack34))
+                  + 4186653 * ((itemStack34 ^ itemStack34) & itemStack34 | itemStack34 ^ itemStack34 & itemStack34)
+                  + -535732442 * (~itemStack34 ^ itemStack34 ^ ~itemStack34)
+                  + -2141560813 * (itemStack34 ^ (itemStack34 ^ itemStack34) & itemStack34)
+                  + 245776421 * ((itemStack34 & itemStack34 | itemStack34 ^ itemStack34) & ~itemStack34 & (itemStack34 | itemStack34))
+                  + 1105761665 * ((itemStack34 ^ itemStack34) & itemStack34 | ~(itemStack34 ^ itemStack34))
+                  + -274775339 * (itemStack34 | itemStack34 | itemStack34 | itemStack34 ^ itemStack34 | itemStack34)
+                  + 427904778 * (itemStack34 & itemStack34 | itemStack34 | itemStack34 ^ itemStack34 ^ itemStack34)
+                  + -642935898 * (itemStack34 & itemStack34 & (itemStack34 ^ itemStack34) | itemStack34 & itemStack34 | itemStack34 | itemStack34)
+                  + -1261424770 * (~itemStack34 | (itemStack34 | itemStack34) ^ (itemStack34 | itemStack34))
+                  + -754980768 * itemStack34
+                  + -704008978 * itemStack34;
+               itemStack32 = -292351992
+                  + 357318966 * ((value121 ^ value121 | itemStack34 ^ value121) ^ itemStack34 & value121 ^ (value121 | value121))
+                  + 977759063 * ~(itemStack34 ^ itemStack34 | value121 ^ itemStack34)
+                  + -214630599 * (value121 | itemStack34 ^ itemStack34 | itemStack34 | itemStack34)
+                  + 803123218 * (~value121 ^ ~value121 | value121)
+                  + 453515667 * itemStack34
+                  + 19871995 * ~(~itemStack34)
+                  + -633814057 * (value121 ^ (itemStack34 | itemStack34) ^ (itemStack34 | itemStack34))
+                  + -911869489 * ((~itemStack34 ^ value121 ^ itemStack34) & (value121 ^ value121 ^ itemStack34))
+                  + -332170333 * ((value121 & itemStack34 | itemStack34 ^ itemStack34) & value121 & value121 & itemStack34)
+                  + 1369448415 * ~(~(~value121))
+                  + 1902438379 * (~itemStack34 ^ (itemStack34 | value121) ^ ~value121 & value121)
+                  + 1273552524 * itemStack34;
+               itemStack34 = 0;
                break;
             case 1256894665:
-               ClientPlayerEntity player5 = client.player;
+               ClientPlayerEntity slot449 = client.player;
                SlotActionType slotActionType4 = SlotActionType.QUICK_MOVE;
-               int n53 = slot2.id;
-               client.interactionManager.clickSlot(n, n53, 0, slotActionType4, (PlayerEntity)player5);
-               int n54 = n16 * 739134873;
-               n15 = 1316629194;
-               n17 = -2109563729;
-               n16 = n54;
+               int slot450 = slot421.id;
+               client.interactionManager.clickSlot(slot420, slot450, 0, slotActionType4, (PlayerEntity)slot449);
+               int slot451 = itemStack33 * 739134873;
+               itemStack32 = 1316629194;
+               itemStack34 = -2109563729;
+               itemStack33 = slot451;
                break;
             case 1317445529:
                PlayerInventory playerInventory3 = playerInventory;
-               int n55 = n11;
-               stack2 = playerInventory3.getStack(n55);
-               int n56 = n16 * 306199697;
-               n15 = 1143372554;
-               n17 = 246462583;
-               n16 = n56;
+               int slot452 = slot432;
+               slot433 = playerInventory3.getStack(slot452);
+               int slot453 = itemStack33 * 306199697;
+               itemStack32 = 1143372554;
+               itemStack34 = 246462583;
+               itemStack33 = slot453;
                break;
             case 1337763457:
-               ClientPlayerEntity player6 = client.player;
+               ClientPlayerEntity slot454 = client.player;
                SlotActionType slotActionType5 = SlotActionType.QUICK_MOVE;
-               int n57 = n8;
-               client.interactionManager.clickSlot(n, n57, 0, slotActionType5, (PlayerEntity)player6);
-               int n58 = n16 * 1620274163;
-               n15 = 837913016;
-               n17 = -926911255;
-               n16 = n58;
+               int slot455 = slot428;
+               client.interactionManager.clickSlot(slot420, slot455, 0, slotActionType5, (PlayerEntity)slot454);
+               int slot456 = itemStack33 * 1620274163;
+               itemStack32 = 837913016;
+               itemStack34 = -926911255;
+               itemStack33 = slot456;
                break;
             case 1928444805:
-               if (n9 > n10) {
-                  b3 = -1;
-                  n15 = 1822488670;
-                  n17 = -878567153;
-                  n16 = 1811345659;
+               if (slot429 > slot430) {
+                  slot437 = -1;
+                  itemStack32 = 1822488670;
+                  itemStack34 = -878567153;
+                  itemStack33 = 1811345659;
                } else {
-                  n15 = 784022012;
-                  n17 = 412196065;
-                  n16 = 1812602161;
+                  itemStack32 = 784022012;
+                  itemStack34 = 412196065;
+                  itemStack33 = 1812602161;
                }
                break;
             case 2022194127:
-               n4 = stack.getMaxCount();
-               int n59 = n16 * -1066835509;
-               n15 = -1764518450;
-               n17 = 477423921;
-               n16 = n59;
+               slot424 = stack.getMaxCount();
+               int itemStack46 = itemStack33 * -1066835509;
+               itemStack32 = -1764518450;
+               itemStack34 = 477423921;
+               itemStack33 = itemStack46;
                break;
             default:
                return 0;
@@ -1134,41 +1134,41 @@ public class ChestStealer extends ClientModule {
       }
    }
 
-   private static void Kv(int n, int n2, int n3) {
-      int n4 = client.player.currentScreenHandler.syncId;
-      int n5 = Kw(n, n2);
-      int n6 = Kw(n, n3);
-      ClientPlayerEntity player2 = client.player;
+   private static void getWidget2(int widget352, int widget353, int widget354) {
+      int widget355 = client.player.currentScreenHandler.syncId;
+      int widget356 = getSlot4(widget352, widget353);
+      int widget357 = getSlot4(widget352, widget354);
+      ClientPlayerEntity widget358 = client.player;
       SlotActionType slotActionType = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n4, n5, 0, slotActionType, (PlayerEntity)player2);
-      ClientPlayerEntity player3 = client.player;
+      client.interactionManager.clickSlot(widget355, widget356, 0, slotActionType, (PlayerEntity)widget358);
+      ClientPlayerEntity widget359 = client.player;
       SlotActionType slotActionType2 = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n4, n6, 0, slotActionType2, (PlayerEntity)player3);
-      ClientPlayerEntity player4 = client.player;
+      client.interactionManager.clickSlot(widget355, widget357, 0, slotActionType2, (PlayerEntity)widget359);
+      ClientPlayerEntity widget360 = client.player;
       SlotActionType slotActionType3 = SlotActionType.PICKUP;
-      client.interactionManager.clickSlot(n4, n5, 0, slotActionType3, (PlayerEntity)player4);
+      client.interactionManager.clickSlot(widget355, widget356, 0, slotActionType3, (PlayerEntity)widget360);
    }
 
-   private static int Kw(int n, int n2) {
-      int n3;
-      if (n2 < 9) {
-         n3 = n2 + 27;
+   private static int getSlot4(int slot457, int slot458) {
+      int setting655;
+      if (slot458 < 9) {
+         setting655 = slot458 + 27;
       } else {
-         n3 = n2 - 9;
+         setting655 = slot458 - 9;
       }
 
-      return n + n3;
+      return slot457 + setting655;
    }
 
-   private boolean Kx(Item item2) {
-      return ((ItemListSetting)this.items).al(item2);
+   private boolean isSetting5(Item setting656) {
+      return ((ItemListSetting)this.items).isEvent17(setting656);
    }
 
    private Boolean isPutInVisible() {
-      return (Boolean)this.kit.atx();
+      return (Boolean)this.module100.getValue();
    }
 
    private Boolean isSortVisible() {
-      return (Boolean)this.kit.atx();
+      return (Boolean)this.module100.getValue();
    }
 }

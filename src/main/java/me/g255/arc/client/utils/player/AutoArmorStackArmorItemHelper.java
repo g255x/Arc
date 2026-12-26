@@ -10,63 +10,63 @@ import me.g255.arc.client.model.world.RegistryKeyOption;
 import me.g255.arc.client.module.player.AutoArmor;
 
 public class AutoArmorStackArmorItemHelper implements Comparable {
-   private final int a;
-   private final int b;
+   private final int module155;
+   private final int module156;
    private final ItemStack stack;
    final AutoArmor autoArmor;
 
-   public AutoArmorStackArmorItemHelper(AutoArmor autoArmor2, int n, int n2, ItemStack stack2) {
+   public AutoArmorStackArmorItemHelper(AutoArmor autoArmor2, int module364, int module365, ItemStack module366) {
       this.autoArmor = autoArmor2;
-      this.a = n;
-      this.b = n2;
-      this.stack = stack2;
+      this.module155 = module364;
+      this.module156 = module365;
+      this.stack = module366;
    }
 
-   public int anM(AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper) {
-      if (this.a != autoArmorStackArmorItemHelper.a) {
+   public int computeItemStack7(AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper) {
+      if (this.module155 != autoArmorStackArmorItemHelper.module155) {
          return 0;
       }
 
-      ItemStack stack2 = autoArmorStackArmorItemHelper.getStack();
+      ItemStack itemStack72 = autoArmorStackArmorItemHelper.getStack();
       ArmorItem armorItem = (ArmorItem)this.stack.getItem();
-      ArmorItem armorItem2 = (ArmorItem)stack2.getItem();
-      ArmorMaterial temp = (ArmorMaterial)armorItem.getMaterial().value();
+      ArmorItem armorItem2 = (ArmorItem)itemStack72.getItem();
+      ArmorMaterial itemStack73 = (ArmorMaterial)armorItem.getMaterial().value();
       Type type = armorItem.getType();
-      int n = temp.getProtection(type);
-      ArmorMaterial temp2 = (ArmorMaterial)armorItem2.getMaterial().value();
-      Type type2 = armorItem2.getType();
-      int n2 = n - temp2.getProtection(type2);
-      if (n2 != 0) {
-         return n2;
+      int itemStack74 = itemStack73.getProtection(type);
+      ArmorMaterial itemStack75 = (ArmorMaterial)armorItem2.getMaterial().value();
+      Type itemStack76 = armorItem2.getType();
+      int itemStack77 = itemStack74 - itemStack75.getProtection(itemStack76);
+      if (itemStack77 != 0) {
+         return itemStack77;
       }
 
-      RegistryKey registryKey = ((RegistryKeyOption)this.autoArmor.priority.atx()).aR();
-      if ((Boolean)this.autoArmor.leggingsBlastPriority.atx() && this.a == 2) {
+      RegistryKey registryKey = ((RegistryKeyOption)this.autoArmor.priority.getValue()).createValue28();
+      if ((Boolean)this.autoArmor.leggingsBlastPriority.getValue() && this.module155 == 2) {
          RegistryKey registryKey2 = Enchantments.BLAST_PROTECTION;
-         ItemStack stack3 = this.stack;
-         if (this.autoArmor.u(stack3, registryKey2)) {
+         ItemStack itemStack78 = this.stack;
+         if (this.autoArmor.isSlot20(itemStack78, registryKey2)) {
             return -1;
          }
       }
 
-      if (this.autoArmor.u(this.stack, registryKey)) {
-         byte b2;
-         if (this.autoArmor.u(stack2, registryKey)) {
-            b2 = 0;
+      if (this.autoArmor.isSlot20(this.stack, registryKey)) {
+         byte itemStack79;
+         if (this.autoArmor.isSlot20(itemStack72, registryKey)) {
+            itemStack79 = 0;
          } else {
-            b2 = -1;
+            itemStack79 = -1;
          }
 
-         return b2;
+         return itemStack79;
       } else {
-         byte b3;
-         if (this.autoArmor.u(stack2, registryKey)) {
-            b3 = 1;
+         byte itemStack80;
+         if (this.autoArmor.isSlot20(itemStack72, registryKey)) {
+            itemStack80 = 1;
          } else {
-            b3 = 0;
+            itemStack80 = 0;
          }
 
-         return b3;
+         return itemStack80;
       }
    }
 
@@ -74,16 +74,16 @@ public class AutoArmorStackArmorItemHelper implements Comparable {
       return this.stack;
    }
 
-   public int anO() {
-      return this.a;
+   public int computeItemStack8() {
+      return this.module155;
    }
 
-   public int anP() {
-      return this.b;
+   public int computeItemStack9() {
+      return this.module156;
    }
 
    @Override
-   public int compareTo(Object obj) {
-      return this.anM((AutoArmorStackArmorItemHelper)obj);
+   public int compareTo(Object itemStack81) {
+      return this.computeItemStack7((AutoArmorStackArmorItemHelper)itemStack81);
    }
 }

@@ -6,9 +6,9 @@ public enum AntiCrawlCrawlingMiningMode {
    Always,
    Smart;
 
-   private static final AntiCrawlCrawlingMiningMode[] e = cS();
+   private static final AntiCrawlCrawlingMiningMode[] mineTarget = createMineTarget6();
 
-   private static AntiCrawlCrawlingMiningMode[] cS() {
+   private static AntiCrawlCrawlingMiningMode[] createMineTarget6() {
       return new AntiCrawlCrawlingMiningMode[]{Crawling, Mining, Always, Smart};
    }
 }

@@ -35,7 +35,7 @@ import me.g255.arc.client.mixin.BundlePacketMixin;
 import me.g255.arc.client.module.HitResultWorldHelper;
 import me.g255.arc.client.module.player.BlockPosBoxMultitask;
 import me.g255.arc.client.module.player.Replenish;
-import me.g255.arc.client.utils.UnidentifiedHelper;
+import me.g255.arc.client.utils.SelectedSlotSyncEvent;
 import me.g255.arc.client.utils.player.InventoryTrackerStackHelper;
 import me.g255.arc.client.utils.player.StackSlotHelper;
 import me.g255.arc.client.eventbus.EventBusImpl;
@@ -43,33 +43,33 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class InventoryTracker {
    private final List list = new CopyOnWriteArrayList();
-   private int b = -1;
+   private int module5 = -1;
 
    public InventoryTracker() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
    public void onOnGameJoin(OnGameJoinEvent onGameJoinEvent) {
-      this.JE();
+      this.createEvent21();
    }
 
    @EventListener
    public void onSyncSelectedSlot(SyncSelectedSlotEvent syncSelectedSlotEvent) {
-      if (BlockPosBoxMultitask.alv().awg() && BlockPosBoxMultitask.alv().alx()) {
-         syncSelectedSlotEvent.aim();
+      if (BlockPosBoxMultitask.createSetting74().isEnabled() && BlockPosBoxMultitask.createSetting74().isEvent19()) {
+         syncSelectedSlotEvent.cancel();
       }
    }
 
    @EventListener
-   public void Jy(UnidentifiedHelper unidentifiedHelper) {
-      if (!BlockPosBoxMultitask.alv().awg() || !BlockPosBoxMultitask.alv().alx()) {
+   public void computeEvent22(SelectedSlotSyncEvent unidentifiedHelper) {
+      if (!BlockPosBoxMultitask.createSetting74().isEnabled() || !BlockPosBoxMultitask.createSetting74().isEvent19()) {
          if (Mc.client.player != null) {
-            if (this.b != Mc.client.player.getInventory().selectedSlot) {
-               this.JH(Mc.client.player.getInventory().selectedSlot);
-               ClientPlayerInteractionManager temp = Mc.client.interactionManager;
-               int n = Mc.client.player.getInventory().selectedSlot;
-               temp.lastSelectedSlot = n;
+            if (this.module5 != Mc.client.player.getInventory().selectedSlot) {
+               this.createPacket16(Mc.client.player.getInventory().selectedSlot);
+               ClientPlayerInteractionManager event345 = Mc.client.interactionManager;
+               int event346 = Mc.client.player.getInventory().selectedSlot;
+               event345.lastSelectedSlot = event346;
             }
          }
       }
@@ -77,31 +77,31 @@ public class InventoryTracker {
 
    @EventListener(priority = -9999)
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
-      Packet packet2 = sendImmediatelyEvent.getPacket();
-      if (packet2 instanceof UpdateSelectedSlotC2SPacket) {
-         int n = ((UpdateSelectedSlotC2SPacket)packet2).getSelectedSlot();
-         if (!PlayerInventory.isValidHotbarIndex(n) || this.b == n && HitResultWorldHelper.Sq().SI()) {
-            sendImmediatelyEvent.aim();
+      Packet event347 = sendImmediatelyEvent.getPacket();
+      if (event347 instanceof UpdateSelectedSlotC2SPacket) {
+         int event348 = ((UpdateSelectedSlotC2SPacket)event347).getSelectedSlot();
+         if (!PlayerInventory.isValidHotbarIndex(event348) || this.module5 == event348 && HitResultWorldHelper.getInstance().isSetting11()) {
+            sendImmediatelyEvent.cancel();
             return;
          }
 
-         this.b = n;
+         this.module5 = event348;
       }
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
-      if (!Replenish.ajo() && HitResultWorldHelper.Sq().SI()) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof BundleS2CPacket) {
-            BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)packet2;
+      if (!Replenish.isWidget9() && HitResultWorldHelper.getInstance().isSetting11()) {
+         Packet event349 = channelRead0Event.getPacket();
+         if (event349 instanceof BundleS2CPacket) {
+            BundleS2CPacket bundleS2CPacket = (BundleS2CPacket)event349;
             ArrayList arrayList = new ArrayList();
-            Iterator iterator2 = bundleS2CPacket.getPackets().iterator();
+            Iterator event350 = bundleS2CPacket.getPackets().iterator();
 
-            while (iterator2.hasNext()) {
-               Packet packet3 = (Packet)iterator2.next();
-               if (!(packet3 instanceof ScreenHandlerSlotUpdateS2CPacket)) {
-                  arrayList.add(packet3);
+            while (event350.hasNext()) {
+               Packet event351 = (Packet)event350.next();
+               if (!(event351 instanceof ScreenHandlerSlotUpdateS2CPacket)) {
+                  arrayList.add(event351);
                }
             }
 
@@ -109,31 +109,31 @@ public class InventoryTracker {
          }
 
          if (Mc.client.player != null) {
-            packet2 = channelRead0Event.getPacket();
-            if (packet2 instanceof ScreenHandlerSlotUpdateS2CPacket
+            event349 = channelRead0Event.getPacket();
+            if (event349 instanceof ScreenHandlerSlotUpdateS2CPacket
                && Mc.client.player.currentScreenHandler.syncId == Mc.client.player.playerScreenHandler.syncId) {
-               int n = ((ScreenHandlerSlotUpdateS2CPacket)packet2).getSlot() - 36;
-               if (n < 0 || n > 8) {
+               int event352 = ((ScreenHandlerSlotUpdateS2CPacket)event349).getSlot() - 36;
+               if (event352 < 0 || event352 > 8) {
                   return;
                }
 
-               if (((ScreenHandlerSlotUpdateS2CPacket)packet2).getStack().isEmpty()) {
+               if (((ScreenHandlerSlotUpdateS2CPacket)event349).getStack().isEmpty()) {
                   return;
                }
 
-               Iterator iterator3 = this.list.iterator();
+               Iterator event353 = this.list.iterator();
 
-               while (iterator3.hasNext()) {
-                  InventoryTrackerStackHelper inventoryTrackerStackHelper = (InventoryTrackerStackHelper)iterator3.next();
-                  if (inventoryTrackerStackHelper.QZ() == n || inventoryTrackerStackHelper.QY() == n) {
-                     ItemStack stack = inventoryTrackerStackHelper.QX(n);
+               while (event353.hasNext()) {
+                  InventoryTrackerStackHelper inventoryTrackerStackHelper = (InventoryTrackerStackHelper)event353.next();
+                  if (inventoryTrackerStackHelper.getItemStack() == event352 || inventoryTrackerStackHelper.getTimestamp2() == event352) {
+                     ItemStack stack = inventoryTrackerStackHelper.getTimestamp(event352);
                      if (stack.isEmpty()) {
-                        if (n == inventoryTrackerStackHelper.QY() && this.JX(((ScreenHandlerSlotUpdateS2CPacket)packet2).getStack(), inventoryTrackerStackHelper.QX(inventoryTrackerStackHelper.QZ()))) {
-                           channelRead0Event.aim();
+                        if (event352 == inventoryTrackerStackHelper.getTimestamp2() && this.isSlot2(((ScreenHandlerSlotUpdateS2CPacket)event349).getStack(), inventoryTrackerStackHelper.getTimestamp(inventoryTrackerStackHelper.getItemStack()))) {
+                           channelRead0Event.cancel();
                            break;
                         }
-                     } else if (!this.JX(stack, ((ScreenHandlerSlotUpdateS2CPacket)packet2).getStack())) {
-                        channelRead0Event.aim();
+                     } else if (!this.isSlot2(stack, ((ScreenHandlerSlotUpdateS2CPacket)event349).getStack())) {
+                        channelRead0Event.cancel();
                         break;
                      }
                   }
@@ -146,10 +146,10 @@ public class InventoryTracker {
    @EventListener
    public void onUse(UseEvent useEvent) {
       if (Mc.client.player != null) {
-         if (this.JJ()) {
-            ItemStack stack = this.JV();
+         if (this.isPacket7()) {
+            ItemStack stack = this.computeSlot11();
             if (stack != null) {
-               useEvent.aim();
+               useEvent.cancel();
                useEvent.setStack(stack);
             }
          }
@@ -157,248 +157,248 @@ public class InventoryTracker {
    }
 
    @EventListener
-   public void JC(UpdateDeathEvent updateDeathEvent) {
+   public void setEvent5(UpdateDeathEvent updateDeathEvent) {
       if (updateDeathEvent.getLiving() == Mc.client.player) {
-         this.JI();
+         this.createPacket17();
       }
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      me.g255.arc.client.utils.StallWatchdog.beat();
+      me.g255.arc.client.utils.StallWatchdog.setTimestamp();
       // 重置放置搜索的每 tick 预算，防止指数级递归把渲染线程拖死
       me.g255.arc.client.utils.world.PlacementUtils.resetTickBudget();
-      List temp = this.list;
+      List event354 = this.list;
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object tickPreEvent) {
-            return ((InventoryTrackerStackHelper)tickPreEvent).QW();
+            return ((InventoryTrackerStackHelper)tickPreEvent).isTimestamp();
          }
       };
-      temp.removeIf(predicate);
+      event354.removeIf(predicate);
    }
 
-   public void JE() {
-      this.b = -1;
+   public void createEvent21() {
+      this.module5 = -1;
    }
 
-   public void JF(int n) {
-      int n2 = this.b;
-      if (n2 != n && PlayerInventory.isValidHotbarIndex(n)) {
-         this.JH(n);
+   public void createEvent22(int event355) {
+      int slot4 = this.module5;
+      if (slot4 != event355 && PlayerInventory.isValidHotbarIndex(event355)) {
+         this.createPacket16(event355);
          ItemStack[] stacks = new ItemStack[9];
-         int n3 = 0;
+         int slot5 = 0;
 
          do {
-            ItemStack[] temp = stacks;
-            PlayerInventory temp2 = Mc.client.player.getInventory();
-            int n4 = n3;
-            temp[n3] = temp2.getStack(n4);
-         } while (++n3 < 9);
+            ItemStack[] slot6 = stacks;
+            PlayerInventory slot7 = Mc.client.player.getInventory();
+            int slot8 = slot5;
+            slot6[slot5] = slot7.getStack(slot8);
+         } while (++slot5 < 9);
 
-         List list2 = this.list;
-         InventoryTrackerStackHelper inventoryTrackerStackHelper = new InventoryTrackerStackHelper(stacks, n2, n);
-         list2.add(inventoryTrackerStackHelper);
+         List slot9 = this.list;
+         InventoryTrackerStackHelper inventoryTrackerStackHelper = new InventoryTrackerStackHelper(stacks, slot4, event355);
+         slot9.add(inventoryTrackerStackHelper);
       }
    }
 
-   public void JG(int n) {
-      if (PlayerInventory.isValidHotbarIndex(n)) {
-         int temp = n + 36;
-         ClientPlayerEntity player2 = Mc.client.player;
+   public void createWidget4(int widget118) {
+      if (PlayerInventory.isValidHotbarIndex(widget118)) {
+         int packet17 = widget118 + 36;
+         ClientPlayerEntity packet18 = Mc.client.player;
          SlotActionType slotActionType = SlotActionType.SWAP;
-         int n2 = this.b;
-         int n3 = temp;
-         int n4 = Mc.client.player.playerScreenHandler.syncId;
-         Mc.client.interactionManager.clickSlot(n4, n3, n2, slotActionType, (PlayerEntity)player2);
+         int packet19 = this.module5;
+         int packet20 = packet17;
+         int packet21 = Mc.client.player.playerScreenHandler.syncId;
+         Mc.client.interactionManager.clickSlot(packet21, packet20, packet19, slotActionType, (PlayerEntity)packet18);
       }
    }
 
-   public void JH(int n) {
-      Managers.serverManager.iO('\uf560', new UpdateSelectedSlotC2SPacket(n));
+   public void createPacket16(int packet22) {
+      Managers.serverManager.sendPacket('\uf560', new UpdateSelectedSlotC2SPacket(packet22));
    }
 
-   public void JI() {
-      if (this.JJ()) {
-         this.JF(Mc.client.player.getInventory().selectedSlot);
+   public void createPacket17() {
+      if (this.isPacket7()) {
+         this.createEvent22(Mc.client.player.getInventory().selectedSlot);
       }
    }
 
-   public boolean JJ() {
-      boolean flag;
-      if (Mc.client.player.getInventory().selectedSlot != this.b) {
-         flag = true;
+   public boolean isPacket7() {
+      boolean lastIsPacket;
+      if (Mc.client.player.getInventory().selectedSlot != this.module5) {
+         lastIsPacket = true;
       } else {
-         flag = false;
+         lastIsPacket = false;
       }
 
-      return flag;
+      return lastIsPacket;
    }
 
-   public void JK(int n, int n2) {
-      if (n < 9) {
-         n += 36;
-      } else if (n == 40) {
-         n = 45;
+   public void computeSlot6(int slot10, int slot11) {
+      if (slot10 < 9) {
+         slot10 += 36;
+      } else if (slot10 == 40) {
+         slot10 = 45;
       }
 
-      ClientPlayerEntity player2 = Mc.client.player;
+      ClientPlayerEntity packet23 = Mc.client.player;
       SlotActionType slotActionType = SlotActionType.SWAP;
-      Mc.client.interactionManager.clickSlot(0, n, n2, slotActionType, (PlayerEntity)player2);
+      Mc.client.interactionManager.clickSlot(0, slot10, slot11, slotActionType, (PlayerEntity)packet23);
    }
 
-   public void JL() {
-      Managers.serverManager.iO('\uf560', new CloseHandledScreenC2SPacket(Mc.client.player.currentScreenHandler.syncId));
+   public void createPacket18() {
+      Managers.serverManager.sendPacket('\uf560', new CloseHandledScreenC2SPacket(Mc.client.player.currentScreenHandler.syncId));
    }
 
-   public int JM(int n) {
-      return this.JQ(n, SlotActionType.PICKUP);
+   public int createPacket19(int packet24) {
+      return this.computeWidget2(packet24, SlotActionType.PICKUP);
    }
 
-   public void JN(int n) {
-      this.JQ(n, SlotActionType.QUICK_MOVE);
+   public void createPacket20(int packet25) {
+      this.computeWidget2(packet25, SlotActionType.QUICK_MOVE);
    }
 
-   public void JO(int n) {
-      this.JQ(n, SlotActionType.THROW);
+   public void computeSlot7(int slot12) {
+      this.computeWidget2(slot12, SlotActionType.THROW);
    }
 
-   public int JP() {
-      for (int n = 9; n < 36; n++) {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n2 = n;
-         if (temp.getStack(n2).isEmpty()) {
-            return n;
+   public int computeSlot8() {
+      for (int slot13 = 9; slot13 < 36; slot13++) {
+         PlayerInventory slot14 = Mc.client.player.getInventory();
+         int slot15 = slot13;
+         if (slot14.getStack(slot15).isEmpty()) {
+            return slot13;
          }
       }
 
       return -1;
    }
 
-   public int JQ(int n, SlotActionType slotActionType) {
-      if (n < 0) {
+   public int computeWidget2(int packet26, SlotActionType slotActionType) {
+      if (packet26 < 0) {
          return -1;
       }
 
       ScreenHandler screenHandler = Mc.client.player.currentScreenHandler;
       DefaultedList defaultedList = screenHandler.slots;
-      int n2 = defaultedList.size();
-      ArrayList arrayList = Lists.newArrayListWithCapacity(n2);
-      Iterator iterator2 = defaultedList.iterator();
+      int widget119 = defaultedList.size();
+      ArrayList arrayList = Lists.newArrayListWithCapacity(widget119);
+      Iterator widget120 = defaultedList.iterator();
 
-      while (iterator2.hasNext()) {
-         Slot slot2 = (Slot)iterator2.next();
-         ArrayList temp = arrayList;
-         ItemStack stack = slot2.getStack().copy();
-         temp.add(stack);
+      while (widget120.hasNext()) {
+         Slot widget121 = (Slot)widget120.next();
+         ArrayList widget122 = arrayList;
+         ItemStack stack = widget121.getStack().copy();
+         widget122.add(stack);
       }
 
       ScreenHandler screenHandler2 = screenHandler;
-      ClientPlayerEntity player2 = Mc.client.player;
-      screenHandler2.onSlotClick(n, 0, slotActionType, (PlayerEntity)player2);
+      ClientPlayerEntity widget123 = Mc.client.player;
+      screenHandler2.onSlotClick(packet26, 0, slotActionType, (PlayerEntity)widget123);
       Int2ObjectOpenHashMap int2ObjectOpenHashMap = new Int2ObjectOpenHashMap();
 
-      for (int n3 = 0; n3 < n2; n3++) {
-         ArrayList arrayList2 = arrayList;
-         int n4 = n3;
-         ItemStack stack2 = (ItemStack)arrayList2.get(n4);
+      for (int index59 = 0; index59 < widget119; index59++) {
+         ArrayList widget124 = arrayList;
+         int widget125 = index59;
+         ItemStack packet27 = (ItemStack)widget124.get(widget125);
          DefaultedList defaultedList2 = defaultedList;
-         int n5 = n3;
-         ItemStack stack3;
-         ItemStack stack4 = stack3 = ((Slot)defaultedList2.get(n5)).getStack();
-         if (!ItemStack.areEqual(stack2, stack4)) {
-            int2ObjectOpenHashMap.put(n3, stack3.copy());
+         int packet28 = index59;
+         ItemStack packet29;
+         ItemStack packet30 = packet29 = ((Slot)defaultedList2.get(packet28)).getStack();
+         if (!ItemStack.areEqual(packet27, packet30)) {
+            int2ObjectOpenHashMap.put(index59, packet29.copy());
          }
       }
 
       ClientPlayNetworkHandler network2 = Mc.client.player.networkHandler;
-      ClickSlotC2SPacket clickSlotC2SPacket = new ClickSlotC2SPacket(screenHandler.syncId, screenHandler.getRevision(), n, 0, slotActionType, screenHandler.getCursorStack().copy(), int2ObjectOpenHashMap);
+      ClickSlotC2SPacket clickSlotC2SPacket = new ClickSlotC2SPacket(screenHandler.syncId, screenHandler.getRevision(), packet26, 0, slotActionType, screenHandler.getCursorStack().copy(), int2ObjectOpenHashMap);
       network2.sendPacket((Packet)clickSlotC2SPacket);
       return screenHandler.getRevision();
    }
 
-   public int JR(int n, int n2, SlotActionType slotActionType) {
-      if (n < 0) {
+   public int createPacket21(int packet31, int packet32, SlotActionType slotActionType) {
+      if (packet31 < 0) {
          return -1;
       }
 
       ScreenHandler screenHandler = Mc.client.player.currentScreenHandler;
       DefaultedList defaultedList = screenHandler.slots;
-      int n3 = defaultedList.size();
-      ArrayList arrayList = Lists.newArrayListWithCapacity(n3);
-      Iterator iterator2 = defaultedList.iterator();
+      int widget126 = defaultedList.size();
+      ArrayList arrayList = Lists.newArrayListWithCapacity(widget126);
+      Iterator widget127 = defaultedList.iterator();
 
-      while (iterator2.hasNext()) {
-         Slot slot2 = (Slot)iterator2.next();
-         ArrayList temp = arrayList;
-         ItemStack stack = slot2.getStack().copy();
-         temp.add(stack);
+      while (widget127.hasNext()) {
+         Slot widget128 = (Slot)widget127.next();
+         ArrayList widget129 = arrayList;
+         ItemStack stack = widget128.getStack().copy();
+         widget129.add(stack);
       }
 
       Int2ObjectOpenHashMap int2ObjectOpenHashMap = new Int2ObjectOpenHashMap();
 
-      for (int n4 = 0; n4 < n3; n4++) {
-         ArrayList arrayList2 = arrayList;
-         int n5 = n4;
-         ItemStack stack2 = (ItemStack)arrayList2.get(n5);
+      for (int index60 = 0; index60 < widget126; index60++) {
+         ArrayList slot16 = arrayList;
+         int slot17 = index60;
+         ItemStack packet33 = (ItemStack)slot16.get(slot17);
          DefaultedList defaultedList2 = defaultedList;
-         int n6 = n4;
-         ItemStack stack3;
-         ItemStack stack4 = stack3 = ((Slot)defaultedList2.get(n6)).getStack();
-         if (!ItemStack.areEqual(stack2, stack4)) {
-            int2ObjectOpenHashMap.put(n4, stack3.copy());
+         int packet34 = index60;
+         ItemStack packet35;
+         ItemStack packet36 = packet35 = ((Slot)defaultedList2.get(packet34)).getStack();
+         if (!ItemStack.areEqual(packet33, packet36)) {
+            int2ObjectOpenHashMap.put(index60, packet35.copy());
          }
       }
 
       ClientPlayNetworkHandler network2 = Mc.client.player.networkHandler;
-      ClickSlotC2SPacket clickSlotC2SPacket = new ClickSlotC2SPacket(screenHandler.syncId, screenHandler.getRevision(), n, n2, slotActionType, screenHandler.getCursorStack().copy(), int2ObjectOpenHashMap);
+      ClickSlotC2SPacket clickSlotC2SPacket = new ClickSlotC2SPacket(screenHandler.syncId, screenHandler.getRevision(), packet31, packet32, slotActionType, screenHandler.getCursorStack().copy(), int2ObjectOpenHashMap);
       network2.sendPacket((Packet)clickSlotC2SPacket);
       return screenHandler.getRevision();
    }
 
-   public int JS() {
-      int n;
-      if (this.b != -1) {
-         n = this.b;
+   public int getSelectedSlot() {
+      int packet37;
+      if (this.module5 != -1) {
+         packet37 = this.module5;
       } else {
-         n = Mc.client.player.getInventory().selectedSlot;
+         packet37 = Mc.client.player.getInventory().selectedSlot;
       }
 
-      return n;
+      return packet37;
    }
 
-   public int JT() {
+   public int computeSlot9() {
       return Mc.client.player.getInventory().selectedSlot;
    }
 
-   public void JU(int n) {
-      if (Mc.client.player.getInventory().selectedSlot != n && PlayerInventory.isValidHotbarIndex(n)) {
-         Mc.client.player.getInventory().selectedSlot = n;
-         this.JH(n);
+   public void computeSlot10(int slot18) {
+      if (Mc.client.player.getInventory().selectedSlot != slot18 && PlayerInventory.isValidHotbarIndex(slot18)) {
+         Mc.client.player.getInventory().selectedSlot = slot18;
+         this.createPacket16(slot18);
       }
    }
 
-   public ItemStack JV() {
-      if (Mc.client.player != null && this.JS() != -1) {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n = this.JS();
-         return temp.getStack(n);
+   public ItemStack computeSlot11() {
+      if (Mc.client.player != null && this.getSelectedSlot() != -1) {
+         PlayerInventory slot19 = Mc.client.player.getInventory();
+         int slot20 = this.getSelectedSlot();
+         return slot19.getStack(slot20);
       } else {
          return null;
       }
    }
 
-   public ItemStack JW() {
-      if (Mc.client.player != null && this.JS() != -1) {
-         PlayerInventory temp = Mc.client.player.getInventory();
-         int n = this.JS();
-         return temp.getStack(n);
+   public ItemStack computeSlot12() {
+      if (Mc.client.player != null && this.getSelectedSlot() != -1) {
+         PlayerInventory slot21 = Mc.client.player.getInventory();
+         int slot22 = this.getSelectedSlot();
+         return slot21.getStack(slot22);
       } else {
          return Mc.client.player.getMainHandStack();
       }
    }
 
-   private boolean JX(ItemStack stack, ItemStack stack2) {
-      return ItemStack.areItemsAndComponentsEqual(stack, stack2);
+   private boolean isSlot2(ItemStack stack, ItemStack slot23) {
+      return ItemStack.areItemsAndComponentsEqual(stack, slot23);
    }
 }

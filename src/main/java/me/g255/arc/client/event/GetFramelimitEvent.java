@@ -1,17 +1,17 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class GetFramelimitEvent extends Event {
-   private int a;
-   public static boolean gk;
+   private int firstEvent;
+   public static boolean oldIsEvent;
 
-   public int arH() {
-      return this.a;
+   public int getEvent46() {
+      return this.firstEvent;
    }
 
-   public void arI(int n) {
-      this.a = n;
+   public void getEvent47(int event161) {
+      this.firstEvent = event161;
    }
 }

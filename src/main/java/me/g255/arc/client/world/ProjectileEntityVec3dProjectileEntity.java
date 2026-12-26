@@ -15,47 +15,47 @@ import net.minecraft.util.math.Vec3d;
 
 public class ProjectileEntityVec3dProjectileEntity extends ProjectileEntity {
    private final ProjectileEntity projectileEntity;
-   public static boolean d;
+   public static boolean otherIsYaw;
 
    public ProjectileEntityVec3dProjectileEntity(ProjectileEntity projectileEntity2) {
       super(EntityType.ENDER_PEARL, MinecraftClient.getInstance().world);
       this.copyPositionAndRotation((Entity)projectileEntity2);
-      float f = this.getYaw();
-      this.prevYaw = f;
-      float f2 = this.getPitch();
-      this.prevPitch = f2;
-      boolean flag = projectileEntity2.isTouchingWater();
-      this.touchingWater = flag;
+      float yaw180 = this.getYaw();
+      this.prevYaw = yaw180;
+      float yaw181 = this.getPitch();
+      this.prevPitch = yaw181;
+      boolean isYaw8 = projectileEntity2.isTouchingWater();
+      this.touchingWater = isYaw8;
       Vec3d vec = projectileEntity2.getVelocity();
       this.setVelocity(vec);
-      boolean flag2 = projectileEntity2.isOnGround();
-      this.setOnGround(flag2);
-      boolean flag3 = projectileEntity2.isSneaking();
-      this.setSneaking(flag3);
-      boolean flag4 = projectileEntity2.isSwimming();
-      this.setSwimming(flag4);
-      boolean flag5 = projectileEntity2.isSprinting();
-      this.setSprinting(flag5);
+      boolean isYaw9 = projectileEntity2.isOnGround();
+      this.setOnGround(isYaw9);
+      boolean isVelocity11 = projectileEntity2.isSneaking();
+      this.setSneaking(isVelocity11);
+      boolean isVelocity12 = projectileEntity2.isSwimming();
+      this.setSwimming(isVelocity12);
+      boolean isVelocity13 = projectileEntity2.isSprinting();
+      this.setSprinting(isVelocity13);
       EntityPose entityPose = projectileEntity2.getPose();
       this.setPose(entityPose);
       this.setId(1603476961);
-      int n = projectileEntity2.age;
-      this.age = n;
+      int speed39 = projectileEntity2.age;
+      this.age = speed39;
       this.projectileEntity = projectileEntity2;
    }
 
    protected void initDataTracker(Builder builder) {
    }
 
-   public HitResult ajv() {
-      float f = this.horizontalSpeed;
-      this.prevHorizontalSpeed = f;
+   public HitResult createSpeed3() {
+      float speed40 = this.horizontalSpeed;
+      this.prevHorizontalSpeed = speed40;
       this.updateWaterState();
       final ProjectileEntityVec3dProjectileEntity projectileEntityVec3dProjectileEntity = this;
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return ProjectileEntityVec3dProjectileEntity.ajw(projectileEntityVec3dProjectileEntity, (Entity)obj);
+         public boolean test(Object velocity124) {
+            return ProjectileEntityVec3dProjectileEntity.isPosition44(projectileEntityVec3dProjectileEntity, (Entity)velocity124);
          }
       };
       HitResult hitResult = ProjectileUtil.getCollision((Entity)this, predicate);
@@ -65,29 +65,29 @@ public class ProjectileEntityVec3dProjectileEntity extends ProjectileEntity {
       }
 
       Vec3d vec = this.getVelocity();
-      double d2 = this.getX() + vec.x;
-      double d3 = this.getY() + vec.y;
-      double d4 = this.getZ() + vec.z;
+      double yaw182 = this.getX() + vec.x;
+      double yaw183 = this.getY() + vec.y;
+      double yaw184 = this.getZ() + vec.z;
       this.updateRotation();
-      float f2;
+      float yaw185;
       if (this.isTouchingWater()) {
-         f2 = 0.8F;
+         yaw185 = 0.8F;
       } else {
-         f2 = 0.99F;
+         yaw185 = 0.99F;
       }
 
-      Vec3d temp = vec;
-      double d5 = f2;
-      Vec3d vec2 = temp.multiply(d5);
-      this.setVelocity(vec2);
+      Vec3d yaw186 = vec;
+      double yaw187 = yaw185;
+      Vec3d yaw188 = yaw186.multiply(yaw187);
+      this.setVelocity(yaw188);
       this.applyGravity();
-      double d6 = this.getX();
-      this.prevX = d6;
-      double d7 = this.getY();
-      this.prevY = d7;
-      double d8 = this.getZ();
-      this.prevZ = d8;
-      this.setPosition(d2, d3, d4);
+      double velocity125 = this.getX();
+      this.prevX = velocity125;
+      double velocity126 = this.getY();
+      this.prevY = velocity126;
+      double velocity127 = this.getZ();
+      this.prevZ = velocity127;
+      this.setPosition(yaw182, yaw183, yaw184);
       return null;
    }
 
@@ -95,7 +95,7 @@ public class ProjectileEntityVec3dProjectileEntity extends ProjectileEntity {
       return this.projectileEntity instanceof ArrowEntity ? 0.05 : 0.03;
    }
 
-   static boolean ajw(ProjectileEntityVec3dProjectileEntity projectileEntityVec3dProjectileEntity, Entity entity2) {
-      return projectileEntityVec3dProjectileEntity.canHit(entity2);
+   static boolean isPosition44(ProjectileEntityVec3dProjectileEntity projectileEntityVec3dProjectileEntity, Entity position754) {
+      return projectileEntityVec3dProjectileEntity.canHit(position754);
    }
 }

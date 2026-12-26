@@ -45,15 +45,15 @@ import me.g255.arc.client.event.player.DoItemUseEvent;
 import me.g255.arc.client.event.player.IsUsingItemEvent;
 import me.g255.arc.client.event.player.UpdateDeathEvent;
 import me.g255.arc.client.event.render.HasOutlineEvent;
-import me.g255.arc.client.model.player.UnidentifiedInterface5;
-import me.g255.arc.client.utils.UnidentifiedHelper;
+import me.g255.arc.client.model.player.ClientActionRequest;
+import me.g255.arc.client.utils.SelectedSlotSyncEvent;
 import me.g255.arc.client.gui.TextDrawScreen;
 import me.g255.arc.client.utils.render.WindowIcon;
 import me.g255.arc.client.eventbus.EventBusImpl;
 import me.g255.arc.client.satin.Checks;
 
 @Mixin(MinecraftClient.class)
-public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
+public abstract class MinecraftClientMixin implements ClientActionRequest {
    @Unique
    private static final List i = new ArrayList();
    @Unique
@@ -93,50 +93,50 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
    public abstract void updateWindowTitle();
 
    @Override
-   public void Bu() {
+   public void setTarget2() {
       this.r = true;
    }
 
    @Override
-   public void Bv() {
+   public void setTarget3() {
       this.v = true;
    }
 
    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/text/KeybindTranslations;setFactory(Ljava/util/function/Function;)V"))
    private void hookInit(RunArgs runArgs, CallbackInfo callbackInfo) {
       Checks.check();
-      Bootstrap.NU();
+      Bootstrap.createConfig2();
    }
 
    @Inject(method = "<init>", at = @At("TAIL"))
    private void onInit(CallbackInfo callbackInfo) {
-      Bootstrap.NT();
+      Bootstrap.computeConfig2();
       WindowIcon.applyOnce();
    }
 
    @Inject(method = "run()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/MinecraftClient;render(Z)V", shift = Shift.BEFORE))
    private void hookRun(CallbackInfo callbackInfo) {
       RunEvent runEvent = new RunEvent();
-      EventBusImpl.INSTANCE.rC(runEvent);
+      EventBusImpl.INSTANCE.computeEvent2(runEvent);
    }
 
    @Inject(method = "tick()V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/MinecraftClient;overlay:Lnet/minecraft/client/gui/screen/Overlay;", opcode = 180))
    private void hookTick(CallbackInfo callbackInfo) {
       TickEvent2 tickEvent2 = new TickEvent2();
-      EventBusImpl.INSTANCE.rC(tickEvent2);
+      EventBusImpl.INSTANCE.computeEvent2(tickEvent2);
       // 启动阶段原版 TitleScreen 是在客户端构造期就设好的，那时 Bootstrap 尚未就绪，
       // 所以这里在首个 tick 补一次替换（之后全部走下面的 setScreen 注入）。
-      if (!titleScreenApplied && Bootstrap.g && this.currentScreen instanceof TitleScreen && !TextDrawScreen.e) {
+      if (!titleScreenApplied && Bootstrap.isThread && this.currentScreen instanceof TitleScreen && !TextDrawScreen.nextIsShader) {
          titleScreenApplied = true;
          ((MinecraftClient)(Object)this).setScreen(new TextDrawScreen(true));
-         Bootstrap.NZ("Custom title screen applied");
+         Bootstrap.logInfo("Custom title screen applied");
       }
    }
 
    @Inject(method = "onFinishedLoading(Lnet/minecraft/client/MinecraftClient$LoadingContext;)V", at = @At("HEAD"))
    private void hookOnInitFinished(LoadingContext loadingContext, CallbackInfo callbackInfo) {
       OnInitFinishedEvent onInitFinishedEvent = new OnInitFinishedEvent();
-      EventBusImpl.INSTANCE.rC(onInitFinishedEvent);
+      EventBusImpl.INSTANCE.computeEvent2(onInitFinishedEvent);
    }
 
    @Inject(method = "getFramerateLimit()I", at = @At("HEAD"), cancellable = true)
@@ -145,10 +145,10 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
          callbackInfoReturnable.setReturnValue(120);
       } else {
          GetFramelimitEvent getFramelimitEvent = new GetFramelimitEvent();
-         EventBusImpl.INSTANCE.rC(getFramelimitEvent);
-         if (getFramelimitEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(getFramelimitEvent);
+         if (getFramelimitEvent.isCancelled()) {
             callbackInfoReturnable.cancel();
-            callbackInfoReturnable.setReturnValue(getFramelimitEvent.arH());
+            callbackInfoReturnable.setReturnValue(getFramelimitEvent.getEvent46());
          }
       }
    }
@@ -159,8 +159,8 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
       this.o = false;
       if (this.player != null && this.world != null) {
          TickPreEvent tickPreEvent = new TickPreEvent();
-         tickPreEvent.aqo(EventPhase.PRE);
-         EventBusImpl.INSTANCE.rC(tickPreEvent);
+         tickPreEvent.computeEvent63(EventPhase.EVENT);
+         EventBusImpl.INSTANCE.computeEvent2(tickPreEvent);
          this.updateDeathEvent();
       }
 
@@ -180,29 +180,29 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
 
    @Inject(method = "tick()V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/MinecraftClient;world:Lnet/minecraft/client/world/ClientWorld;", ordinal = 5))
    public void onSelectSlot(CallbackInfo callbackInfo) {
-      EventBusImpl.INSTANCE.rB(new UnidentifiedHelper());
+      EventBusImpl.INSTANCE.createEvent5(new SelectedSlotSyncEvent());
    }
 
    @Inject(method = "tick()V", at = @At("TAIL"))
    private void hookTickPost(CallbackInfo callbackInfo) {
       if (this.player != null && this.world != null) {
          TickPreEvent tickPreEvent = new TickPreEvent();
-         tickPreEvent.aqo(EventPhase.POST);
-         EventBusImpl.INSTANCE.rC(tickPreEvent);
+         tickPreEvent.computeEvent63(EventPhase.otherEVENT);
+         EventBusImpl.INSTANCE.computeEvent2(tickPreEvent);
          this.updateDeathEvent();
       }
    }
 
    @Unique
    private void updateDeathEvent() {
-      for (Entity entity2 : this.world.getEntities()) {
-         if (entity2 instanceof LivingEntity) {
-            if (((LivingEntity)entity2).isDead() && !i.contains(((LivingEntity)entity2).getId())) {
-               UpdateDeathEvent updateDeathEvent2 = new UpdateDeathEvent((LivingEntity)entity2);
-               EventBusImpl.INSTANCE.rC(updateDeathEvent2);
-               i.add(((LivingEntity)entity2).getId());
-            } else if (!((LivingEntity)entity2).isDead()) {
-               i.remove(Integer.valueOf(((LivingEntity)entity2).getId()));
+      for (Entity event654 : this.world.getEntities()) {
+         if (event654 instanceof LivingEntity) {
+            if (((LivingEntity)event654).isDead() && !i.contains(((LivingEntity)event654).getId())) {
+               UpdateDeathEvent updateDeathEvent2 = new UpdateDeathEvent((LivingEntity)event654);
+               EventBusImpl.INSTANCE.computeEvent2(updateDeathEvent2);
+               i.add(((LivingEntity)event654).getId());
+            } else if (!((LivingEntity)event654).isDead()) {
+               i.remove(Integer.valueOf(((LivingEntity)event654).getId()));
             }
          }
       }
@@ -211,7 +211,7 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
    @Inject(method = "setScreen(Lnet/minecraft/client/gui/screen/Screen;)V", at = @At("TAIL"))
    private void hookSetScreen(Screen screen2, CallbackInfo callbackInfo) {
       SetScreenEvent setScreenEvent = new SetScreenEvent(screen2);
-      EventBusImpl.INSTANCE.rC(setScreenEvent);
+      EventBusImpl.INSTANCE.computeEvent2(setScreenEvent);
    }
 
    /**
@@ -221,11 +221,11 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
     */
    @Inject(method = "setScreen(Lnet/minecraft/client/gui/screen/Screen;)V", at = @At("HEAD"), cancellable = true)
    private void arc$useCustomTitleScreen(Screen screen2, CallbackInfo callbackInfo) {
-      if (screen2 instanceof TitleScreen && !TextDrawScreen.e && Bootstrap.g) {
+      if (screen2 instanceof TitleScreen && !TextDrawScreen.nextIsShader && Bootstrap.isThread) {
          callbackInfo.cancel();
          if (!titleScreenApplied) {
             titleScreenApplied = true;
-            Bootstrap.NZ("Custom title screen applied (setScreen hook)");
+            Bootstrap.logInfo("Custom title screen applied (setScreen hook)");
          }
          ((MinecraftClient)(Object)this).setScreen(new TextDrawScreen(true));
       }
@@ -235,33 +235,33 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
    private void hookDoItemUse(CallbackInfo callbackInfo) {
       this.o = true;
       DoItemUseEvent doItemUseEvent = new DoItemUseEvent();
-      EventBusImpl.INSTANCE.rC(doItemUseEvent);
-      if (doItemUseEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(doItemUseEvent);
+      if (doItemUseEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
 
    @WrapOperation(method = "handleInputEvents()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/KeyBinding;isPressed()Z", ordinal = 2))
    public boolean handleInputEvents$isPreesed(KeyBinding keyBinding, Operation operation) {
-      boolean flag = (Boolean)operation.call(new Object[]{keyBinding});
-      if (!flag) {
+      boolean isEvent199 = (Boolean)operation.call(new Object[]{keyBinding});
+      if (!isEvent199) {
          InputEvents_isPreesedEvent inputEventsisPreesedEvent = new InputEvents_isPreesedEvent();
-         EventBusImpl.INSTANCE.rC(inputEventsisPreesedEvent);
-         if (inputEventsisPreesedEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(inputEventsisPreesedEvent);
+         if (inputEventsisPreesedEvent.isCancelled()) {
             return true;
          }
       }
 
-      return flag;
+      return isEvent199;
    }
 
    @WrapOperation(method = "handleInputEvents()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;isUsingItem()Z", ordinal = 0))
-   public boolean hookAttack(ClientPlayerEntity player2, Operation operation) {
-      boolean flag = (Boolean)operation.call(new Object[]{player2});
-      if (flag) {
+   public boolean hookAttack(ClientPlayerEntity event655, Operation operation) {
+      boolean isEvent200 = (Boolean)operation.call(new Object[]{event655});
+      if (isEvent200) {
          AttackEvent attackEvent = new AttackEvent();
-         EventBusImpl.INSTANCE.rC(attackEvent);
-         if (attackEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(attackEvent);
+         if (attackEvent.isCancelled()) {
             if (!this.options.useKey.isPressed()) {
                this.interactionManager.stopUsingItem(this.player);
             }
@@ -273,52 +273,52 @@ public abstract class MinecraftClientMixin implements UnidentifiedInterface5 {
          }
       }
 
-      return flag;
+      return isEvent200;
    }
 
    @Inject(method = "doAttack()Z", at = @At("HEAD"), cancellable = true)
    private void hookDoAttack(CallbackInfoReturnable callbackInfoReturnable) {
       this.s = true;
       DoAttackEvent doAttackEvent = new DoAttackEvent();
-      EventBusImpl.INSTANCE.rC(doAttackEvent);
-      if (doAttackEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(doAttackEvent);
+      if (doAttackEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(false);
       }
    }
 
    @Redirect(method = "handleBlockBreaking(Z)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;isUsingItem()Z"))
-   private boolean hookIsUsingItem(ClientPlayerEntity player2) {
+   private boolean hookIsUsingItem(ClientPlayerEntity event656) {
       IsUsingItemEvent isUsingItemEvent = new IsUsingItemEvent();
-      EventBusImpl.INSTANCE.rC(isUsingItemEvent);
-      return !isUsingItemEvent.aik() && player2.isUsingItem();
+      EventBusImpl.INSTANCE.computeEvent2(isUsingItemEvent);
+      return !isUsingItemEvent.isCancelled() && event656.isUsingItem();
    }
 
    @WrapOperation(method = "doItemUse()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;isBreakingBlock()Z"))
    private boolean hookIsBreakingBlock(ClientPlayerInteractionManager interaction, Operation operation) {
       IsUsingItemEvent isUsingItemEvent = new IsUsingItemEvent();
-      EventBusImpl.INSTANCE.rC(isUsingItemEvent);
-      return !isUsingItemEvent.aik() && (Boolean)operation.call(new Object[]{interaction});
+      EventBusImpl.INSTANCE.computeEvent2(isUsingItemEvent);
+      return !isUsingItemEvent.isCancelled() && (Boolean)operation.call(new Object[]{interaction});
    }
 
    @Inject(method = "hasOutline(Lnet/minecraft/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
-   private void hookHasOutline(Entity entity2, CallbackInfoReturnable callbackInfoReturnable) {
-      HasOutlineEvent hasOutlineEvent = new HasOutlineEvent(entity2);
-      EventBusImpl.INSTANCE.rC(hasOutlineEvent);
-      if (hasOutlineEvent.aik()) {
+   private void hookHasOutline(Entity event657, CallbackInfoReturnable callbackInfoReturnable) {
+      HasOutlineEvent hasOutlineEvent = new HasOutlineEvent(event657);
+      EventBusImpl.INSTANCE.computeEvent2(hasOutlineEvent);
+      if (hasOutlineEvent.isCancelled()) {
          callbackInfoReturnable.setReturnValue(false);
       }
    }
 
    @Inject(method = "reloadResources(ZLnet/minecraft/client/MinecraftClient$LoadingContext;)Ljava/util/concurrent/CompletableFuture;", at = @At("RETURN"))
-   private void hookReloadResources(boolean flag, LoadingContext loadingContext, CallbackInfoReturnable callbackInfoReturnable) {
+   private void hookReloadResources(boolean isEvent201, LoadingContext loadingContext, CallbackInfoReturnable callbackInfoReturnable) {
       ReloadResourcesEvent reloadResourcesEvent = new ReloadResourcesEvent();
-      EventBusImpl.INSTANCE.rC(reloadResourcesEvent);
+      EventBusImpl.INSTANCE.computeEvent2(reloadResourcesEvent);
    }
 
    @Inject(method = "onResolutionChanged()V", at = @At("TAIL"))
    private void hookOnResolutionChanged(CallbackInfo callbackInfo) {
       OnResolutionChangedEvent onResolutionChangedEvent = new OnResolutionChangedEvent(this.window);
-      EventBusImpl.INSTANCE.rC(onResolutionChangedEvent);
+      EventBusImpl.INSTANCE.computeEvent2(onResolutionChangedEvent);
    }
 }

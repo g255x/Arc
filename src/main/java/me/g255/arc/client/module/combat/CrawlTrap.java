@@ -71,95 +71,95 @@ public class CrawlTrap extends Multitask {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   public void AH(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if (((Boolean)this.breakSetting.atx() || !client.player.isUsingItem()) && !Blink.bm()) {
+   public void createSetting8(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if (((Boolean)this.breakSetting.getValue() || !client.player.isUsingItem()) && !Blink.isSetting41()) {
          this.list.clear();
          final CrawlTrap crawlTrap = this;
-         TargetUtils.WY(this.list, new Predicate() {
+         TargetUtils.createTarget7(this.list, new Predicate() {
             @Override
             public boolean test(Object tickEntitiesPreEvent) {
-               return crawlTrap.AI((Entity)tickEntitiesPreEvent);
+               return crawlTrap.isDistance((Entity)tickEntitiesPreEvent);
             }
-         }, (TargetPriority)this.sortPriority.atx(), (Integer)this.maxTargets.atx());
-         Iterator iterator2 = this.list.iterator();
+         }, (TargetPriority)this.sortPriority.getValue(), (Integer)this.maxTargets.getValue());
+         Iterator setting322 = this.list.iterator();
 
-         while (iterator2.hasNext()) {
-            Object obj = iterator2.next();
-            if ((!(Boolean)this.inAirSkip.atx() || ((Entity)obj).isOnGround()) && this.stopwatchImpl.afq((Number)this.delay.atx())) {
-               ClientWorld temp = client.world;
-               BlockPos pos = ((Entity)obj).getBlockPos().up();
-               BlockState state2 = temp.getBlockState(pos);
+         while (setting322.hasNext()) {
+            Object event781 = setting322.next();
+            if ((!(Boolean)this.inAirSkip.getValue() || ((Entity)event781).isOnGround()) && this.stopwatchImpl.hasElapsed((Number)this.delay.getValue())) {
+               ClientWorld event782 = client.world;
+               BlockPos pos = ((Entity)event781).getBlockPos().up();
+               BlockState state2 = event782.getBlockState(pos);
                if (!state2.isReplaceable()) {
                   if (state2.getBlock() instanceof TrapdoorBlock) {
                      BooleanProperty booleanProperty = TrapdoorBlock.OPEN;
                      if (!(Boolean)state2.get((Property)booleanProperty)) {
-                        Direction direction = PlacementUtils.Fh(((Entity)obj).getBlockPos().up());
+                        Direction direction = PlacementUtils.computeYaw2(((Entity)event781).getBlockPos().up());
                         if (direction == null) {
                            break;
                         }
 
-                        PlacementUtils.Ff(((Entity)obj).getBlockPos().up(), direction, (Boolean)this.rotate.atx());
-                        this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                        PlacementUtils.isYaw2(((Entity)event781).getBlockPos().up(), direction, (Boolean)this.rotate.getValue());
+                        this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                      }
                   }
-               } else if (!((Entity)obj).isCrawling()) {
-                  if ((Boolean)this.collideSkip.atx()) {
-                     Box box = ((Entity)obj).getBoundingBox();
-                     if (CollisionUtils.aiy((Entity)obj, box)) {
+               } else if (!((Entity)event781).isCrawling()) {
+                  if ((Boolean)this.collideSkip.getValue()) {
+                     Box box = ((Entity)event781).getBoundingBox();
+                     if (CollisionUtils.isBox4((Entity)event781, box)) {
                         continue;
                      }
                   }
 
-                  BlockPos pos2 = ((Entity)obj).getBlockPos().up();
-                  if ((!(Boolean)this.detectMining.atx() || !Managers.breakManager.Ru(pos2))
-                     && !AK(new Box(pos2.getX(), pos2.getY() + 0.8125, pos2.getZ(), pos2.getX() + 1, pos2.getY() + 1, pos2.getZ() + 1))) {
+                  BlockPos mineTarget45 = ((Entity)event781).getBlockPos().up();
+                  if ((!(Boolean)this.detectMining.getValue() || !Managers.breakManager.isDistance9(mineTarget45))
+                     && !isBox(new Box(mineTarget45.getX(), mineTarget45.getY() + 0.8125, mineTarget45.getZ(), mineTarget45.getX() + 1, mineTarget45.getY() + 1, mineTarget45.getZ() + 1))) {
                      StackSlotHelper stackSlotHelper = new StackSlotHelper(new Predicate() {
                         @Override
                         public boolean test(Object tickEntitiesPreEvent) {
-                           return CrawlTrap.AN((ItemStack)tickEntitiesPreEvent);
+                           return CrawlTrap.isPacket4((ItemStack)tickEntitiesPreEvent);
                         }
-                     }, (SwapMode)this.swapAction.atx()).LK();
-                     if (stackSlotHelper.LL()) {
-                        Direction direction2 = this.AJ(((Entity)obj).getEyePos());
-                        if (direction2 != null) {
-                           BlockPos pos3 = ((Entity)obj).getBlockPos().up().offset(direction2);
-                           Vec3d vec = pos3.toCenterPos();
-                           double d = direction2.getOpposite().getVector().getZ() * 0.5;
-                           double d2 = direction2.getOpposite().getVector().getX() * 0.5;
-                           Vec3d vec2 = vec.add(d2, 0.5, d);
-                           if (client.player.getEyePos().distanceTo(vec2) <= (Double)this.placeRange.atx()) {
-                              List list2 = PlacementUtils.a_;
-                              BlockPos pos4 = ((Entity)obj).getBlockPos();
-                              list2.add(pos4);
-                              PlaceEcho.Mz().MB(((Entity)obj).getBlockPos());
-                              int n = Managers.inventoryTracker.JS();
-                              stackSlotHelper.LO(n);
-                              PlacementUtils.Fg(pos3, direction2.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.atx());
-                              if ((Boolean)this.rotate.atx()) {
-                                 float[] fs = RotationUtils.nM(vec2);
-                                 RotationUtils.nH(fs[0], fs[1]);
+                     }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                     if (stackSlotHelper.isSlotValid()) {
+                        Direction mineTarget46 = this.createPosition2(((Entity)event781).getEyePos());
+                        if (mineTarget46 != null) {
+                           BlockPos event783 = ((Entity)event781).getBlockPos().up().offset(mineTarget46);
+                           Vec3d vec = event783.toCenterPos();
+                           double event784 = mineTarget46.getOpposite().getVector().getZ() * 0.5;
+                           double event785 = mineTarget46.getOpposite().getVector().getX() * 0.5;
+                           Vec3d event786 = vec.add(event785, 0.5, event784);
+                           if (client.player.getEyePos().distanceTo(event786) <= (Double)this.placeRange.getValue()) {
+                              List slot294 = PlacementUtils.surroundBlock7;
+                              BlockPos slot295 = ((Entity)event781).getBlockPos();
+                              slot294.add(slot295);
+                              PlaceEcho.createSetting32().createPosition6(((Entity)event781).getBlockPos());
+                              int event787 = Managers.inventoryTracker.getSelectedSlot();
+                              stackSlotHelper.swapToSlot(event787);
+                              PlacementUtils.placeBlock(event783, mineTarget46.getOpposite(), Hand.MAIN_HAND, true, (Boolean)this.rotate.getValue());
+                              if ((Boolean)this.rotate.getValue()) {
+                                 float[] event788 = RotationUtils.createVector24(event786);
+                                 RotationUtils.getModule9(event788[0], event788[1]);
                               }
 
-                              BlockHitResult blockHitResult = new BlockHitResult(vec2, direction2.getOpposite(), pos3, false);
+                              BlockHitResult blockHitResult = new BlockHitResult(event786, mineTarget46.getOpposite(), event783, false);
                               final BlockHitResult blockHitResult2 = blockHitResult;
-                              Managers.serverManager.iQ(new SequencedPacketCreator() {
+                              Managers.serverManager.sendSequencedPacket(new SequencedPacketCreator() {
                                  public Packet predict(int tickEntitiesPreEvent) {
-                                    return CrawlTrap.AM(blockHitResult2, tickEntitiesPreEvent);
+                                    return CrawlTrap.createPacket3(blockHitResult2, tickEntitiesPreEvent);
                                  }
                               });
-                              if ((Boolean)this.rotate.atx()) {
-                                 RotationUtils.nK();
+                              if ((Boolean)this.rotate.getValue()) {
+                                 RotationUtils.getMovement6();
                               }
 
-                              PlacementUtils.swingMode2.avX(Hand.MAIN_HAND);
+                              PlacementUtils.swingMode2.swingHand(Hand.MAIN_HAND);
                               client.itemUseCooldown = 4;
-                              stackSlotHelper.LP(n);
-                              this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+                              stackSlotHelper.swapToSlotWithMode(event787);
+                              this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
                            }
                         }
                      }
@@ -170,31 +170,31 @@ public class CrawlTrap extends Multitask {
       }
    }
 
-   boolean AI(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if ((!(entity2 instanceof LivingEntity) || !((LivingEntity)entity2).isDead()) && entity2.isAlive()) {
-               Vec3d temp = client.player.getEyePos();
-               Vec3d vec = entity2.getPos();
-               if (temp.distanceTo(vec) > ((Float)this.targetRange.atx()).floatValue()) {
+   boolean isDistance(Entity friend24) {
+      ClientPlayerEntity distance83 = client.player;
+      if (!friend24.equals(distance83)) {
+         Entity distance84 = client.cameraEntity;
+         if (!friend24.equals(distance84)) {
+            if ((!(friend24 instanceof LivingEntity) || !((LivingEntity)friend24).isDead()) && friend24.isAlive()) {
+               Vec3d distance85 = client.player.getEyePos();
+               Vec3d vec = friend24.getPos();
+               if (distance85.distanceTo(vec) > ((Float)this.targetRange.getValue()).floatValue()) {
                   return false;
                }
 
-               if (entity2 instanceof PlayerEntity) {
-                  if (((PlayerEntity)entity2).isCreative()) {
+               if (friend24 instanceof PlayerEntity) {
+                  if (((PlayerEntity)friend24).isCreative()) {
                      return false;
                   }
 
-                  boolean flag;
-                  if (!Managers.friendManager.awr((PlayerEntity)entity2)) {
-                     flag = true;
+                  boolean firstIsFriend;
+                  if (!Managers.friendManager.isColor21((PlayerEntity)friend24)) {
+                     firstIsFriend = true;
                   } else {
-                     flag = false;
+                     firstIsFriend = false;
                   }
 
-                  return flag;
+                  return firstIsFriend;
                }
 
                return false;
@@ -207,35 +207,35 @@ public class CrawlTrap extends Multitask {
       return false;
    }
 
-   private Direction AJ(Vec3d vec) {
+   private Direction createPosition2(Vec3d vec) {
       Mutable mutable = new Mutable(vec.getX(), vec.getY(), vec.getZ());
-      double d = Double.MAX_VALUE;
+      double position152 = Double.MAX_VALUE;
       Direction direction = null;
       Direction[] directions = Direction.values();
-      int n = directions.length;
+      int position153 = directions.length;
 
-      for (int n2 = 0; n2 < n; n2++) {
-         Direction direction2 = directions[n2];
-         if (direction2 != Direction.UP && direction2 != Direction.DOWN) {
-            BlockPos pos = mutable.offset(direction2);
-            if (PlacementUtils.blockPosDirectionBase.Hr(pos, direction2.getOpposite())) {
+      for (int index109 = 0; index109 < position153; index109++) {
+         Direction position154 = directions[index109];
+         if (position154 != Direction.UP && position154 != Direction.DOWN) {
+            BlockPos pos = mutable.offset(position154);
+            if (PlacementUtils.blockPosDirectionBase.isPosition8(pos, position154.getOpposite())) {
                BlockState state2 = client.world.getBlockState(pos);
-               if (!state2.isReplaceable() && (!BlockStateUtils.Wy(state2, pos) || client.player.isSneaking())) {
+               if (!state2.isReplaceable() && (!BlockStateUtils.isPosition34(state2, pos) || client.player.isSneaking())) {
                   Box box = new Box(
-                     direction2.getOffsetX() * 0.5 + mutable.getX() + 0.5,
+                     position154.getOffsetX() * 0.5 + mutable.getX() + 0.5,
                      mutable.getY(),
-                     direction2.getOffsetZ() * 0.5 + mutable.getZ() + 0.5,
-                     direction2.getOffsetX() * 0.3125 + mutable.getX() + 0.5,
+                     position154.getOffsetZ() * 0.5 + mutable.getZ() + 0.5,
+                     position154.getOffsetX() * 0.3125 + mutable.getX() + 0.5,
                      mutable.getY() + 1,
-                     direction2.getOffsetZ() * 0.3125 + mutable.getZ() + 0.5
+                     position154.getOffsetZ() * 0.3125 + mutable.getZ() + 0.5
                   );
-                  Box temp = box;
-                  Box box2 = new Box(vec.getX() - 0.27, vec.getY(), vec.getZ() - 0.27, vec.getX() + 0.27, vec.getY() - 1.8, vec.getZ() + 0.27);
-                  if (temp.intersects(box2)) {
-                     double d2 = box.getCenter().distanceTo(vec);
-                     if (d2 < d) {
-                        d = d2;
-                        direction = direction2;
+                  Box distance86 = box;
+                  Box distance87 = new Box(vec.getX() - 0.27, vec.getY(), vec.getZ() - 0.27, vec.getX() + 0.27, vec.getY() - 1.8, vec.getZ() + 0.27);
+                  if (distance86.intersects(distance87)) {
+                     double distance88 = box.getCenter().distanceTo(vec);
+                     if (distance88 < position152) {
+                        position152 = distance88;
+                        direction = position154;
                      }
                   }
                }
@@ -246,26 +246,26 @@ public class CrawlTrap extends Multitask {
       return direction;
    }
 
-   public static boolean AK(Box box) {
-      ClientWorld temp = client.world;
+   public static boolean isBox(Box box) {
+      ClientWorld box13 = client.world;
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return CrawlTrap.AL((Entity)obj);
+         public boolean test(Object box14) {
+            return CrawlTrap.isPacket3((Entity)box14);
          }
       };
-      Iterator iterator2 = temp.getOtherEntities((Entity)null, box, predicate).iterator();
+      Iterator box15 = box13.getOtherEntities((Entity)null, box, predicate).iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2.isAlive()
-            && !(entity2 instanceof ItemEntity)
-            && !(entity2 instanceof ExperienceOrbEntity)
-            && !(entity2 instanceof ExperienceBottleEntity)
-            && !(entity2 instanceof ArrowEntity)
-            && !(entity2 instanceof ItemFrameEntity)) {
-            Box box2 = entity2.getBoundingBox();
-            if (box.intersects(box2)) {
+      while (box15.hasNext()) {
+         Entity box16 = (Entity)box15.next();
+         if (box16.isAlive()
+            && !(box16 instanceof ItemEntity)
+            && !(box16 instanceof ExperienceOrbEntity)
+            && !(box16 instanceof ExperienceBottleEntity)
+            && !(box16 instanceof ArrowEntity)
+            && !(box16 instanceof ItemFrameEntity)) {
+            Box box17 = box16.getBoundingBox();
+            if (box.intersects(box17)) {
                return true;
             }
          }
@@ -274,30 +274,30 @@ public class CrawlTrap extends Multitask {
       return false;
    }
 
-   static boolean AL(Entity entity2) {
-      boolean flag;
-      if (!entity2.isSpectator()) {
-         flag = true;
+   static boolean isPacket3(Entity packet117) {
+      boolean isPacket40;
+      if (!packet117.isSpectator()) {
+         isPacket40 = true;
       } else {
-         flag = false;
+         isPacket40 = false;
       }
 
-      return flag;
+      return isPacket40;
    }
 
-   static Packet AM(BlockHitResult blockHitResult, int n) {
-      return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, blockHitResult, n);
+   static Packet createPacket3(BlockHitResult blockHitResult, int packet118) {
+      return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, blockHitResult, packet118);
    }
 
-   static boolean AN(ItemStack stack) {
-      Item item2 = stack.getItem();
-      boolean flag;
-      if (item2 instanceof BlockItem && ((BlockItem)item2).getBlock() instanceof TrapdoorBlock) {
-         flag = true;
+   static boolean isPacket4(ItemStack stack) {
+      Item packet119 = stack.getItem();
+      boolean isPacket41;
+      if (packet119 instanceof BlockItem && ((BlockItem)packet119).getBlock() instanceof TrapdoorBlock) {
+         isPacket41 = true;
       } else {
-         flag = false;
+         isPacket41 = false;
       }
 
-      return flag;
+      return isPacket41;
    }
 }

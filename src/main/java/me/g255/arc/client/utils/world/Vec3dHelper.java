@@ -7,25 +7,25 @@ public class Vec3dHelper {
    private Vec3d vec;
    private Vec3dHelper vec3dHelper;
    private ArrayList arrayList;
-   private double d;
-   private double e;
-   private double f;
+   private double newVector;
+   private double oldVector;
+   private double vector2;
 
-   public Vec3dHelper(Vec3d vec2, Vec3dHelper vec3dHelper2, ArrayList arrayList2, double d2, double e2, double f2) {
-      this.vec = vec2;
+   public Vec3dHelper(Vec3d vector321, Vec3dHelper vec3dHelper2, ArrayList vector322, double vector323, double vector324, double vector325) {
+      this.vec = vector321;
       this.vec3dHelper = vec3dHelper2;
-      this.arrayList = arrayList2;
-      this.d = d2;
-      this.e = e2;
-      this.f = f2;
+      this.arrayList = vector322;
+      this.newVector = vector323;
+      this.oldVector = vector324;
+      this.vector2 = vector325;
    }
 
    public Vec3d getVec() {
       return this.vec;
    }
 
-   public void setVec(Vec3d vec2) {
-      this.vec = vec2;
+   public void setVec(Vec3d vector326) {
+      this.vec = vector326;
    }
 
    public Vec3dHelper getVec3dHelper() {
@@ -40,31 +40,31 @@ public class Vec3dHelper {
       return this.arrayList;
    }
 
-   public void setArrayList(ArrayList arrayList2) {
-      this.arrayList = arrayList2;
+   public void setArrayList(ArrayList vector327) {
+      this.arrayList = vector327;
    }
 
-   public double He() {
-      return this.d;
+   public double computeAmount() {
+      return this.newVector;
    }
 
-   public void Hf(double d2) {
-      this.d = d2;
+   public void setValue3(double amount175) {
+      this.newVector = amount175;
    }
 
-   public double Hg() {
-      return this.e;
+   public double getAmount7() {
+      return this.oldVector;
    }
 
-   public void Hh() {
-      this.e = 0.0;
+   public void getValue13() {
+      this.oldVector = 0.0;
    }
 
-   public double Hi() {
-      return this.f;
+   public double getAmount8() {
+      return this.vector2;
    }
 
-   public void Hj(double d2) {
-      this.f = d2;
+   public void getValue14(double amount176) {
+      this.vector2 = amount176;
    }
 }

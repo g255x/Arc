@@ -4,5 +4,5 @@ import java.util.function.Supplier;
 import net.minecraft.text.MutableText;
 
 public interface MutableTextHandler {
-   MutableText createNarrationMessage(Supplier var1);
+   MutableText createNarrationMessage(Supplier otherSupplier);
 }

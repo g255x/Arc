@@ -1,14 +1,14 @@
 package me.g255.arc.client.model.render;
 
 public enum FastHideMode {
-   FAST,
-   HIDE,
+   nextMOVEMENT,
+   MOVEMENT17,
    REMOVE,
-   OFF;
+   MOVEMENT18;
 
-   private static final FastHideMode[] e = awo();
+   private static final FastHideMode[] movement13 = createMovement14();
 
-   private static FastHideMode[] awo() {
-      return new FastHideMode[]{FAST, HIDE, REMOVE, OFF};
+   private static FastHideMode[] createMovement14() {
+      return new FastHideMode[]{nextMOVEMENT, MOVEMENT17, REMOVE, MOVEMENT18};
    }
 }

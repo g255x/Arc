@@ -11,7 +11,7 @@ import me.g255.arc.client.utils.config.GlStateManagerFileUtils;
 @Mixin(GlStateManager.class)
 public class GlStateManagerMixin {
    @Inject(method = "glShaderSource", at = @At("HEAD"), cancellable = true)
-   private static void readSource(int n, List list, CallbackInfo callbackInfo) {
-      GlStateManagerFileUtils.avj(n, list, callbackInfo);
+   private static void readSource(int config60, List list, CallbackInfo callbackInfo) {
+      GlStateManagerFileUtils.onShader(config60, list, callbackInfo);
    }
 }

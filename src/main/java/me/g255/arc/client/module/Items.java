@@ -30,252 +30,252 @@ public class Items extends RenderModule {
    Setting booleanSetting14 = this.registerSetting(new BooleanSetting("EnderChest", "", true));
    Setting booleanSetting15 = this.registerSetting(new BooleanSetting("Firework", "", true));
    Setting numberSetting1_1 = this.registerSetting(new NumberSetting("Offset", "", 0, 18, 30));
-   float q;
-   int Y;
-   int Z;
+   float prevAnchor;
+   int nextAnchor;
+   int targetAnchor;
    ItemStack stack = new ItemStack(net.minecraft.item.Items.END_CRYSTAL);
-   ItemStack stack2 = new ItemStack(net.minecraft.item.Items.EXPERIENCE_BOTTLE);
-   ItemStack stack3 = new ItemStack(net.minecraft.item.Items.ENDER_PEARL);
-   ItemStack stack4 = new ItemStack(net.minecraft.item.Items.OBSIDIAN);
-   ItemStack stack5 = new ItemStack(net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE);
-   ItemStack stack6 = new ItemStack(net.minecraft.item.Items.GOLDEN_APPLE);
-   ItemStack stack7 = new ItemStack(net.minecraft.item.Items.TOTEM_OF_UNDYING);
-   ItemStack stack8 = new ItemStack(net.minecraft.item.Items.COBWEB);
-   ItemStack stack9 = new ItemStack(net.minecraft.item.Items.RESPAWN_ANCHOR);
-   ItemStack stack10 = new ItemStack(net.minecraft.item.Items.GLOWSTONE);
-   ItemStack stack11 = new ItemStack(net.minecraft.item.Items.PISTON);
-   ItemStack stack12 = new ItemStack(net.minecraft.item.Items.REDSTONE_BLOCK);
-   ItemStack stack13 = new ItemStack(net.minecraft.item.Items.ENDER_CHEST);
-   ItemStack stack14 = new ItemStack(net.minecraft.item.Items.FIREWORK_ROCKET);
+   ItemStack oldAnchor = new ItemStack(net.minecraft.item.Items.EXPERIENCE_BOTTLE);
+   ItemStack anchor2 = new ItemStack(net.minecraft.item.Items.ENDER_PEARL);
+   ItemStack anchor3 = new ItemStack(net.minecraft.item.Items.OBSIDIAN);
+   ItemStack anchor4 = new ItemStack(net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE);
+   ItemStack anchor5 = new ItemStack(net.minecraft.item.Items.GOLDEN_APPLE);
+   ItemStack anchor6 = new ItemStack(net.minecraft.item.Items.TOTEM_OF_UNDYING);
+   ItemStack anchor7 = new ItemStack(net.minecraft.item.Items.COBWEB);
+   ItemStack anchor8 = new ItemStack(net.minecraft.item.Items.RESPAWN_ANCHOR);
+   ItemStack currentAnchor = new ItemStack(net.minecraft.item.Items.GLOWSTONE);
+   ItemStack lastAnchor = new ItemStack(net.minecraft.item.Items.PISTON);
+   ItemStack firstAnchor = new ItemStack(net.minecraft.item.Items.REDSTONE_BLOCK);
+   ItemStack tempAnchor = new ItemStack(net.minecraft.item.Items.ENDER_CHEST);
+   ItemStack newAnchor = new ItemStack(net.minecraft.item.Items.FIREWORK_ROCKET);
 
    public Items() {
       super("Items", "");
    }
 
    @EventListener
-   public void anH(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      this.q = 0.0F;
-      if ((Boolean)this.booleanSetting2_1.atx()) {
-         ItemStack temp = this.stack;
-         int n = this.anK(net.minecraft.item.Items.END_CRYSTAL);
-         temp.setCount(n);
+   public void setCrystal(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      this.prevAnchor = 0.0F;
+      if ((Boolean)this.booleanSetting2_1.getValue()) {
+         ItemStack crystal406 = this.stack;
+         int crystal407 = this.computeSetting26(net.minecraft.item.Items.END_CRYSTAL);
+         crystal406.setCount(crystal407);
       }
 
-      if ((Boolean)this.booleanSetting3.atx()) {
-         ItemStack stack15 = this.stack2;
-         int n2 = this.anK(net.minecraft.item.Items.EXPERIENCE_BOTTLE);
-         stack15.setCount(n2);
+      if ((Boolean)this.booleanSetting3.getValue()) {
+         ItemStack crystal408 = this.oldAnchor;
+         int crystal409 = this.computeSetting26(net.minecraft.item.Items.EXPERIENCE_BOTTLE);
+         crystal408.setCount(crystal409);
       }
 
-      if ((Boolean)this.booleanSetting4.atx()) {
-         ItemStack stack16 = this.stack3;
-         int n3 = this.anK(net.minecraft.item.Items.ENDER_PEARL);
-         stack16.setCount(n3);
+      if ((Boolean)this.booleanSetting4.getValue()) {
+         ItemStack surroundBlock96 = this.anchor2;
+         int surroundBlock97 = this.computeSetting26(net.minecraft.item.Items.ENDER_PEARL);
+         surroundBlock96.setCount(surroundBlock97);
       }
 
-      if ((Boolean)this.booleanSetting5.atx()) {
-         ItemStack stack17 = this.stack4;
-         int n4 = this.anK(net.minecraft.item.Items.OBSIDIAN);
-         stack17.setCount(n4);
+      if ((Boolean)this.booleanSetting5.getValue()) {
+         ItemStack surroundBlock98 = this.anchor3;
+         int surroundBlock99 = this.computeSetting26(net.minecraft.item.Items.OBSIDIAN);
+         surroundBlock98.setCount(surroundBlock99);
       }
 
-      if ((Boolean)this.booleanSetting6.atx()) {
-         ItemStack stack18 = this.stack5;
-         int n5 = this.anK(net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE);
-         stack18.setCount(n5);
+      if ((Boolean)this.booleanSetting6.getValue()) {
+         ItemStack surroundBlock100 = this.anchor4;
+         int surroundBlock101 = this.computeSetting26(net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE);
+         surroundBlock100.setCount(surroundBlock101);
       }
 
-      if ((Boolean)this.booleanSetting7.atx()) {
-         ItemStack stack19 = this.stack6;
-         int n6 = this.anK(net.minecraft.item.Items.GOLDEN_APPLE);
-         stack19.setCount(n6);
+      if ((Boolean)this.booleanSetting7.getValue()) {
+         ItemStack totem56 = this.anchor5;
+         int totem57 = this.computeSetting26(net.minecraft.item.Items.GOLDEN_APPLE);
+         totem56.setCount(totem57);
       }
 
-      if ((Boolean)this.booleanSetting8.atx()) {
-         ItemStack stack20 = this.stack7;
-         int n7 = this.anK(net.minecraft.item.Items.TOTEM_OF_UNDYING);
-         stack20.setCount(n7);
+      if ((Boolean)this.booleanSetting8.getValue()) {
+         ItemStack totem58 = this.anchor6;
+         int totem59 = this.computeSetting26(net.minecraft.item.Items.TOTEM_OF_UNDYING);
+         totem58.setCount(totem59);
       }
 
-      if ((Boolean)this.booleanSetting9.atx()) {
-         ItemStack stack21 = this.stack8;
-         int n8 = this.anK(net.minecraft.item.Items.COBWEB);
-         stack21.setCount(n8);
+      if ((Boolean)this.booleanSetting9.getValue()) {
+         ItemStack anchor45 = this.anchor7;
+         int anchor46 = this.computeSetting26(net.minecraft.item.Items.COBWEB);
+         anchor45.setCount(anchor46);
       }
 
-      if ((Boolean)this.booleanSetting10.atx()) {
-         ItemStack stack22 = this.stack9;
-         int n9 = this.anK(net.minecraft.item.Items.RESPAWN_ANCHOR);
-         stack22.setCount(n9);
+      if ((Boolean)this.booleanSetting10.getValue()) {
+         ItemStack anchor47 = this.anchor8;
+         int anchor48 = this.computeSetting26(net.minecraft.item.Items.RESPAWN_ANCHOR);
+         anchor47.setCount(anchor48);
       }
 
-      if ((Boolean)this.booleanSetting11.atx()) {
-         ItemStack stack23 = this.stack10;
-         int n10 = this.anK(net.minecraft.item.Items.GLOWSTONE);
-         stack23.setCount(n10);
+      if ((Boolean)this.booleanSetting11.getValue()) {
+         ItemStack anchor49 = this.currentAnchor;
+         int anchor50 = this.computeSetting26(net.minecraft.item.Items.GLOWSTONE);
+         anchor49.setCount(anchor50);
       }
 
-      if ((Boolean)this.booleanSetting12.atx()) {
-         ItemStack stack24 = this.stack11;
-         int n11 = this.anJ();
-         stack24.setCount(n11);
+      if ((Boolean)this.booleanSetting12.getValue()) {
+         ItemStack setting457 = this.lastAnchor;
+         int setting458 = this.computeWidget13();
+         setting457.setCount(setting458);
       }
 
-      if ((Boolean)this.booleanSetting13.atx()) {
-         ItemStack stack25 = this.stack12;
-         int n12 = this.anK(net.minecraft.item.Items.REDSTONE_BLOCK);
-         stack25.setCount(n12);
+      if ((Boolean)this.booleanSetting13.getValue()) {
+         ItemStack setting459 = this.firstAnchor;
+         int setting460 = this.computeSetting26(net.minecraft.item.Items.REDSTONE_BLOCK);
+         setting459.setCount(setting460);
       }
 
-      if ((Boolean)this.booleanSetting14.atx()) {
-         ItemStack stack26 = this.stack13;
-         int n13 = this.anK(net.minecraft.item.Items.ENDER_CHEST);
-         stack26.setCount(n13);
+      if ((Boolean)this.booleanSetting14.getValue()) {
+         ItemStack setting461 = this.tempAnchor;
+         int setting462 = this.computeSetting26(net.minecraft.item.Items.ENDER_CHEST);
+         setting461.setCount(setting462);
       }
 
-      if ((Boolean)this.booleanSetting15.atx()) {
-         ItemStack stack27 = this.stack14;
-         int n14 = this.anK(net.minecraft.item.Items.FIREWORK_ROCKET);
-         stack27.setCount(n14);
+      if ((Boolean)this.booleanSetting15.getValue()) {
+         ItemStack setting463 = this.newAnchor;
+         int setting464 = this.computeSetting26(net.minecraft.item.Items.FIREWORK_ROCKET);
+         setting463.setCount(setting464);
       }
 
-      if (this.q > 16.0F && (Integer)this.numberSetting1_1.atx() > 16) {
-         this.q = this.q - ((Integer)this.numberSetting1_1.atx() - 16);
-      }
-   }
-
-   @Override
-   public void adb() {
-   }
-
-   @Override
-   public void adc(DrawContext context) {
-      this.Y = (int)(this.add() - ((Integer)this.numberSetting1_1.atx()).intValue());
-      this.Z = (int)this.ade();
-      if ((Boolean)this.booleanSetting2_1.atx()) {
-         this.anL(this.stack, context);
-      }
-
-      if ((Boolean)this.booleanSetting3.atx()) {
-         this.anL(this.stack2, context);
-      }
-
-      if ((Boolean)this.booleanSetting4.atx()) {
-         this.anL(this.stack3, context);
-      }
-
-      if ((Boolean)this.booleanSetting5.atx()) {
-         this.anL(this.stack4, context);
-      }
-
-      if ((Boolean)this.booleanSetting6.atx()) {
-         this.anL(this.stack5, context);
-      }
-
-      if ((Boolean)this.booleanSetting7.atx()) {
-         this.anL(this.stack6, context);
-      }
-
-      if ((Boolean)this.booleanSetting8.atx()) {
-         this.anL(this.stack7, context);
-      }
-
-      if ((Boolean)this.booleanSetting9.atx()) {
-         this.anL(this.stack8, context);
-      }
-
-      if ((Boolean)this.booleanSetting10.atx()) {
-         this.anL(this.stack9, context);
-      }
-
-      if ((Boolean)this.booleanSetting11.atx()) {
-         this.anL(this.stack10, context);
-      }
-
-      if ((Boolean)this.booleanSetting12.atx()) {
-         this.anL(this.stack11, context);
-      }
-
-      if ((Boolean)this.booleanSetting13.atx()) {
-         this.anL(this.stack12, context);
-      }
-
-      if ((Boolean)this.booleanSetting14.atx()) {
-         this.anL(this.stack13, context);
-      }
-
-      if ((Boolean)this.booleanSetting15.atx()) {
-         this.anL(this.stack14, context);
+      if (this.prevAnchor > 16.0F && (Integer)this.numberSetting1_1.getValue() > 16) {
+         this.prevAnchor = this.prevAnchor - ((Integer)this.numberSetting1_1.getValue() - 16);
       }
    }
 
    @Override
-   public float adl() {
-      return this.q + super.adl();
+   public void onPreRender() {
    }
 
    @Override
-   public float adm() {
-      return 16.0F + super.adm();
+   public void render(DrawContext context) {
+      this.nextAnchor = (int)(this.add() - ((Integer)this.numberSetting1_1.getValue()).intValue());
+      this.targetAnchor = (int)this.computeSetting21();
+      if ((Boolean)this.booleanSetting2_1.getValue()) {
+         this.computeSetting27(this.stack, context);
+      }
+
+      if ((Boolean)this.booleanSetting3.getValue()) {
+         this.computeSetting27(this.oldAnchor, context);
+      }
+
+      if ((Boolean)this.booleanSetting4.getValue()) {
+         this.computeSetting27(this.anchor2, context);
+      }
+
+      if ((Boolean)this.booleanSetting5.getValue()) {
+         this.computeSetting27(this.anchor3, context);
+      }
+
+      if ((Boolean)this.booleanSetting6.getValue()) {
+         this.computeSetting27(this.anchor4, context);
+      }
+
+      if ((Boolean)this.booleanSetting7.getValue()) {
+         this.computeSetting27(this.anchor5, context);
+      }
+
+      if ((Boolean)this.booleanSetting8.getValue()) {
+         this.computeSetting27(this.anchor6, context);
+      }
+
+      if ((Boolean)this.booleanSetting9.getValue()) {
+         this.computeSetting27(this.anchor7, context);
+      }
+
+      if ((Boolean)this.booleanSetting10.getValue()) {
+         this.computeSetting27(this.anchor8, context);
+      }
+
+      if ((Boolean)this.booleanSetting11.getValue()) {
+         this.computeSetting27(this.currentAnchor, context);
+      }
+
+      if ((Boolean)this.booleanSetting12.getValue()) {
+         this.computeSetting27(this.lastAnchor, context);
+      }
+
+      if ((Boolean)this.booleanSetting13.getValue()) {
+         this.computeSetting27(this.firstAnchor, context);
+      }
+
+      if ((Boolean)this.booleanSetting14.getValue()) {
+         this.computeSetting27(this.tempAnchor, context);
+      }
+
+      if ((Boolean)this.booleanSetting15.getValue()) {
+         this.computeSetting27(this.newAnchor, context);
+      }
    }
 
-   public int anI(Item item2) {
-      int n = 0;
-      Iterator iterator2 = client.player.playerScreenHandler.slots.iterator();
+   @Override
+   public float getCornerOffsetX() {
+      return this.prevAnchor + super.getCornerOffsetX();
+   }
 
-      while (iterator2.hasNext()) {
-         ItemStack stack15 = ((Slot)iterator2.next()).getStack();
-         if (stack15.getItem() == item2) {
-            n += stack15.getCount();
+   @Override
+   public float getCornerOffsetY() {
+      return 16.0F + super.getCornerOffsetY();
+   }
+
+   public int computeWidget12(Item widget224) {
+      int widget225 = 0;
+      Iterator widget226 = client.player.playerScreenHandler.slots.iterator();
+
+      while (widget226.hasNext()) {
+         ItemStack widget227 = ((Slot)widget226.next()).getStack();
+         if (widget227.getItem() == widget224) {
+            widget225 += widget227.getCount();
          }
       }
 
-      return n;
+      return widget225;
    }
 
-   private int anJ() {
-      int n = 0;
-      Iterator iterator2 = client.player.playerScreenHandler.slots.iterator();
+   private int computeWidget13() {
+      int widget228 = 0;
+      Iterator widget229 = client.player.playerScreenHandler.slots.iterator();
 
-      while (iterator2.hasNext()) {
-         ItemStack stack15 = ((Slot)iterator2.next()).getStack();
-         if (stack15.getItem() == net.minecraft.item.Items.PISTON || stack15.getItem() == net.minecraft.item.Items.STICKY_PISTON) {
-            n += stack15.getCount();
+      while (widget229.hasNext()) {
+         ItemStack widget230 = ((Slot)widget229.next()).getStack();
+         if (widget230.getItem() == net.minecraft.item.Items.PISTON || widget230.getItem() == net.minecraft.item.Items.STICKY_PISTON) {
+            widget228 += widget230.getCount();
          }
       }
 
-      return Math.max(n, 0);
+      return Math.max(widget228, 0);
    }
 
-   private int anK(Item item2) {
-      int n = this.anI(item2);
-      if (n == 0) {
-         if ((Boolean)this.booleanSetting1_1.atx()) {
-            return n;
+   private int computeSetting26(Item setting465) {
+      int setting466 = this.computeWidget12(setting465);
+      if (setting466 == 0) {
+         if ((Boolean)this.booleanSetting1_1.getValue()) {
+            return setting466;
          }
 
-         this.q = this.q + ((Integer)this.numberSetting1_1.atx()).intValue();
+         this.prevAnchor = this.prevAnchor + ((Integer)this.numberSetting1_1.getValue()).intValue();
          return 114514;
       } else {
-         this.q = this.q + ((Integer)this.numberSetting1_1.atx()).intValue();
-         return n;
+         this.prevAnchor = this.prevAnchor + ((Integer)this.numberSetting1_1.getValue()).intValue();
+         return setting466;
       }
    }
 
-   private void anL(ItemStack stack15, DrawContext context) {
-      if (stack15.getCount() != 0) {
-         this.Y = this.Y + (Integer)this.numberSetting1_1.atx();
-         if (stack15.getCount() == 114514) {
-            int n = this.Z;
-            int n2 = this.Y;
-            context.drawItem(stack15, n2, n);
+   private void computeSetting27(ItemStack setting467, DrawContext context) {
+      if (setting467.getCount() != 0) {
+         this.nextAnchor = this.nextAnchor + (Integer)this.numberSetting1_1.getValue();
+         if (setting467.getCount() == 114514) {
+            int setting468 = this.targetAnchor;
+            int setting469 = this.nextAnchor;
+            context.drawItem(setting467, setting469, setting468);
          } else {
-            int n3 = this.Z;
-            int n4 = this.Y;
-            context.drawItem(stack15, n4, n3);
+            int setting470 = this.targetAnchor;
+            int setting471 = this.nextAnchor;
+            context.drawItem(setting467, setting471, setting470);
             context.getMatrices().push();
             context.getMatrices().translate(0.0F, 0.0F, 200.0F);
-            this.adr(context, String.valueOf(stack15.getCount()), this.Y + 17 - RenderUtils.acF(String.valueOf(stack15.getCount())), this.Z + 9, -1);
+            this.getColor16(context, String.valueOf(setting467.getCount()), this.nextAnchor + 17 - RenderUtils.getTextWidth(String.valueOf(setting467.getCount())), this.targetAnchor + 9, -1);
             context.getMatrices().pop();
          }
       }

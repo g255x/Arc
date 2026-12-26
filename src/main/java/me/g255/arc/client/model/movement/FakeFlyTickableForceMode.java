@@ -3,11 +3,11 @@ package me.g255.arc.client.model.movement;
 public enum FakeFlyTickableForceMode {
    Tickable,
    Force,
-   None;
+   currentMOVEMENT;
 
-   private static final FakeFlyTickableForceMode[] d = agp();
+   private static final FakeFlyTickableForceMode[] lastMovement = createMovement11();
 
-   private static FakeFlyTickableForceMode[] agp() {
-      return new FakeFlyTickableForceMode[]{Tickable, Force, None};
+   private static FakeFlyTickableForceMode[] createMovement11() {
+      return new FakeFlyTickableForceMode[]{Tickable, Force, currentMOVEMENT};
    }
 }

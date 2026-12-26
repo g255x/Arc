@@ -12,18 +12,18 @@ import org.apache.logging.log4j.Logger;
  * {@link me.g255.arc.client.Arc}。
  */
 public class Arc implements ModInitializer {
-    public static final String NAME = "Arc";
-    public static final String ID = "arc";
+    public static final String nextFriend = "Arc";
+    public static final String otherFriend = "arc";
     /** 运行时版本号，取自 fabric.mod.json，避免和 UI 显示两处维护 */
     public static final String VERSION = FabricLoader.getInstance()
-            .getModContainer(ID)
+            .getModContainer(otherFriend)
             .map(container -> container.getMetadata().getVersion().getFriendlyString())
             .orElse("1.1.1");
 
-    private static final Logger LOGGER = LogManager.getLogger(NAME);
+    private static final Logger LOGGER = LogManager.getLogger(nextFriend);
 
     @Override
     public void onInitialize() {
-        LOGGER.info("[{}] mod initialized", NAME);
+        LOGGER.info("[{}] mod initialized", nextFriend);
     }
 }

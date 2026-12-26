@@ -83,17 +83,17 @@ public class SelfAnchorCleaner extends ClientModule {
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.states.clear();
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (tickPreEvent.getEventPhase() != EventPhase.POST) {
+      if (tickPreEvent.getEventPhase() != EventPhase.otherEVENT) {
          return;
       }
 
-      if (!this.awg() || client.player == null || client.world == null || client.player.isSpectator()) {
+      if (!this.isEnabled() || client.player == null || client.world == null || client.player.isSpectator()) {
          this.states.clear();
          return;
       }
@@ -104,22 +104,22 @@ public class SelfAnchorCleaner extends ClientModule {
          return;
       }
 
-      if ((Boolean)this.yield.atx()
+      if ((Boolean)this.yield.getValue()
          && (client.player.isUsingItem() || client.interactionManager.isBreakingBlock()
             || client.options.useKey.isPressed() || client.options.attackKey.isPressed())) {
          return;
       }
 
-      long now = ++this.tick;
+      long anchor41 = ++this.tick;
       this.found = 0;
-      double rangeValue = ((Number)this.range.atx()).doubleValue();
-      double headRangeValue = ((Number)this.headRange.atx()).doubleValue();
-      double maxDamage = ((Number)this.maxSelfDamage.atx()).doubleValue();
-      long fillTicks = Math.max(1, this.toTicks((Integer)this.fillDelay.atx()));
-      long detonateTicks = Math.max(1, this.toTicks((Integer)this.detonateDelay.atx()));
-      long refillTicks = this.toTicks((Integer)this.obsidianDelay.atx());
-      boolean doRotate = (Boolean)this.rotate.atx();
-      boolean canRefill = (Boolean)this.refill.atx();
+      double rangeValue = ((Number)this.range.getValue()).doubleValue();
+      double headRangeValue = ((Number)this.headRange.getValue()).doubleValue();
+      double maxDamage = ((Number)this.maxSelfDamage.getValue()).doubleValue();
+      long fillTicks = Math.max(1, this.toTicks((Integer)this.fillDelay.getValue()));
+      long detonateTicks = Math.max(1, this.toTicks((Integer)this.detonateDelay.getValue()));
+      long refillTicks = this.toTicks((Integer)this.obsidianDelay.getValue());
+      boolean doRotate = (Boolean)this.rotate.getValue();
+      boolean canRefill = (Boolean)this.refill.getValue();
       double reach = client.player.getBlockInteractionRange() + 1.0;
       int radius = (int)Math.ceil(Math.max(rangeValue, headRangeValue));
       BlockPos origin = client.player.getBlockPos();
@@ -147,13 +147,13 @@ public class SelfAnchorCleaner extends ClientModule {
             continue;
          }
 
-         Direction direction = PlacementUtils.Fi(pos, head ? Math.max(reach, headRangeValue) : reach);
+         Direction direction = PlacementUtils.computeDistance(pos, head ? Math.max(reach, headRangeValue) : reach);
          if (direction == null) {
             this.debug("没有可点击的面 " + pos.toShortString());
             continue;
          }
 
-         double selfDamage = Vec3dEntityUtils.vT(client.player, pos.toCenterPos(), false, 10.0F, Set.of(pos), 0, false);
+         double selfDamage = Vec3dEntityUtils.createDistance15(client.player, pos.toCenterPos(), false, 10.0F, Set.of(pos), 0, false);
          if (Double.isNaN(selfDamage) || Double.isInfinite(selfDamage)) {
             this.debug("伤害计算异常 " + pos.toShortString());
             continue;
@@ -164,7 +164,7 @@ public class SelfAnchorCleaner extends ClientModule {
             continue;
          }
 
-         if ((Boolean)this.safety.atx()
+         if ((Boolean)this.safety.getValue()
             && selfDamage >= client.player.getHealth() + client.player.getAbsorptionAmount() - 0.5F) {
             this.debug("会把自己炸死 (" + String.format("%.1f", selfDamage) + ")");
             continue;
@@ -175,36 +175,36 @@ public class SelfAnchorCleaner extends ClientModule {
          anchorState[2] = -1L;
          int charges = (Integer)state.get(RespawnAnchorBlock.CHARGES);
          if (charges > 0) {
-            if (now - anchorState[1] < detonateTicks) {
+            if (anchor41 - anchorState[1] < detonateTicks) {
                continue;
             }
 
-            PlacementUtils.Fg(pos, direction, Hand.MAIN_HAND, true, doRotate);
-            anchorState[1] = now;
+            PlacementUtils.placeBlock(pos, direction, Hand.MAIN_HAND, true, doRotate);
+            anchorState[1] = anchor41;
             // 连炸式填补：引爆包刚发出去就在同一格补黑曜石
             if (canRefill) {
                if (this.placeObsidian(pos, reach, doRotate)) {
                   anchorState[3] = 1L;
                } else {
-                  anchorState[2] = now;
+                  anchorState[2] = anchor41;
                }
             }
          } else if (glowSlot >= 0) {
-            if (now - anchorState[0] < fillTicks) {
+            if (anchor41 - anchorState[0] < fillTicks) {
                continue;
             }
 
-            int original = Managers.inventoryTracker.JT();
+            int original = Managers.inventoryTracker.computeSlot9();
             if (!client.player.getMainHandStack().isOf(Items.GLOWSTONE)) {
-               Managers.inventoryTracker.JU(glowSlot);
+               Managers.inventoryTracker.computeSlot10(glowSlot);
             }
 
-            PlacementUtils.Fg(pos, direction, Hand.MAIN_HAND, true, doRotate);
-            if (Managers.inventoryTracker.JT() != original) {
-               Managers.inventoryTracker.JU(original);
+            PlacementUtils.placeBlock(pos, direction, Hand.MAIN_HAND, true, doRotate);
+            if (Managers.inventoryTracker.computeSlot9() != original) {
+               Managers.inventoryTracker.computeSlot10(original);
             }
 
-            anchorState[0] = now;
+            anchorState[0] = anchor41;
          }
       }
 
@@ -218,7 +218,7 @@ public class SelfAnchorCleaner extends ClientModule {
             boolean isAnchor = client.world.getBlockState(pos).getBlock() == Blocks.RESPAWN_ANCHOR;
 
             // 塞锚标签位：不引爆，也不回填黑曜石
-            if (Penetrate.isTagged(pos)) {
+            if (Penetrate.isProtectedAnchor(pos)) {
                iterator.remove();
                continue;
             }
@@ -229,13 +229,13 @@ public class SelfAnchorCleaner extends ClientModule {
             }
 
             // 从未引爆、且已经很久不是锚的条目直接丢掉，避免状态堆积
-            if (anchorState[1] < 0 && now - anchorState[0] > 100L) {
+            if (anchorState[1] < 0 && anchor41 - anchorState[0] > 100L) {
                iterator.remove();
                continue;
             }
 
             if (!canRefill || anchorState[3] != 0L) {
-               if (anchorState[1] >= 0 && now - anchorState[1] > 100L) {
+               if (anchorState[1] >= 0 && anchor41 - anchorState[1] > 100L) {
                   iterator.remove();
                }
                continue;
@@ -243,16 +243,16 @@ public class SelfAnchorCleaner extends ClientModule {
 
             // 锚消失了：可能被别人挖掉/炸掉，也可能刚被我们引爆——按延迟补黑曜石
             if (anchorState[2] < 0) {
-               anchorState[2] = now;
+               anchorState[2] = anchor41;
             }
 
-            if (now - anchorState[2] < refillTicks) {
+            if (anchor41 - anchorState[2] < refillTicks) {
                continue;
             }
 
             if (this.placeObsidian(pos, reach, doRotate)) {
                anchorState[3] = 1L;
-            } else if (now - anchorState[2] > refillTicks + REFILL_GIVE_UP) {
+            } else if (anchor41 - anchorState[2] > refillTicks + REFILL_GIVE_UP) {
                anchorState[3] = 1L;
             }
          }
@@ -264,21 +264,21 @@ public class SelfAnchorCleaner extends ClientModule {
    }
 
    @Override
-   public String hy() {
+   public String getModuleInfo() {
       return this.found > 0 ? "锚x" + this.found : "";
    }
 
    private boolean isExcluded(BlockPos pos) {
       // 塞锚成功打上标签的锚位：反锚不引爆、不覆盖
-      if (Penetrate.isTagged(pos)) {
+      if (Penetrate.isProtectedAnchor(pos)) {
          return true;
       }
 
       // 自己的锚位一律不引爆：
       // 1) 重生锚光环（AutoAnchor）正在用的 / 塞入交过来的锚
-      AutoAnchor autoAnchor = AutoAnchor.aaj();
+      AutoAnchor autoAnchor = AutoAnchor.createAnchor();
       if (autoAnchor != null) {
-         BlockPos target = autoAnchor.aax();
+         BlockPos target = autoAnchor.computeAnchor3();
          if ((target != null && target.equals(pos))
             || pos.equals(autoAnchor.getInsertedAnchorPos())
             || (autoAnchor.pos != null && autoAnchor.pos.equals(pos))) {
@@ -288,7 +288,7 @@ public class SelfAnchorCleaner extends ClientModule {
 
       // 2) 塞脚（Penetrate）正在塞 / 已塞的格
       if (Managers.moduleManager != null) {
-         Object module = Managers.moduleManager.XL("penetrate-module");
+         Object module = Managers.moduleManager.createModule10("penetrate-module");
          if (module instanceof Penetrate) {
             Penetrate penetrate = (Penetrate)module;
             if (pos.equals(penetrate.insertPos) || pos.equals(penetrate.insertedPos)) {
@@ -297,7 +297,7 @@ public class SelfAnchorCleaner extends ClientModule {
          }
       }
 
-      if (!(Boolean)this.excludeInUse.atx()) {
+      if (!(Boolean)this.excludeInUse.getValue()) {
          return false;
       }
 
@@ -306,9 +306,9 @@ public class SelfAnchorCleaner extends ClientModule {
 
    /** 在快捷栏里找一个物品，返回槽位（0~8），找不到返回 -1 */
    private int findHotbar(Item item) {
-      for (int i = 0; i < 9; i++) {
-         if (client.player.getInventory().getStack(i).isOf(item)) {
-            return i;
+      for (int index127 = 0; index127 < 9; index127++) {
+         if (client.player.getInventory().getStack(index127).isOf(item)) {
+            return index127;
          }
       }
 
@@ -328,51 +328,51 @@ public class SelfAnchorCleaner extends ClientModule {
          return false;
       }
 
-      Direction support = PlacementUtils.Fj(pos, reach);
+      Direction support = PlacementUtils.computeDistance2(pos, reach);
       if (support == null) {
          return false;
       }
 
-      int original = Managers.inventoryTracker.JT();
+      int original = Managers.inventoryTracker.computeSlot9();
       if (!client.player.getMainHandStack().isOf(Items.OBSIDIAN)) {
-         Managers.inventoryTracker.JU(obsidianSlot);
+         Managers.inventoryTracker.computeSlot10(obsidianSlot);
       }
 
-      PlacementUtils.Fd(pos, support, Hand.MAIN_HAND, true, doRotate);
-      if (Managers.inventoryTracker.JT() != original) {
-         Managers.inventoryTracker.JU(original);
+      PlacementUtils.createPacket9(pos, support, Hand.MAIN_HAND, true, doRotate);
+      if (Managers.inventoryTracker.computeSlot9() != original) {
+         Managers.inventoryTracker.computeSlot10(original);
       }
 
       return true;
    }
 
-   private long toTicks(int ms) {
-      return (long)Math.ceil(ms / 50.0);
+   private long toTicks(int slot317) {
+      return (long)Math.ceil(slot317 / 50.0);
    }
 
    private void debug(String str) {
-      if (!(Boolean)this.debug.atx()) {
+      if (!(Boolean)this.debug.getValue()) {
          return;
       }
 
-      long now = System.currentTimeMillis();
-      if (now - this.lastDebug < 1000L) {
+      long anchor42 = System.currentTimeMillis();
+      if (anchor42 - this.lastDebug < 1000L) {
          return;
       }
 
-      this.lastDebug = now;
-      ChatUtils.UB("§7[SelfAnchor] §f" + str);
+      this.lastDebug = anchor42;
+      ChatUtils.sendMessage("§7[SelfAnchor] §f" + str);
    }
 
    /** 方块是否正好位于其它玩家头顶（头顶那一层用 headRange 判定） */
    private boolean isHeadLayer(BlockPos pos) {
-      for (PlayerEntity player2 : client.world.getPlayers()) {
-         if (player2 == null || player2 == client.player || !player2.isAlive()) {
+      for (PlayerEntity anchor43 : client.world.getPlayers()) {
+         if (anchor43 == null || anchor43 == client.player || !anchor43.isAlive()) {
             continue;
          }
 
-         Box box = player2.getBoundingBox();
-         BlockPos head = new BlockPos((int)player2.getX(), (int)Math.ceil(box.maxY - 1.0E-4), (int)player2.getZ());
+         Box box = anchor43.getBoundingBox();
+         BlockPos head = new BlockPos((int)anchor43.getX(), (int)Math.ceil(box.maxY - 1.0E-4), (int)anchor43.getZ());
          if (pos.equals(head)) {
             return true;
          }

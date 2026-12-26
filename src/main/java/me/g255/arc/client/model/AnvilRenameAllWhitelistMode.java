@@ -1,13 +1,13 @@
 package me.g255.arc.client.model;
 
 public enum AnvilRenameAllWhitelistMode {
-   ALL,
+   ANVILRENAMEALLWHITELISTMODE,
    WHITELIST,
    BLACKLIST;
 
-   private static final AnvilRenameAllWhitelistMode[] d = arp();
+   private static final AnvilRenameAllWhitelistMode[] otherValue = createValue45();
 
-   private static AnvilRenameAllWhitelistMode[] arp() {
-      return new AnvilRenameAllWhitelistMode[]{ALL, WHITELIST, BLACKLIST};
+   private static AnvilRenameAllWhitelistMode[] createValue45() {
+      return new AnvilRenameAllWhitelistMode[]{ANVILRENAMEALLWHITELISTMODE, WHITELIST, BLACKLIST};
    }
 }

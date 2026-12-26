@@ -1,24 +1,24 @@
 package me.g255.arc.client.eventbus;
 
-import me.g255.arc.client.api.UnidentifiedInterface4;
+import me.g255.arc.client.api.EventSubscriber;
 import me.g255.arc.client.event.Event;
 
 public interface EventBus {
-   boolean rA(Class var1);
+   boolean isEvent(Class event135);
 
-   Object rB(Object var1);
+   Object createEvent5(Object event136);
 
-   Event rC(Event var1);
+   Event computeEvent2(Event event137);
 
-   void rD(Object var1);
+   void computeEvent3(Object event138);
 
-   void rE(Class var1);
+   void computeEvent4(Class event139);
 
-   void rF(UnidentifiedInterface4 var1);
+   void computeEvent5(EventSubscriber event140);
 
-   void rG(Object var1);
+   void computeEvent6(Object event141);
 
-   void rH(Class var1);
+   void computeEvent7(Class event142);
 
-   void rI(UnidentifiedInterface4 var1, char var2, char var3, int var4);
+   void getValue3(EventSubscriber value66, char otherCharacter, char nextCharacter, int value67);
 }

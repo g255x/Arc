@@ -18,41 +18,41 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class EntityEntityStatusS2CPacketManager {
    private final ConcurrentMap concurrentMap = new ConcurrentHashMap();
-   public static boolean a;
+   public static boolean isEvent153;
 
    public EntityEntityStatusS2CPacketManager() {
-      EventBusImpl.INSTANCE.rD(this);
+      EventBusImpl.INSTANCE.computeEvent3(this);
    }
 
    @EventListener
    public void onChannelRead0(ChannelRead0Event channelRead0Event) {
       if (Mc.client.world != null) {
-         Packet packet2 = channelRead0Event.getPacket();
-         if (packet2 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)packet2).getStatus() == 35) {
-            EntityStatusS2CPacket temp = (EntityStatusS2CPacket)packet2;
+         Packet event327 = channelRead0Event.getPacket();
+         if (event327 instanceof EntityStatusS2CPacket && ((EntityStatusS2CPacket)event327).getStatus() == 35) {
+            EntityStatusS2CPacket event328 = (EntityStatusS2CPacket)event327;
             ClientWorld world2 = Mc.client.world;
-            Entity entity2 = temp.getEntity((World)world2);
-            if (entity2 != null && entity2.isAlive()) {
+            Entity event329 = event328.getEntity((World)world2);
+            if (event329 != null && event329.isAlive()) {
                ConcurrentMap concurrentMap2 = this.concurrentMap;
-               UUID uuid = entity2.getUuid();
-               if (concurrentMap2.containsKey(uuid)) {
+               UUID event330 = event329.getUuid();
+               if (concurrentMap2.containsKey(event330)) {
                   ConcurrentMap concurrentMap3 = this.concurrentMap;
-                  UUID temp2 = entity2.getUuid();
-                  long temp3 = System.currentTimeMillis();
+                  UUID event331 = event329.getUuid();
+                  long packet14 = System.currentTimeMillis();
                   ConcurrentMap concurrentMap4 = this.concurrentMap;
-                  long l = temp3;
-                  UUID uuid2 = temp2;
+                  long timestamp13 = packet14;
+                  UUID timestamp14 = event331;
                   ConcurrentMap concurrentMap5 = concurrentMap3;
-                  ConcurrentMap temp4 = concurrentMap4;
-                  UUID uuid3 = entity2.getUuid();
-                  LastPopTimePops lastPopTimePops = new LastPopTimePops(l, ((LastPopTimePops)temp4.get(uuid3)).getPops() + 1);
-                  concurrentMap5.replace(uuid2, lastPopTimePops);
+                  ConcurrentMap timestamp15 = concurrentMap4;
+                  UUID timestamp16 = event329.getUuid();
+                  LastPopTimePops lastPopTimePops = new LastPopTimePops(timestamp13, ((LastPopTimePops)timestamp15.get(timestamp16)).getPops() + 1);
+                  concurrentMap5.replace(timestamp14, lastPopTimePops);
                } else {
                   ConcurrentMap concurrentMap6 = this.concurrentMap;
-                  UUID uuid4 = entity2.getUuid();
+                  UUID event332 = event329.getUuid();
                   LastPopTimePops lastPopTimePops2 = new LastPopTimePops(System.currentTimeMillis(), 1);
-                  UUID uuid5 = uuid4;
-                  concurrentMap6.put(uuid5, lastPopTimePops2);
+                  UUID event333 = event332;
+                  concurrentMap6.put(event333, lastPopTimePops2);
                }
             }
          }
@@ -60,10 +60,10 @@ public class EntityEntityStatusS2CPacketManager {
    }
 
    @EventListener(priority = Integer.MIN_VALUE)
-   public void acn(UpdateDeathEvent updateDeathEvent) {
-      ConcurrentMap temp = this.concurrentMap;
-      UUID uuid = updateDeathEvent.getLiving().getUuid();
-      temp.remove(uuid);
+   public void createEvent36(UpdateDeathEvent updateDeathEvent) {
+      ConcurrentMap event334 = this.concurrentMap;
+      UUID event335 = updateDeathEvent.getLiving().getUuid();
+      event334.remove(event335);
    }
 
    @EventListener
@@ -71,11 +71,11 @@ public class EntityEntityStatusS2CPacketManager {
       this.concurrentMap.clear();
    }
 
-   public int acp(Entity entity2) {
-      return ((LastPopTimePops)this.concurrentMap.getOrDefault(entity2.getUuid(), new LastPopTimePops(0L, 0))).getPops();
+   public int createEvent37(Entity event336) {
+      return ((LastPopTimePops)this.concurrentMap.getOrDefault(event336.getUuid(), new LastPopTimePops(0L, 0))).getPops();
    }
 
-   public long acq(Entity entity2) {
-      return ((LastPopTimePops)this.concurrentMap.getOrDefault(entity2.getUuid(), new LastPopTimePops(-1L, 0))).lastPopTime();
+   public long createEvent38(Entity event337) {
+      return ((LastPopTimePops)this.concurrentMap.getOrDefault(event337.getUuid(), new LastPopTimePops(-1L, 0))).lastPopTime();
    }
 }

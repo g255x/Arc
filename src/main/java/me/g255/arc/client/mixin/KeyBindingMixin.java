@@ -6,18 +6,18 @@ import net.minecraft.client.util.InputUtil.Key;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import me.g255.arc.client.Mc;
-import me.g255.arc.client.model.movement.UnidentifiedInterface14;
+import me.g255.arc.client.model.movement.KeyBindingResetAccess;
 
 @Mixin(KeyBinding.class)
-public abstract class KeyBindingMixin implements UnidentifiedInterface14 {
+public abstract class KeyBindingMixin implements KeyBindingResetAccess {
    @Shadow
    private Key boundKey;
 
    @Shadow
-   public abstract void setPressed(boolean var1);
+   public abstract void setPressed(boolean nextIsKey);
 
    @Override
-   public void WK() {
+   public void setKey() {
       this.setPressed(InputUtil.isKeyPressed(Mc.client.getWindow().getHandle(), this.boundKey.getCode()));
    }
 }

@@ -25,7 +25,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import me.g255.arc.client.event.TickEntitiesPreEvent;
 import me.g255.arc.client.manager.Managers;
-import me.g255.arc.client.model.movement.UnidentifiedInterface14;
+import me.g255.arc.client.model.movement.KeyBindingResetAccess;
 import me.g255.arc.client.module.Module5;
 import me.g255.arc.client.module.ModuleCategory;
 import me.g255.arc.client.eventbus.annotation.EventListener;
@@ -33,63 +33,63 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 public class SelfBow extends Module5 {
    private static SelfBow INSTANCE;
    private final Set set = new HashSet();
-   private int b;
+   private int module31;
 
    public SelfBow() {
       super("SelfBow", "Shoots player with beneficial tipped arrows", ModuleCategory.COMBAT, 755);
       INSTANCE = this;
    }
 
-   public static SelfBow aiZ() {
+   public static SelfBow createPlayer7() {
       return INSTANCE;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       if (client.options != null) {
-         ((UnidentifiedInterface14)client.options.useKey).WK();
+         ((KeyBindingResetAccess)client.options.useKey).setKey();
          this.set.clear();
       }
    }
 
    @EventListener
-   public void aja(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      int n = 0;
+   public void setEvent14(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      int event797 = 0;
 
       label135:
       while (true) {
-         PlayerInventory temp = client.player.getInventory();
-         int n2 = n;
-         ItemStack stack = temp.getStack(n2);
+         PlayerInventory event798 = client.player.getInventory();
+         int event799 = event797;
+         ItemStack stack = event798.getStack(event799);
          if (!stack.isEmpty() && stack.getItem() instanceof TippedArrowItem) {
             ComponentMap componentMap = stack.getComponents();
             ComponentType componentType = DataComponentTypes.POTION_CONTENTS;
             if (componentMap.contains(componentType)) {
                ComponentMap componentMap2 = stack.getComponents();
                ComponentType componentType2 = DataComponentTypes.POTION_CONTENTS;
-               Iterator iterator2 = ((List)((PotionContentsComponent)componentMap2.get(componentType2)).getEffects()).iterator();
+               Iterator slot318 = ((List)((PotionContentsComponent)componentMap2.get(componentType2)).getEffects()).iterator();
 
-               while (iterator2.hasNext()) {
-                  StatusEffectInstance statusEffectInstance = (StatusEffectInstance)iterator2.next();
+               while (slot318.hasNext()) {
+                  StatusEffectInstance statusEffectInstance = (StatusEffectInstance)slot318.next();
                   if (((StatusEffect)statusEffectInstance.getEffectType().value()).isBeneficial() && !this.set.contains(statusEffectInstance)) {
-                     int n3;
+                     int player9;
                      StatusEffectInstance statusEffectInstance2;
                      label122:
                      while (true) {
-                        n3 = n;
+                        player9 = event797;
                         statusEffectInstance2 = statusEffectInstance;
 
                         while (true) {
-                           if (n3 != -1) {
+                           if (player9 != -1) {
                               break label122;
                            }
 
                            do {
-                              if (++n >= 36) {
+                              if (++event797 >= 36) {
                                  break label122;
                               }
 
-                              stack = client.player.getInventory().getStack(n);
+                              stack = client.player.getInventory().getStack(event797);
                            } while (stack.isEmpty() || !(stack.getItem() instanceof TippedArrowItem));
 
                            ComponentMap componentMap3 = stack.getComponents();
@@ -97,10 +97,10 @@ public class SelfBow extends Module5 {
                            if (componentMap3.contains(componentType3)) {
                               ComponentMap componentMap4 = stack.getComponents();
                               componentType2 = DataComponentTypes.POTION_CONTENTS;
-                              iterator2 = ((List)((PotionContentsComponent)componentMap4.get(componentType2)).getEffects()).iterator();
+                              slot318 = ((List)((PotionContentsComponent)componentMap4.get(componentType2)).getEffects()).iterator();
 
-                              while (iterator2.hasNext()) {
-                                 statusEffectInstance = (StatusEffectInstance)iterator2.next();
+                              while (slot318.hasNext()) {
+                                 statusEffectInstance = (StatusEffectInstance)slot318.next();
                                  if (((StatusEffect)statusEffectInstance.getEffectType().value()).isBeneficial() && !this.set.contains(statusEffectInstance)) {
                                     continue label122;
                                  }
@@ -109,82 +109,82 @@ public class SelfBow extends Module5 {
                         }
                      }
 
-                     n = -1;
-                     int n4 = 0;
+                     event797 = -1;
+                     int slot319 = 0;
 
                      do {
-                        temp = client.player.getInventory();
-                        int n5 = n4;
-                        ItemStack stack2 = temp.getStack(n5);
-                        if (!stack2.isEmpty() && stack2.getItem() == Items.BOW) {
-                           n = n4;
+                        event798 = client.player.getInventory();
+                        int slot320 = slot319;
+                        ItemStack widget195 = event798.getStack(slot320);
+                        if (!widget195.isEmpty() && widget195.getItem() == Items.BOW) {
+                           event797 = slot319;
                            break;
                         }
-                     } while (++n4 < 9);
+                     } while (++slot319 < 9);
 
-                     float f = BowItem.getPullProgress(this.b);
-                     if (client.player.getMainHandStack().getItem() == Items.BOW && n != -1 && n3 != -1) {
-                        this.ajM(client.player.getYaw(), -90.0F);
-                        if (n3 != 9) {
+                     float widget196 = BowItem.getPullProgress(this.module31);
+                     if (client.player.getMainHandStack().getItem() == Items.BOW && event797 != -1 && player9 != -1) {
+                        this.getMovement2(client.player.getYaw(), -90.0F);
+                        if (player9 != 9) {
                            if (client.player.currentScreenHandler.getCursorStack().getItem() != Items.TIPPED_ARROW) {
-                              int n6 = n3;
+                              int widget197 = player9;
                               ClientPlayerInteractionManager interaction = client.interactionManager;
-                              int n7;
+                              int widget198;
                               ClientPlayerInteractionManager interaction2;
-                              if (n6 < 9) {
+                              if (widget197 < 9) {
                                  ClientPlayerInteractionManager interaction3 = interaction;
-                                 n7 = n3 + 36;
+                                 widget198 = player9 + 36;
                                  interaction2 = interaction3;
                               } else {
                                  ClientPlayerInteractionManager interaction4 = interaction;
-                                 n7 = n3;
+                                 widget198 = player9;
                                  interaction2 = interaction4;
                               }
 
                               ClientPlayerInteractionManager interaction5 = interaction2;
-                              ClientPlayerEntity player2 = client.player;
+                              ClientPlayerEntity widget199 = client.player;
                               SlotActionType slotActionType = SlotActionType.PICKUP;
-                              interaction5.clickSlot(0, n7, 0, slotActionType, (PlayerEntity)player2);
+                              interaction5.clickSlot(0, widget198, 0, slotActionType, (PlayerEntity)widget199);
                            }
 
                            if (client.player.currentScreenHandler.getCursorStack().getItem() == Items.TIPPED_ARROW) {
-                              ClientPlayerEntity player3 = client.player;
+                              ClientPlayerEntity widget200 = client.player;
                               SlotActionType slotActionType2 = SlotActionType.PICKUP;
-                              client.interactionManager.clickSlot(0, 9, 0, slotActionType2, (PlayerEntity)player3);
+                              client.interactionManager.clickSlot(0, 9, 0, slotActionType2, (PlayerEntity)widget200);
                            }
 
                            if (!client.player.currentScreenHandler.getCursorStack().isEmpty()) {
-                              int n8 = n3;
+                              int widget201 = player9;
                               ClientPlayerInteractionManager interaction6 = client.interactionManager;
                               ClientPlayerInteractionManager interaction7;
-                              int n9;
-                              if (n8 < 9) {
+                              int widget202;
+                              if (widget201 < 9) {
                                  ClientPlayerInteractionManager interaction8 = interaction6;
-                                 n9 = n3 + 36;
+                                 widget202 = player9 + 36;
                                  interaction7 = interaction8;
                               } else {
                                  ClientPlayerInteractionManager interaction9 = interaction6;
-                                 n9 = n3;
+                                 widget202 = player9;
                                  interaction7 = interaction9;
                               }
 
                               ClientPlayerInteractionManager interaction10 = interaction7;
-                              ClientPlayerEntity player4 = client.player;
+                              ClientPlayerEntity packet135 = client.player;
                               SlotActionType slotActionType3 = SlotActionType.PICKUP;
-                              interaction10.clickSlot(0, n9, 0, slotActionType3, (PlayerEntity)player4);
+                              interaction10.clickSlot(0, widget202, 0, slotActionType3, (PlayerEntity)packet135);
                            }
                         }
 
-                        if (f >= 0.15F) {
+                        if (widget196 >= 0.15F) {
                            StatusEffectInstance statusEffectInstance3 = statusEffectInstance2;
                            this.set.add(statusEffectInstance3);
                            client.options.useKey.setPressed(false);
-                           Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
+                           Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, Direction.DOWN));
                            client.player.stopUsingItem();
-                           this.b = 0;
+                           this.module31 = 0;
                         } else {
                            client.options.useKey.setPressed(true);
-                           this.b++;
+                           this.module31++;
                         }
 
                         return;
@@ -195,26 +195,26 @@ public class SelfBow extends Module5 {
             }
          }
 
-         if (++n >= 36) {
-            n = -1;
+         if (++event797 >= 36) {
+            event797 = -1;
 
-            for (int n10 = 0; n10 < 9; n10++) {
-               temp = client.player.getInventory();
-               int n11 = n10;
-               ItemStack stack3 = temp.getStack(n11);
-               if (!stack3.isEmpty() && stack3.getItem() == Items.BOW) {
-                  n = n10;
+            for (int index128 = 0; index128 < 9; index128++) {
+               event798 = client.player.getInventory();
+               int slot321 = index128;
+               ItemStack slot322 = event798.getStack(slot321);
+               if (!slot322.isEmpty() && slot322.getItem() == Items.BOW) {
+                  event797 = index128;
                   break;
                }
             }
 
-            BowItem.getPullProgress(this.b);
-            if (client.player.getMainHandStack().getItem() == Items.BOW && n != -1) {
+            BowItem.getPullProgress(this.module31);
+            if (client.player.getMainHandStack().getItem() == Items.BOW && event797 != -1) {
             }
             break;
          }
       }
 
-      this.awc();
+      this.disable();
    }
 }

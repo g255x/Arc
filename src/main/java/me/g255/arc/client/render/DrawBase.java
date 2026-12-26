@@ -9,18 +9,18 @@ public abstract class DrawBase extends ColorBase {
    public final Setting setting;
    public final DrawMatrixHelper drawMatrixHelper;
 
-   public DrawBase(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper2, Setting setting2, float f, float f2) {
-      super(categoryPanel, f, f2, 100.0F);
+   public DrawBase(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper2, Setting setting858, float setting859, float setting860) {
+      super(categoryPanel, setting859, setting860, 100.0F);
       this.drawMatrixHelper = drawMatrixHelper2;
-      this.setting = setting2;
+      this.setting = setting858;
    }
 
    @Override
-   public void aeU(DrawContext context, int n, int n2) {
-      this.Cs(context, this.j, this.k, n, n2);
+   public void renderAt(DrawContext context, int setting861, int setting862) {
+      this.drawAt(context, this.module140, this.module141, setting861, setting862);
    }
 
-   public abstract void Cs(DrawContext var1, float var2, float var3, int var4, int var5);
+   public abstract void drawAt(DrawContext setting863, float setting864, float setting865, int setting866, int setting867);
 
    public Setting getSetting() {
       return this.setting;

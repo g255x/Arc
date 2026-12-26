@@ -1,22 +1,22 @@
 package me.g255.arc.client.event;
 
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class UpdateEvent extends Event {
-   private final double a;
-   private final double b;
+   private final double event14;
+   private final double event15;
 
-   public UpdateEvent(double d, double d2) {
-      this.a = d;
-      this.b = d2;
+   public UpdateEvent(double event275, double event276) {
+      this.event14 = event275;
+      this.event15 = event276;
    }
 
-   public double lR() {
-      return this.a;
+   public double getEvent61() {
+      return this.event14;
    }
 
-   public double lS() {
-      return this.b;
+   public double getEvent62() {
+      return this.event15;
    }
 }

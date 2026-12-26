@@ -20,34 +20,34 @@ import me.g255.arc.client.setting.BlockListSetting;
 import me.g255.arc.client.setting.EntityTypeSetting;
 import me.g255.arc.client.setting.ItemListSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper18;
+import me.g255.arc.client.utils.SettingArgumentType;
 
 public class SettingCommandDefaultedRegistryIdentifierHelper implements ArgumentType {
-   public static SettingCommandDefaultedRegistryIdentifierHelper MO() {
+   public static SettingCommandDefaultedRegistryIdentifierHelper createSetting31() {
       return new SettingCommandDefaultedRegistryIdentifierHelper();
    }
 
-   public static Object MP(CommandContext commandContext) {
+   public static Object executeSetting5(CommandContext commandContext) {
       return commandContext.getArgument("list", Object.class);
    }
 
    public Object parse(StringReader stringReader) throws CommandSyntaxException {
       String str = stringReader.readString();
-      DefaultedRegistry temp = Registries.ITEM;
+      DefaultedRegistry setting152 = Registries.ITEM;
       Identifier id = Identifier.of("minecraft", str);
-      Item item2 = (Item)temp.get(id);
-      if (item2 != Items.AIR) {
-         return item2;
+      Item command45 = (Item)setting152.get(id);
+      if (command45 != Items.AIR) {
+         return command45;
       } else {
-         temp = Registries.BLOCK;
-         Identifier id2 = Identifier.of("minecraft", str);
-         Block block2 = (Block)temp.get(id2);
+         setting152 = Registries.BLOCK;
+         Identifier newEntity = Identifier.of("minecraft", str);
+         Block block2 = (Block)setting152.get(newEntity);
          if (block2 != Blocks.AIR) {
             return block2;
          } else {
-            temp = Registries.ENTITY_TYPE;
-            Identifier id3 = Identifier.of("minecraft", str);
-            EntityType entityType = (EntityType)temp.get(id3);
+            setting152 = Registries.ENTITY_TYPE;
+            Identifier command46 = Identifier.of("minecraft", str);
+            EntityType entityType = (EntityType)setting152.get(command46);
             if (!str.equalsIgnoreCase("pig") && entityType == EntityType.PIG) {
                throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherParseException().createWithContext(stringReader, null);
             } else {
@@ -58,35 +58,35 @@ public class SettingCommandDefaultedRegistryIdentifierHelper implements Argument
    }
 
    public CompletableFuture listSuggestions(CommandContext commandContext, SuggestionsBuilder suggestionsBuilder) {
-      Setting setting2 = UnidentifiedHelper18.akO(commandContext);
+      Setting setting153 = SettingArgumentType.executeModule16(commandContext);
       String str = StringArgumentType.getString(commandContext, "value");
       if (!str.equalsIgnoreCase("add") && !str.equalsIgnoreCase("remove") && !str.equalsIgnoreCase("del")) {
          return suggestionsBuilder.buildFuture();
       }
 
-      if (setting2 instanceof ItemListSetting) {
-         Iterator iterator2 = Registries.ITEM.iterator();
+      if (setting153 instanceof ItemListSetting) {
+         Iterator setting154 = Registries.ITEM.iterator();
 
-         while (iterator2.hasNext()) {
-            Item item2 = (Item)iterator2.next();
-            suggestionsBuilder.suggest(Registries.ITEM.getId(item2).getPath());
+         while (setting154.hasNext()) {
+            Item setting155 = (Item)setting154.next();
+            suggestionsBuilder.suggest(Registries.ITEM.getId(setting155).getPath());
          }
       }
 
-      if (setting2 instanceof BlockListSetting) {
-         Iterator iterator3 = Registries.BLOCK.iterator();
+      if (setting153 instanceof BlockListSetting) {
+         Iterator setting156 = Registries.BLOCK.iterator();
 
-         while (iterator3.hasNext()) {
-            Block block2 = (Block)iterator3.next();
+         while (setting156.hasNext()) {
+            Block block2 = (Block)setting156.next();
             suggestionsBuilder.suggest(Registries.BLOCK.getId(block2).getPath());
          }
       }
 
-      if (setting2 instanceof EntityTypeSetting) {
-         Iterator iterator4 = Registries.ENTITY_TYPE.iterator();
+      if (setting153 instanceof EntityTypeSetting) {
+         Iterator setting157 = Registries.ENTITY_TYPE.iterator();
 
-         while (iterator4.hasNext()) {
-            EntityType entityType = (EntityType)iterator4.next();
+         while (setting157.hasNext()) {
+            EntityType entityType = (EntityType)setting157.next();
             suggestionsBuilder.suggest(Registries.ENTITY_TYPE.getId(entityType).getPath());
          }
       }

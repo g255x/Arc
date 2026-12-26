@@ -30,216 +30,216 @@ import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Flight extends ClientModule {
    private static Flight INSTANCE;
-   Setting mode = this.registerSetting(new EnumSetting("Mode", "The mode for vanilla flight", FlightOption.a_, FlightOption.values()));
+   Setting mode = this.registerSetting(new EnumSetting("Mode", "The mode for vanilla flight", FlightOption.firstMOVEMENT, FlightOption.values()));
    Setting speed = this.registerSetting(new NumberSetting("Speed", "The horizontal flight speed", 0.1F, 2.5F, 10.0F));
    Setting verticalSpeed = this.registerSetting(new NumberSetting("VerticalSpeed", "The vertical flight speed", 0.1F, 1.0F, 5.0F));
    Setting antiKick = this.registerSetting(new EnumSetting("AntiKick", "Prevents vanilla flight detection", FlightNormalPacketMode.NORMAL, FlightNormalPacketMode.values()));
    Setting accelerate = this.registerSetting(new BooleanSetting("Accelerate", "Accelerate as you fly", false));
    Setting accelerateSpeed = this.registerSetting(new NumberSetting("AccelerateSpeed", "Speed to accelerate as", 0.01F, 0.2F, 1.0F, this::isAccelerateSpeedVisible));
    Setting maxSpeed = this.registerSetting(new NumberSetting("MaxSpeed", "Max speed to acceleratee to", 1.0F, 5.0F, 10.0F, this::isMaxSpeedVisible));
-   private double h;
-   private double i;
-   private boolean j;
-   private int k_;
-   private boolean l;
-   public static boolean k;
+   private double module76;
+   private double module77;
+   private boolean isSetting67;
+   private int setting77;
+   private boolean isSetting69;
+   public static boolean isSetting68;
 
    public Flight() {
       super("Flight", "Allows the player to fly in survival", ModuleCategory.MOVEMENT);
       INSTANCE = this;
    }
 
-   public static Flight adS() {
+   public static Flight getMovement() {
       return INSTANCE;
    }
 
    @Override
-   public String hy() {
-      return DirectionUtils.apW((Enum)this.mode.atx());
+   public String getModuleInfo() {
+      return DirectionUtils.getWorld2((Enum)this.mode.getValue());
    }
 
    @Override
-   public void awd() {
-      if (this.mode.atx() == FlightOption.b) {
-         this.adX();
+   public void onDisable() {
+      if (this.mode.getValue() == FlightOption.tempMOVEMENT) {
+         this.setSpeed3();
       }
 
-      this.h = 0.0;
+      this.module76 = 0.0;
    }
 
    @Override
-   public void awe() {
-      if (this.mode.atx() == FlightOption.b) {
-         this.adY();
+   public void enable() {
+      if (this.mode.getValue() == FlightOption.tempMOVEMENT) {
+         this.setSpeed4();
       }
 
-      this.l = false;
+      this.isSetting69 = false;
    }
 
    @EventListener
-   public void adT(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      if ((Boolean)this.accelerate.atx()) {
-         if (!MovementUtils.awH() || client.player.horizontalCollision) {
-            this.h = 0.0;
+   public void getEvent33(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      if ((Boolean)this.accelerate.getValue()) {
+         if (!MovementUtils.isSlot17() || client.player.horizontalCollision) {
+            this.module76 = 0.0;
          }
 
-         this.h = this.h + ((Float)this.accelerateSpeed.atx()).floatValue();
-         if (this.h > ((Float)this.maxSpeed.atx()).floatValue()) {
-            this.h = ((Float)this.maxSpeed.atx()).floatValue();
+         this.module76 = this.module76 + ((Float)this.accelerateSpeed.getValue()).floatValue();
+         if (this.module76 > ((Float)this.maxSpeed.getValue()).floatValue()) {
+            this.module76 = ((Float)this.maxSpeed.getValue()).floatValue();
          }
       } else {
-         this.h = ((Float)this.speed.atx()).floatValue();
+         this.module76 = ((Float)this.speed.getValue()).floatValue();
       }
 
-      FlightOption temp = (FlightOption)this.mode.atx();
-      FlightOption flightOption = FlightOption.b;
-      if (temp.equals(flightOption)) {
-         this.adX();
+      FlightOption speed6 = (FlightOption)this.mode.getValue();
+      FlightOption flightOption = FlightOption.tempMOVEMENT;
+      if (speed6.equals(flightOption)) {
+         this.setSpeed3();
          PlayerAbilities playerAbilities = client.player.getAbilities();
-         float f = (float)(this.h * 0.05F);
-         playerAbilities.setFlySpeed(f);
+         float packet258 = (float)(this.module76 * 0.05F);
+         playerAbilities.setFlySpeed(packet258);
       } else {
-         this.adY();
+         this.setSpeed4();
       }
 
       label56: {
          label69: {
-            if (this.j) {
-               this.k_++;
-               if (this.k_ >= 20) {
-                  if (this.antiKick.atx() == FlightNormalPacketMode.PACKET) {
-                     this.l = true;
-                  } else if (this.antiKick.atx() == FlightNormalPacketMode.NORMAL) {
-                     ClientPlayerEntity player2 = client.player;
-                     double temp2 = client.player.getX();
-                     double temp3 = client.player.getY() - 0.0313;
-                     double d = client.player.getZ();
-                     double d2 = temp3;
-                     double d3 = temp2;
-                     player2.setPosition(d3, d2, d);
-                     if (this.mode.atx() == FlightOption.b) {
-                        this.adY();
-                        Managers.playerStateManager.rJ(0.0);
-                        this.k_ = 0;
-                        this.j = false;
-                        if (this.mode.atx() != FlightOption.a_) {
+            if (this.isSetting67) {
+               this.setting77++;
+               if (this.setting77 >= 20) {
+                  if (this.antiKick.getValue() == FlightNormalPacketMode.PACKET) {
+                     this.isSetting69 = true;
+                  } else if (this.antiKick.getValue() == FlightNormalPacketMode.NORMAL) {
+                     ClientPlayerEntity packet259 = client.player;
+                     double packet260 = client.player.getX();
+                     double packet261 = client.player.getY() - 0.0313;
+                     double packet262 = client.player.getZ();
+                     double packet263 = packet261;
+                     double packet264 = packet260;
+                     packet259.setPosition(packet264, packet263, packet262);
+                     if (this.mode.getValue() == FlightOption.tempMOVEMENT) {
+                        this.setSpeed4();
+                        Managers.playerStateManager.setEvent22(0.0);
+                        this.setting77 = 0;
+                        this.isSetting67 = false;
+                        if (this.mode.getValue() != FlightOption.firstMOVEMENT) {
                            return;
                         }
 
-                        Managers.playerStateManager.rJ(0.0);
+                        Managers.playerStateManager.setEvent22(0.0);
                         if (client.options.jumpKey.isPressed()) {
                         }
                         break label69;
                      }
                   }
 
-                  this.k_ = 0;
-                  this.j = false;
+                  this.setting77 = 0;
+                  this.isSetting67 = false;
                }
             }
 
-            if (this.mode.atx() != FlightOption.a_) {
+            if (this.mode.getValue() != FlightOption.firstMOVEMENT) {
                return;
             }
 
-            Managers.playerStateManager.rJ(0.0);
+            Managers.playerStateManager.setEvent22(0.0);
             if (client.options.jumpKey.isPressed()) {
-               Managers.playerStateManager.rJ(((Float)this.verticalSpeed.atx()).floatValue());
+               Managers.playerStateManager.setEvent22(((Float)this.verticalSpeed.getValue()).floatValue());
                break label56;
             }
          }
 
          if (client.options.sneakKey.isPressed()) {
-            Managers.playerStateManager.rJ(-(Float)this.verticalSpeed.atx());
+            Managers.playerStateManager.setEvent22(-(Float)this.verticalSpeed.getValue());
          }
       }
 
-      this.h = Math.max(this.h, 0.2873F);
-      float f2 = client.player.input.movementForward;
-      float f3 = client.player.input.movementSideways;
-      float f4 = client.player.getYaw();
-      if (f2 == 0.0F && f3 == 0.0F) {
-         Managers.playerStateManager.rK(0.0, 0.0);
+      this.module76 = Math.max(this.module76, 0.2873F);
+      float speed7 = client.player.input.movementForward;
+      float event1140 = client.player.input.movementSideways;
+      float event1141 = client.player.getYaw();
+      if (speed7 == 0.0F && event1140 == 0.0F) {
+         Managers.playerStateManager.setEvent23(0.0, 0.0);
       } else {
-         double d4 = Math.cos(Math.toRadians(f4 + 90.0F));
-         double d5 = Math.sin(Math.toRadians(f4 + 90.0F));
-         Managers.playerStateManager.rK(f2 * this.h * d4 + f3 * this.h * d5, f2 * this.h * d5 - f3 * this.h * d4);
+         double event1142 = Math.cos(Math.toRadians(event1141 + 90.0F));
+         double event1143 = Math.sin(Math.toRadians(event1141 + 90.0F));
+         Managers.playerStateManager.setEvent23(speed7 * this.module76 * event1142 + event1140 * this.module76 * event1143, speed7 * this.module76 * event1143 - event1140 * this.module76 * event1142);
       }
    }
 
    @EventListener
    public void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (client.player != null) {
-         Packet packet2 = sendImmediatelyEvent.getPacket();
-         if (packet2 instanceof PlayerMoveC2SPacket && this.antiKick.atx() != FlightNormalPacketMode.OFF) {
-            double d = ((PlayerMoveC2SPacket)packet2).getY(Double.NaN);
-            if (!Double.isNaN(d)) {
-               if (this.l) {
-                  ((PlayerMoveC2SPacketMixin)((PlayerMoveC2SPacket)packet2)).hookSetY(this.i - 0.04);
-                  this.l = false;
+         Packet event1144 = sendImmediatelyEvent.getPacket();
+         if (event1144 instanceof PlayerMoveC2SPacket && this.antiKick.getValue() != FlightNormalPacketMode.targetPACKET) {
+            double event1145 = ((PlayerMoveC2SPacket)event1144).getY(Double.NaN);
+            if (!Double.isNaN(event1145)) {
+               if (this.isSetting69) {
+                  ((PlayerMoveC2SPacketMixin)((PlayerMoveC2SPacket)event1144)).hookSetY(this.module77 - 0.04);
+                  this.isSetting69 = false;
                   return;
                }
 
-               this.j = this.adV((PlayerMoveC2SPacket)packet2);
-               this.i = d;
+               this.isSetting67 = this.isEvent13((PlayerMoveC2SPacket)event1144);
+               this.module77 = event1145;
                return;
             }
 
-            if (this.l) {
-               Object obj;
-               if (((PlayerMoveC2SPacket)packet2).changesLook()) {
-                  obj = new Full(
+            if (this.isSetting69) {
+               Object packet265;
+               if (((PlayerMoveC2SPacket)event1144).changesLook()) {
+                  packet265 = new Full(
                      client.player.getX(),
                      client.player.getY() - 0.04,
                      client.player.getZ(),
                      client.player.getYaw(),
                      client.player.getPitch(),
-                     ((PlayerMoveC2SPacket)packet2).isOnGround()
+                     ((PlayerMoveC2SPacket)event1144).isOnGround()
                   );
                } else {
-                  obj = new PositionAndOnGround(
-                     client.player.getX(), client.player.getY() - 0.04, client.player.getZ(), ((PlayerMoveC2SPacket)packet2).isOnGround()
+                  packet265 = new PositionAndOnGround(
+                     client.player.getX(), client.player.getY() - 0.04, client.player.getZ(), ((PlayerMoveC2SPacket)event1144).isOnGround()
                   );
                }
 
-               sendImmediatelyEvent.aim();
-               Managers.serverManager.iP((PlayerMoveC2SPacket)obj);
-               this.l = false;
+               sendImmediatelyEvent.cancel();
+               Managers.serverManager.computePacket7((PlayerMoveC2SPacket)packet265);
+               this.isSetting69 = false;
             }
          }
       }
    }
 
-   private boolean adV(PlayerMoveC2SPacket playerMoveC2SPacket) {
-      double d = client.player.getY();
-      boolean flag;
-      if (MathHelper.clamp(playerMoveC2SPacket.getY(d), -2.0E7, 2.0E7) - this.i >= -0.03125 && !client.player.groundCollision && this.adW(client.player)) {
-         flag = true;
+   private boolean isEvent13(PlayerMoveC2SPacket playerMoveC2SPacket) {
+      double event1146 = client.player.getY();
+      boolean isEvent221;
+      if (MathHelper.clamp(playerMoveC2SPacket.getY(event1146), -2.0E7, 2.0E7) - this.module77 >= -0.03125 && !client.player.groundCollision && this.isPacket12(client.player)) {
+         isEvent221 = true;
       } else {
-         flag = false;
+         isEvent221 = false;
       }
 
-      return flag;
+      return isEvent221;
    }
 
-   private boolean adW(Entity entity2) {
-      Box box = entity2.getBoundingBox().expand(0.0625).stretch(0.0, -0.55, 0.0);
-      Stream temp = entity2.getWorld().getStatesInBox(box);
+   private boolean isPacket12(Entity packet266) {
+      Box box = packet266.getBoundingBox().expand(0.0625).stretch(0.0, -0.55, 0.0);
+      Stream box30 = packet266.getWorld().getStatesInBox(box);
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object entity2) {
-            return ((AbstractBlockState)entity2).isAir();
+         public boolean test(Object box31) {
+            return ((AbstractBlockState)box31).isAir();
          }
       };
-      return temp.allMatch(predicate);
+      return box30.allMatch(predicate);
    }
 
-   private void adX() {
+   private void setSpeed3() {
       client.player.getAbilities().allowFlying = true;
       client.player.getAbilities().flying = true;
    }
 
-   private void adY() {
+   private void setSpeed4() {
       if (!client.player.isCreative()) {
          client.player.getAbilities().allowFlying = false;
       }
@@ -249,10 +249,10 @@ public class Flight extends ClientModule {
    }
 
    private Boolean isMaxSpeedVisible() {
-      return (Boolean)this.accelerate.atx();
+      return (Boolean)this.accelerate.getValue();
    }
 
    private Boolean isAccelerateSpeedVisible() {
-      return (Boolean)this.accelerate.atx();
+      return (Boolean)this.accelerate.getValue();
    }
 }

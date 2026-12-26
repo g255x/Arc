@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import me.g255.arc.client.Mc;
-import me.g255.arc.client.api.UnidentifiedInterface11;
+import me.g255.arc.client.api.EquipmentCheckState;
 import me.g255.arc.client.event.TickEvent4;
 import me.g255.arc.client.event.movement.GetVelocityMultiplierEvent;
 import me.g255.arc.client.event.movement.PushAwayFromEvent;
@@ -32,7 +32,7 @@ import me.g255.arc.client.event.world.GetCameraPosVecEvent;
 import me.g255.arc.client.eventbus.EventBusImpl;
 
 @Mixin(Entity.class)
-public abstract class EntityMixin2 implements UnidentifiedInterface11 {
+public abstract class EntityMixin2 implements EquipmentCheckState {
    @Unique
    public boolean d;
    @Shadow
@@ -45,18 +45,18 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    private Vec3d velocity;
 
    @Shadow
-   private static Vec3d movementInputToVelocity(Vec3d vec, float f, float f2) {
+   private static Vec3d movementInputToVelocity(Vec3d vec, float velocity3, float velocity4) {
       return null;
    }
 
    @Override
-   public boolean Ll() {
+   public boolean isVelocity() {
       return this.d;
    }
 
    @Override
-   public void Lm(boolean flag) {
-      this.d = flag;
+   public void computeVelocity(boolean otherIsVelocity) {
+      this.d = otherIsVelocity;
    }
 
    @Shadow
@@ -72,7 +72,7 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    public abstract Vec3d getVelocity();
 
    @Shadow
-   public abstract void setVelocity(Vec3d var1);
+   public abstract void setVelocity(Vec3d event510);
 
    @Shadow
    public abstract boolean isSprinting();
@@ -82,8 +82,8 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
       if ((Object)this == Mc.client.player) {
          if (callbackInfoReturnable.getReturnValue() == EntityPose.FALL_FLYING) {
             TickEvent4 tickEvent4 = new TickEvent4();
-            EventBusImpl.INSTANCE.rC(tickEvent4);
-            if (tickEvent4.aik()) {
+            EventBusImpl.INSTANCE.computeEvent2(tickEvent4);
+            if (tickEvent4.isCancelled()) {
                callbackInfoReturnable.setReturnValue(EntityPose.STANDING);
             }
          }
@@ -91,9 +91,9 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    }
 
    @Inject(method = "getRotationVec(F)Lnet/minecraft/util/math/Vec3d;", at = @At("RETURN"), cancellable = true)
-   public void hookGetCameraPosVec(float f, CallbackInfoReturnable callbackInfoReturnable) {
-      GetCameraPosVecEvent getCameraPosVecEvent = new GetCameraPosVecEvent(f, (Entity)(Object)this, (Vec3d)callbackInfoReturnable.getReturnValue());
-      EventBusImpl.INSTANCE.rC(getCameraPosVecEvent);
+   public void hookGetCameraPosVec(float event511, CallbackInfoReturnable callbackInfoReturnable) {
+      GetCameraPosVecEvent getCameraPosVecEvent = new GetCameraPosVecEvent(event511, (Entity)(Object)this, (Vec3d)callbackInfoReturnable.getReturnValue());
+      EventBusImpl.INSTANCE.computeEvent2(getCameraPosVecEvent);
       callbackInfoReturnable.setReturnValue(getCameraPosVecEvent.getVec());
    }
 
@@ -101,11 +101,11 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    private void hookSlowMovement(BlockState state, Vec3d vec, CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
          SlowMovementEvent slowMovementEvent = new SlowMovementEvent(state);
-         EventBusImpl.INSTANCE.rC(slowMovementEvent);
-         if (slowMovementEvent.aik()) {
+         EventBusImpl.INSTANCE.computeEvent2(slowMovementEvent);
+         if (slowMovementEvent.isCancelled()) {
             callbackInfo.cancel();
             this.fallDistance = 0.0F;
-            this.movementMultiplier = vec.multiply(slowMovementEvent.WV());
+            this.movementMultiplier = vec.multiply(slowMovementEvent.computeEvent46());
          }
       }
    }
@@ -117,28 +117,28 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
       }
 
       GetVelocityMultiplierEvent getVelocityMultiplierEvent = new GetVelocityMultiplierEvent(state);
-      EventBusImpl.INSTANCE.rC(getVelocityMultiplierEvent);
-      return getVelocityMultiplierEvent.aik() ? Blocks.DIRT : (Block)operation.call(new Object[]{state});
+      EventBusImpl.INSTANCE.computeEvent2(getVelocityMultiplierEvent);
+      return getVelocityMultiplierEvent.isCancelled() ? Blocks.DIRT : (Block)operation.call(new Object[]{state});
    }
 
    @ModifyExpressionValue(method = "updateVelocity(FLnet/minecraft/util/math/Vec3d;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getYaw()F"))
-   public float onTravelRotation(float f) {
+   public float onTravelRotation(float event512) {
       if ((Object)this == Mc.client.player) {
          TravelRotationEvent travelRotationEvent = new TravelRotationEvent(this.getYaw(), this.getPitch());
-         EventBusImpl.INSTANCE.rC(travelRotationEvent);
-         if (travelRotationEvent.aik()) {
-            return travelRotationEvent.a;
+         EventBusImpl.INSTANCE.computeEvent2(travelRotationEvent);
+         if (travelRotationEvent.isCancelled()) {
+            return travelRotationEvent.event27;
          }
       }
 
-      return f;
+      return event512;
    }
 
    @Inject(method = "pushAwayFrom(Lnet/minecraft/entity/Entity;)V", at = @At("HEAD"), cancellable = true)
-   private void hookPushAwayFrom(Entity entity2, CallbackInfo callbackInfo) {
-      PushAwayFromEvent pushAwayFromEvent = new PushAwayFromEvent((Entity)(Object)this, entity2);
-      EventBusImpl.INSTANCE.rC(pushAwayFromEvent);
-      if (pushAwayFromEvent.aik()) {
+   private void hookPushAwayFrom(Entity event513, CallbackInfo callbackInfo) {
+      PushAwayFromEvent pushAwayFromEvent = new PushAwayFromEvent((Entity)(Object)this, event513);
+      EventBusImpl.INSTANCE.computeEvent2(pushAwayFromEvent);
+      if (pushAwayFromEvent.isCancelled()) {
          callbackInfo.cancel();
       }
    }
@@ -146,36 +146,36 @@ public abstract class EntityMixin2 implements UnidentifiedInterface11 {
    @Inject(method = "getTeamColorValue()I", at = @At("HEAD"), cancellable = true)
    private void hookGetTeamColorValue(CallbackInfoReturnable callbackInfoReturnable) {
       GetTeamColorValueEvent getTeamColorValueEvent = new GetTeamColorValueEvent((Entity)(Object)this);
-      EventBusImpl.INSTANCE.rC(getTeamColorValueEvent);
-      if (getTeamColorValueEvent.aik()) {
-         callbackInfoReturnable.setReturnValue(getTeamColorValueEvent.oH());
+      EventBusImpl.INSTANCE.computeEvent2(getTeamColorValueEvent);
+      if (getTeamColorValueEvent.isCancelled()) {
+         callbackInfoReturnable.setReturnValue(getTeamColorValueEvent.computeEvent86());
          callbackInfoReturnable.cancel();
       }
    }
 
    @Inject(method = "changeLookDirection(DD)V", at = @At("HEAD"), cancellable = true)
-   private void hookChangeLookDirection(double d2, double d3, CallbackInfo callbackInfo) {
+   private void hookChangeLookDirection(double event514, double event515, CallbackInfo callbackInfo) {
       if ((Object)this == Mc.client.player) {
-         ChangeLookDirectionEvent changeLookDirectionEvent = new ChangeLookDirectionEvent((Entity)(Object)this, d2, d3);
-         EventBusImpl.INSTANCE.rC(changeLookDirectionEvent);
-         if (changeLookDirectionEvent.aik()) {
+         ChangeLookDirectionEvent changeLookDirectionEvent = new ChangeLookDirectionEvent((Entity)(Object)this, event514, event515);
+         EventBusImpl.INSTANCE.computeEvent2(changeLookDirectionEvent);
+         if (changeLookDirectionEvent.isCancelled()) {
             callbackInfo.cancel();
          }
       }
    }
 
    @Inject(method = "getCameraPosVec(F)Lnet/minecraft/util/math/Vec3d;", at = @At("RETURN"), cancellable = true)
-   public void hookCameraPositionVec(float f, CallbackInfoReturnable callbackInfoReturnable) {
-      CameraPositionVecEvent cameraPositionVecEvent = new CameraPositionVecEvent((Vec3d)callbackInfoReturnable.getReturnValue(), (Entity)(Object)this, f);
-      EventBusImpl.INSTANCE.rC(cameraPositionVecEvent);
+   public void hookCameraPositionVec(float event516, CallbackInfoReturnable callbackInfoReturnable) {
+      CameraPositionVecEvent cameraPositionVecEvent = new CameraPositionVecEvent((Vec3d)callbackInfoReturnable.getReturnValue(), (Entity)(Object)this, event516);
+      EventBusImpl.INSTANCE.computeEvent2(cameraPositionVecEvent);
       callbackInfoReturnable.setReturnValue(cameraPositionVecEvent.getVec());
    }
 
    @Inject(method = "doesRenderOnFire()Z", at = @At("HEAD"), cancellable = true)
    private void hookDoesRenderOnFire(CallbackInfoReturnable callbackInfoReturnable) {
       DoesRenderOnFireEvent doesRenderOnFireEvent = new DoesRenderOnFireEvent();
-      EventBusImpl.INSTANCE.rC(doesRenderOnFireEvent);
-      if (doesRenderOnFireEvent.aik()) {
+      EventBusImpl.INSTANCE.computeEvent2(doesRenderOnFireEvent);
+      if (doesRenderOnFireEvent.isCancelled()) {
          callbackInfoReturnable.cancel();
          callbackInfoReturnable.setReturnValue(false);
       }

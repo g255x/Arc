@@ -19,35 +19,35 @@ public class SkinGrabCommand extends ClientCommand {
    public static boolean y;
 
    public SkinGrabCommand() {
-      super("SkinGrab", "Downloads player skins", aep("skingrab"));
+      super("SkinGrab", "Downloads player skins", literal("skingrab"));
    }
 
    @Override
-   public void aet(LiteralArgumentBuilder literalArgumentBuilder) {
-      literalArgumentBuilder.then(aer("player", PlayerListEntryPlayerHelper.aic()).executes(SkinGrabCommand::iI));
+   public void buildCommand(LiteralArgumentBuilder literalArgumentBuilder) {
+      literalArgumentBuilder.then(argument("player", PlayerListEntryPlayerHelper.createCommand7()).executes(SkinGrabCommand::executeCommand33));
    }
 
-   private static int iI(CommandContext commandContext) throws CommandSyntaxException {
-      String str = PlayerListEntryPlayerHelper.aid(commandContext, "player");
-      String str2 = null;
-      Iterator iterator2 = Mc.client.player.networkHandler.getPlayerList().iterator();
+   private static int executeCommand33(CommandContext commandContext) throws CommandSyntaxException {
+      String str = PlayerListEntryPlayerHelper.executeCommand18(commandContext, "player");
+      String command47 = null;
+      Iterator command48 = Mc.client.player.networkHandler.getPlayerList().iterator();
 
-      while (iterator2.hasNext()) {
-         PlayerListEntry playerListEntry = (PlayerListEntry)iterator2.next();
+      while (command48.hasNext()) {
+         PlayerListEntry playerListEntry = (PlayerListEntry)command48.next();
          if (str.equals(playerListEntry.getProfile().getName())) {
-            str2 = playerListEntry.getSkinTextures().textureUrl();
+            command47 = playerListEntry.getSkinTextures().textureUrl();
             break;
          }
       }
 
-      if (str2 == null) {
-         ChatUtils.UL("Failed to find skin texture for " + str);
+      if (command47 == null) {
+         ChatUtils.sendError("Failed to find skin texture for " + str);
          return 0;
       }
 
       try {
-         URL url = new URL(str2);
-         HttpURLConnection httpURLConnection = (HttpURLConnection)url.openConnection();
+         URL newTexture = new URL(command47);
+         HttpURLConnection httpURLConnection = (HttpURLConnection)newTexture.openConnection();
          InputStream inputStream = httpURLConnection.getInputStream();
          FileOutputStream fileOutputStream = new FileOutputStream(Bootstrap.clientPaths.getPath().toString() + "/" + str + ".png");
          if (httpURLConnection.getResponseCode() != 200) {
@@ -55,9 +55,9 @@ public class SkinGrabCommand extends ClientCommand {
          }
 
          fileOutputStream.write(inputStream.readAllBytes());
-         ChatUtils.UB(str + " skin downloaded to client folder");
+         ChatUtils.sendMessage(str + " skin downloaded to client folder");
       } catch (IOException iOException) {
-         ChatUtils.UL("Failed to download skin texture for " + str);
+         ChatUtils.sendError("Failed to download skin texture for " + str);
       }
 
       return 1;

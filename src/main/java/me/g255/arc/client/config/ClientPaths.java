@@ -13,7 +13,7 @@ import java.util.concurrent.ExecutorService;
 import me.g255.arc.client.Bootstrap;
 import me.g255.arc.client.Mc;
 import me.g255.arc.client.manager.Managers;
-import me.g255.arc.client.model.config.UnidentifiedOption2;
+import me.g255.arc.client.model.config.FriendType;
 import me.g255.arc.client.module.ModuleBase;
 import me.g255.arc.client.utils.chat.ChatUtils;
 import me.g255.arc.client.utils.config.ClientPathsFileHelper;
@@ -29,199 +29,199 @@ public class ClientPaths {
    public ClientPathsFileHelper2 clientPathsFileHelper2;
    public ClientPathsFileHelper5 clientPathsFileHelper5;
    public File file;
-   public File file2;
+   public File otherConfig;
    private final Set set = new HashSet();
    private ClientPathsFileHelper4 clientPathsFileHelper4;
    private ClientPathsFileHelper3 clientPathsFileHelper3;
 
    public ClientPaths() {
-      this.anW();
+      this.setConfig();
    }
 
-   public void anW() {
+   public void setConfig() {
       this.path = Mc.client.runDirectory.toPath().resolve("Arc");
-      Path path2 = this.path.resolve("Configs");
-      Path path3 = this.path.resolve("Macros");
-      Path path4 = this.path.resolve("Fonts");
-      Path path5 = this.path.resolve("Kits");
-      Path path6 = this.path.resolve("Scripts");
+      Path config13 = this.path.resolve("Configs");
+      Path config14 = this.path.resolve("Macros");
+      Path config15 = this.path.resolve("Fonts");
+      Path config16 = this.path.resolve("Kits");
+      Path config17 = this.path.resolve("Scripts");
       LinkOption[] linkOptions = new LinkOption[0];
       if (!Files.exists(this.path, linkOptions)) {
          try {
             Files.createDirectory(this.path, new FileAttribute[0]);
          } catch (IOException ioException) {
-            Bootstrap.Ob("Could not create client dir");
+            Bootstrap.logError("Could not create client dir");
             ioException.printStackTrace();
          }
       }
 
-      if (!Files.exists(path2, linkOptions)) {
+      if (!Files.exists(config13, linkOptions)) {
          try {
-            Files.createDirectory(path2, new FileAttribute[0]);
+            Files.createDirectory(config13, new FileAttribute[0]);
          } catch (IOException ioException2) {
-            Bootstrap.Ob("Could not create config dir");
+            Bootstrap.logError("Could not create config dir");
             ioException2.printStackTrace();
          }
       }
 
-      if (!Files.exists(path3, linkOptions)) {
+      if (!Files.exists(config14, linkOptions)) {
          try {
-            Files.createDirectory(path3, new FileAttribute[0]);
+            Files.createDirectory(config14, new FileAttribute[0]);
          } catch (IOException ioException3) {
-            Bootstrap.Ob("Could not create marco dir");
+            Bootstrap.logError("Could not create marco dir");
             ioException3.printStackTrace();
          }
       }
 
-      if (!Files.exists(path4, linkOptions)) {
+      if (!Files.exists(config15, linkOptions)) {
          try {
-            Files.createDirectory(path4, new FileAttribute[0]);
+            Files.createDirectory(config15, new FileAttribute[0]);
          } catch (IOException ioException4) {
-            Bootstrap.Ob("Could not create fonts dir");
+            Bootstrap.logError("Could not create fonts dir");
             ioException4.printStackTrace();
          }
       }
 
-      if (!Files.exists(path5, linkOptions)) {
+      if (!Files.exists(config16, linkOptions)) {
          try {
-            Files.createDirectory(path5, new FileAttribute[0]);
+            Files.createDirectory(config16, new FileAttribute[0]);
          } catch (IOException ioException5) {
-            Bootstrap.Ob("Could not create kit dir");
+            Bootstrap.logError("Could not create kit dir");
             ioException5.printStackTrace();
          }
       }
 
-      if (!Files.exists(path6, linkOptions)) {
+      if (!Files.exists(config17, linkOptions)) {
          try {
-            Files.createDirectory(path6, new FileAttribute[0]);
+            Files.createDirectory(config17, new FileAttribute[0]);
          } catch (IOException ioException6) {
-            Bootstrap.Ob("Could not create script dir");
+            Bootstrap.logError("Could not create script dir");
             ioException6.printStackTrace();
          }
       }
 
       this.set.add(new ClientPathsFileHelper3(this.path));
       this.set.add(new ClientPathsFileHelper(this.path));
-      UnidentifiedOption2[] unidentifiedOption2s = UnidentifiedOption2.values();
-      for (int n = 0; n < unidentifiedOption2s.length; n++) {
-         this.set.add(new ClientPathsFileHelper6(this.path, unidentifiedOption2s[n]));
+      FriendType[] unidentifiedOption2s = FriendType.values();
+      for (int index23 = 0; index23 < unidentifiedOption2s.length; index23++) {
+         this.set.add(new ClientPathsFileHelper6(this.path, unidentifiedOption2s[index23]));
       }
 
-      this.file = path5.toFile();
-      this.file2 = path6.toFile();
+      this.file = config16.toFile();
+      this.otherConfig = config17.toFile();
       this.clientPathsFileHelper2 = new ClientPathsFileHelper2(this.path);
       this.clientPathsFileHelper5 = new ClientPathsFileHelper5(this.path);
-      Iterator iterator2 = Managers.moduleManager.XM().iterator();
+      Iterator module242 = Managers.moduleManager.createModule11().iterator();
 
-      while (iterator2.hasNext()) {
-         ModuleBase moduleBase = (ModuleBase)iterator2.next();
+      while (module242.hasNext()) {
+         ModuleBase moduleBase = (ModuleBase)module242.next();
          this.set.add(new FileHelper(this.path.resolve("Modules"), moduleBase));
       }
    }
 
-   public void anX() {
-      Iterator iterator2 = this.set.iterator();
+   public void setModule2() {
+      Iterator module243 = this.set.iterator();
 
-      while (iterator2.hasNext()) {
-         ((FileBase)iterator2.next()).aoP();
+      while (module243.hasNext()) {
+         ((FileBase)module243.next()).load();
       }
    }
 
-   public void anY() {
-      ExecutorService temp = Bootstrap.executorService;
-      Runnable runnable = this::aoq;
-      temp.submit(runnable);
+   public void setThread() {
+      ExecutorService lastThread = Bootstrap.executorService;
+      Runnable runnable = this::setFile4;
+      lastThread.submit(runnable);
    }
 
-   public void anZ() {
-      ExecutorService temp = Bootstrap.executorService;
-      Runnable runnable = this::aop;
-      temp.submit(runnable);
+   public void createConfig17() {
+      ExecutorService config18 = Bootstrap.executorService;
+      Runnable runnable = this::setFile3;
+      config18.submit(runnable);
    }
 
-   public void aoa(String str, String str2) {
-      this.clientPathsFileHelper4 = new ClientPathsFileHelper4(this.path.resolve("Configs"), str, str2);
-      this.clientPathsFileHelper4.aoP();
+   public void createConfig19(String str, String config19) {
+      this.clientPathsFileHelper4 = new ClientPathsFileHelper4(this.path.resolve("Configs"), str, config19);
+      this.clientPathsFileHelper4.load();
    }
 
-   public boolean aob(String str, String str2) {
-      Path path2 = this.path.resolve("Configs");
-      this.clientPathsFileHelper4 = new ClientPathsFileHelper4(path2, str, str2);
-      Path temp = path2;
-      String str3 = str + ".json";
-      temp = temp.resolve(str3);
+   public boolean isConfig11(String str, String config20) {
+      Path config21 = this.path.resolve("Configs");
+      this.clientPathsFileHelper4 = new ClientPathsFileHelper4(config21, str, config20);
+      Path config22 = config21;
+      String config23 = str + ".json";
+      config22 = config22.resolve(config23);
       LinkOption[] linkOptions = new LinkOption[0];
-      if (!Files.exists(temp, linkOptions)) {
-         ChatUtils.UL("Could not find config file: " + str);
+      if (!Files.exists(config22, linkOptions)) {
+         ChatUtils.sendError("Could not find config file: " + str);
          return false;
       } else {
          ExecutorService executorService2 = Bootstrap.executorService;
-         Runnable runnable = this::aoo;
+         Runnable runnable = this::setFile2;
          executorService2.submit(runnable);
          return true;
       }
    }
 
-   public void aoc(String str) {
-      ExecutorService temp = Bootstrap.executorService;
-      final String str2 = str;
+   public void createConfig20(String str) {
+      ExecutorService firstThread = Bootstrap.executorService;
+      final String tempThread = str;
       final ClientPaths clientPaths = this;
       Runnable runnable = new Runnable() {
          @Override
          public void run() {
-            clientPaths.aon(str2);
+            clientPaths.setFile(tempThread);
          }
       };
-      temp.submit(runnable);
+      firstThread.submit(runnable);
    }
 
-   public boolean aod(String str) {
-      Path path2 = this.path.resolve("Macros");
-      this.clientPathsFileHelper3 = new ClientPathsFileHelper3(path2, str);
-      Path temp = path2;
-      String str2 = str + ".json";
-      temp = temp.resolve(str2);
+   public boolean isConfig12(String str) {
+      Path config24 = this.path.resolve("Macros");
+      this.clientPathsFileHelper3 = new ClientPathsFileHelper3(config24, str);
+      Path config25 = config24;
+      String config26 = str + ".json";
+      config25 = config25.resolve(config26);
       LinkOption[] linkOptions = new LinkOption[0];
-      if (!Files.exists(temp, linkOptions)) {
-         ChatUtils.UL("Could not find config file: " + str);
+      if (!Files.exists(config25, linkOptions)) {
+         ChatUtils.sendError("Could not find config file: " + str);
          return false;
       } else {
          ExecutorService executorService2 = Bootstrap.executorService;
-         Runnable runnable = this::aom;
+         Runnable runnable = this::setMovement5;
          executorService2.submit(runnable);
          return true;
       }
    }
 
-   public void aoe() {
-      this.clientPathsFileHelper2.aoP();
+   public void findConfig() {
+      this.clientPathsFileHelper2.load();
    }
 
-   public void aof() {
-      ExecutorService temp = Bootstrap.executorService;
-      Runnable runnable = this.clientPathsFileHelper2::aoQ;
-      temp.submit(runnable);
+   public void getThread() {
+      ExecutorService newThread = Bootstrap.executorService;
+      Runnable runnable = this.clientPathsFileHelper2::save;
+      newThread.submit(runnable);
    }
 
-   public void aog() {
-      this.clientPathsFileHelper5.aoP();
+   public void setThread2() {
+      this.clientPathsFileHelper5.load();
    }
 
-   public void aoh() {
-      ExecutorService temp = Bootstrap.executorService;
-      Runnable runnable = this.clientPathsFileHelper5::aoQ;
-      temp.submit(runnable);
+   public void setThread3() {
+      ExecutorService oldThread = Bootstrap.executorService;
+      Runnable runnable = this.clientPathsFileHelper5::save;
+      oldThread.submit(runnable);
    }
 
    public Set getSet() {
       return this.set;
    }
 
-   public void aoj(FileBase fileBase) {
+   public void setMovement3(FileBase fileBase) {
       this.set.add(fileBase);
    }
 
-   public void aok(FileBase fileBase) {
+   public void setMovement4(FileBase fileBase) {
       this.set.remove(fileBase);
    }
 
@@ -229,37 +229,37 @@ public class ClientPaths {
       return this.path;
    }
 
-   private void aom() {
-      this.clientPathsFileHelper3.aoQ();
+   private void setMovement5() {
+      this.clientPathsFileHelper3.save();
    }
 
-   void aon(String str) {
+   void setFile(String str) {
       this.clientPathsFileHelper3 = new ClientPathsFileHelper3(this.path.resolve("Macros"), str);
-      this.clientPathsFileHelper3.aoP();
+      this.clientPathsFileHelper3.load();
    }
 
-   private void aoo() {
-      this.clientPathsFileHelper4.aoQ();
+   private void setFile2() {
+      this.clientPathsFileHelper4.save();
    }
 
-   private void aop() {
-      Iterator iterator2 = this.set.iterator();
+   private void setFile3() {
+      Iterator file5 = this.set.iterator();
 
-      while (iterator2.hasNext()) {
-         FileBase fileBase = (FileBase)iterator2.next();
+      while (file5.hasNext()) {
+         FileBase fileBase = (FileBase)file5.next();
          if (fileBase instanceof FileHelper) {
-            fileBase.aoQ();
+            fileBase.save();
          }
       }
    }
 
-   private void aoq() {
-      Iterator iterator2 = this.set.iterator();
+   private void setFile4() {
+      Iterator file6 = this.set.iterator();
 
-      while (iterator2.hasNext()) {
-         FileBase fileBase = (FileBase)iterator2.next();
+      while (file6.hasNext()) {
+         FileBase fileBase = (FileBase)file6.next();
          if (fileBase instanceof FileHelper) {
-            fileBase.aoP();
+            fileBase.load();
          }
       }
    }

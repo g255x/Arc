@@ -5,9 +5,9 @@ public enum ImageShaderMode {
    Shader,
    VANILLA;
 
-   private static final ImageShaderMode[] d = ho();
+   private static final ImageShaderMode[] prevShader = createShader5();
 
-   private static ImageShaderMode[] ho() {
+   private static ImageShaderMode[] createShader5() {
       return new ImageShaderMode[]{Image, Shader, VANILLA};
    }
 }

@@ -47,10 +47,10 @@ public class AutoArmor extends ClientModule {
    }
 
    @EventListener
-   public void s(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      int n;
+   public void createSetting131(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      int setting619;
       if (client.currentScreen != null) {
-         if (!(client.currentScreen instanceof InventoryScreen) || !(Boolean)this.allowInventory.atx()) {
+         if (!(client.currentScreen instanceof InventoryScreen) || !(Boolean)this.allowInventory.getValue()) {
             return;
          }
 
@@ -58,15 +58,15 @@ public class AutoArmor extends ClientModule {
          this.queue2.clear();
          this.queue3.clear();
          this.queue4.clear();
-         n = 0;
+         setting619 = 0;
          ItemStack stack = client.player.getInventory().getStack(0);
          if (!stack.isEmpty()) {
-            Item item2 = stack.getItem();
-            if (item2 instanceof ArmorItem && (!(Boolean)this.noBinding.atx() || !this.u(stack, Enchantments.BINDING_CURSE))) {
-               int n2 = ((ArmorItem)item2).getSlotType().getEntitySlotId();
-               if (!((float)(stack.getMaxDamage() - stack.getDamage()) / stack.getMaxDamage() < (Float)this.minDurability.atx())) {
-                  AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper = new AutoArmorStackArmorItemHelper(this, n2, 0, stack);
-                  switch (n2) {
+            Item slot391 = stack.getItem();
+            if (slot391 instanceof ArmorItem && (!(Boolean)this.noBinding.getValue() || !this.isSlot20(stack, Enchantments.BINDING_CURSE))) {
+               int slot392 = ((ArmorItem)slot391).getSlotType().getEntitySlotId();
+               if (!((float)(stack.getMaxDamage() - stack.getDamage()) / stack.getMaxDamage() < (Float)this.minDurability.getValue())) {
+                  AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper = new AutoArmorStackArmorItemHelper(this, slot392, 0, stack);
+                  switch (slot392) {
                      case 0:
                         this.queue.add(autoArmorStackArmorItemHelper);
                         break;
@@ -83,26 +83,26 @@ public class AutoArmor extends ClientModule {
             }
          }
 
-         n++;
+         setting619++;
       } else {
          this.queue.clear();
          this.queue2.clear();
          this.queue3.clear();
          this.queue4.clear();
-         n = 0;
+         setting619 = 0;
       }
 
-      for (; n < 36; n++) {
-         PlayerInventory temp = client.player.getInventory();
-         int n3 = n;
-         ItemStack stack2 = temp.getStack(n3);
-         if (!stack2.isEmpty()) {
-            Item item3 = stack2.getItem();
-            if (item3 instanceof ArmorItem && (!(Boolean)this.noBinding.atx() || !this.u(stack2, Enchantments.BINDING_CURSE))) {
-               int n4 = ((ArmorItem)item3).getSlotType().getEntitySlotId();
-               if (!((float)(stack2.getMaxDamage() - stack2.getDamage()) / stack2.getMaxDamage() < (Float)this.minDurability.atx())) {
-                  AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper2 = new AutoArmorStackArmorItemHelper(this, n4, n, stack2);
-                  switch (n4) {
+      for (; setting619 < 36; setting619++) {
+         PlayerInventory slot393 = client.player.getInventory();
+         int slot394 = setting619;
+         ItemStack slot395 = slot393.getStack(slot394);
+         if (!slot395.isEmpty()) {
+            Item slot396 = slot395.getItem();
+            if (slot396 instanceof ArmorItem && (!(Boolean)this.noBinding.getValue() || !this.isSlot20(slot395, Enchantments.BINDING_CURSE))) {
+               int slot397 = ((ArmorItem)slot396).getSlotType().getEntitySlotId();
+               if (!((float)(slot395.getMaxDamage() - slot395.getDamage()) / slot395.getMaxDamage() < (Float)this.minDurability.getValue())) {
+                  AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper2 = new AutoArmorStackArmorItemHelper(this, slot397, setting619, slot395);
+                  switch (slot397) {
                      case 0:
                         this.queue.add(autoArmorStackArmorItemHelper2);
                         break;
@@ -120,36 +120,36 @@ public class AutoArmor extends ClientModule {
          }
       }
 
-      for (int n5 = 0; n5 < 4; n5++) {
+      for (int index194 = 0; index194 < 4; index194++) {
          PlayerInventory playerInventory = client.player.getInventory();
-         int n6 = n5;
-         ItemStack stack3 = playerInventory.getArmorStack(n6);
-         if (!(Boolean)this.elytraPriority.atx() || stack3.getItem() != Items.ELYTRA) {
-            float f = (float)(stack3.getMaxDamage() - stack3.getDamage()) / stack3.getMaxDamage();
-            if (stack3.isEmpty() && !(f >= (Float)this.minDurability.atx())) {
-               switch (n5) {
+         int slot398 = index194;
+         ItemStack slot399 = playerInventory.getArmorStack(slot398);
+         if (!(Boolean)this.elytraPriority.getValue() || slot399.getItem() != Items.ELYTRA) {
+            float slot400 = (float)(slot399.getMaxDamage() - slot399.getDamage()) / slot399.getMaxDamage();
+            if (slot399.isEmpty() && !(slot400 >= (Float)this.minDurability.getValue())) {
+               switch (index194) {
                   case 0:
                      if (!this.queue.isEmpty()) {
                         AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper3 = (AutoArmorStackArmorItemHelper)this.queue.poll();
-                        this.t(autoArmorStackArmorItemHelper3.anO(), autoArmorStackArmorItemHelper3.anP());
+                        this.computeSlot26(autoArmorStackArmorItemHelper3.computeItemStack8(), autoArmorStackArmorItemHelper3.computeItemStack9());
                      }
                      break;
                   case 1:
                      if (!this.queue2.isEmpty()) {
                         AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper4 = (AutoArmorStackArmorItemHelper)this.queue2.poll();
-                        this.t(autoArmorStackArmorItemHelper4.anO(), autoArmorStackArmorItemHelper4.anP());
+                        this.computeSlot26(autoArmorStackArmorItemHelper4.computeItemStack8(), autoArmorStackArmorItemHelper4.computeItemStack9());
                      }
                      break;
                   case 2:
                      if (!this.queue3.isEmpty()) {
                         AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper5 = (AutoArmorStackArmorItemHelper)this.queue3.poll();
-                        this.t(autoArmorStackArmorItemHelper5.anO(), autoArmorStackArmorItemHelper5.anP());
+                        this.computeSlot26(autoArmorStackArmorItemHelper5.computeItemStack8(), autoArmorStackArmorItemHelper5.computeItemStack9());
                      }
                      break;
                   case 3:
                      if (!this.queue4.isEmpty()) {
                         AutoArmorStackArmorItemHelper autoArmorStackArmorItemHelper6 = (AutoArmorStackArmorItemHelper)this.queue4.poll();
-                        this.t(autoArmorStackArmorItemHelper6.anO(), autoArmorStackArmorItemHelper6.anP());
+                        this.computeSlot26(autoArmorStackArmorItemHelper6.computeItemStack8(), autoArmorStackArmorItemHelper6.computeItemStack9());
                      }
                }
             }
@@ -157,51 +157,51 @@ public class AutoArmor extends ClientModule {
       }
    }
 
-   public void t(int n, int n2) {
-      ItemStack stack = client.player.getInventory().getArmorStack(n);
-      n = 8 - n;
+   public void computeSlot26(int slot401, int slot402) {
+      ItemStack stack = client.player.getInventory().getArmorStack(slot401);
+      slot401 = 8 - slot401;
       InventoryTracker inventoryTracker2 = Managers.inventoryTracker;
-      int n3;
-      if (n2 < 9) {
-         InventoryTracker temp = inventoryTracker2;
-         n3 = n2 + 36;
-         inventoryTracker2 = temp;
+      int slot403;
+      if (slot402 < 9) {
+         InventoryTracker slot404 = inventoryTracker2;
+         slot403 = slot402 + 36;
+         inventoryTracker2 = slot404;
       } else {
          InventoryTracker inventoryTracker3 = inventoryTracker2;
-         n3 = n2;
+         slot403 = slot402;
          inventoryTracker2 = inventoryTracker3;
       }
 
-      inventoryTracker2.JM(n3);
+      inventoryTracker2.createPacket19(slot403);
       if (!stack.isEmpty()) {
-         Managers.inventoryTracker.JM(n);
+         Managers.inventoryTracker.createPacket19(slot401);
          inventoryTracker2 = Managers.inventoryTracker;
-         if (n2 < 9) {
+         if (slot402 < 9) {
             InventoryTracker inventoryTracker4 = inventoryTracker2;
-            n3 = n2 + 36;
+            slot403 = slot402 + 36;
             inventoryTracker2 = inventoryTracker4;
          } else {
             InventoryTracker inventoryTracker5 = inventoryTracker2;
-            n3 = n2;
+            slot403 = slot402;
             inventoryTracker2 = inventoryTracker5;
          }
 
-         inventoryTracker2.JM(n3);
+         inventoryTracker2.createPacket19(slot403);
       } else {
-         Managers.inventoryTracker.JM(n);
+         Managers.inventoryTracker.createPacket19(slot401);
       }
    }
 
-   public boolean u(ItemStack stack, RegistryKey registryKey) {
-      ComponentMap temp = stack.getComponents();
+   public boolean isSlot20(ItemStack stack, RegistryKey registryKey) {
+      ComponentMap slot405 = stack.getComponents();
       ComponentType componentType = DataComponentTypes.ENCHANTMENTS;
-      if (temp.contains(componentType)) {
-         temp = stack.getComponents();
+      if (slot405.contains(componentType)) {
+         slot405 = stack.getComponents();
          ComponentType componentType2 = DataComponentTypes.ENCHANTMENTS;
-         Iterator iterator2 = ((ItemEnchantmentsComponent)temp.get(componentType2)).getEnchantments().iterator();
+         Iterator slot406 = ((ItemEnchantmentsComponent)slot405.get(componentType2)).getEnchantments().iterator();
 
-         while (iterator2.hasNext()) {
-            RegistryEntry registryEntry = (RegistryEntry)iterator2.next();
+         while (slot406.hasNext()) {
+            RegistryEntry registryEntry = (RegistryEntry)slot406.next();
             if (registryEntry.getKey().isPresent() && ((RegistryKey)registryEntry.getKey().get()).equals(registryKey)) {
                return true;
             }

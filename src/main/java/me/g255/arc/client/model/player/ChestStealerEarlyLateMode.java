@@ -2,12 +2,12 @@ package me.g255.arc.client.model.player;
 
 public enum ChestStealerEarlyLateMode {
    Early,
-   Late,
-   None;
+   otherPLAYER,
+   nextPLAYER;
 
-   private static final ChestStealerEarlyLateMode[] d = QF();
+   private static final ChestStealerEarlyLateMode[] otherPlayer = createPlayer5();
 
-   private static ChestStealerEarlyLateMode[] QF() {
-      return new ChestStealerEarlyLateMode[]{Early, Late, None};
+   private static ChestStealerEarlyLateMode[] createPlayer5() {
+      return new ChestStealerEarlyLateMode[]{Early, otherPLAYER, nextPLAYER};
    }
 }

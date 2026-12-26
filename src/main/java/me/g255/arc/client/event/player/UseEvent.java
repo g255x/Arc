@@ -1,16 +1,16 @@
 package me.g255.arc.client.event.player;
 
 import net.minecraft.item.ItemStack;
-import me.g255.arc.client.api.UnidentifiedInterface2;
+import me.g255.arc.client.api.CancellableEvent;
 import me.g255.arc.client.event.Event;
 
-@UnidentifiedInterface2
+@CancellableEvent
 public class UseEvent extends Event {
    private ItemStack stack;
-   public static boolean en;
+   public static boolean isEvent95;
 
-   public void setStack(ItemStack stack2) {
-      this.stack = stack2;
+   public void setStack(ItemStack event220) {
+      this.stack = event220;
    }
 
    public ItemStack getStack() {

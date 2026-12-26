@@ -23,27 +23,27 @@ public class RenderTest extends ClientModule {
    Setting numberSetting3;
    Setting optionMode;
    Setting textSetting1;
-   public static boolean bk;
+   public static boolean isModule78;
 
-   public RenderTest(int n, short s, char c) {
+   public RenderTest(int module336, short module337, char module338) {
       super("RenderTest", "", ModuleCategory.RENDER);
-      if (s >= 0) {
+      if (module337 >= 0) {
          this.booleanSetting1_1 = this.registerSetting(new BooleanSetting("Boolean", "", false));
-         if ((s >= 0 || c > 0) && c > 0) {
+         if ((module337 >= 0 || module338 > 0) && module338 > 0) {
             this.colorSetting1 = this.registerSetting(createColorSetting("Color", "", -1));
             this.numberSetting1 = this.registerSetting(new NumberSetting("Double", "", 0.0, 5.0, 10.0));
-            if (n > 0) {
+            if (module336 > 0) {
             }
 
-            if (c > 0) {
+            if (module338 > 0) {
                this.numberSetting2 = this.registerSetting(new NumberSetting("Integer", "", 0, 5, 10));
-               if (c > 0) {
+               if (module338 > 0) {
                   this.numberSetting3 = this.registerSetting(new NumberSetting("Float", "", 0.0F, 5.0F, 10.0F));
-                  if (c > 0 && n >= 0) {
-                     this.optionMode = this.registerSetting(new EnumSetting("Enum", "", RenderTestOption.a_, RenderTestOption.values()));
-                     if (s > 0) {
+                  if (module338 > 0 && module336 >= 0) {
+                     this.optionMode = this.registerSetting(new EnumSetting("Enum", "", RenderTestOption.RENDERTESTOPTION, RenderTestOption.values()));
+                     if (module337 > 0) {
                         this.textSetting1 = this.registerSetting(createStringSetting("String", ""));
-                        if (n >= 0) {
+                        if (module336 >= 0) {
                            return;
                         }
                      }
@@ -55,23 +55,23 @@ public class RenderTest extends ClientModule {
    }
 
    @EventListener
-   public void HC(Render3DContext render3DContext) {
-      for (int n = -20; n <= 20; n++) {
-         for (int n2 = -20; n2 <= 20; n2++) {
-            BlockPos temp = client.player.getBlockPos().down();
-            int n3 = n2;
-            int n4 = n;
-            BlockPos pos = temp.add(n4, 0, n3).withY(0);
-            render3DContext.boxRenderer.YZ(pos, (Color)this.colorSetting1.atx(), (Color)this.colorSetting1.atx(), ShapeMode.Lines);
+   public void computeSetting10(Render3DContext render3DContext) {
+      for (int setting757 = -20; setting757 <= 20; setting757++) {
+         for (int setting758 = -20; setting758 <= 20; setting758++) {
+            BlockPos setting759 = client.player.getBlockPos().down();
+            int setting760 = setting758;
+            int setting761 = setting757;
+            BlockPos pos = setting759.add(setting761, 0, setting760).withY(0);
+            render3DContext.boxRenderer.computeColor15(pos, (Color)this.colorSetting1.getValue(), (Color)this.colorSetting1.getValue(), ShapeMode.Lines);
          }
       }
    }
 
-   private static StringSetting createStringSetting(String str, String str2) {
-      return new StringSetting(str, str2, "value");
+   private static StringSetting createStringSetting(String str, String setting762) {
+      return new StringSetting(str, setting762, "value");
    }
 
-   private static ColorSetting createColorSetting(String str, String str2, Integer integer) {
-      return new ColorSetting(str, str2, integer);
+   private static ColorSetting createColorSetting(String str, String setting763, Integer integer) {
+      return new ColorSetting(str, setting763, integer);
    }
 }

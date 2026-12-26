@@ -11,92 +11,92 @@ import me.g255.arc.client.module.client.UI;
 import me.g255.arc.client.render.DrawBase;
 import me.g255.arc.client.setting.KeybindSetting;
 import me.g255.arc.client.setting.Setting;
-import me.g255.arc.client.utils.UnidentifiedHelper17;
+import me.g255.arc.client.utils.KeybindAction;
 
 public class DrawHelper extends DrawBase {
-   private boolean a;
+   private boolean isModule93;
 
-   public DrawHelper(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper, Setting setting2, float f, float f2) {
-      super(categoryPanel, drawMatrixHelper, setting2, f, f2);
+   public DrawHelper(CategoryPanel categoryPanel, DrawMatrixHelper drawMatrixHelper, Setting module372, float module373, float module374) {
+      super(categoryPanel, drawMatrixHelper, module372, module373, module374);
    }
 
    @Override
-   public void Cs(DrawContext context, float f, float f2, int n, int n2) {
-      this.vy(RenderUtils.acG() + UI.atK().atT());
-      this.j = f;
-      this.k = f2;
-      UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)this.setting.atx();
-      String str = this.a ? "..." : unidentifiedHelper17.agv();
-      boolean flag = this.vC(n, n2);
-      this.vg(context, this.jj(false, flag).getRGB());
-      int n3 = UI.auf() ? -16777216 : -1;
-      FontLoader.fontRenderer3.aaS(context.getMatrices(), "A", f + 2.0F, f2 + UI.atK().atU(), n3);
-      String str2;
-      if (flag && DrawScreenScreen.j) {
-         str2 = TextManager.aip(unidentifiedHelper17.d ? "arc-gui-bind-hold" : "arc-gui-bind-toggle");
+   public void drawAt(DrawContext context, float setting923, float setting924, int setting925, int setting926) {
+      this.getValue96(RenderUtils.getTextHeight() + UI.createSetting81().computeColor29());
+      this.module140 = setting923;
+      this.module141 = setting924;
+      KeybindAction unidentifiedHelper17 = (KeybindAction)this.setting.getValue();
+      String str = this.isModule93 ? "..." : unidentifiedHelper17.createConfig6();
+      boolean isSetting243 = this.isFlag59(setting925, setting926);
+      this.createIndex(context, this.createColor49(false, isSetting243).getRGB());
+      int setting927 = UI.isFlag41() ? -16777216 : -1;
+      FontLoader.fontRenderer3.renderMatrix15(context.getMatrices(), "A", setting923 + 2.0F, setting924 + UI.createSetting81().computeColor30(), setting927);
+      String setting928;
+      if (isSetting243 && DrawScreenScreen.currentIsTexture) {
+         setting928 = TextManager.computeConfig11(unidentifiedHelper17.lastIsConfig ? "arc-gui-bind-hold" : "arc-gui-bind-toggle");
       } else {
-         str2 = vf(this.setting.atu());
+         setting928 = getIndex4(this.setting.getLocalizedName());
       }
 
-      String str3 = str.length() != 1 ? vf(str) : str;
-      float f3 = RenderUtils.acF(str3);
-      this.ve(context, str2, f + 13.0F, f2 + UI.atK().atU(), n3);
-      this.ve(context, str3, f + this.l - f3 - 2.0F, f2 + UI.atK().atU(), -5592406);
+      String setting929 = str.length() != 1 ? getIndex4(str) : str;
+      float setting930 = RenderUtils.getTextWidth(setting929);
+      this.getValue95(context, setting928, setting923 + 13.0F, setting924 + UI.createSetting81().computeColor30(), setting927);
+      this.getValue95(context, setting929, setting923 + this.module142 - setting930 - 2.0F, setting924 + UI.createSetting81().computeColor30(), -5592406);
    }
 
    @Override
-   public void UU(int n, int n2, int n3) {
-      if (this.a) {
-         ((KeybindSetting)this.setting).aT(1000 + n3);
-         this.a = false;
-      } else if (this.vC(n, n2)) {
-         if (this.a) {
-            if (n3 == 0) {
-               this.a = false;
+   public void drawPanelHeader(int setting931, int setting932, int setting933) {
+      if (this.isModule93) {
+         ((KeybindSetting)this.setting).computeSetting20(1000 + setting933);
+         this.isModule93 = false;
+      } else if (this.isFlag59(setting931, setting932)) {
+         if (this.isModule93) {
+            if (setting933 == 0) {
+               this.isModule93 = false;
             }
-         } else if (n3 == 0) {
-            if (DrawScreenScreen.j) {
-               UnidentifiedHelper17 unidentifiedHelper17 = (UnidentifiedHelper17)this.setting.atx();
-               unidentifiedHelper17.d = !unidentifiedHelper17.d;
+         } else if (setting933 == 0) {
+            if (DrawScreenScreen.currentIsTexture) {
+               KeybindAction unidentifiedHelper17 = (KeybindAction)this.setting.getValue();
+               unidentifiedHelper17.lastIsConfig = !unidentifiedHelper17.lastIsConfig;
             } else {
-               this.a = true;
+               this.isModule93 = true;
             }
-         } else if (n3 == 2) {
-            ((KeybindSetting)this.setting).aT(-1);
+         } else if (setting933 == 2) {
+            ((KeybindSetting)this.setting).computeSetting20(-1);
          }
 
-         if (UI.atK().auc()) {
-            Managers.soundManager.jg(SoundManager.a);
+         if (UI.createSetting81().isColor19()) {
+            Managers.soundManager.createEvent63(SoundManager.event118);
          }
       }
    }
 
    @Override
-   public void UV() {
+   public void drawPanelFooter() {
    }
 
    @Override
-   public void UW(int n) {
-      if (this.a) {
-         if (n != 256 && n != 259 && n != 261) {
-            ((KeybindSetting)this.setting).aT(n);
+   public void drawPanelButton(int setting934) {
+      if (this.isModule93) {
+         if (setting934 != 256 && setting934 != 259 && setting934 != 261) {
+            ((KeybindSetting)this.setting).computeSetting20(setting934);
          } else {
-            ((KeybindSetting)this.setting).aT(-1);
+            ((KeybindSetting)this.setting).computeSetting20(-1);
          }
 
-         this.a = false;
+         this.isModule93 = false;
       }
    }
 
    @Override
-   public void UX(char c) {
+   public void drawPanelKey(char setting935) {
    }
 
-   public boolean lW() {
-      return this.a;
+   public boolean isFlag56() {
+      return this.isModule93;
    }
 
-   public void lX() {
-      this.a = false;
+   public void getValue86() {
+      this.isModule93 = false;
    }
 }

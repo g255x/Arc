@@ -12,7 +12,7 @@ public final class MainMixin {
       at = @At(value = "INVOKE", target = "Ljava/lang/System;setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"),
       require = 0
    )
-   private static String hookStaticInit(String str, String str2) {
+   private static String hookStaticInit(String str, String target5) {
       return System.setProperty("java.awt.headless", "false");
    }
 }

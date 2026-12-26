@@ -14,7 +14,7 @@ public class AspectRatio extends ClientModule {
       INSTANCE = this;
    }
 
-   public static AspectRatio YA() {
+   public static AspectRatio createModule13() {
       return INSTANCE;
    }
 }

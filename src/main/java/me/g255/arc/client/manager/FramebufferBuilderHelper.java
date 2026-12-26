@@ -51,23 +51,23 @@ public class FramebufferBuilderHelper {
       this.managedShaderEffect2 = ShaderEffectManager.getInstance().manage(Identifier.of("arc", "shaders/post/menu.json"));
       this.managedShaderEffect = ShaderEffectManager.getInstance().manage(Identifier.of("arc", "shaders/post/outline.json"));
       this.managedShaderEffect3 = ShaderEffectManager.getInstance().manage(Identifier.of("arc", "shaders/post/blur.json"));
-      this.target = new Target("shader_target", FramebufferBuilderHelper::Wi, FramebufferBuilderHelper::Wh);
+      this.target = new Target("shader_target", FramebufferBuilderHelper::createShader17, FramebufferBuilderHelper::createTarget9);
       final FramebufferBuilderHelper framebufferBuilderHelper = this;
-      this.function = this.Wb(new Function() {
+      this.function = this.createShader15(new Function() {
          @Override
-         public Object apply(Object obj) {
-            return framebufferBuilderHelper.Wg((TextureBase)obj);
+         public Object apply(Object shader26) {
+            return framebufferBuilderHelper.createShader16((TextureBase)shader26);
          }
       });
    }
 
-   public void VY(ManagedShaderEffect managedShaderEffect4, Runnable runnable, Runnable runnable2) {
+   public void createShader14(ManagedShaderEffect managedShaderEffect4, Runnable runnable, Runnable runnable2) {
       Framebuffer framebuffer = Mc.client.getFramebuffer();
       RenderSystem.assertOnRenderThreadOrInit();
       if (this.framebufferFramebuffer3.textureWidth != framebuffer.textureWidth || this.framebufferFramebuffer3.textureHeight != framebuffer.textureHeight) {
-         int n = framebuffer.textureHeight;
-         int n2 = framebuffer.textureWidth;
-         this.framebufferFramebuffer3.resize(n2, n, false);
+         int shader27 = framebuffer.textureHeight;
+         int shader28 = framebuffer.textureWidth;
+         this.framebufferFramebuffer3.resize(shader28, shader27, false);
       }
 
       GlStateManager._glBindFramebuffer(36009, this.framebufferFramebuffer3.fbo);
@@ -78,7 +78,7 @@ public class FramebufferBuilderHelper {
       framebuffer.beginWrite(false);
       PostEffectProcessor postEffectProcessor = managedShaderEffect4.getShaderEffect();
       if (postEffectProcessor != null) {
-         ((RenderHandler2)postEffectProcessor).ajQ("bufIn", this.framebufferFramebuffer3);
+         ((RenderHandler2)postEffectProcessor).createFramebuffer("bufIn", this.framebufferFramebuffer3);
          Framebuffer framebuffer2 = postEffectProcessor.getSecondaryTarget("bufOut");
          runnable.run();
          this.framebufferFramebuffer3.clear(false);
@@ -86,9 +86,9 @@ public class FramebufferBuilderHelper {
          RenderSystem.enableBlend();
          RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ZERO, DstFactor.ONE);
          RenderSystem.backupProjectionMatrix();
-         int n3 = framebuffer2.textureHeight;
-         int n4 = framebuffer2.textureWidth;
-         framebuffer2.draw(n4, n3, false);
+         int shader29 = framebuffer2.textureHeight;
+         int framebuffer25 = framebuffer2.textureWidth;
+         framebuffer2.draw(framebuffer25, shader29, false);
          RenderSystem.restoreProjectionMatrix();
          RenderSystem.defaultBlendFunc();
          RenderSystem.disableBlend();
@@ -99,18 +99,18 @@ public class FramebufferBuilderHelper {
       return this.outlineVertexConsumerProvider;
    }
 
-   public VertexConsumerProvider Wa(VertexConsumerProvider vertexConsumerProvider, Color color) {
-      final Color color2 = color;
+   public VertexConsumerProvider createFramebuffer3(VertexConsumerProvider vertexConsumerProvider, Color color) {
+      final Color framebuffer26 = color;
       final VertexConsumerProvider vertexConsumerProvider2 = vertexConsumerProvider;
       final FramebufferBuilderHelper framebufferBuilderHelper = this;
       return new VertexConsumerProvider() {
          public VertexConsumer getBuffer(RenderLayer vertexConsumerProvider) {
-            return framebufferBuilderHelper.Wf(vertexConsumerProvider2, color2, vertexConsumerProvider);
+            return framebufferBuilderHelper.computeShader5(vertexConsumerProvider2, framebuffer26, vertexConsumerProvider);
          }
       };
    }
 
-   private Function Wb(Function function2) {
+   private Function createShader15(Function function2) {
       return new RenderLayerTextureBaseManager(function2);
    }
 
@@ -126,7 +126,7 @@ public class FramebufferBuilderHelper {
       return this.managedShaderEffect3;
    }
 
-   VertexConsumer Wf(VertexConsumerProvider vertexConsumerProvider, Color color, RenderLayer renderLayer) {
+   VertexConsumer computeShader5(VertexConsumerProvider vertexConsumerProvider, Color color, RenderLayer renderLayer) {
       VertexConsumer vertexConsumer = vertexConsumerProvider.getBuffer(renderLayer);
       if (renderLayer instanceof MultiPhase
          && ((RenderLayerMultiPhaseParametersMixin)(Object)((RenderLayerMultiPhaseMixin)(Object)renderLayer).hookGetPhases()).hookGetOutlineMode() != OutlineMode.NONE) {
@@ -140,28 +140,28 @@ public class FramebufferBuilderHelper {
       return vertexConsumer;
    }
 
-   RenderLayer Wg(TextureBase textureBase) {
-      VertexFormat temp = VertexFormats.POSITION_TEXTURE_COLOR;
-      DrawMode temp2 = DrawMode.QUADS;
-      Builder temp3 = MultiPhaseParameters.builder();
+   RenderLayer createShader16(TextureBase textureBase) {
+      VertexFormat shader30 = VertexFormats.POSITION_TEXTURE_COLOR;
+      DrawMode shader31 = DrawMode.QUADS;
+      Builder shader32 = MultiPhaseParameters.builder();
       ShaderProgram shaderProgram = RenderPhase.OUTLINE_PROGRAM;
-      temp3 = temp3.program(shaderProgram);
-      Cull cull2 = RenderPhase.DISABLE_CULLING;
-      temp3 = temp3.cull(cull2).texture(textureBase);
+      shader32 = shader32.program(shaderProgram);
+      Cull shader33 = RenderPhase.DISABLE_CULLING;
+      shader32 = shader32.cull(shader33).texture(textureBase);
       DepthTest depthTest2 = RenderPhase.ALWAYS_DEPTH_TEST;
-      temp3 = temp3.depthTest(depthTest2);
+      shader32 = shader32.depthTest(depthTest2);
       Target target2 = this.target;
-      temp3 = temp3.target(target2);
+      shader32 = shader32.target(target2);
       OutlineMode outlineMode = OutlineMode.IS_OUTLINE;
-      MultiPhaseParameters multiPhaseParameters = temp3.build(outlineMode);
-      DrawMode drawMode = temp2;
-      VertexFormat vertexFormat = temp;
+      MultiPhaseParameters multiPhaseParameters = shader32.build(outlineMode);
+      DrawMode drawMode = shader31;
+      VertexFormat vertexFormat = shader30;
       return RenderLayer.of("arc_overlay", vertexFormat, drawMode, 1536, multiPhaseParameters);
    }
 
-   private static void Wh() {
+   private static void createTarget9() {
    }
 
-   private static void Wi() {
+   private static void createShader17() {
    }
 }

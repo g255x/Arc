@@ -4,11 +4,11 @@ public enum ObsidianObsidianBedrockMode {
    OBSIDIAN,
    OBSIDIAN_BEDROCK,
    BEDROCK,
-   VOID;
+   SURROUNDBLOCK;
 
-   private static final ObsidianObsidianBedrockMode[] e = ln();
+   private static final ObsidianObsidianBedrockMode[] surroundBlock = createSurroundBlock13();
 
-   private static ObsidianObsidianBedrockMode[] ln() {
-      return new ObsidianObsidianBedrockMode[]{OBSIDIAN, OBSIDIAN_BEDROCK, BEDROCK, VOID};
+   private static ObsidianObsidianBedrockMode[] createSurroundBlock13() {
+      return new ObsidianObsidianBedrockMode[]{OBSIDIAN, OBSIDIAN_BEDROCK, BEDROCK, SURROUNDBLOCK};
    }
 }

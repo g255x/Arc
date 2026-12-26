@@ -1,13 +1,13 @@
 package me.g255.arc.client.model.combat;
 
 public enum AutoEZBotCustomMode {
-   Bot,
+   AUTOEZBOTCUSTOMMODE,
    Custom,
    Mesugaki;
 
-   private static final AutoEZBotCustomMode[] d = aqj();
+   private static final AutoEZBotCustomMode[] value11 = createValue42();
 
-   private static AutoEZBotCustomMode[] aqj() {
-      return new AutoEZBotCustomMode[]{Bot, Custom, Mesugaki};
+   private static AutoEZBotCustomMode[] createValue42() {
+      return new AutoEZBotCustomMode[]{AUTOEZBOTCUSTOMMODE, Custom, Mesugaki};
    }
 }

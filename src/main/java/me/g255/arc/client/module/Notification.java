@@ -18,187 +18,187 @@ import me.g255.arc.client.setting.EnumSetting;
 import me.g255.arc.client.setting.Setting;
 import me.g255.arc.client.utils.chat.NotificationUtils;
 import me.g255.arc.client.utils.render.ColorUtils;
-import me.g255.arc.client.utils.render.UnidentifiedHelper9;
+import me.g255.arc.client.utils.render.SmoothedValue;
 
 public class Notification extends RenderModule {
    public static Notification INSTANCE;
    private final List list = new CopyOnWriteArrayList();
-   UnidentifiedHelper9 unidentifiedHelper9_1 = new UnidentifiedHelper9();
+   SmoothedValue unidentifiedHelper9_1 = new SmoothedValue();
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("OnChat", "Client messages", true));
-   Setting leftRightMode = this.registerSetting(new EnumSetting("X-Location", "", NotificationLeftRightMode.Auto, NotificationLeftRightMode.values()));
-   double e = 300.0;
-   double f = 200.0;
-   double g = 2000.0;
-   float h;
-   float i;
+   Setting leftRightMode = this.registerSetting(new EnumSetting("X-Location", "", NotificationLeftRightMode.otherCHAT, NotificationLeftRightMode.values()));
+   double setting13 = 300.0;
+   double setting14 = 200.0;
+   double setting15 = 2000.0;
+   float setting16;
+   float setting17;
    Easing easing = Easing.CUBIC_IN_OUT;
 
    public Notification() {
       super("Notification", "Notification");
       INSTANCE = this;
-      this.awb();
-      this.numberSetting1.aty(0.0F);
-      this.numberSetting2.aty(10.0F);
-      this.leftMiddleMode.aty(LeftMiddleMode.MIDDLE);
+      this.computeSetting();
+      this.numberSetting1.setValue(0.0F);
+      this.numberSetting2.setValue(10.0F);
+      this.leftMiddleMode.setValue(LeftMiddleMode.MIDDLE);
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
-   public void ZS(String str, int n) {
-      if (this.awg()) {
-         if (n != 0) {
-            Iterator iterator2 = this.list.iterator();
+   public void getSetting21(String str, int setting605) {
+      if (this.isEnabled()) {
+         if (setting605 != 0) {
+            Iterator iterator6 = this.list.iterator();
 
-            while (iterator2.hasNext()) {
-               NotificationUtils notificationUtils = (NotificationUtils)iterator2.next();
-               if (notificationUtils.c == n) {
-                  notificationUtils.f = true;
+            while (iterator6.hasNext()) {
+               NotificationUtils notificationUtils = (NotificationUtils)iterator6.next();
+               if (notificationUtils.lastChat == setting605) {
+                  notificationUtils.nextIsTimestamp = true;
                }
             }
          }
 
-         List temp = this.list;
-         NotificationUtils notificationUtils2 = new NotificationUtils(str, n);
-         temp.add(notificationUtils2);
+         List setting606 = this.list;
+         NotificationUtils notificationUtils2 = new NotificationUtils(str, setting605);
+         setting606.add(notificationUtils2);
       }
    }
 
-   public boolean ZT() {
-      return (Boolean)this.booleanSetting1_1.atx();
+   public boolean isSetting19() {
+      return (Boolean)this.booleanSetting1_1.getValue();
    }
 
    @Override
-   public void adb() {
-      this.i = 0.0F;
-      this.h = 0.0F;
-      int n = RenderUtils.acG() + 1;
-      List temp = this.list;
+   public void onPreRender() {
+      this.setting17 = 0.0F;
+      this.setting16 = 0.0F;
+      int setting607 = RenderUtils.getTextHeight() + 1;
+      List setting608 = this.list;
       Predicate predicate = new Predicate() {
          @Override
-         public boolean test(Object obj) {
-            return Notification.ZV((NotificationUtils)obj);
+         public boolean test(Object timestamp27) {
+            return Notification.isColor12((NotificationUtils)timestamp27);
          }
       };
-      temp.removeIf(predicate);
-      Iterator iterator2 = this.list.iterator();
+      setting608.removeIf(predicate);
+      Iterator timestamp28 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         NotificationUtils notificationUtils = (NotificationUtils)iterator2.next();
-         if (notificationUtils.stopwatch.afq(this.g) || !notificationUtils.e && notificationUtils.f) {
-            notificationUtils.e = true;
-            notificationUtils.stopwatch.afr(29432, 5265492, (byte)40);
+      while (timestamp28.hasNext()) {
+         NotificationUtils notificationUtils = (NotificationUtils)timestamp28.next();
+         if (notificationUtils.stopwatch.hasElapsed(this.setting15) || !notificationUtils.nextIsChat && notificationUtils.nextIsTimestamp) {
+            notificationUtils.nextIsChat = true;
+            notificationUtils.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          }
 
-         if (notificationUtils.e) {
-            notificationUtils.d = 1.0 - this.easing.Yy(Math.min(notificationUtils.stopwatch.afs() / this.f, 1.0));
+         if (notificationUtils.nextIsChat) {
+            notificationUtils.firstChat = 1.0 - this.easing.ease(Math.min(notificationUtils.stopwatch.getElapsedTime() / this.setting14, 1.0));
          } else {
-            notificationUtils.d = this.easing.Yy(Math.min(notificationUtils.stopwatch.afs() / this.e, 1.0));
+            notificationUtils.firstChat = this.easing.ease(Math.min(notificationUtils.stopwatch.getElapsedTime() / this.setting13, 1.0));
          }
 
-         if (!(notificationUtils.d < 0.03)) {
-            this.h = Math.max(RenderUtils.acF(notificationUtils.text), this.h);
-            this.i = this.i + (float)(notificationUtils.d * n);
+         if (!(notificationUtils.firstChat < 0.03)) {
+            this.setting16 = Math.max(RenderUtils.getTextWidth(notificationUtils.text), this.setting16);
+            this.setting17 = this.setting17 + (float)(notificationUtils.firstChat * setting607);
          }
       }
    }
 
    @Override
-   public void adn(DrawContext context) {
-      MatrixStack temp = context.getMatrices();
-      float temp2 = this.add();
-      float temp3 = this.ade();
-      float temp4 = this.adl();
-      float temp5 = this.adm();
-      float temp6 = (Float)this.numberSetting3.atx();
-      Color temp7 = (Color)this.colorSetting1.atx();
-      double temp8 = ((Color)this.colorSetting1.atx()).getAlpha();
-      UnidentifiedHelper9 temp9 = this.unidentifiedHelper9_1;
-      double temp10 = this.i >= RenderUtils.acG() ? 1.0 : 0.0;
+   public void renderWithRoundedCorners(DrawContext context) {
+      MatrixStack setting609 = context.getMatrices();
+      float setting610 = this.add();
+      float setting611 = this.computeSetting21();
+      float setting612 = this.getCornerOffsetX();
+      float setting613 = this.getCornerOffsetY();
+      float setting614 = (Float)this.numberSetting3.getValue();
+      Color setting615 = (Color)this.colorSetting1.getValue();
+      double setting616 = ((Color)this.colorSetting1.getValue()).getAlpha();
+      SmoothedValue setting617 = this.unidentifiedHelper9_1;
+      double setting618 = this.setting17 >= RenderUtils.getTextHeight() ? 1.0 : 0.0;
       Easing easing2 = Easing.BACK_OUT;
-      RenderUtils.acH(temp, temp2, temp3, temp4, temp5, temp6, ColorUtils.iE(temp7, (int)(temp8 * temp9.MH(temp10, 300L, easing2))));
+      RenderUtils.renderGlyph3(setting609, setting610, setting611, setting612, setting613, setting614, ColorUtils.withAlpha(setting615, (int)(setting616 * setting617.createAmount(setting618, 300L, easing2))));
    }
 
    @Override
-   public float adl() {
-      return this.h < 5.0F && client.currentScreen instanceof DrawBufferScreen ? 5.0F : this.h + super.adl();
+   public float getCornerOffsetX() {
+      return this.setting16 < 5.0F && client.currentScreen instanceof DrawBufferScreen ? 5.0F : this.setting16 + super.getCornerOffsetX();
    }
 
    @Override
-   public float adm() {
-      return this.i < 5.0F && client.currentScreen instanceof DrawBufferScreen ? 5.0F : this.i + super.adm();
+   public float getCornerOffsetY() {
+      return this.setting17 < 5.0F && client.currentScreen instanceof DrawBufferScreen ? 5.0F : this.setting17 + super.getCornerOffsetY();
    }
 
    @Override
-   public void adc(DrawContext context) {
-      float f2 = this.add();
-      int n = RenderUtils.acG() + 2;
-      float f3 = this.ade() - n;
-      List temp = this.list;
+   public void render(DrawContext context) {
+      float widget308 = this.add();
+      int widget309 = RenderUtils.getTextHeight() + 2;
+      float widget310 = this.computeSetting21() - widget309;
+      List widget311 = this.list;
       Predicate predicate = new Predicate() {
          @Override
          public boolean test(Object context) {
-            return Notification.ZU((NotificationUtils)context);
+            return Notification.isColor11((NotificationUtils)context);
          }
       };
-      temp.removeIf(predicate);
-      Iterator iterator2 = this.list.iterator();
+      widget311.removeIf(predicate);
+      Iterator timestamp29 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         NotificationUtils notificationUtils = (NotificationUtils)iterator2.next();
-         if (notificationUtils.stopwatch.afq(this.g) || !notificationUtils.e && notificationUtils.f) {
-            notificationUtils.e = true;
-            notificationUtils.stopwatch.afr(29432, 5265492, (byte)40);
+      while (timestamp29.hasNext()) {
+         NotificationUtils notificationUtils = (NotificationUtils)timestamp29.next();
+         if (notificationUtils.stopwatch.hasElapsed(this.setting15) || !notificationUtils.nextIsChat && notificationUtils.nextIsTimestamp) {
+            notificationUtils.nextIsChat = true;
+            notificationUtils.stopwatch.resetStopwatch(29432, 5265492, (byte)40);
          }
 
-         if (notificationUtils.e) {
-            notificationUtils.d = 1.0 - this.easing.Yy(Math.min(notificationUtils.stopwatch.afs() / this.f, 1.0));
+         if (notificationUtils.nextIsChat) {
+            notificationUtils.firstChat = 1.0 - this.easing.ease(Math.min(notificationUtils.stopwatch.getElapsedTime() / this.setting14, 1.0));
          } else {
-            notificationUtils.d = this.easing.Yy(Math.min(notificationUtils.stopwatch.afs() / this.e, 1.0));
+            notificationUtils.firstChat = this.easing.ease(Math.min(notificationUtils.stopwatch.getElapsedTime() / this.setting13, 1.0));
          }
 
-         if (!(notificationUtils.d < 0.03)) {
+         if (!(notificationUtils.firstChat < 0.03)) {
             context.getMatrices().push();
             MatrixStack matrices = context.getMatrices();
-            float f4 = f3 + n;
-            matrices.translate(0.0F, f4, 0.0F);
-            f3 += (float)(notificationUtils.d * n);
-            float f5 = RenderUtils.acF(notificationUtils.text);
-            float f6;
-            if (this.leftRightMode.atx() != NotificationLeftRightMode.Right
+            float matrix227 = widget310 + widget309;
+            matrices.translate(0.0F, matrix227, 0.0F);
+            widget310 += (float)(notificationUtils.firstChat * widget309);
+            float matrix228 = RenderUtils.getTextWidth(notificationUtils.text);
+            float matrix229;
+            if (this.leftRightMode.getValue() != NotificationLeftRightMode.Right
                && (
-                  this.leftRightMode.atx() != NotificationLeftRightMode.Auto
-                     || this.ads() != LeftMiddleMode.RIGHT
-                        && this.ads() != LeftMiddleMode.RIGHT_OFFSET
-                        && (!this.adi().isEmpty() || !(f2 > client.getWindow().getScaledWidth() / 2.0))
+                  this.leftRightMode.getValue() != NotificationLeftRightMode.otherCHAT
+                     || this.getValue51() != LeftMiddleMode.RIGHT
+                        && this.getValue51() != LeftMiddleMode.RIGHT_OFFSET
+                        && (!this.getSetting27().isEmpty() || !(widget308 > client.getWindow().getScaledWidth() / 2.0))
                )) {
-               f6 = this.leftRightMode.atx() != NotificationLeftRightMode.Middle
-                     && (this.leftRightMode.atx() != NotificationLeftRightMode.Auto || this.ads() != LeftMiddleMode.MIDDLE)
-                  ? f2
-                  : f2 + this.h / 2.0F - f5 / 2.0F;
+               matrix229 = this.leftRightMode.getValue() != NotificationLeftRightMode.Middle
+                     && (this.leftRightMode.getValue() != NotificationLeftRightMode.otherCHAT || this.getValue51() != LeftMiddleMode.MIDDLE)
+                  ? widget308
+                  : widget308 + this.setting16 / 2.0F - matrix228 / 2.0F;
             } else {
-               if (this.leftRightMode.atx() != NotificationLeftRightMode.Middle
-                  && this.leftRightMode.atx() == NotificationLeftRightMode.Auto
-                  && this.ads() == LeftMiddleMode.MIDDLE) {
+               if (this.leftRightMode.getValue() != NotificationLeftRightMode.Middle
+                  && this.leftRightMode.getValue() == NotificationLeftRightMode.otherCHAT
+                  && this.getValue51() == LeftMiddleMode.MIDDLE) {
                }
 
-               f6 = f2 + this.h - f5;
+               matrix229 = widget308 + this.setting16 - matrix228;
             }
 
-            float f7 = f6;
-            this.adr(context, notificationUtils.text, f7, 0.0F, (new Color(255, 255, 255, (int)(255.0 * notificationUtils.d))).getRGB());
+            float color152 = matrix229;
+            this.getColor16(context, notificationUtils.text, color152, 0.0F, (new Color(255, 255, 255, (int)(255.0 * notificationUtils.firstChat))).getRGB());
             context.getMatrices().pop();
          }
       }
    }
 
-   static boolean ZU(NotificationUtils notificationUtils) {
-      return notificationUtils.d == 0.0 && notificationUtils.e;
+   static boolean isColor11(NotificationUtils notificationUtils) {
+      return notificationUtils.firstChat == 0.0 && notificationUtils.nextIsChat;
    }
 
-   static boolean ZV(NotificationUtils notificationUtils) {
-      return notificationUtils.d == 0.0 && notificationUtils.e;
+   static boolean isColor12(NotificationUtils notificationUtils) {
+      return notificationUtils.firstChat == 0.0 && notificationUtils.nextIsChat;
    }
 }

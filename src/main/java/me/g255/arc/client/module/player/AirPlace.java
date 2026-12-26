@@ -38,119 +38,119 @@ public final class AirPlace extends ClientModule {
    Setting click = this.registerSetting(new BooleanSetting("Click", "Allow manual air place", true));
    Setting range = this.registerSetting(new NumberSetting("Range", "The range to air place", 1.0F, 4.0F, 6.0F, DefaultDegreesMode.DEFAULT));
    Setting fluids = this.registerSetting(new BooleanSetting("Fluids", "Place against fluids", false));
-   private int d;
+   private int module95;
 
    public AirPlace() {
       super("AirPlace", "Allows you to place blocks in the air", ModuleCategory.PLAYER);
       INSTANCE = this;
    }
 
-   public static AirPlace acT() {
+   public static AirPlace createSetting62() {
       return INSTANCE;
    }
 
    @Override
-   public void awd() {
-      this.d = 0;
+   public void onDisable() {
+      this.module95 = 0;
    }
 
    @EventListener
    public void onTickPre(TickPreEvent tickPreEvent) {
-      if (this.d > 0) {
-         this.d--;
+      if (this.module95 > 0) {
+         this.module95--;
       }
 
-      if (client.player != null && client.interactionManager != null && (Boolean)this.click.atx() && tickPreEvent.getEventPhase() == EventPhase.PRE) {
+      if (client.player != null && client.interactionManager != null && (Boolean)this.click.getValue() && tickPreEvent.getEventPhase() == EventPhase.EVENT) {
          HitResult hitResult = client.crosshairTarget;
          if (hitResult instanceof BlockHitResult) {
-            ClientWorld temp = client.world;
+            ClientWorld event1329 = client.world;
             BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-            if (!temp.isAir(pos)) {
+            if (!event1329.isAir(pos)) {
                return;
             }
          }
 
-         ItemStack stack = Managers.inventoryTracker.JW();
+         ItemStack stack = Managers.inventoryTracker.computeSlot12();
          if (!stack.isEmpty() && stack.getItem() instanceof BlockItem && (client.options.useKey.isPressed() || client.options.useKey.wasPressed())) {
-            ClientPlayerEntity player2 = client.player;
-            double temp2 = ((Float)this.range.atx()).floatValue();
-            boolean flag = (Boolean)this.fluids.atx();
-            double d2 = temp2;
-            hitResult = player2.raycast(d2, 1.0F, flag);
-            if (this.d == 0 && !client.player.isUsingItem() && hitResult instanceof BlockHitResult) {
-               BlockPos pos2 = BlockPos.ofFloored((Position)((BlockHitResult)hitResult).getPos());
-               if (!client.world.isAir(pos2) || this.acX(pos2)) {
+            ClientPlayerEntity slot389 = client.player;
+            double slot390 = ((Float)this.range.getValue()).floatValue();
+            boolean isSlot32 = (Boolean)this.fluids.getValue();
+            double packet305 = slot390;
+            hitResult = slot389.raycast(packet305, 1.0F, isSlot32);
+            if (this.module95 == 0 && !client.player.isUsingItem() && hitResult instanceof BlockHitResult) {
+               BlockPos packet306 = BlockPos.ofFloored((Position)((BlockHitResult)hitResult).getPos());
+               if (!client.world.isAir(packet306) || this.isColor13(packet306)) {
                   return;
                }
 
                ((MinecraftClientMixin2)client).hookSetItemUseCooldown(4);
-               this.d = 5;
-               if (HitResultWorldHelper.Sq().SG()) {
-                  Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
+               this.module95 = 5;
+               if (HitResultWorldHelper.getInstance().getSetting12()) {
+                  Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
                   Hand hand = Hand.OFF_HAND;
-                  ClientPlayerEntity player3 = client.player;
-                  client.interactionManager.interactBlock(player3, hand, (BlockHitResult)hitResult);
-                  Hand hand2 = Hand.OFF_HAND;
-                  client.player.swingHand(hand2, false);
-                  Managers.serverManager.iO('\uf560', new HandSwingC2SPacket(Hand.OFF_HAND));
-                  Managers.serverManager.iO('\uf560', new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
+                  ClientPlayerEntity packet307 = client.player;
+                  client.interactionManager.interactBlock(packet307, hand, (BlockHitResult)hitResult);
+                  Hand packet308 = Hand.OFF_HAND;
+                  client.player.swingHand(packet308, false);
+                  Managers.serverManager.sendPacket('\uf560', new HandSwingC2SPacket(Hand.OFF_HAND));
+                  Managers.serverManager.sendPacket('\uf560', new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
                } else {
-                  Hand hand3 = Hand.MAIN_HAND;
-                  ClientPlayerEntity player4 = client.player;
-                  client.interactionManager.interactBlock(player4, hand3, (BlockHitResult)hitResult);
-                  Hand hand4 = Hand.MAIN_HAND;
-                  client.player.swingHand(hand4);
+                  Hand packet309 = Hand.MAIN_HAND;
+                  ClientPlayerEntity packet310 = client.player;
+                  client.interactionManager.interactBlock(packet310, packet309, (BlockHitResult)hitResult);
+                  Hand event1330 = Hand.MAIN_HAND;
+                  client.player.swingHand(event1330);
                }
             }
          } else {
-            this.d = 0;
+            this.module95 = 0;
          }
       }
    }
 
    @EventListener
    public void onDoItemUse(DoItemUseEvent doItemUseEvent) {
-      if (this.d > 0 && (Boolean)this.click.atx()) {
-         doItemUseEvent.aim();
+      if (this.module95 > 0 && (Boolean)this.click.getValue()) {
+         doItemUseEvent.cancel();
       }
    }
 
    @EventListener
-   public void acW(Render3DContext render3DContext) {
-      if (client.player != null && (Boolean)this.click.atx()) {
+   public void computeEvent51(Render3DContext render3DContext) {
+      if (client.player != null && (Boolean)this.click.getValue()) {
          HitResult hitResult = client.crosshairTarget;
          if (hitResult instanceof BlockHitResult) {
-            ClientWorld temp = client.world;
+            ClientWorld event1331 = client.world;
             BlockPos pos = ((BlockHitResult)hitResult).getBlockPos();
-            if (!temp.isAir(pos)) {
+            if (!event1331.isAir(pos)) {
                return;
             }
          }
 
-         ItemStack stack = Managers.inventoryTracker.JW();
+         ItemStack stack = Managers.inventoryTracker.computeSlot12();
          if (!stack.isEmpty() && stack.getItem() instanceof BlockItem) {
-            ClientPlayerEntity player2 = client.player;
-            double temp2 = ((Float)this.range.atx()).floatValue();
-            boolean flag = (Boolean)this.fluids.atx();
-            double d2 = temp2;
-            hitResult = player2.raycast(d2, 1.0F, flag);
+            ClientPlayerEntity color153 = client.player;
+            double color154 = ((Float)this.range.getValue()).floatValue();
+            boolean newIsColor = (Boolean)this.fluids.getValue();
+            double color155 = color154;
+            hitResult = color153.raycast(color155, 1.0F, newIsColor);
             if (hitResult instanceof BlockHitResult) {
-               BlockPos pos2 = BlockPos.ofFloored((Position)((BlockHitResult)hitResult).getPos());
-               if (client.world.isAir(pos2) && !this.acX(pos2)) {
-                  render3DContext.boxRenderer.Zc(pos2, ColorHelper3.auO().auW(40), ColorHelper3.auO().auW(145), ShapeMode.Both);
+               BlockPos color156 = BlockPos.ofFloored((Position)((BlockHitResult)hitResult).getPos());
+               if (client.world.isAir(color156) && !this.isColor13(color156)) {
+                  render3DContext.boxRenderer.computeColor17(color156, ColorHelper3.getInstance().createSetting89(40), ColorHelper3.getInstance().createSetting89(145), ShapeMode.SIDE);
                }
             }
          }
       }
    }
 
-   private boolean acX(BlockPos pos) {
-      Iterator iterator2 = client.world.getEntities().iterator();
+   private boolean isColor13(BlockPos pos) {
+      Iterator color157 = client.world.getEntities().iterator();
 
-      while (iterator2.hasNext()) {
-         Box temp = ((Entity)iterator2.next()).getBoundingBox();
+      while (color157.hasNext()) {
+         Box position370 = ((Entity)color157.next()).getBoundingBox();
          Box box = new Box(pos);
-         if (temp.intersects(box)) {
+         if (position370.intersects(box)) {
             return true;
          }
       }

@@ -5,10 +5,10 @@ import me.g255.arc.client.event.Event;
 
 public class PacketEvent extends Event {
    private final Packet packet;
-   public static boolean dm;
+   public static boolean isEvent76;
 
-   public PacketEvent(Packet packet2) {
-      this.packet = packet2;
+   public PacketEvent(Packet event185) {
+      this.packet = event185;
    }
 
    public Packet getPacket() {

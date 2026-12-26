@@ -68,12 +68,12 @@ import me.g255.arc.client.utils.world.PlacementUtils;
 import me.g255.arc.client.eventbus.annotation.EventListener;
 
 public class Aura extends Multitask {
-   private static Aura aura;
+   private static Aura setting33;
    private final List list = new ArrayList();
-   Setting weapon = this.registerSetting(new EnumSetting("Weapon", "Only attacks an entity when a specified weapon is in your hand", AuraSwordAxeMode.All, AuraSwordAxeMode.values()));
+   Setting weapon = this.registerSetting(new EnumSetting("Weapon", "Only attacks an entity when a specified weapon is in your hand", AuraSwordAxeMode.nextAURASWORDAXEMODE, AuraSwordAxeMode.values()));
    Setting rotate = this.registerSetting(new BooleanSetting("Rotate", "Automatically faces towards the target", true));
    Setting swing = this.registerSetting(new EnumSetting("Swing", "Swing side for attack", SwingMode.Normal, SwingMode.values()));
-   Setting autoSwitch = this.registerSetting(new EnumSetting("AutoSwitch", "Switches to your selected weapon when attacking the target", AuraNoneNormalMode.None, AuraNoneNormalMode.values()));
+   Setting autoSwitch = this.registerSetting(new EnumSetting("AutoSwitch", "Switches to your selected weapon when attacking the target", AuraNoneNormalMode.AURANONENORMALMODE, AuraNoneNormalMode.values()));
    Setting swapAction = this.registerSetting(new EnumSetting("SwapAction", "Decide which swap mode to use", SwapMode.Hotbar, SwapMode.values()));
    Setting shieldMode = this.registerSetting(new EnumSetting("ShieldMode", "Will try and use an axe to break target shields", AuraIgnoreBreakMode.Break, AuraIgnoreBreakMode.values()));
    Setting sortPriority = this.registerSetting(new EnumSetting("SortPriority", "How to filter targets within range", TargetPriority.ClosestAngle, TargetPriority.values()));
@@ -86,121 +86,121 @@ public class Aura extends Multitask {
    Setting ignorePassive = this.registerSetting(new BooleanSetting("IgnorePassive", "Will only attack sometimes passive mobs if they are targeting you", true));
    Setting ignoreTamed = this.registerSetting(new BooleanSetting("IgnoreTamed", "Will avoid attacking mobs you tamed", false));
    Setting booleanSetting1_1 = this.registerSetting(new BooleanSetting("Reverse", "Reverse the entity knock back", false));
-   Setting currentAverageMode = this.registerSetting(new EnumSetting("TpsSync", "", CurrentAverageMode.NONE, CurrentAverageMode.values()));
+   Setting currentAverageMode = this.registerSetting(new EnumSetting("TpsSync", "", CurrentAverageMode.CURRENTAVERAGEMODE, CurrentAverageMode.values()));
    Setting booleanSetting2_1 = this.registerSetting(new BooleanSetting("CustomDelay", "Use a custom delay instead of the vanilla cooldown", false));
-   Setting hitDelay = this.registerSetting(new NumberSetting("HitDelay", "How fast you hit the entity", 0.0F, 11.0F, 60.0F, this.booleanSetting2_1::atx));
+   Setting hitDelay = this.registerSetting(new NumberSetting("HitDelay", "How fast you hit the entity", 0.0F, 11.0F, 60.0F, this.booleanSetting2_1::getValue));
    Setting attackCD = this.registerSetting(new NumberSetting("AttackCD", "How fast you hit the entity", 0.0F, 1.0F, 2.0F, this::isAttackCDVisible));
    Setting switchDelay = this.registerSetting(new NumberSetting("SwitchDelay", "How many ticks to wait before hitting an entity after switching hotbar slots", 0, 0, 10));
    Setting players = this.registerSetting(new BooleanSetting("Players", "Entities to attack", true));
-   Setting mobs = this.registerSetting(new BooleanSetting("Mobs", "Entities to attack", false));
+   Setting setting34 = this.registerSetting(new BooleanSetting("Mobs", "Entities to attack", false));
    Setting animals = this.registerSetting(new BooleanSetting("Animals", "Entities to attack", false));
    Setting villagers = this.registerSetting(new BooleanSetting("Villagers", "Entities to attack", false));
    Setting slimes = this.registerSetting(new BooleanSetting("Slimes", "Entities to attack", false));
    StopwatchImpl stopwatchImpl = new StopwatchImpl();
-   int D;
-   private int E;
-   public static boolean fj;
+   int setting31;
+   private int setting32;
+   public static boolean firstIsSetting;
 
    public Aura() {
       super("Aura", "Attacks specified entities around you", ModuleCategory.COMBAT, 700);
-      aura = this;
+      setting33 = this;
    }
 
-   public static Aura aoS() {
-      return aura;
+   public static Aura createEvent46() {
+      return setting33;
    }
 
    @Override
-   public void awe() {
+   public void enable() {
       this.list.clear();
    }
 
    @EventListener
-   public void aoT(TickEntitiesPreEvent tickEntitiesPreEvent) {
-      this.E--;
-      if (TargetUtils.Xa(client.player) != GameMode.SPECTATOR) {
-         if ((Boolean)this.breakSetting.atx() || !this.RH(true)) {
-            if (!Blink.bm()) {
+   public void createSetting77(TickEntitiesPreEvent tickEntitiesPreEvent) {
+      this.setting32--;
+      if (TargetUtils.computeTarget(client.player) != GameMode.SPECTATOR) {
+         if ((Boolean)this.breakSetting.getValue() || !this.isFriend(true)) {
+            if (!Blink.isSetting41()) {
                this.list.clear();
-               final Aura aura2 = this;
-               TargetUtils.WY(this.list, new Predicate() {
+               final Aura setting291 = this;
+               TargetUtils.createTarget7(this.list, new Predicate() {
                   @Override
                   public boolean test(Object tickEntitiesPreEvent) {
-                     return aura2.aoX((Entity)tickEntitiesPreEvent);
+                     return setting291.isDistance16((Entity)tickEntitiesPreEvent);
                   }
-               }, (TargetPriority)this.sortPriority.atx(), (Integer)this.maxTargets.atx());
+               }, (TargetPriority)this.sortPriority.getValue(), (Integer)this.maxTargets.getValue());
                if (!this.list.isEmpty()) {
-                  if (this.apa()) {
-                     if (this.aoY()) {
-                        this.aoU();
+                  if (this.isMovement2()) {
+                     if (this.isSetting31()) {
+                        this.computeIndex5();
                      }
                   } else {
-                     if (this.autoSwitch.atx() != AuraNoneNormalMode.None) {
-                        if (this.autoSwitch.atx() == AuraNoneNormalMode.Silent && !this.aoY()) {
+                     if (this.autoSwitch.getValue() != AuraNoneNormalMode.AURANONENORMALMODE) {
+                        if (this.autoSwitch.getValue() == AuraNoneNormalMode.Silent && !this.isSetting31()) {
                            return;
                         }
-                        StackSlotHelper stackSlotHelper = new StackSlotHelper(switch ((AuraSwordAxeMode)this.weapon.atx()) {
+                        StackSlotHelper stackSlotHelper = new StackSlotHelper(switch ((AuraSwordAxeMode)this.weapon.getValue()) {
                            case Sword -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.api((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isSetting32((ItemStack)tickEntitiesPreEvent);
                               }
                            };
-                           case Axe -> new Predicate() {
+                           case AURASWORDAXEMODE -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.apj((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isSetting33((ItemStack)tickEntitiesPreEvent);
                               }
                            };
-                           case Mace -> new Predicate() {
+                           case otherAURASWORDAXEMODE -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.aph((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isItemStack9((ItemStack)tickEntitiesPreEvent);
                               }
                            };
                            case Trident -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.apg((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isItemStack8((ItemStack)tickEntitiesPreEvent);
                               }
                            };
-                           case All -> new Predicate() {
+                           case nextAURASWORDAXEMODE -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.apf((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isItemStack7((ItemStack)tickEntitiesPreEvent);
                               }
                            };
                            default -> new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.ape((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isEntity9((ItemStack)tickEntitiesPreEvent);
                               }
                            };
-                        }, (SwapMode)this.swapAction.atx()).LK();
-                        int n2 = Managers.inventoryTracker.JS();
-                        if (this.aoW()) {
+                        }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                        int event757 = Managers.inventoryTracker.getSelectedSlot();
+                        if (this.isEvent20()) {
                            StackSlotHelper stackSlotHelper2 = new StackSlotHelper(new Predicate() {
                               @Override
                               public boolean test(Object tickEntitiesPreEvent) {
-                                 return Aura.apd((ItemStack)tickEntitiesPreEvent);
+                                 return Aura.isEntity8((ItemStack)tickEntitiesPreEvent);
                               }
-                           }, (SwapMode)this.swapAction.atx()).LK();
-                           if (stackSlotHelper2.LL()) {
+                           }, (SwapMode)this.swapAction.getValue()).findTargetSlot();
+                           if (stackSlotHelper2.isSlotValid()) {
                               stackSlotHelper = stackSlotHelper2;
                            }
                         }
 
-                        if (stackSlotHelper.LL()) {
-                           if (this.autoSwitch.atx() == AuraNoneNormalMode.Silent) {
-                              stackSlotHelper.LO(n2);
-                              this.aoU();
-                              stackSlotHelper.LP(n2);
+                        if (stackSlotHelper.isSlotValid()) {
+                           if (this.autoSwitch.getValue() == AuraNoneNormalMode.Silent) {
+                              stackSlotHelper.swapToSlot(event757);
+                              this.computeIndex5();
+                              stackSlotHelper.swapToSlotWithMode(event757);
                            } else {
-                              stackSlotHelper.LO(n2);
-                              if (this.swapAction.atx() == SwapMode.Hotbar) {
-                                 PlayerInventory temp = client.player.getInventory();
-                                 int n3 = stackSlotHelper.LM();
-                                 temp.selectedSlot = n3;
+                              stackSlotHelper.swapToSlot(event757);
+                              if (this.swapAction.getValue() == SwapMode.Hotbar) {
+                                 PlayerInventory slot278 = client.player.getInventory();
+                                 int slot279 = stackSlotHelper.getSlot5();
+                                 slot278.selectedSlot = slot279;
                               }
                            }
                         }
@@ -212,67 +212,67 @@ public class Aura extends Multitask {
       }
    }
 
-   private void aoU() {
+   private void computeIndex5() {
       if (this.list.size() > 1) {
-         switch ((AuraSwitchRandomMode)this.mode.atx()) {
+         switch ((AuraSwitchRandomMode)this.mode.getValue()) {
             case Switch:
-               if (this.D >= this.list.size()) {
-                  this.D = 0;
+               if (this.setting31 >= this.list.size()) {
+                  this.setting31 = 0;
                }
 
-               int n2 = this.D;
-               this.aoZ((Entity)this.list.get(n2));
-               this.D++;
+               int index83 = this.setting31;
+               this.computeSetting28((Entity)this.list.get(index83));
+               this.setting31++;
                break;
             case Random:
-               List temp = this.list;
-               Random temp2 = random2;
-               int n3 = this.list.size();
-               int n4 = temp2.nextInt(n3);
-               this.aoZ((Entity)temp.get(n4));
+               List index84 = this.list;
+               Random index85 = random2;
+               int index86 = this.list.size();
+               int index87 = index85.nextInt(index86);
+               this.computeSetting28((Entity)index84.get(index87));
                break;
             case Multi:
-               List temp3 = this.list;
-               final Aura aura2 = this;
+               List index88 = this.list;
+               final Aura index89 = this;
                Consumer consumer = new Consumer() {
                   @Override
-                  public void accept(Object obj) {
-                     aura2.aoZ((Entity)obj);
+                  public void accept(Object index90) {
+                     index89.computeSetting28((Entity)index90);
                   }
                };
-               temp3.forEach(consumer);
+               index88.forEach(consumer);
          }
       } else {
-         List list2 = this.list;
-         final Aura aura3 = this;
+         List entity29 = this.list;
+         final Aura event758 = this;
          Consumer consumer2 = new Consumer() {
             @Override
-            public void accept(Object obj) {
-               aura3.aoZ((Entity)obj);
+            public void accept(Object event759) {
+               event758.computeSetting28((Entity)event759);
             }
          };
-         list2.forEach(consumer2);
+         entity29.forEach(consumer2);
       }
    }
 
    @EventListener
    private void onSendImmediately(SendImmediatelyEvent sendImmediatelyEvent) {
       if (sendImmediatelyEvent.getPacket() instanceof UpdateSelectedSlotC2SPacket) {
-         this.E = (Integer)this.switchDelay.atx();
+         this.setting32 = (Integer)this.switchDelay.getValue();
       }
    }
 
-   private boolean aoW() {
-      Iterator iterator2 = this.list.iterator();
+   private boolean isEvent20() {
+      Iterator event760 = this.list.iterator();
 
-      while (iterator2.hasNext()) {
-         Entity entity2 = (Entity)iterator2.next();
-         if (entity2 instanceof PlayerEntity) {
-            PlayerEntity temp = (PlayerEntity)entity2;
-            DamageSources temp2 = client.world.getDamageSources();
-            ClientPlayerEntity player2 = client.player;
-            DamageSource damageSource = temp2.playerAttack((PlayerEntity)player2);
-            if (temp.blockedByShield(damageSource) && this.shieldMode.atx() == AuraIgnoreBreakMode.Break) {
+      while (event760.hasNext()) {
+         Entity event761 = (Entity)event760.next();
+         if (event761 instanceof PlayerEntity) {
+            PlayerEntity damage2 = (PlayerEntity)event761;
+            DamageSources damage3 = client.world.getDamageSources();
+            ClientPlayerEntity damage4 = client.player;
+            DamageSource damageSource = damage3.playerAttack((PlayerEntity)damage4);
+            if (damage2.blockedByShield(damageSource) && this.shieldMode.getValue() == AuraIgnoreBreakMode.Break) {
                return true;
             }
          }
@@ -281,70 +281,70 @@ public class Aura extends Multitask {
       return false;
    }
 
-   boolean aoX(Entity entity2) {
-      ClientPlayerEntity player2 = client.player;
-      if (!entity2.equals(player2)) {
-         Entity entity3 = client.cameraEntity;
-         if (!entity2.equals(entity3)) {
-            if ((!(entity2 instanceof LivingEntity) || !((LivingEntity)entity2).isDead()) && entity2.isAlive()) {
-               Vec3d vec = BoxUtils.jy(client.player.getEyePos(), entity2.getBoundingBox());
-               if (client.player.getEyePos().distanceTo(vec) > (Double)this.range.atx()) {
+   boolean isDistance16(Entity distance64) {
+      ClientPlayerEntity distance65 = client.player;
+      if (!distance64.equals(distance65)) {
+         Entity distance66 = client.cameraEntity;
+         if (!distance64.equals(distance66)) {
+            if ((!(distance64 instanceof LivingEntity) || !((LivingEntity)distance64).isDead()) && distance64.isAlive()) {
+               Vec3d vec = BoxUtils.createVector22(client.player.getEyePos(), distance64.getBoundingBox());
+               if (client.player.getEyePos().distanceTo(vec) > (Double)this.range.getValue()) {
                   return false;
                }
 
-               if (!this.apc(entity2)) {
+               if (!this.isEntity7(distance64)) {
                   return false;
                }
 
-               if ((Boolean)this.ignoreNamed.atx() && entity2.hasCustomName()) {
+               if ((Boolean)this.ignoreNamed.getValue() && distance64.hasCustomName()) {
                   return false;
                }
 
-               if (!WorldUtils.Nk(entity2) && client.player.getEyePos().distanceTo(vec) > (Double)this.wallsRange.atx()) {
+               if (!WorldUtils.isVector3(distance64) && client.player.getEyePos().distanceTo(vec) > (Double)this.wallsRange.getValue()) {
                   return false;
                }
 
-               if ((Boolean)this.ignoreTamed.atx() && entity2 instanceof Tameable && ((Tameable)entity2).getOwnerUuid() != null) {
-                  UUID temp = ((Tameable)entity2).getOwnerUuid();
-                  UUID uuid = client.player.getUuid();
-                  if (temp.equals(uuid)) {
+               if ((Boolean)this.ignoreTamed.getValue() && distance64 instanceof Tameable && ((Tameable)distance64).getOwnerUuid() != null) {
+                  UUID distance67 = ((Tameable)distance64).getOwnerUuid();
+                  UUID distance68 = client.player.getUuid();
+                  if (distance67.equals(distance68)) {
                      return false;
                   }
                }
 
-               if ((Boolean)this.ignorePassive.atx()) {
-                  byte b = 0;
+               if ((Boolean)this.ignorePassive.getValue()) {
+                  byte entity30 = 0;
 
                   label111:
                   while (true) {
-                     byte b2 = b;
-                     switch (entity2 == null
+                     byte entity31 = entity30;
+                     switch (distance64 == null
                         ? -1
                         : (
-                           b2 <= 0 && entity2 instanceof EndermanEntity
+                           entity31 <= 0 && distance64 instanceof EndermanEntity
                               ? 0
-                              : (b2 <= 1 && entity2 instanceof ZombifiedPiglinEntity ? 1 : (b2 <= 2 && entity2 instanceof WolfEntity ? 2 : 3))
+                              : (entity31 <= 1 && distance64 instanceof ZombifiedPiglinEntity ? 1 : (entity31 <= 2 && distance64 instanceof WolfEntity ? 2 : 3))
                         )) {
                         case 0:
-                           if (!((EndermanEntity)entity2).isAngry()) {
+                           if (!((EndermanEntity)distance64).isAngry()) {
                               return false;
                            }
 
-                           b = 1;
+                           entity30 = 1;
                            break;
                         case 1:
-                           if (!((ZombifiedPiglinEntity)entity2).isAttacking()) {
+                           if (!((ZombifiedPiglinEntity)distance64).isAttacking()) {
                               return false;
                            }
 
-                           b = 2;
+                           entity30 = 2;
                            break;
                         case 2:
-                           if (!((WolfEntity)entity2).isAttacking()) {
+                           if (!((WolfEntity)distance64).isAttacking()) {
                               return false;
                            }
 
-                           b = 3;
+                           entity30 = 3;
                            break;
                         default:
                            break label111;
@@ -352,37 +352,37 @@ public class Aura extends Multitask {
                   }
                }
 
-               if (entity2 instanceof PlayerEntity) {
-                  if (((PlayerEntity)entity2).isCreative()) {
+               if (distance64 instanceof PlayerEntity) {
+                  if (((PlayerEntity)distance64).isCreative()) {
                      return false;
                   }
 
-                  if (Managers.friendManager.awr((PlayerEntity)entity2)) {
+                  if (Managers.friendManager.isColor21((PlayerEntity)distance64)) {
                      return false;
                   }
 
-                  if (this.shieldMode.atx() == AuraIgnoreBreakMode.Ignore) {
-                     PlayerEntity player3 = (PlayerEntity)entity2;
-                     DamageSources temp2 = client.world.getDamageSources();
-                     ClientPlayerEntity player4 = client.player;
-                     DamageSource damageSource = temp2.playerAttack((PlayerEntity)player4);
-                     if (player3.blockedByShield(damageSource)) {
+                  if (this.shieldMode.getValue() == AuraIgnoreBreakMode.Ignore) {
+                     PlayerEntity friend4 = (PlayerEntity)distance64;
+                     DamageSources friend5 = client.world.getDamageSources();
+                     ClientPlayerEntity friend6 = client.player;
+                     DamageSource damageSource = friend5.playerAttack((PlayerEntity)friend6);
+                     if (friend4.blockedByShield(damageSource)) {
                         return false;
                      }
                   }
                }
 
-               if (entity2 instanceof AnimalEntity) {
-                  return switch ((AuraBabyAdultMode)this.mobAgeFilter.atx()) {
-                     case Baby -> ((AnimalEntity)entity2).isBaby();
+               if (distance64 instanceof AnimalEntity) {
+                  return switch ((AuraBabyAdultMode)this.mobAgeFilter.getValue()) {
+                     case AURABABYADULTMODE -> ((AnimalEntity)distance64).isBaby();
                      case Adult -> {
-                        if (!((AnimalEntity)entity2).isBaby()) {
+                        if (!((AnimalEntity)distance64).isBaby()) {
                            yield true;
                         } else {
                            yield false;
                         }
                      }
-                     case Both -> true;
+                     case otherAURABABYADULTMODE -> true;
                   };
                }
 
@@ -396,109 +396,109 @@ public class Aura extends Multitask {
       return false;
    }
 
-   private boolean aoY() {
-      if (this.E > 0) {
+   private boolean isSetting31() {
+      if (this.setting32 > 0) {
          return false;
       }
 
-      if ((Boolean)this.booleanSetting2_1.atx()) {
-         return this.stopwatchImpl.afq((Float)this.hitDelay.atx() * 50.0F * Managers.entityManager.sb((CurrentAverageMode)this.currentAverageMode.atx()));
+      if ((Boolean)this.booleanSetting2_1.getValue()) {
+         return this.stopwatchImpl.hasElapsed((Float)this.hitDelay.getValue() * 50.0F * Managers.entityManager.createIndex13((CurrentAverageMode)this.currentAverageMode.getValue()));
       }
 
-      boolean flag;
-      if (client.player.getAttackCooldownProgress(0.5F) >= (Float)this.attackCD.atx()) {
-         flag = true;
+      boolean isSetting113;
+      if (client.player.getAttackCooldownProgress(0.5F) >= (Float)this.attackCD.getValue()) {
+         isSetting113 = true;
       } else {
-         flag = false;
+         isSetting113 = false;
       }
 
-      return flag;
+      return isSetting113;
    }
 
-   void aoZ(Entity entity2) {
-      Vec3d vec = BoxUtils.jz(entity2.getBoundingBox());
-      if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.range.atx())) {
-         if ((Boolean)this.rotate.atx()) {
-            float[] fs = RotationUtils.nM(vec);
-            RotationUtils.nH(fs[0], fs[1]);
+   void computeSetting28(Entity setting292) {
+      Vec3d vec = BoxUtils.createVector23(setting292.getBoundingBox());
+      if (!(client.player.getEyePos().distanceTo(vec) > (Double)this.range.getValue())) {
+         if ((Boolean)this.rotate.getValue()) {
+            float[] setting293 = RotationUtils.createVector24(vec);
+            RotationUtils.getModule9(setting293[0], setting293[1]);
          }
 
          label49: {
             label55: {
-               if ((Boolean)this.booleanSetting1_1.atx() && !Criticals.bZ().awg()) {
-                  float[] fs2 = RotationUtils.nM(vec);
-                  RotationUtils.nH(fs2[0] - 180.0F, fs2[1]);
-                  if (!Managers.vec3dPlayerHelper.BW()) {
-                     Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_SPRINTING));
-                     if (PlacementUtils.k) {
+               if ((Boolean)this.booleanSetting1_1.getValue() && !Criticals.getPacket8().isEnabled()) {
+                  float[] setting294 = RotationUtils.createVector24(vec);
+                  RotationUtils.getModule9(setting294[0] - 180.0F, setting294[1]);
+                  if (!Managers.vec3dPlayerHelper.isPosition6()) {
+                     Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.START_SPRINTING));
+                     if (PlacementUtils.isSurroundBlock12) {
                         ClientPlayNetworkHandler network2 = client.player.networkHandler;
-                        boolean flag = client.player.isSneaking();
-                        PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack(entity2, flag);
+                        boolean isSetting114 = client.player.isSneaking();
+                        PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket = PlayerInteractEntityC2SPacket.attack(setting292, isSetting114);
                         network2.sendPacket((Packet)playerInteractEntityC2SPacket);
                         client.player.resetLastAttackedTicks();
                      } else {
-                        ClientPlayerEntity player2 = client.player;
-                        client.interactionManager.attackEntity((PlayerEntity)player2, entity2);
+                        ClientPlayerEntity setting295 = client.player;
+                        client.interactionManager.attackEntity((PlayerEntity)setting295, setting292);
                      }
 
-                     Sprint.a = true;
-                     ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-                     if (!(Boolean)this.booleanSetting1_1.atx() || Criticals.bZ().awg()) {
+                     Sprint.isSetting75 = true;
+                     ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+                     if (!(Boolean)this.booleanSetting1_1.getValue() || Criticals.getPacket8().isEnabled()) {
                         break label49;
                      }
 
-                     Managers.serverManager.iO('\uf560', new ClientCommandC2SPacket(client.player, Mode.STOP_SPRINTING));
+                     Managers.serverManager.sendPacket('\uf560', new ClientCommandC2SPacket(client.player, Mode.STOP_SPRINTING));
                      break label55;
                   }
                }
 
-               if (PlacementUtils.k) {
-                  ClientPlayNetworkHandler temp = client.player.networkHandler;
-                  boolean flag2 = client.player.isSneaking();
-                  PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket2 = PlayerInteractEntityC2SPacket.attack(entity2, flag2);
-                  temp.sendPacket((Packet)playerInteractEntityC2SPacket2);
+               if (PlacementUtils.isSurroundBlock12) {
+                  ClientPlayNetworkHandler setting296 = client.player.networkHandler;
+                  boolean isSetting115 = client.player.isSneaking();
+                  PlayerInteractEntityC2SPacket playerInteractEntityC2SPacket2 = PlayerInteractEntityC2SPacket.attack(setting292, isSetting115);
+                  setting296.sendPacket((Packet)playerInteractEntityC2SPacket2);
                   client.player.resetLastAttackedTicks();
                } else {
-                  ClientPlayerEntity player3 = client.player;
-                  client.interactionManager.attackEntity((PlayerEntity)player3, entity2);
+                  ClientPlayerEntity setting297 = client.player;
+                  client.interactionManager.attackEntity((PlayerEntity)setting297, setting292);
                }
 
-               Sprint.a = true;
-               ((SwingMode)this.swing.atx()).avX(Hand.MAIN_HAND);
-               if (!(Boolean)this.booleanSetting1_1.atx() || Criticals.bZ().awg()) {
+               Sprint.isSetting75 = true;
+               ((SwingMode)this.swing.getValue()).swingHand(Hand.MAIN_HAND);
+               if (!(Boolean)this.booleanSetting1_1.getValue() || Criticals.getPacket8().isEnabled()) {
                   break label49;
                }
             }
 
-            if ((Boolean)this.rotate.atx()) {
-               float[] fs3 = RotationUtils.nM(vec);
-               RotationUtils.nH(fs3[0], fs3[1]);
+            if ((Boolean)this.rotate.getValue()) {
+               float[] setting298 = RotationUtils.createVector24(vec);
+               RotationUtils.getModule9(setting298[0], setting298[1]);
             }
          }
 
-         if ((Boolean)this.rotate.atx()) {
-            Managers.movementTracker.Mk();
+         if ((Boolean)this.rotate.getValue()) {
+            Managers.movementTracker.setPlayer();
          }
 
-         this.stopwatchImpl.afr(29432, 5265492, (byte)40);
+         this.stopwatchImpl.resetStopwatch(29432, 5265492, (byte)40);
       }
    }
 
-   private boolean apa() {
-      if (SpearFix.nt(client.player.getMainHandStack())) {
+   private boolean isMovement2() {
+      if (SpearFix.isEvent32(client.player.getMainHandStack())) {
          return false;
       }
 
-      if (this.aoW()) {
+      if (this.isEvent20()) {
          return client.player.getMainHandStack().getItem() instanceof AxeItem;
       }
 
-      return switch ((AuraSwordAxeMode)this.weapon.atx()) {
+      return switch ((AuraSwordAxeMode)this.weapon.getValue()) {
          case Sword -> client.player.getMainHandStack().getItem() instanceof SwordItem;
-         case Axe -> client.player.getMainHandStack().getItem() instanceof AxeItem;
-         case Mace -> client.player.getMainHandStack().getItem() instanceof MaceItem;
+         case AURASWORDAXEMODE -> client.player.getMainHandStack().getItem() instanceof AxeItem;
+         case otherAURASWORDAXEMODE -> client.player.getMainHandStack().getItem() instanceof MaceItem;
          case Trident -> client.player.getMainHandStack().getItem() instanceof TridentItem;
-         case All -> {
+         case nextAURASWORDAXEMODE -> {
             if (!(client.player.getMainHandStack().getItem() instanceof AxeItem)
                && !(client.player.getMainHandStack().getItem() instanceof SwordItem)
                && !(client.player.getMainHandStack().getItem() instanceof MaceItem)
@@ -512,90 +512,90 @@ public class Aura extends Multitask {
       };
    }
 
-   public Entity apb() {
+   public Entity computeEntity6() {
       return !this.list.isEmpty() ? (Entity)this.list.getFirst() : null;
    }
 
    @Override
-   public String hy() {
-      return !this.list.isEmpty() ? this.apb().getName().getString() : super.hy();
+   public String getModuleInfo() {
+      return !this.list.isEmpty() ? this.computeEntity6().getName().getString() : super.getModuleInfo();
    }
 
-   private boolean apc(Entity entity2) {
-      if (entity2 instanceof SlimeEntity) {
-         return (Boolean)this.slimes.atx();
-      } else if (entity2 instanceof PlayerEntity) {
-         return (Boolean)this.players.atx();
-      } else if (entity2 instanceof VillagerEntity || entity2 instanceof WanderingTraderEntity) {
-         return (Boolean)this.villagers.atx();
-      } else if (entity2 instanceof AnimalEntity) {
-         return (Boolean)this.animals.atx();
+   private boolean isEntity7(Entity entity32) {
+      if (entity32 instanceof SlimeEntity) {
+         return (Boolean)this.slimes.getValue();
+      } else if (entity32 instanceof PlayerEntity) {
+         return (Boolean)this.players.getValue();
+      } else if (entity32 instanceof VillagerEntity || entity32 instanceof WanderingTraderEntity) {
+         return (Boolean)this.villagers.getValue();
+      } else if (entity32 instanceof AnimalEntity) {
+         return (Boolean)this.animals.getValue();
       } else {
-         return entity2 instanceof MobEntity ? (Boolean)this.mobs.atx() : false;
+         return entity32 instanceof MobEntity ? (Boolean)this.setting34.getValue() : false;
       }
    }
 
-   static boolean apd(ItemStack stack) {
+   static boolean isEntity8(ItemStack stack) {
       return stack.getItem() instanceof AxeItem;
    }
 
-   static boolean ape(ItemStack stack) {
+   static boolean isEntity9(ItemStack stack) {
       return true;
    }
 
-   static boolean apf(ItemStack stack) {
-      boolean flag;
+   static boolean isItemStack7(ItemStack stack) {
+      boolean firstIsItemStack;
       if (!(stack.getItem() instanceof AxeItem)
          && !(stack.getItem() instanceof SwordItem)
          && !(stack.getItem() instanceof MaceItem)
          && !(stack.getItem() instanceof TridentItem)) {
-         flag = false;
+         firstIsItemStack = false;
       } else {
-         flag = true;
+         firstIsItemStack = true;
       }
 
-      return flag;
+      return firstIsItemStack;
    }
 
-   static boolean apg(ItemStack stack) {
+   static boolean isItemStack8(ItemStack stack) {
       return stack.getItem() instanceof TridentItem;
    }
 
-   static boolean aph(ItemStack stack) {
+   static boolean isItemStack9(ItemStack stack) {
       return stack.getItem() instanceof MaceItem;
    }
 
-   static boolean api(ItemStack stack) {
+   static boolean isSetting32(ItemStack stack) {
       return stack.getItem() instanceof SwordItem;
    }
 
-   static boolean apj(ItemStack stack) {
+   static boolean isSetting33(ItemStack stack) {
       return stack.getItem() instanceof AxeItem;
    }
 
    private Boolean isAttackCDVisible() {
-      boolean flag;
-      if (!(Boolean)this.booleanSetting2_1.atx()) {
-         flag = true;
+      boolean isSetting116;
+      if (!(Boolean)this.booleanSetting2_1.getValue()) {
+         isSetting116 = true;
       } else {
-         flag = false;
+         isSetting116 = false;
       }
 
-      return flag;
+      return isSetting116;
    }
 
    private Boolean isModeVisible() {
-      boolean flag;
-      if ((Integer)this.maxTargets.atx() > 1) {
-         flag = true;
+      boolean isSetting117;
+      if ((Integer)this.maxTargets.getValue() > 1) {
+         isSetting117 = true;
       } else {
-         flag = false;
+         isSetting117 = false;
       }
 
-      return flag;
+      return isSetting117;
    }
 
-   private static MatchException n() {
+   private static MatchException createTarget15() {
       return new MatchException(null, null);
    }
 }

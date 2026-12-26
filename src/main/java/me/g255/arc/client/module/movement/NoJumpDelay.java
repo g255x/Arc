@@ -12,6 +12,6 @@ public class NoJumpDelay extends ClientModule {
 
    @EventListener(priority = -999)
    public void onTickMovement(TickMovementEvent tickMovementEvent) {
-      tickMovementEvent.aim();
+      tickMovementEvent.cancel();
    }
 }

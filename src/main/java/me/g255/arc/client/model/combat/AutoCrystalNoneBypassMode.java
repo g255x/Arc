@@ -1,12 +1,12 @@
 package me.g255.arc.client.model.combat;
 
 public enum AutoCrystalNoneBypassMode {
-   None,
+   prevCRYSTAL,
    Bypass;
 
-   private static final AutoCrystalNoneBypassMode[] c = cN();
+   private static final AutoCrystalNoneBypassMode[] crystal2 = createCrystal20();
 
-   private static AutoCrystalNoneBypassMode[] cN() {
-      return new AutoCrystalNoneBypassMode[]{None, Bypass};
+   private static AutoCrystalNoneBypassMode[] createCrystal20() {
+      return new AutoCrystalNoneBypassMode[]{prevCRYSTAL, Bypass};
    }
 }

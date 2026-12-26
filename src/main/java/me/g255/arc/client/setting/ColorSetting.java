@@ -6,200 +6,200 @@ import java.util.function.Supplier;
 import me.g255.arc.client.module.ColorHelper3;
 
 public class ColorSetting extends Setting {
-   private final boolean a;
-   private boolean b;
+   private final boolean isModule88;
+   private boolean isModule89;
 
-   public ColorSetting(String str, String str2, Color color, boolean flag, boolean flag2) {
-      super(str, str2, color);
-      this.a = flag;
-      this.TJ(flag2);
+   public ColorSetting(String str, String module348, Color color, boolean isModule112, boolean isModule113) {
+      super(str, module348, color);
+      this.isModule88 = isModule112;
+      this.getConfig(isModule113);
    }
 
-   public ColorSetting(String str, String str2, Color color) {
-      this(str, str2, color, true, true);
+   public ColorSetting(String str, String setting880, Color color) {
+      this(str, setting880, color, true, true);
    }
 
-   public ColorSetting(String str, String str2, Color color, boolean flag, boolean flag2, Supplier supplier) {
-      super(str, str2, color, supplier);
-      this.a = flag;
-      this.TJ(flag2);
+   public ColorSetting(String str, String setting881, Color color, boolean isSetting239, boolean isSetting240, Supplier supplier) {
+      super(str, setting881, color, supplier);
+      this.isModule88 = isSetting239;
+      this.getConfig(isSetting240);
    }
 
-   public ColorSetting(String str, String str2, Color color, boolean flag, Supplier supplier) {
-      this(str, str2, color, flag, true, supplier);
+   public ColorSetting(String str, String setting882, Color color, boolean isSetting241, Supplier supplier) {
+      this(str, setting882, color, isSetting241, true, supplier);
    }
 
-   public ColorSetting(String str, String str2, Color color, Supplier supplier) {
-      this(str, str2, color, true, supplier);
+   public ColorSetting(String str, String setting883, Color color, Supplier supplier) {
+      this(str, setting883, color, true, supplier);
    }
 
    public ColorSetting() {
       this("Color", "", new Color(-1, false), false, true);
    }
 
-   public ColorSetting(String str, String str2, Integer integer) {
+   public ColorSetting(String str, String setting884, Integer integer) {
       this();
    }
 
    // restored with Procyon (compiles, call/field/constant fingerprint equals the deobf jar)
-   public Color Tx() {
-       if (ColorHelper3.auO() != null && this.b) {
-           return ColorHelper3.auO().auW(this.TG());
+   public Color createSetting47() {
+       if (ColorHelper3.getInstance() != null && this.isModule89) {
+           return ColorHelper3.getInstance().createSetting89(this.computeColor6());
        }
-       final int red = ((Color)this.h).getRed();
-       final int green = ((Color)this.h).getGreen();
-       final int blue = ((Color)this.h).getBlue();
-       final boolean a = this.a;
-       final int n = blue;
-       final int n2 = green;
-       final int n3 = red;
+       final int red = ((Color)this.setting104).getRed();
+       final int green = ((Color)this.setting104).getGreen();
+       final int blue = ((Color)this.setting104).getBlue();
+       final boolean isColor35 = this.isModule88;
+       final int color646 = blue;
+       final int color647 = green;
+       final int color648 = red;
        int alpha;
-       int b;
-       int g;
-       int r;
-       if (a) {
-           final int n4 = n3;
-           final int n5 = n2;
-           final int n6 = n;
-           alpha = ((Color)this.h).getAlpha();
-           b = n6;
-           g = n5;
-           r = n4;
+       int color649;
+       int color650;
+       int color651;
+       if (isColor35) {
+           final int color652 = color648;
+           final int color653 = color647;
+           final int color654 = color646;
+           alpha = ((Color)this.setting104).getAlpha();
+           color649 = color654;
+           color650 = color653;
+           color651 = color652;
        }
        else {
-           final int n7 = n3;
-           final int n8 = n2;
-           final int n9 = n;
+           final int color655 = color648;
+           final int color656 = color647;
+           final int color657 = color646;
            alpha = 255;
-           b = n9;
-           g = n8;
-           r = n7;
+           color649 = color657;
+           color650 = color656;
+           color651 = color655;
        }
-       return new Color(r, g, b, alpha);
+       return new Color(color651, color650, color649, alpha);
    }
 
-   public void Ty(int n10) {
-      boolean flag;
-      if ((n10 & 0xFF000000) != -16777216) {
-         flag = true;
+   public void createColor17(int color658) {
+      boolean isColor36;
+      if ((color658 & 0xFF000000) != -16777216) {
+         isColor36 = true;
       } else {
-         flag = false;
+         isColor36 = false;
       }
 
-      Color color = new Color(n10, flag);
-      this.aty(color);
+      Color color = new Color(color658, isColor36);
+      this.setValue(color);
    }
 
-   public Color Tz(int n10) {
-      return ColorHelper3.auO() != null && this.b
-         ? ColorHelper3.auO().auW(n10)
-         : new Color(((Color)this.h).getRed(), ((Color)this.h).getGreen(), ((Color)this.h).getBlue(), n10);
+   public Color createColor18(int color659) {
+      return ColorHelper3.getInstance() != null && this.isModule89
+         ? ColorHelper3.getInstance().createSetting89(color659)
+         : new Color(((Color)this.setting104).getRed(), ((Color)this.setting104).getGreen(), ((Color)this.setting104).getBlue(), color659);
    }
 
-   public int TA() {
-      return this.Tx().getRGB();
+   public int createColor14() {
+      return this.createSetting47().getRGB();
    }
 
-   public int TB(int n10) {
-      return this.Tz(n10).getRGB();
+   public int createColor15(int color660) {
+      return this.createColor18(color660).getRGB();
    }
 
-   public int TC() {
-      return ((Color)this.h).getRed();
+   public int computeColor3() {
+      return ((Color)this.setting104).getRed();
    }
 
-   public int TD() {
-      return ((Color)this.h).getGreen();
+   public int computeColor4() {
+      return ((Color)this.setting104).getGreen();
    }
 
-   public int TE() {
-      return ((Color)this.h).getBlue();
+   public int computeColor5() {
+      return ((Color)this.setting104).getBlue();
    }
 
-   public boolean TF() {
-      return this.a;
+   public boolean isColor8() {
+      return this.isModule88;
    }
 
-   public int TG() {
-      int n10;
-      if (this.a) {
-         n10 = ((Color)this.h).getAlpha();
+   public int computeColor6() {
+      int color661;
+      if (this.isModule88) {
+         color661 = ((Color)this.setting104).getAlpha();
       } else {
-         n10 = 255;
+         color661 = 255;
       }
 
-      return n10;
+      return color661;
    }
 
-   public float[] TH() {
-      float[] fs = Color.RGBtoHSB(((Color)this.h).getRed(), ((Color)this.h).getGreen(), ((Color)this.h).getBlue(), (float[])null);
-      float[] temp = new float[]{fs[0], fs[1], fs[2], 0.0F};
-      boolean flag = this.a;
-      float[] fs2 = temp;
-      float[] fs3 = temp;
-      float f;
-      if (flag) {
-         temp = fs3;
-         float[] temp2 = fs2;
-         f = ((Color)this.h).getAlpha() / 255.0F;
-         fs2 = temp2;
-         fs3 = temp;
+   public float[] createColor16() {
+      float[] color662 = Color.RGBtoHSB(((Color)this.setting104).getRed(), ((Color)this.setting104).getGreen(), ((Color)this.setting104).getBlue(), (float[])null);
+      float[] color663 = new float[]{color662[0], color662[1], color662[2], 0.0F};
+      boolean isColor37 = this.isModule88;
+      float[] color664 = color663;
+      float[] color665 = color663;
+      float color666;
+      if (isColor37) {
+         color663 = color665;
+         float[] color667 = color664;
+         color666 = ((Color)this.setting104).getAlpha() / 255.0F;
+         color664 = color667;
+         color665 = color663;
       } else {
-         temp = fs3;
-         float[] fs4 = fs2;
-         f = 1.0F;
-         fs2 = fs4;
-         fs3 = temp;
+         color663 = color665;
+         float[] color668 = color664;
+         color666 = 1.0F;
+         color664 = color668;
+         color665 = color663;
       }
 
-      temp = fs3;
-      fs2[3] = f;
-      return temp;
+      color663 = color665;
+      color664[3] = color666;
+      return color663;
    }
 
-   public boolean TI() {
-      return this.b;
+   public boolean isColor9() {
+      return this.isModule89;
    }
 
-   public void TJ(boolean flag) {
-      this.b = flag;
-      if (ColorHelper3.auO() != null && flag) {
-         this.aty(ColorHelper3.auO().auW(this.TG()));
+   public void getConfig(boolean isConfig26) {
+      this.isModule89 = isConfig26;
+      if (ColorHelper3.getInstance() != null && isConfig26) {
+         this.setValue(ColorHelper3.getInstance().createSetting89(this.computeColor6()));
       }
    }
 
    @Override
-   public JsonObject LT(int n10, int n11, char c) {
-      JsonObject jsonObject = super.LT(25681, 44222, '\u218e');
-      jsonObject.addProperty("value", Integer.toHexString(this.TA()));
-      jsonObject.addProperty("global", this.b);
+   public JsonObject encodeConfigValue(int config105, int config106, char config107) {
+      JsonObject jsonObject = super.encodeConfigValue(25681, 44222, '\u218e');
+      jsonObject.addProperty("value", Integer.toHexString(this.createColor14()));
+      jsonObject.addProperty("global", this.isModule89);
       return jsonObject;
    }
 
-   public Color TK(JsonObject jsonObject) {
+   public Color computeConfig4(JsonObject jsonObject) {
       if (!jsonObject.has("value")) {
          return null;
       }
 
       String str = jsonObject.get("value").getAsString();
       if (jsonObject.has("global")) {
-         this.TJ(jsonObject.get("global").getAsBoolean());
+         this.getConfig(jsonObject.get("global").getAsBoolean());
       }
 
-      return this.TL(str);
+      return this.createConfig3(str);
    }
 
-   public Color TL(String str) {
+   public Color createConfig3(String str) {
       return new Color((int)Long.parseLong(str, 16), true);
    }
 
    @Override
-   public Object atx() {
-      return this.Tx();
+   public Object getValue() {
+      return this.createSetting47();
    }
 
    @Override
-   public Object LU(JsonObject jsonObject) {
-      return this.TK(jsonObject);
+   public Object decodeConfigValue(JsonObject jsonObject) {
+      return this.computeConfig4(jsonObject);
    }
 }

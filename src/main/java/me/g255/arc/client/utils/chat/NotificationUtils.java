@@ -6,15 +6,15 @@ import me.g255.arc.client.utils.StopwatchImpl;
 public class NotificationUtils {
    public final Stopwatch stopwatch;
    public final String text;
-   public final int c;
-   public double d;
-   public boolean e;
-   public boolean f;
-   public static boolean a;
+   public final int lastChat;
+   public double firstChat;
+   public boolean nextIsChat;
+   public boolean nextIsTimestamp;
+   public static boolean otherIsTimestamp;
 
-   public NotificationUtils(String str, int n) {
+   public NotificationUtils(String str, int timestamp46) {
       this.stopwatch = new StopwatchImpl();
       this.text = str;
-      this.c = n;
+      this.lastChat = timestamp46;
    }
 }
